@@ -68,7 +68,7 @@ router.get('/overlay/draft-state', (req, res) => {
 });
 
 // Fullscreen.html scenes (REBROADCAST): 'waiting' (Waiting Screen), 'lobby' (Waiting Lobby). One on air at a time. SSE event 'fullscreen' {name, action}.
-const FULLSCREENS = ['waiting', 'lobby'];
+const FULLSCREENS = ['waiting', 'waitingtvc', 'lobby'];   // waitingtvc = Waiting TVC (same page/scene as waiting, TVC layout)
 router.get('/overlay/fullscreen-state', (req, res) => {
   res.set({ 'Cache-Control': 'no-store' }).json(state.fullscreens || {});
 });

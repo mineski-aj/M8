@@ -2773,6 +2773,7 @@
       /* one card per Fullscreen scene (state key fs_<name>, synced from the 'fullscreen' SSE event); the Control preview follows the real on-air state */
       checkToggles: [
         { name: 'Waiting Screen', key: 'fs_waiting', show: '/overlay/fullscreen/waiting/show', hide: '/overlay/fullscreen/waiting/hide' },
+        { name: 'Waiting TVC', key: 'fs_waitingtvc', show: '/overlay/fullscreen/waitingtvc/show', hide: '/overlay/fullscreen/waitingtvc/hide' },
         { name: 'Waiting Lobby', key: 'fs_lobby', show: '/overlay/fullscreen/lobby/show', hide: '/overlay/fullscreen/lobby/hide' },
       ],
     },
@@ -3652,7 +3653,16 @@
     row.appendChild(el('div', 'feature-name', typeof ov.sceneBgToggle === 'string' ? ov.sceneBgToggle : 'All postgame scenes'));
     var b = el('button', 'btn btn-toggle btn-toggle-on', '');
     b.addEventListener('click', function () { fetch('/overlay/fs-bg/' + (fsBgOn ? 'off' : 'on')).catch(function () {}); });   /* button flips from the SSE echo */
-    fsBgBtns.push(b); row.appendChild(b); body.appendChild(row);
+    fsBgBtns.push(b); row.appendChild(b);
+    /* copy-able URLs: background on / off (e.g. for a vMix / OBS trigger) */
+    [['on', '/overlay/fs-bg/on'], ['off', '/overlay/fs-bg/off']].forEach(function (p) {
+      var cb = document.createElement('button');
+      cb.className = 'btn btn-copy';
+      cb.innerHTML = '<span class="copy-icon">⧉</span> ' + p[0];
+      cb.addEventListener('click', function () { copyRoute(p[1], 'Scene Background ' + p[0] + ' route', cb); });
+      row.appendChild(cb);
+    });
+    body.appendChild(row);
     applyFsBgBtns();
   }
   /* ── MVP Scene: choose the MVP player (+ debug sample) — /api/mvp-pick ── */

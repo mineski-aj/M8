@@ -1,8 +1,8 @@
 {
   "home": {
-    "teamId": "ESB",
-    "name": "ESB TITANS",
-    "short": "ESB",
+    "teamId": "BTRA",
+    "name": "BIGETRON ACADEMY",
+    "short": "BTRA",
     "score": 0,
     "lineup": [
       {
@@ -34,9 +34,9 @@
     "coach": ""
   },
   "away": {
-    "teamId": "189",
-    "name": "189 ESPORTS",
-    "short": "189",
+    "teamId": "BAC",
+    "name": "BACON TIME",
+    "short": "BAC",
     "score": 0,
     "lineup": [
       {
@@ -335,13 +335,13 @@
   "tomorrowMatchCount": 8,
   "timezone": "GMT+8",
   "predictions": [
-    "",
-    "",
-    ""
+    "2-1",
+    "2-0",
+    "1-2"
   ],
   "bugTimer": {
-    "running": true,
-    "endAt": 1795684046174,
-    "remaining": 300
+    "running": false,
+    "endAt": null,
+    "remaining": 0
   }
 }

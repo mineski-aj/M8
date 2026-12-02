@@ -4,45 +4,18 @@
       "categories": [
         {
           "id": "cat_main",
-          "name": "OFFICIAL SPONSOR",
+          "name": "Powered by",
           "duration": 4,
           "logos": [
-            "INFINIX.png",
-            "SMART.png",
-            "VISA.png"
+            "Moonton.png"
           ]
         },
         {
           "id": "cat_msofvnao999",
-          "name": "PARTNER IN ESPORTS",
+          "name": "Premium Partner",
           "duration": 2,
           "logos": [
-            "CLEAR.png",
-            "JOYTIFY.png",
-            "MISEDAAP.png",
-            "OISHI.png",
-            "ICOLOR.png"
-          ]
-        },
-        {
-          "id": "cat_msofvrqo889",
-          "name": "STRATEGIC PARTNER",
-          "duration": 2,
-          "logos": [
-            "TTRACING.png",
-            "CHINA AIRLINES.png",
-            "SIP.png",
-            "DOMODOMO.png",
-            "TikTok.png",
-            "FAIRRIE.png"
-          ]
-        },
-        {
-          "id": "cat_festivalhero",
-          "name": "FESTIVAL HERO",
-          "duration": 2,
-          "logos": [
-            "MONSTER.png"
+            "Toshiba.png"
           ]
         }
       ],
@@ -51,9 +24,9 @@
         "JOYTIFY.png"
       ],
       "events": {
-        "doublekill": "assets/sponsor/MAIN/events/ingamesmart.png",
-        "turtleslain": "assets/sponsor/MAIN/events/ingamesmart.png",
-        "triplekill": "assets/sponsor/MAIN/events/ingamevisawhite.png",
+        "doublekill": "",
+        "triplekill": "",
+        "turtleslain": "",
         "golddiff": "builtin"
       }
     },
@@ -61,19 +34,43 @@
       "categories": [],
       "hiddenInIngame": [],
       "hiddenInSponsorsPage": [],
-      "events": {}
+      "events": {
+        "doublekill": "",
+        "triplekill": "",
+        "turtleslain": "",
+        "golddiff": ""
+      }
     },
     "MY": {
-      "categories": [],
+      "categories": [
+        {
+          "id": "cat_mx4qpa3w715",
+          "name": "test",
+          "duration": 3,
+          "logos": [
+            "DOMODOMO.png"
+          ]
+        }
+      ],
       "hiddenInIngame": [],
       "hiddenInSponsorsPage": [],
-      "events": {}
+      "events": {
+        "doublekill": "",
+        "triplekill": "",
+        "turtleslain": "",
+        "golddiff": ""
+      }
     },
     "PH": {
       "categories": [],
       "hiddenInIngame": [],
       "hiddenInSponsorsPage": [],
-      "events": {}
+      "events": {
+        "doublekill": "",
+        "triplekill": "",
+        "turtleslain": "",
+        "golddiff": ""
+      }
     }
   }
 }

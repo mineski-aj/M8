@@ -94,6 +94,46 @@
     #wt-comingup { top: 798px; }
     #wt-stage { top: 962px; }
 
+    /* ───────── WAITING TVC (REBROADCAST; reference assets/overlay/MCT/Waiting Screen/mct_waiting_tvc_reference.jpg) ─────────
+       Same DOM / data / animation as the Waiting Screen, re-laid out under #waiting.tvc: matches stacked top-left, video window
+       (transparent hole, x663-1749 y113-724) at the right, timer + sponsor along the bottom. HUD = mtct_waiting_tvc.png. */
+    #waiting:not(.tvc) .tvc-only { display: none; }
+    #waiting.tvc #wm-divider { display: none; }
+    #waiting.tvc #wf-hud { clip-path: none; }
+    #waiting.tvc #gl-left  { translate: 7.9px 83.4px;  scale: .907; }
+    #waiting.tvc #gl-right { translate: -5.5px 88px;   scale: .98; }
+    #waiting.tvc .wm-tile { width: 112px; height: 111px; }
+    #waiting.tvc .wm-tile img { left: 10px; top: 10px; width: 91px; height: 91px; }
+    #waiting.tvc .wm-label, #waiting.tvc .wm-bo, #waiting.tvc .wm-score, #waiting.tvc .wm-time { width: 160px; }
+    #waiting.tvc .wm-tri { width: 112px; }
+    /* current match (top) */
+    #waiting.tvc #wm-current .wm-tile { top: 220px; }
+    #waiting.tvc #wm-c-tl { left: 171px; } #waiting.tvc #wm-c-tr { left: 449px; }
+    #waiting.tvc #wm-c-label { left: 286px; top: 221px; } #waiting.tvc #wm-c-score { left: 286px; top: 249px; } #waiting.tvc #wm-c-bo { left: 286px; top: 317px; }
+    #waiting.tvc #wm-c-nl { left: 171px; top: 351px; } #waiting.tvc #wm-c-nr { left: 449px; top: 351px; }
+    #waiting.tvc #wm-c-time { left: 286px; top: 355px; }
+    /* upcoming match (below) */
+    #waiting.tvc #wm-next .wm-tile { top: 487px; }
+    #waiting.tvc #wm-n-tl { left: 171px; } #waiting.tvc #wm-n-tr { left: 448px; }
+    #waiting.tvc #wm-n-label { left: 286px; top: 489px; } #waiting.tvc #wm-n-vs { left: 286px; top: 516px; } #waiting.tvc #wm-n-bo { left: 286px; top: 584px; }
+    #waiting.tvc #wm-n-nl { left: 171px; top: 619px; } #waiting.tvc #wm-n-nr { left: 448px; top: 619px; }
+    #waiting.tvc #wm-n-time { left: 286px; top: 623px; }
+    /* flags above each tile */
+    .wm-flag { width: 34px; height: 34px; object-fit: contain; }
+    .wm-flag:not([src]) { visibility: hidden; }
+    #wm-c-fl { left: 210px; top: 178px; } #wm-c-fr { left: 488px; top: 178px; }
+    #wm-n-fl { left: 210px; top: 446px; } #wm-n-fr { left: 487px; top: 446px; }
+    /* lines: blue rules above / below the matches, cyan rule between them */
+    #wt-line-top, #wt-line-bot { left: 282px; width: 167px; height: 2px; background: #2f4bc6; }
+    #wt-line-top { top: 144px; } #wt-line-bot { top: 710px; }
+    #wt-line-mid { left: 242px; top: 413px; width: 247px; height: 3px; background: #43feef; }
+    /* timer / coming up / stage */
+    #waiting.tvc #wt-timer { left: 662px; top: 814px; font-size: 144px; }   /* glyphs measured 664-1502 x 830-925 in the reference */
+    #waiting.tvc #wt-comingup { left: 664px; top: 783px; }
+    #waiting.tvc #wt-stage { left: 664px; top: 942px; }
+    /* sponsor: bottom right */
+    #waiting.tvc #sp-cat { left: 1574px; top: 822px; } #waiting.tvc #sp-logo { left: 1574px; top: 860px; }
+
     /* ───────── WAITING LOBBY (reference assets/overlay/MCT/waiting lobby/mctlobby_reference.png) ─────────
        Transparent centre (the stream shows through), players either side cycling every 4 s, centre = logo, stage-day, shared timer,
        live match, sponsor. Every element its own absolute child of #lobby. */
@@ -179,6 +219,7 @@
       <div id="wm-c-nl" class="wm-tri"></div>
       <div id="wm-c-nr" class="wm-tri"></div>
       <div id="wm-c-time" class="wm-time"></div>
+      <img id="wm-c-fl" class="wm-flag tvc-only" alt=""><img id="wm-c-fr" class="wm-flag tvc-only" alt="">
     </div>
 
     <div id="wm-divider"></div>
@@ -192,7 +233,9 @@
       <div id="wm-n-nl" class="wm-tri"></div>
       <div id="wm-n-nr" class="wm-tri"></div>
       <div id="wm-n-time" class="wm-time"></div>
+      <img id="wm-n-fl" class="wm-flag tvc-only" alt=""><img id="wm-n-fr" class="wm-flag tvc-only" alt="">
     </div>
+    <div id="wt-line-top" class="tvc-only"></div><div id="wt-line-mid" class="tvc-only"></div><div id="wt-line-bot" class="tvc-only"></div>
 
     <img id="wf-hud" src="/assets/overlay/MCT/Waiting Screen/mtct_waiting_hud.png" alt="">
     <div id="gl-left" class="gl"></div>
@@ -267,11 +310,25 @@
     img.style.display = '';
   }
   function $(id) { return document.getElementById(id); }
+  /* TVC flags: tricode -> /api/roster team name -> assets/flags/<NAME>_FLAG.webp (unknown team = hidden) */
+  var flagNames = null;
+  fetch('/api/roster', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (r) {
+    flagNames = {};
+    var t = (r && r.teams) || {};
+    Object.keys(t).forEach(function (i) { if (t[i] && t[i].tag && t[i].name) flagNames[String(t[i].tag).toUpperCase()] = t[i].name; });
+  }).catch(function () {});
+  function flag(img, tag) {
+    var n = flagNames && tag ? flagNames[String(tag).toUpperCase()] : '';
+    var src = n ? '/assets/flags/' + encodeURIComponent(n + '_FLAG') + '.webp' : '';
+    if (img.dataset.f === src) return; img.dataset.f = src;
+    if (src) img.src = src; else img.removeAttribute('src');
+  }
+  function paintFlags(pre, m) { flag($(pre + 'fl'), m && m.team1Short); flag($(pre + 'fr'), m && m.team2Short); }
 
   var cur = -1, curEl = $('wm-current'), busy = false;
   function paintCurrent(i, list, s) {
     var m = list[i] || {};
-    logo($('wm-c-il'), m.team1Short); logo($('wm-c-ir'), m.team2Short);
+    logo($('wm-c-il'), m.team1Short); logo($('wm-c-ir'), m.team2Short); paintFlags('wm-c-', m);
     $('wm-c-label').textContent = ((m.matchLabel || '').trim() || ('MATCH ' + (i + 1)));
     var a = m.score1 || 0, b = m.score2 || 0, cs = $('wm-c-score');
     var need = Math.ceil((parseInt(String((m && m.series) || s.series || 'BO3').replace(/\D/g, ''), 10) || 3) / 2);   // wins that decide the series
@@ -308,7 +365,7 @@
     var el = $('wm-next');
     if (!hasTeams(m)) { el.classList.add('empty'); return; }
     el.classList.remove('empty');
-    logo($('wm-n-il'), m.team1Short); logo($('wm-n-ir'), m.team2Short);
+    logo($('wm-n-il'), m.team1Short); logo($('wm-n-ir'), m.team2Short); paintFlags('wm-n-', m);
     $('wm-n-bo').textContent = boText(m, state);
     $('wm-n-nl').textContent = m.team1Short || 'TBD'; $('wm-n-nr').textContent = m.team2Short || 'TBD';
     $('wm-n-time').textContent = timeText(m);
@@ -496,7 +553,15 @@
         else { scene.classList.add('off'); cancelAll(); }
       });
     }
-    var api = { show: function () { go(true); }, hide: function () { go(false); } };
+    /* mode: 'waiting' (Waiting Screen) or 'tvc' (Waiting TVC) — same scene, different layout + HUD art */
+    var HUD_SRC = { waiting: '/assets/overlay/MCT/Waiting Screen/mtct_waiting_hud.png', tvc: '/assets/overlay/MCT/Waiting Screen/mtct_waiting_tvc.png' };
+    var mode = 'waiting';
+    function setMode(m) {
+      mode = m; scene.classList.toggle('tvc', m === 'tvc');
+      var h = $('wf-hud'); if (h.dataset.m !== m) { h.dataset.m = m; h.src = HUD_SRC[m]; }
+    }
+    /* hide only counts for the mode that is on air (a stale hide from the sibling scene must not kill the new one) */
+    var api = { show: function (m) { setMode(m || 'waiting'); go(true); }, hide: function (m) { if (m && visible && m !== mode) return; go(false); }, mode: function () { return mode; } };
     window.__waiting = api;   // handy for testing from the console
     return api;
   })();
@@ -667,9 +732,10 @@
 
   /* ── looping background: shown while Waiting Screen or Waiting Lobby is on air and Scene Background is on ── */
   var FsBg = (function () {
-    var bgOn = true, on = { waiting: false, lobby: false }, pauseT = null, img = $('fs-bg'), vid = $('fs-bg-video');
+    var bgOn = true, on = { waiting: false, waitingtvc: false, lobby: false }, pauseT = null, img = $('fs-bg'), vid = $('fs-bg-video');
     function sync() {
-      var show = bgOn && (on.waiting || on.lobby);
+      var show = bgOn && (on.waiting || on.waitingtvc || on.lobby);
+      document.body.classList.toggle('tvc-bg', on.waitingtvc);   /* TVC: punch the video window out of the background so the feed shows through */
       img.classList.toggle('on', show); vid.classList.toggle('on', show);
       clearTimeout(pauseT);
       if (show) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
@@ -681,10 +747,13 @@
   (function () {
     var sse = createOverlaySSE();
     sse.addEventListener('fullscreen', function (e) {
-      try { var d = JSON.parse(e.data); if (d.name === 'waiting') { if (d.action === 'show') Waiting.show(); else Waiting.hide(); } if (d.name === 'lobby') { if (d.action === 'show') Lobby.show(); else Lobby.hide(); } if (d.name === 'waiting' || d.name === 'lobby') FsBg.scene(d.name, d.action === 'show'); } catch (err) {}
+      try { var d = JSON.parse(e.data);
+        if (d.name === 'waiting' || d.name === 'waitingtvc') { var wm = d.name === 'waitingtvc' ? 'tvc' : 'waiting'; if (d.action === 'show') Waiting.show(wm); else Waiting.hide(wm); }
+        if (d.name === 'lobby') { if (d.action === 'show') Lobby.show(); else Lobby.hide(); }
+        if (d.name === 'waiting' || d.name === 'waitingtvc' || d.name === 'lobby') FsBg.scene(d.name, d.action === 'show'); } catch (err) {}
     });
     fetch('/overlay/fullscreen-state', { cache: 'no-store' }).then(function (r) { return r.json(); })
-      .then(function (st) { if (st && st.waiting) { Waiting.show(); FsBg.scene('waiting', true); } if (st && st.lobby) { Lobby.show(); FsBg.scene('lobby', true); } }).catch(function () {});
+      .then(function (st) { if (st && st.waiting) { Waiting.show('waiting'); FsBg.scene('waiting', true); } if (st && st.waitingtvc) { Waiting.show('tvc'); FsBg.scene('waitingtvc', true); } if (st && st.lobby) { Lobby.show(); FsBg.scene('lobby', true); } }).catch(function () {});
     sse.addEventListener('fsbg', function (e) { try { FsBg.setBg(JSON.parse(e.data).on !== false); } catch (err) {} });
   })();
 })();
