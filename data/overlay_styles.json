@@ -8196,6 +8196,1747 @@
     },
     "#hmm-photo": {
       "left": "823px"
+    },
+    "#mch-flag1": {
+      "left": "81px",
+      "top": "102px",
+      "width": "60px",
+      "height": "60px"
+    },
+    "#mch-flag2": {
+      "left": "1779px",
+      "top": "102px",
+      "width": "60px",
+      "height": "60px"
+    },
+    "#mch-hud": {
+      "left": "47px",
+      "top": "50px",
+      "width": "1826px",
+      "height": "1017px"
+    },
+    "#mch-tile1": {
+      "left": "156px",
+      "top": "50px",
+      "width": "162px",
+      "height": "162px"
+    },
+    "#mch-logo1": {
+      "left": "168px",
+      "top": "62px",
+      "width": "138px",
+      "height": "138px"
+    },
+    "#mch-tri1": {
+      "left": "336px",
+      "top": "84px",
+      "width": "330px",
+      "height": "70px",
+      "fontSize": "60px"
+    },
+    "#mch-res1": {
+      "left": "337px",
+      "top": "141px",
+      "width": "300px",
+      "height": "40px",
+      "fontSize": "29px"
+    },
+    "#mch-sw1": {
+      "left": "330px",
+      "top": "186px",
+      "width": "112px",
+      "height": "28px"
+    },
+    "#mch-score1": {
+      "left": "600px",
+      "top": "74px",
+      "width": "212px",
+      "height": "80px",
+      "fontSize": "81px"
+    },
+    "#mch-tile2": {
+      "left": "1604px",
+      "top": "50px",
+      "width": "162px",
+      "height": "162px"
+    },
+    "#mch-logo2": {
+      "left": "1616px",
+      "top": "62px",
+      "width": "138px",
+      "height": "138px"
+    },
+    "#mch-tri2": {
+      "left": "1253px",
+      "top": "84px",
+      "width": "330px",
+      "height": "70px",
+      "fontSize": "60px"
+    },
+    "#mch-res2": {
+      "left": "1281px",
+      "top": "141px",
+      "width": "300px",
+      "height": "40px",
+      "fontSize": "29px"
+    },
+    "#mch-sw2": {
+      "left": "1478px",
+      "top": "186px",
+      "width": "112px",
+      "height": "28px"
+    },
+    "#mch-score2": {
+      "left": "1113px",
+      "top": "74px",
+      "width": "212px",
+      "height": "80px",
+      "fontSize": "81px"
+    },
+    "#mch-mark": {
+      "left": "885px",
+      "top": "60px",
+      "width": "150px",
+      "height": "118px"
+    },
+    "#mch-stage": {
+      "left": "710px",
+      "top": "203px",
+      "width": "500px",
+      "height": "40px",
+      "fontSize": "33px"
+    },
+    "#mch-matchgame": {
+      "left": "710px",
+      "top": "239px",
+      "width": "500px",
+      "height": "30px",
+      "fontSize": "21px"
+    },
+    "#mcp-bg-1": {
+      "left": "47px",
+      "top": "285px",
+      "width": "659px",
+      "height": "143px"
+    },
+    "#mcp-art-1": {
+      "left": "48px",
+      "top": "286px",
+      "width": "185px",
+      "height": "141px"
+    },
+    "#mcp-photo-1": {
+      "left": "53px",
+      "top": "0px",
+      "width": "180px",
+      "height": "180px"
+    },
+    "#mcp-spell-1": {
+      "left": "48px",
+      "top": "391px",
+      "width": "36px",
+      "height": "36px"
+    },
+    "#mcp-lvl-1": {
+      "left": "202px",
+      "top": "399px",
+      "width": "32px",
+      "height": "28px",
+      "fontSize": "20px"
+    },
+    "#mcp-role-1": {
+      "left": "234px",
+      "top": "283px",
+      "width": "64px",
+      "height": "64px"
+    },
+    "#mcp-name-1": {
+      "left": "309px",
+      "top": "301px",
+      "width": "190px",
+      "height": "30px",
+      "fontSize": "20.5px"
+    },
+    "#mcp-kdal-1": {
+      "left": "254px",
+      "top": "368px",
+      "width": "110px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-kda-1": {
+      "left": "254px",
+      "top": "384px",
+      "width": "150px",
+      "height": "34px",
+      "fontSize": "26px"
+    },
+    "#mcp-goldl-1": {
+      "left": "399px",
+      "top": "368px",
+      "width": "110px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-gold-1": {
+      "left": "399px",
+      "top": "384px",
+      "width": "110px",
+      "height": "34px",
+      "fontSize": "26px"
+    },
+    "#mcp-div-1": {
+      "left": "511px",
+      "top": "300px",
+      "width": "1.5px",
+      "height": "114px"
+    },
+    "#mcp-item-1-0": {
+      "left": "525px",
+      "top": "299px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-1-1": {
+      "left": "585px",
+      "top": "299px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-1-2": {
+      "left": "645px",
+      "top": "299px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-1-3": {
+      "left": "525px",
+      "top": "360px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-1-4": {
+      "left": "585px",
+      "top": "360px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-1-5": {
+      "left": "645px",
+      "top": "360px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-bg-2": {
+      "left": "47px",
+      "top": "436.5px",
+      "width": "659px",
+      "height": "143px"
+    },
+    "#mcp-art-2": {
+      "left": "48px",
+      "top": "437.5px",
+      "width": "185px",
+      "height": "141px"
+    },
+    "#mcp-photo-2": {
+      "left": "53px",
+      "top": "0px",
+      "width": "180px",
+      "height": "180px"
+    },
+    "#mcp-spell-2": {
+      "left": "48px",
+      "top": "542.5px",
+      "width": "36px",
+      "height": "36px"
+    },
+    "#mcp-lvl-2": {
+      "left": "202px",
+      "top": "550.5px",
+      "width": "32px",
+      "height": "28px",
+      "fontSize": "20px"
+    },
+    "#mcp-role-2": {
+      "left": "234px",
+      "top": "434.5px",
+      "width": "64px",
+      "height": "64px"
+    },
+    "#mcp-name-2": {
+      "left": "309px",
+      "top": "452.5px",
+      "width": "190px",
+      "height": "30px",
+      "fontSize": "20.5px"
+    },
+    "#mcp-kdal-2": {
+      "left": "254px",
+      "top": "519.5px",
+      "width": "110px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-kda-2": {
+      "left": "254px",
+      "top": "535.5px",
+      "width": "150px",
+      "height": "34px",
+      "fontSize": "26px"
+    },
+    "#mcp-goldl-2": {
+      "left": "399px",
+      "top": "519.5px",
+      "width": "110px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-gold-2": {
+      "left": "399px",
+      "top": "535.5px",
+      "width": "110px",
+      "height": "34px",
+      "fontSize": "26px"
+    },
+    "#mcp-div-2": {
+      "left": "511px",
+      "top": "451.5px",
+      "width": "1.5px",
+      "height": "114px"
+    },
+    "#mcp-item-2-0": {
+      "left": "525px",
+      "top": "450.5px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-2-1": {
+      "left": "585px",
+      "top": "450.5px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-2-2": {
+      "left": "645px",
+      "top": "450.5px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-2-3": {
+      "left": "525px",
+      "top": "511.5px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-2-4": {
+      "left": "585px",
+      "top": "511.5px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-2-5": {
+      "left": "645px",
+      "top": "511.5px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-bg-3": {
+      "left": "47px",
+      "top": "588px",
+      "width": "659px",
+      "height": "143px"
+    },
+    "#mcp-art-3": {
+      "left": "48px",
+      "top": "589px",
+      "width": "185px",
+      "height": "141px"
+    },
+    "#mcp-photo-3": {
+      "left": "53px",
+      "top": "0px",
+      "width": "180px",
+      "height": "180px"
+    },
+    "#mcp-spell-3": {
+      "left": "48px",
+      "top": "694px",
+      "width": "36px",
+      "height": "36px"
+    },
+    "#mcp-lvl-3": {
+      "left": "202px",
+      "top": "702px",
+      "width": "32px",
+      "height": "28px",
+      "fontSize": "20px"
+    },
+    "#mcp-role-3": {
+      "left": "234px",
+      "top": "586px",
+      "width": "64px",
+      "height": "64px"
+    },
+    "#mcp-name-3": {
+      "left": "309px",
+      "top": "604px",
+      "width": "190px",
+      "height": "30px",
+      "fontSize": "20.5px"
+    },
+    "#mcp-kdal-3": {
+      "left": "254px",
+      "top": "671px",
+      "width": "110px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-kda-3": {
+      "left": "254px",
+      "top": "687px",
+      "width": "150px",
+      "height": "34px",
+      "fontSize": "26px"
+    },
+    "#mcp-goldl-3": {
+      "left": "399px",
+      "top": "671px",
+      "width": "110px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-gold-3": {
+      "left": "399px",
+      "top": "687px",
+      "width": "110px",
+      "height": "34px",
+      "fontSize": "26px"
+    },
+    "#mcp-div-3": {
+      "left": "511px",
+      "top": "603px",
+      "width": "1.5px",
+      "height": "114px"
+    },
+    "#mcp-item-3-0": {
+      "left": "525px",
+      "top": "602px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-3-1": {
+      "left": "585px",
+      "top": "602px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-3-2": {
+      "left": "645px",
+      "top": "602px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-3-3": {
+      "left": "525px",
+      "top": "663px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-3-4": {
+      "left": "585px",
+      "top": "663px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-3-5": {
+      "left": "645px",
+      "top": "663px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-bg-4": {
+      "left": "47px",
+      "top": "739.5px",
+      "width": "659px",
+      "height": "143px"
+    },
+    "#mcp-art-4": {
+      "left": "48px",
+      "top": "740.5px",
+      "width": "185px",
+      "height": "141px"
+    },
+    "#mcp-photo-4": {
+      "left": "53px",
+      "top": "0px",
+      "width": "180px",
+      "height": "180px"
+    },
+    "#mcp-spell-4": {
+      "left": "48px",
+      "top": "845.5px",
+      "width": "36px",
+      "height": "36px"
+    },
+    "#mcp-lvl-4": {
+      "left": "202px",
+      "top": "853.5px",
+      "width": "32px",
+      "height": "28px",
+      "fontSize": "20px"
+    },
+    "#mcp-role-4": {
+      "left": "234px",
+      "top": "737.5px",
+      "width": "64px",
+      "height": "64px"
+    },
+    "#mcp-name-4": {
+      "left": "309px",
+      "top": "755.5px",
+      "width": "190px",
+      "height": "30px",
+      "fontSize": "20.5px"
+    },
+    "#mcp-kdal-4": {
+      "left": "254px",
+      "top": "822.5px",
+      "width": "110px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-kda-4": {
+      "left": "254px",
+      "top": "838.5px",
+      "width": "150px",
+      "height": "34px",
+      "fontSize": "26px"
+    },
+    "#mcp-goldl-4": {
+      "left": "399px",
+      "top": "822.5px",
+      "width": "110px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-gold-4": {
+      "left": "399px",
+      "top": "838.5px",
+      "width": "110px",
+      "height": "34px",
+      "fontSize": "26px"
+    },
+    "#mcp-div-4": {
+      "left": "511px",
+      "top": "754.5px",
+      "width": "1.5px",
+      "height": "114px"
+    },
+    "#mcp-item-4-0": {
+      "left": "525px",
+      "top": "753.5px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-4-1": {
+      "left": "585px",
+      "top": "753.5px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-4-2": {
+      "left": "645px",
+      "top": "753.5px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-4-3": {
+      "left": "525px",
+      "top": "814.5px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-4-4": {
+      "left": "585px",
+      "top": "814.5px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-4-5": {
+      "left": "645px",
+      "top": "814.5px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-bg-5": {
+      "left": "47px",
+      "top": "891px",
+      "width": "659px",
+      "height": "143px"
+    },
+    "#mcp-art-5": {
+      "left": "48px",
+      "top": "892px",
+      "width": "185px",
+      "height": "141px"
+    },
+    "#mcp-photo-5": {
+      "left": "53px",
+      "top": "0px",
+      "width": "180px",
+      "height": "180px"
+    },
+    "#mcp-spell-5": {
+      "left": "48px",
+      "top": "997px",
+      "width": "36px",
+      "height": "36px"
+    },
+    "#mcp-lvl-5": {
+      "left": "202px",
+      "top": "1005px",
+      "width": "32px",
+      "height": "28px",
+      "fontSize": "20px"
+    },
+    "#mcp-role-5": {
+      "left": "234px",
+      "top": "889px",
+      "width": "64px",
+      "height": "64px"
+    },
+    "#mcp-name-5": {
+      "left": "309px",
+      "top": "907px",
+      "width": "190px",
+      "height": "30px",
+      "fontSize": "20.5px"
+    },
+    "#mcp-kdal-5": {
+      "left": "254px",
+      "top": "974px",
+      "width": "110px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-kda-5": {
+      "left": "254px",
+      "top": "990px",
+      "width": "150px",
+      "height": "34px",
+      "fontSize": "26px"
+    },
+    "#mcp-goldl-5": {
+      "left": "399px",
+      "top": "974px",
+      "width": "110px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-gold-5": {
+      "left": "399px",
+      "top": "990px",
+      "width": "110px",
+      "height": "34px",
+      "fontSize": "26px"
+    },
+    "#mcp-div-5": {
+      "left": "511px",
+      "top": "906px",
+      "width": "1.5px",
+      "height": "114px"
+    },
+    "#mcp-item-5-0": {
+      "left": "525px",
+      "top": "905px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-5-1": {
+      "left": "585px",
+      "top": "905px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-5-2": {
+      "left": "645px",
+      "top": "905px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-5-3": {
+      "left": "525px",
+      "top": "966px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-5-4": {
+      "left": "585px",
+      "top": "966px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-5-5": {
+      "left": "645px",
+      "top": "966px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-bg-6": {
+      "left": "1212px",
+      "top": "285px",
+      "width": "659px",
+      "height": "143px"
+    },
+    "#mcp-art-6": {
+      "left": "1685px",
+      "top": "286px",
+      "width": "185px",
+      "height": "141px"
+    },
+    "#mcp-photo-6": {
+      "left": "-48px",
+      "top": "0px",
+      "width": "180px",
+      "height": "180px"
+    },
+    "#mcp-spell-6": {
+      "left": "1834px",
+      "top": "391px",
+      "width": "36px",
+      "height": "36px"
+    },
+    "#mcp-lvl-6": {
+      "left": "1684px",
+      "top": "399px",
+      "width": "32px",
+      "height": "28px",
+      "fontSize": "20px"
+    },
+    "#mcp-role-6": {
+      "left": "1620px",
+      "top": "283px",
+      "width": "64px",
+      "height": "64px"
+    },
+    "#mcp-name-6": {
+      "left": "1419px",
+      "top": "301px",
+      "width": "190px",
+      "height": "30px",
+      "fontSize": "20.5px"
+    },
+    "#mcp-kdal-6": {
+      "left": "1554px",
+      "top": "368px",
+      "width": "110px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-kda-6": {
+      "left": "1514px",
+      "top": "384px",
+      "width": "150px",
+      "height": "34px",
+      "fontSize": "26px"
+    },
+    "#mcp-goldl-6": {
+      "left": "1409px",
+      "top": "368px",
+      "width": "110px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-gold-6": {
+      "left": "1409px",
+      "top": "384px",
+      "width": "110px",
+      "height": "34px",
+      "fontSize": "26px"
+    },
+    "#mcp-div-6": {
+      "left": "1405.5px",
+      "top": "300px",
+      "width": "1.5px",
+      "height": "114px"
+    },
+    "#mcp-item-6-0": {
+      "left": "1222px",
+      "top": "299px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-6-1": {
+      "left": "1282px",
+      "top": "299px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-6-2": {
+      "left": "1342px",
+      "top": "299px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-6-3": {
+      "left": "1222px",
+      "top": "360px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-6-4": {
+      "left": "1282px",
+      "top": "360px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-6-5": {
+      "left": "1342px",
+      "top": "360px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-bg-7": {
+      "left": "1212px",
+      "top": "436.5px",
+      "width": "659px",
+      "height": "143px"
+    },
+    "#mcp-art-7": {
+      "left": "1685px",
+      "top": "437.5px",
+      "width": "185px",
+      "height": "141px"
+    },
+    "#mcp-photo-7": {
+      "left": "-48px",
+      "top": "0px",
+      "width": "180px",
+      "height": "180px"
+    },
+    "#mcp-spell-7": {
+      "left": "1834px",
+      "top": "542.5px",
+      "width": "36px",
+      "height": "36px"
+    },
+    "#mcp-lvl-7": {
+      "left": "1684px",
+      "top": "550.5px",
+      "width": "32px",
+      "height": "28px",
+      "fontSize": "20px"
+    },
+    "#mcp-role-7": {
+      "left": "1620px",
+      "top": "434.5px",
+      "width": "64px",
+      "height": "64px"
+    },
+    "#mcp-name-7": {
+      "left": "1419px",
+      "top": "452.5px",
+      "width": "190px",
+      "height": "30px",
+      "fontSize": "20.5px"
+    },
+    "#mcp-kdal-7": {
+      "left": "1554px",
+      "top": "519.5px",
+      "width": "110px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-kda-7": {
+      "left": "1514px",
+      "top": "535.5px",
+      "width": "150px",
+      "height": "34px",
+      "fontSize": "26px"
+    },
+    "#mcp-goldl-7": {
+      "left": "1409px",
+      "top": "519.5px",
+      "width": "110px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-gold-7": {
+      "left": "1409px",
+      "top": "535.5px",
+      "width": "110px",
+      "height": "34px",
+      "fontSize": "26px"
+    },
+    "#mcp-div-7": {
+      "left": "1405.5px",
+      "top": "451.5px",
+      "width": "1.5px",
+      "height": "114px"
+    },
+    "#mcp-item-7-0": {
+      "left": "1222px",
+      "top": "450.5px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-7-1": {
+      "left": "1282px",
+      "top": "450.5px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-7-2": {
+      "left": "1342px",
+      "top": "450.5px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-7-3": {
+      "left": "1222px",
+      "top": "511.5px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-7-4": {
+      "left": "1282px",
+      "top": "511.5px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-7-5": {
+      "left": "1342px",
+      "top": "511.5px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-bg-8": {
+      "left": "1212px",
+      "top": "588px",
+      "width": "659px",
+      "height": "143px"
+    },
+    "#mcp-art-8": {
+      "left": "1685px",
+      "top": "589px",
+      "width": "185px",
+      "height": "141px"
+    },
+    "#mcp-photo-8": {
+      "left": "-48px",
+      "top": "0px",
+      "width": "180px",
+      "height": "180px"
+    },
+    "#mcp-spell-8": {
+      "left": "1834px",
+      "top": "694px",
+      "width": "36px",
+      "height": "36px"
+    },
+    "#mcp-lvl-8": {
+      "left": "1684px",
+      "top": "702px",
+      "width": "32px",
+      "height": "28px",
+      "fontSize": "20px"
+    },
+    "#mcp-role-8": {
+      "left": "1620px",
+      "top": "586px",
+      "width": "64px",
+      "height": "64px"
+    },
+    "#mcp-name-8": {
+      "left": "1419px",
+      "top": "604px",
+      "width": "190px",
+      "height": "30px",
+      "fontSize": "20.5px"
+    },
+    "#mcp-kdal-8": {
+      "left": "1554px",
+      "top": "671px",
+      "width": "110px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-kda-8": {
+      "left": "1514px",
+      "top": "687px",
+      "width": "150px",
+      "height": "34px",
+      "fontSize": "26px"
+    },
+    "#mcp-goldl-8": {
+      "left": "1409px",
+      "top": "671px",
+      "width": "110px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-gold-8": {
+      "left": "1409px",
+      "top": "687px",
+      "width": "110px",
+      "height": "34px",
+      "fontSize": "26px"
+    },
+    "#mcp-div-8": {
+      "left": "1405.5px",
+      "top": "603px",
+      "width": "1.5px",
+      "height": "114px"
+    },
+    "#mcp-item-8-0": {
+      "left": "1222px",
+      "top": "602px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-8-1": {
+      "left": "1282px",
+      "top": "602px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-8-2": {
+      "left": "1342px",
+      "top": "602px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-8-3": {
+      "left": "1222px",
+      "top": "663px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-8-4": {
+      "left": "1282px",
+      "top": "663px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-8-5": {
+      "left": "1342px",
+      "top": "663px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-bg-9": {
+      "left": "1212px",
+      "top": "739.5px",
+      "width": "659px",
+      "height": "143px"
+    },
+    "#mcp-art-9": {
+      "left": "1685px",
+      "top": "740.5px",
+      "width": "185px",
+      "height": "141px"
+    },
+    "#mcp-photo-9": {
+      "left": "-48px",
+      "top": "0px",
+      "width": "180px",
+      "height": "180px"
+    },
+    "#mcp-spell-9": {
+      "left": "1834px",
+      "top": "845.5px",
+      "width": "36px",
+      "height": "36px"
+    },
+    "#mcp-lvl-9": {
+      "left": "1684px",
+      "top": "853.5px",
+      "width": "32px",
+      "height": "28px",
+      "fontSize": "20px"
+    },
+    "#mcp-role-9": {
+      "left": "1620px",
+      "top": "737.5px",
+      "width": "64px",
+      "height": "64px"
+    },
+    "#mcp-name-9": {
+      "left": "1419px",
+      "top": "755.5px",
+      "width": "190px",
+      "height": "30px",
+      "fontSize": "20.5px"
+    },
+    "#mcp-kdal-9": {
+      "left": "1554px",
+      "top": "822.5px",
+      "width": "110px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-kda-9": {
+      "left": "1514px",
+      "top": "838.5px",
+      "width": "150px",
+      "height": "34px",
+      "fontSize": "26px"
+    },
+    "#mcp-goldl-9": {
+      "left": "1409px",
+      "top": "822.5px",
+      "width": "110px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-gold-9": {
+      "left": "1409px",
+      "top": "838.5px",
+      "width": "110px",
+      "height": "34px",
+      "fontSize": "26px"
+    },
+    "#mcp-div-9": {
+      "left": "1405.5px",
+      "top": "754.5px",
+      "width": "1.5px",
+      "height": "114px"
+    },
+    "#mcp-item-9-0": {
+      "left": "1222px",
+      "top": "753.5px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-9-1": {
+      "left": "1282px",
+      "top": "753.5px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-9-2": {
+      "left": "1342px",
+      "top": "753.5px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-9-3": {
+      "left": "1222px",
+      "top": "814.5px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-9-4": {
+      "left": "1282px",
+      "top": "814.5px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-9-5": {
+      "left": "1342px",
+      "top": "814.5px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-bg-10": {
+      "left": "1212px",
+      "top": "891px",
+      "width": "659px",
+      "height": "143px"
+    },
+    "#mcp-art-10": {
+      "left": "1685px",
+      "top": "892px",
+      "width": "185px",
+      "height": "141px"
+    },
+    "#mcp-photo-10": {
+      "left": "-48px",
+      "top": "0px",
+      "width": "180px",
+      "height": "180px"
+    },
+    "#mcp-spell-10": {
+      "left": "1834px",
+      "top": "997px",
+      "width": "36px",
+      "height": "36px"
+    },
+    "#mcp-lvl-10": {
+      "left": "1684px",
+      "top": "1005px",
+      "width": "32px",
+      "height": "28px",
+      "fontSize": "20px"
+    },
+    "#mcp-role-10": {
+      "left": "1620px",
+      "top": "889px",
+      "width": "64px",
+      "height": "64px"
+    },
+    "#mcp-name-10": {
+      "left": "1419px",
+      "top": "907px",
+      "width": "190px",
+      "height": "30px",
+      "fontSize": "20.5px"
+    },
+    "#mcp-kdal-10": {
+      "left": "1554px",
+      "top": "974px",
+      "width": "110px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-kda-10": {
+      "left": "1514px",
+      "top": "990px",
+      "width": "150px",
+      "height": "34px",
+      "fontSize": "26px"
+    },
+    "#mcp-goldl-10": {
+      "left": "1409px",
+      "top": "974px",
+      "width": "110px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-gold-10": {
+      "left": "1409px",
+      "top": "990px",
+      "width": "110px",
+      "height": "34px",
+      "fontSize": "26px"
+    },
+    "#mcp-div-10": {
+      "left": "1405.5px",
+      "top": "906px",
+      "width": "1.5px",
+      "height": "114px"
+    },
+    "#mcp-item-10-0": {
+      "left": "1222px",
+      "top": "905px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-10-1": {
+      "left": "1282px",
+      "top": "905px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-10-2": {
+      "left": "1342px",
+      "top": "905px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-10-3": {
+      "left": "1222px",
+      "top": "966px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-10-4": {
+      "left": "1282px",
+      "top": "966px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-item-10-5": {
+      "left": "1342px",
+      "top": "966px",
+      "width": "51px",
+      "height": "51px"
+    },
+    "#mcp-mid": {
+      "left": "714px",
+      "top": "282px",
+      "width": "492px",
+      "height": "754px"
+    },
+    "#mcp-gt-label": {
+      "left": "810px",
+      "top": "304px",
+      "width": "300px",
+      "height": "26px",
+      "fontSize": "20.5px"
+    },
+    "#mcp-gt": {
+      "left": "810px",
+      "top": "331px",
+      "width": "300px",
+      "height": "40px",
+      "fontSize": "32px"
+    },
+    "#mcp-v1-0": {
+      "left": "694px",
+      "top": "395px",
+      "width": "200px",
+      "height": "40px",
+      "fontSize": "32px"
+    },
+    "#mcp-al-0": {
+      "left": "913px",
+      "top": "408.5px",
+      "width": "9px",
+      "height": "13px"
+    },
+    "#mcp-ico-0": {
+      "left": "941px",
+      "top": "396px",
+      "width": "36px",
+      "height": "36px"
+    },
+    "#mcp-ar-0": {
+      "left": "996px",
+      "top": "408.5px",
+      "width": "9px",
+      "height": "13px"
+    },
+    "#mcp-v2-0": {
+      "left": "1030px",
+      "top": "395px",
+      "width": "200px",
+      "height": "40px",
+      "fontSize": "32px"
+    },
+    "#mcp-v1-1": {
+      "left": "694px",
+      "top": "482.4px",
+      "width": "200px",
+      "height": "40px",
+      "fontSize": "32px"
+    },
+    "#mcp-al-1": {
+      "left": "913px",
+      "top": "495.9px",
+      "width": "9px",
+      "height": "13px"
+    },
+    "#mcp-ico-1": {
+      "left": "941px",
+      "top": "483.4px",
+      "width": "36px",
+      "height": "38px"
+    },
+    "#mcp-ar-1": {
+      "left": "996px",
+      "top": "495.9px",
+      "width": "9px",
+      "height": "13px"
+    },
+    "#mcp-v2-1": {
+      "left": "1030px",
+      "top": "482.4px",
+      "width": "200px",
+      "height": "40px",
+      "fontSize": "32px"
+    },
+    "#mcp-v1-2": {
+      "left": "694px",
+      "top": "569.8px",
+      "width": "200px",
+      "height": "40px",
+      "fontSize": "32px"
+    },
+    "#mcp-al-2": {
+      "left": "913px",
+      "top": "583.3px",
+      "width": "9px",
+      "height": "13px"
+    },
+    "#mcp-ico-2": {
+      "left": "941px",
+      "top": "570.8px",
+      "width": "36px",
+      "height": "38px"
+    },
+    "#mcp-ar-2": {
+      "left": "996px",
+      "top": "583.3px",
+      "width": "9px",
+      "height": "13px"
+    },
+    "#mcp-v2-2": {
+      "left": "1030px",
+      "top": "569.8px",
+      "width": "200px",
+      "height": "40px",
+      "fontSize": "32px"
+    },
+    "#mcp-v1-3": {
+      "left": "694px",
+      "top": "657.2px",
+      "width": "200px",
+      "height": "40px",
+      "fontSize": "32px"
+    },
+    "#mcp-al-3": {
+      "left": "913px",
+      "top": "670.7px",
+      "width": "9px",
+      "height": "13px"
+    },
+    "#mcp-ico-3": {
+      "left": "941px",
+      "top": "658.2px",
+      "width": "36px",
+      "height": "38px"
+    },
+    "#mcp-ar-3": {
+      "left": "996px",
+      "top": "670.7px",
+      "width": "9px",
+      "height": "13px"
+    },
+    "#mcp-v2-3": {
+      "left": "1030px",
+      "top": "657.2px",
+      "width": "200px",
+      "height": "40px",
+      "fontSize": "32px"
+    },
+    "#mcp-v1-4": {
+      "left": "694px",
+      "top": "744.6px",
+      "width": "200px",
+      "height": "40px",
+      "fontSize": "32px"
+    },
+    "#mcp-al-4": {
+      "left": "913px",
+      "top": "758.1px",
+      "width": "9px",
+      "height": "13px"
+    },
+    "#mcp-ico-4": {
+      "left": "941px",
+      "top": "745.6px",
+      "width": "36px",
+      "height": "38px"
+    },
+    "#mcp-ar-4": {
+      "left": "996px",
+      "top": "758.1px",
+      "width": "9px",
+      "height": "13px"
+    },
+    "#mcp-v2-4": {
+      "left": "1030px",
+      "top": "744.6px",
+      "width": "200px",
+      "height": "40px",
+      "fontSize": "32px"
+    },
+    "#mcp-v1-5": {
+      "left": "694px",
+      "top": "832px",
+      "width": "200px",
+      "height": "40px",
+      "fontSize": "32px"
+    },
+    "#mcp-al-5": {
+      "left": "913px",
+      "top": "845.5px",
+      "width": "9px",
+      "height": "13px"
+    },
+    "#mcp-ico-5": {
+      "left": "941px",
+      "top": "833px",
+      "width": "36px",
+      "height": "38px"
+    },
+    "#mcp-ar-5": {
+      "left": "996px",
+      "top": "845.5px",
+      "width": "9px",
+      "height": "13px"
+    },
+    "#mcp-v2-5": {
+      "left": "1030px",
+      "top": "832px",
+      "width": "200px",
+      "height": "40px",
+      "fontSize": "32px"
+    },
+    "#mcp-sp-label": {
+      "left": "810px",
+      "top": "904px",
+      "width": "300px",
+      "height": "30px",
+      "fontSize": "21px"
+    },
+    "#mcp-sp": {
+      "left": "838px",
+      "top": "940px",
+      "width": "234.4px",
+      "height": "75px"
+    },
+    "#mcp-dl-1": {
+      "left": "520px",
+      "top": "297px",
+      "width": "176px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-db-1": {
+      "left": "522.5px",
+      "top": "323px",
+      "width": "176px",
+      "height": "18px"
+    },
+    "#mcp-tl-1": {
+      "left": "520px",
+      "top": "369px",
+      "width": "176px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-tb-1": {
+      "left": "522.5px",
+      "top": "395px",
+      "width": "176px",
+      "height": "18px"
+    },
+    "#mcp-dl-2": {
+      "left": "520px",
+      "top": "448.5px",
+      "width": "176px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-db-2": {
+      "left": "522.5px",
+      "top": "474.5px",
+      "width": "176px",
+      "height": "18px"
+    },
+    "#mcp-tl-2": {
+      "left": "520px",
+      "top": "520.5px",
+      "width": "176px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-tb-2": {
+      "left": "522.5px",
+      "top": "546.5px",
+      "width": "176px",
+      "height": "18px"
+    },
+    "#mcp-dl-3": {
+      "left": "520px",
+      "top": "600px",
+      "width": "176px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-db-3": {
+      "left": "522.5px",
+      "top": "626px",
+      "width": "176px",
+      "height": "18px"
+    },
+    "#mcp-tl-3": {
+      "left": "520px",
+      "top": "672px",
+      "width": "176px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-tb-3": {
+      "left": "522.5px",
+      "top": "698px",
+      "width": "176px",
+      "height": "18px"
+    },
+    "#mcp-dl-4": {
+      "left": "520px",
+      "top": "751.5px",
+      "width": "176px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-db-4": {
+      "left": "522.5px",
+      "top": "777.5px",
+      "width": "176px",
+      "height": "18px"
+    },
+    "#mcp-tl-4": {
+      "left": "520px",
+      "top": "823.5px",
+      "width": "176px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-tb-4": {
+      "left": "522.5px",
+      "top": "849.5px",
+      "width": "176px",
+      "height": "18px"
+    },
+    "#mcp-dl-5": {
+      "left": "520px",
+      "top": "903px",
+      "width": "176px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-db-5": {
+      "left": "522.5px",
+      "top": "929px",
+      "width": "176px",
+      "height": "18px"
+    },
+    "#mcp-tl-5": {
+      "left": "520px",
+      "top": "975px",
+      "width": "176px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-tb-5": {
+      "left": "522.5px",
+      "top": "1001px",
+      "width": "176px",
+      "height": "18px"
+    },
+    "#mcp-dl-6": {
+      "left": "1222px",
+      "top": "297px",
+      "width": "176px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-db-6": {
+      "left": "1219.5px",
+      "top": "323px",
+      "width": "176px",
+      "height": "18px"
+    },
+    "#mcp-tl-6": {
+      "left": "1222px",
+      "top": "369px",
+      "width": "176px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-tb-6": {
+      "left": "1219.5px",
+      "top": "395px",
+      "width": "176px",
+      "height": "18px"
+    },
+    "#mcp-dl-7": {
+      "left": "1222px",
+      "top": "448.5px",
+      "width": "176px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-db-7": {
+      "left": "1219.5px",
+      "top": "474.5px",
+      "width": "176px",
+      "height": "18px"
+    },
+    "#mcp-tl-7": {
+      "left": "1222px",
+      "top": "520.5px",
+      "width": "176px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-tb-7": {
+      "left": "1219.5px",
+      "top": "546.5px",
+      "width": "176px",
+      "height": "18px"
+    },
+    "#mcp-dl-8": {
+      "left": "1222px",
+      "top": "600px",
+      "width": "176px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-db-8": {
+      "left": "1219.5px",
+      "top": "626px",
+      "width": "176px",
+      "height": "18px"
+    },
+    "#mcp-tl-8": {
+      "left": "1222px",
+      "top": "672px",
+      "width": "176px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-tb-8": {
+      "left": "1219.5px",
+      "top": "698px",
+      "width": "176px",
+      "height": "18px"
+    },
+    "#mcp-dl-9": {
+      "left": "1222px",
+      "top": "751.5px",
+      "width": "176px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-db-9": {
+      "left": "1219.5px",
+      "top": "777.5px",
+      "width": "176px",
+      "height": "18px"
+    },
+    "#mcp-tl-9": {
+      "left": "1222px",
+      "top": "823.5px",
+      "width": "176px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-tb-9": {
+      "left": "1219.5px",
+      "top": "849.5px",
+      "width": "176px",
+      "height": "18px"
+    },
+    "#mcp-dl-10": {
+      "left": "1222px",
+      "top": "903px",
+      "width": "176px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-db-10": {
+      "left": "1219.5px",
+      "top": "929px",
+      "width": "176px",
+      "height": "18px"
+    },
+    "#mcp-tl-10": {
+      "left": "1222px",
+      "top": "975px",
+      "width": "176px",
+      "height": "18px",
+      "fontSize": "14px"
+    },
+    "#mcp-tb-10": {
+      "left": "1219.5px",
+      "top": "1001px",
+      "width": "176px",
+      "height": "18px"
     }
   }
 }

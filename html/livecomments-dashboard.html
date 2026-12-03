@@ -69,6 +69,20 @@
   .stat { background: var(--panel-2); border-radius: 10px; padding: 10px 12px; }
   .stat b { display: block; font: 700 24px/1.1 var(--yc-font); font-variant-numeric: tabular-nums; }
   .stat span { font-size: 12px; color: var(--muted); }
+  .stat-btn { cursor: pointer; }
+  .stat-btn:hover, .stat-btn.open { outline: 1px solid var(--muted); }
+  #filteredPanel { margin-top: 10px; background: var(--panel-2); border-radius: 10px; padding: 10px 12px; }
+  .fp-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .fp-head b { flex: 1; }
+  .fp-head button { padding: 2px 10px; font-size: 12px; }
+  #fpList { max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+  .fp-item { font-size: 13px; line-height: 1.35; border-top: 1px solid rgba(255,255,255,.08); padding-top: 6px; }
+  .fp-item:first-child { border-top: 0; padding-top: 0; }
+  .fp-item .fp-who { font-weight: 700; }
+  .fp-item .fp-time { color: var(--muted); font-size: 11px; margin-left: 6px; }
+  .fp-item .fp-hit { display: inline-block; background: rgba(255,90,90,.2); color: #ff9c9c; border-radius: 99px; padding: 0 8px; margin: 2px 4px 0 0; font-size: 12px; }
+  .fp-item .fp-text { color: var(--muted); word-break: break-word; }
+  .fp-empty { color: var(--muted); font-size: 13px; }
   #rate { display: block; width: 100%; height: 44px; margin-top: 10px; background: var(--panel-2); border-radius: 10px; }
   .chip-list { display: flex; flex-direction: column; gap: 8px; }
   .chip { border-radius: 10px; padding: 9px 12px; color: #17131f; font-size: 13.5px; }
@@ -89,7 +103,8 @@
   .switch[aria-checked=true] { background: var(--mod); border-color: var(--mod); }
   .switch[aria-checked=true]::after { transform: translateX(18px); background: var(--bg); }
   .words { display: flex; gap: 8px; }
-  .words input { flex: 1; min-width: 0; }
+  .words input, .words textarea { flex: 1; min-width: 0; }
+  .words textarea { resize: vertical; font: inherit; color: inherit; background: inherit; border: 1px solid var(--line, #3a3450); border-radius: 8px; padding: 8px 10px; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
   .tags button { padding: 3px 10px; border-radius: 99px; font-size: 13px; }
   #wordTags button::after { content: " ×"; color: var(--muted); }
@@ -239,11 +254,19 @@
 
     <h3>Filter words</h3>
     <form class="words" id="wordForm">
-      <input id="wordIn" placeholder="Word or phrase" aria-label="Word or phrase to hide" autocomplete="off" spellcheck="false">
+      <textarea id="wordIn" rows="2" placeholder="Word or phrase — paste many, one per line or comma-separated" aria-label="Words or phrases to hide" autocomplete="off" spellcheck="false"></textarea>
       <button type="submit">Add</button>
     </form>
-    <div class="tags" id="wordTags"></div>
-    <div class="hint" id="wordHint">Messages containing these words are hidden. Not case sensitive.</div>
+    <input id="wordSearch" placeholder="Search saved words…" aria-label="Search saved filter words" autocomplete="off" spellcheck="false" style="margin-top:10px;width:100%;box-sizing:border-box">
+    <div class="tags" id="wordTags" style="max-height:220px;overflow-y:auto"></div>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button type="button" id="wordImport">Load CSV</button>
+      <button type="button" id="wordExport">Export CSV</button>
+      <button type="button" id="wordShort" title="Delete saved words shorter than a length you choose">Remove short</button>
+      <button type="button" id="wordClear">Clear all</button>
+      <input type="file" id="wordFile" accept=".csv,.txt,text/csv,text/plain" hidden>
+    </div>
+    <div class="hint" id="wordHint">Messages containing these words are hidden. Not case sensitive. Up to 5000 words. Comments with emoji are hidden automatically in REBROADCAST.</div>
 
     <h3>Right now</h3>
     <div class="stats">
@@ -251,6 +274,12 @@
       <div class="stat"><b id="sRate">0</b><span>per minute</span></div>
       <div class="stat"><b id="sUsers">0</b><span>chatters</span></div>
       <div class="stat"><b id="sPaid">0</b><span>paid messages</span></div>
+      <div class="stat stat-btn" id="sFilteredBox" role="button" tabindex="0" title="Show who was filtered and why"><b id="sFiltered">0</b><span>filtered ▸</span></div>
+    </div>
+    <div id="filteredPanel" hidden>
+      <div class="fp-head"><b>Filtered messages</b><button type="button" id="fpClear">Clear log</button><button type="button" id="fpClose" aria-label="Close">×</button></div>
+      <input id="fpSearch" placeholder="Search user, comment or word…" aria-label="Search filtered messages" autocomplete="off" spellcheck="false" style="width:100%;box-sizing:border-box;margin-bottom:8px">
+      <div id="fpList"></div>
     </div>
     <canvas id="rate" width="300" height="44"></canvas>
 
@@ -295,7 +324,41 @@
     }
     perMin[perMin.length - 1]++;
   }
+  // ---------- filtered-message log (counter + click-to-inspect) ----------
+  const filtered = [];   // newest first, capped
+  function addFiltered(m, hits) {
+    stats.filtered = (stats.filtered || 0) + 1;
+    filtered.unshift({ author: m.author, text: m.text || '', time: m.time, hits });
+    if (filtered.length > 500) filtered.pop();
+    $('sFiltered').textContent = stats.filtered.toLocaleString();
+    if (!$('filteredPanel').hidden) drawFiltered();
+  }
+  function drawFiltered() {
+    const list = $('fpList');
+    const q = $('fpSearch').value.trim().toLowerCase();
+    const rows = q ? filtered.filter(f => (f.author || '').toLowerCase().includes(q) || f.text.toLowerCase().includes(q) || f.hits.some(h => h.toLowerCase().includes(q))) : filtered;
+    if (!rows.length) { list.replaceChildren(el('div', 'fp-empty', filtered.length ? 'No filtered message matches "' + q + '".' : 'Nothing filtered yet.')); return; }
+    list.replaceChildren(...rows.map(f => {
+      const row = el('div', 'fp-item');
+      const who = el('span', 'fp-who', f.author); who.style.color = nameColor(f.author || '?');
+      row.append(who, el('span', 'fp-time', new Date(f.time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })), document.createElement('br'));
+      f.hits.forEach(h => row.appendChild(el('span', 'fp-hit', h)));
+      row.appendChild(el('div', 'fp-text', f.text));
+      return row;
+    }));
+  }
+  function toggleFiltered(open) {
+    $('filteredPanel').hidden = !open; $('sFilteredBox').classList.toggle('open', open);
+    if (open) drawFiltered();
+  }
+  $('sFilteredBox').onclick = () => toggleFiltered($('filteredPanel').hidden);
+  $('sFilteredBox').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('sFilteredBox').click(); } };
+  $('fpSearch').oninput = drawFiltered;
+  $('fpClose').onclick = () => toggleFiltered(false);
+  $('fpClear').onclick = () => { filtered.length = 0; stats.filtered = 0; $('sFiltered').textContent = '0'; drawFiltered(); };
+
   function resetStats() {
+    filtered.length = 0; stats.filtered = 0; $('sFiltered').textContent = '0'; if (!$('filteredPanel').hidden) drawFiltered();
     stats.total = 0; stats.paid = 0; stats.users.clear(); stats.stamps = []; perMin.fill(0);
     $('paidList').replaceChildren(el('div', 'none', 'Nothing yet.'));
     $('topList').replaceChildren(el('li', 'none', 'Nobody yet.'));
@@ -354,11 +417,17 @@
     $('bgSw').setAttribute('aria-checked', cur.bg === 'transparent');
     if (idle($('wIn'))) $('wIn').value = cur.width;
     if (idle($('hIn'))) $('hIn').value = cur.height;
-    $('wordTags').replaceChildren(...cur.words.map(w => {
+    const q = $('wordSearch').value.trim().toLowerCase();
+    const SHOW_MAX = 300;   // lists can be 100k+: only draw the first few hundred matches (use search to find the rest)
+    const matches = q ? cur.words.filter(w => w.includes(q)) : cur.words;
+    const shown = matches.slice(0, SHOW_MAX);
+    $('wordTags').replaceChildren(...shown.map(w => {
       const b = el('button', null, w); b.type = 'button'; b.title = 'Remove';
       b.onclick = () => savePrefs({ words: cur.words.filter(x => x !== w) });
       return b;
     }));
+    $('wordHint').dataset.count = cur.words.length;
+    $('wordHint').textContent = cur.words.length + ' saved word' + (cur.words.length === 1 ? '' : 's') + (q ? ' (' + matches.length.toLocaleString() + ' match' + (matches.length > SHOW_MAX ? ', showing first ' + SHOW_MAX : '') + ')' : (cur.words.length > SHOW_MAX ? ' (showing first ' + SHOW_MAX + ' — search to find others)' : '')) + '. Messages containing these are hidden, not case sensitive (entries of 3 letters or fewer match whole words only). Up to 1,000,000. Comments with emoji are hidden automatically in REBROADCAST.';
     /* the dashboard scales the Control-tab preview of the output to this canvas */
     try { window.parent.postMessage({ type: 'ytchat-canvas', width: cur.width, height: cur.height }, location.origin); } catch (e) {}
   }
@@ -369,12 +438,70 @@
   $('wIn').onchange = e => savePrefs({ width: +e.target.value });
   $('hIn').onchange = e => savePrefs({ height: +e.target.value });
   $('sizePresets').onclick = e => { const b = e.target.closest('button'); if (b) savePrefs({ width: +b.dataset.w, height: +b.dataset.h }); };
+  /* merge new words into the saved list (Set lookup — the list can be 100k+), show them at once, save to the server */
+  function addWords(list) {
+    const have = new Set(cur.words), fresh = [];
+    for (const w of list) if (!have.has(w)) { have.add(w); fresh.push(w); }
+    if (fresh.length) { const merged = cur.words.concat(fresh); showPrefs({ words: merged }); savePrefs({ words: merged }); }
+    return fresh.length;
+  }
   $('wordForm').onsubmit = e => {
     e.preventDefault();
-    const w = $('wordIn').value.trim().toLowerCase();
-    if (w && !cur.words.includes(w)) savePrefs({ words: cur.words.concat(w) });
+    const add = $('wordIn').value.split(/[\n,]+/).map(s => s.trim().toLowerCase()).filter(Boolean);
+    addWords(add);
     $('wordIn').value = '';
   };
+  $('wordIn').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('wordForm').requestSubmit(); } };
+  $('wordExport').onclick = () => {
+    const csv = 'word\r\n' + cur.words.map(w => '"' + w.replace(/"/g, '""') + '"').join('\r\n') + '\r\n';
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'filter-words.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  $('wordClear').onclick = () => {
+    const n = cur.words.length;
+    if (!n) return;
+    if (!confirm('Remove all ' + n + ' filter word' + (n === 1 ? '' : 's') + '?\n\nThis cannot be undone — use Export CSV first if you want a backup.')) return;
+    $('wordSearch').value = '';
+    savePrefs({ words: [] });
+  };
+  $('wordShort').onclick = () => {
+    if (!cur.words.length) return;
+    const ans = prompt('Remove every saved word SHORTER than how many characters?\n(e.g. 3 removes all 1- and 2-letter words; 4 also removes 3-letter words)', '3');
+    if (ans === null) return;
+    const n = parseInt(ans, 10);
+    if (!Number.isFinite(n) || n < 2 || n > 50) { alert('Enter a number from 2 to 50.'); return; }
+    const keep = cur.words.filter(w => w.length >= n);
+    const gone = cur.words.length - keep.length;
+    if (!gone) { alert('No saved word is shorter than ' + n + ' characters.'); return; }
+    const sample = cur.words.filter(w => w.length < n).slice(0, 12).join('  ');
+    if (!confirm('Remove ' + gone.toLocaleString() + ' word' + (gone === 1 ? '' : 's') + ' shorter than ' + n + ' characters?\n\nExamples: ' + sample + '\n\nThis cannot be undone — use Export CSV first for a backup.')) return;
+    showPrefs({ words: keep }); savePrefs({ words: keep });
+    $('wordHint').textContent = 'Removed ' + gone.toLocaleString() + ' short word' + (gone === 1 ? '' : 's') + '. Now ' + keep.length.toLocaleString() + ' saved.';
+  };
+  $('wordImport').onclick = () => $('wordFile').click();
+  $('wordFile').onchange = async e => {
+    const f = e.target.files[0]; e.target.value = '';
+    if (!f) return;
+    const text = (await f.text()).replace(/^﻿/, '');
+    /* minimal CSV parse: quoted fields ("" = quote), cells split on commas / newlines / semicolons */
+    const cells = []; let cell = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+      else if (c === '"') q = true;
+      else if (c === ',' || c === ';' || c === '\n' || c === '\r') { cells.push(cell); cell = ''; }
+      else cell += c;
+    }
+    cells.push(cell);
+    let words = cells.map(s => s.trim().toLowerCase()).filter(Boolean);
+    if (words[0] === 'word' || words[0] === 'words') words.shift();
+    const added = addWords(words);
+    $('wordHint').textContent = 'Loaded ' + added.toLocaleString() + ' new word' + (added === 1 ? '' : 's') + ' from ' + f.name + ' (' + (words.length - added).toLocaleString() + ' already saved/duplicate). Now ' + cur.words.length.toLocaleString() + ' saved.';
+  };
+  $('wordSearch').oninput = () => showPrefs({});
   $('copyUrl').onclick = () => {
     const url = location.origin + '/html/livecomments.html';
     (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).catch(() => {}).then(() => {
@@ -387,6 +514,7 @@
     feed: $('feed'), jump: $('jump'),
     placeholder: '<h2>Chat appears here</h2>Paste a live stream link and connect, or run the demo to preview the layout.',
     onMessage: m => { updateStats(m); },
+    onFiltered: (m, hits) => { addFiltered(m, hits); },
     onReset: () => { resetStats(); },
     onStatus: s => setState(s.text, s.live),
     onInfo: t => { $('title').textContent = t || 'Live comments'; },

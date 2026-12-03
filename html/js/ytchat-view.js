@@ -17,6 +17,15 @@
     var stick = true, queue = [], credit = 0, lastTick = performance.now(), seen = {}, seenN = 0, emptyEl = null;
     feed.classList.add('yc-feed');
 
+    /* REBROADCAST server mode: any message containing an emoji (unicode or a YouTube custom emoji) is auto-filtered. */
+    var autoEmoji = false;
+    var EMOJI_RE = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2300}-\u{23FF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}\u{20E3}\u{1F1E6}-\u{1F1FF}]|:[^\s:]{2,}:/u;
+    function hasEmoji(m) { return EMOJI_RE.test(m.text || ''); }
+    fetch('/api/server-mode', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+      var on = !!d && String(d.mode || '').toUpperCase() === 'REBROADCAST';
+      if (on !== autoEmoji) { autoEmoji = on; Array.prototype.forEach.call(feed.querySelectorAll('[data-t]'), applyFilter); }
+    }).catch(function () {});
+
     function initial(m) {
       var a = el('div', 'avatar', (m.author || '?').replace(/^@/, '').charAt(0).toUpperCase());
       a.style.background = nameColor(m.author || '?');
@@ -28,8 +37,40 @@
       i.onerror = function () { i.replaceWith(initial(m)); };
       return i;
     }
+    /* Filter-word matcher. Lists can be 100k+ words, so a per-message indexOf over every word is too slow: put the words
+       in a Set and look up every substring of the message up to the longest word (words longer than MAXLEN, rare, use indexOf). */
+    var MAXLEN = 48, wordSet = new Set(), longWords = [], matcherFor = null;
+    function buildMatcher() {
+      wordSet = new Set(); longWords = [];
+      prefs.words.forEach(function (w) { if (w.length > MAXLEN) longWords.push(w); else wordSet.add(w); });
+      matcherFor = prefs.words;
+    }
+    /* Entries of SHORT_MAX characters or fewer ("it", "tr", "ok" …) only match as a whole word — i.e. not when touching another
+       letter/digit — otherwise they hit almost every sentence. Longer entries still match anywhere inside the message. */
+    var SHORT_MAX = 3, WORD_CH = /[\p{L}\p{N}]/u;
+    function wordCh(c) { return c !== '' && WORD_CH.test(c); }
+    function matchWords(t, all) {
+      if (matcherFor !== prefs.words) buildMatcher();
+      var hits = [];
+      if (wordSet.size) {
+        var n = t.length;
+        for (var i = 0; i < n; i++) {
+          var maxj = Math.min(n, i + MAXLEN);
+          for (var j = i + 1; j <= maxj; j++) {
+            var s = t.slice(i, j);
+            if (!wordSet.has(s)) continue;
+            if (j - i <= SHORT_MAX && (wordCh(i > 0 ? t.charAt(i - 1) : '') || wordCh(j < n ? t.charAt(j) : ''))) continue;
+            if (!all) return [1];
+            if (hits.indexOf(s) < 0) hits.push(s);
+          }
+        }
+      }
+      for (var k = 0; k < longWords.length; k++) if (t.indexOf(longWords[k]) !== -1) { if (!all) return [1]; hits.push(longWords[k]); }
+      return hits;
+    }
     function applyFilter(node) {
-      var t = node.dataset.t, hide = prefs.words.some(function (w) { return t.indexOf(w) !== -1; });
+      var hide = matchWords(node.dataset.t, false).length > 0;
+      if (!hide && autoEmoji && node.dataset.e === '1') hide = true;
       node.classList.toggle('filtered', hide);
     }
     function scrollEnd() { if (stick || opts.stickAlways) feed.scrollTop = feed.scrollHeight; }
@@ -61,7 +102,13 @@
         node.appendChild(b);
       }
       node.dataset.t = (m.author + ' ' + (m.text || '')).toLowerCase();
+      if (hasEmoji(m)) node.dataset.e = '1';
       applyFilter(node);
+      if (opts.onFiltered && node.classList.contains('filtered')) {
+        var hits = matchWords(node.dataset.t, true);
+        if (!hits.length) hits = ['(emoji)'];
+        opts.onFiltered(m, hits);
+      }
       feed.appendChild(node);
       while (feed.children.length > MAX_DOM) feed.removeChild(feed.firstChild);
     }
@@ -78,8 +125,20 @@
       else if (jump) jump.classList.add('show');
     }
 
+    var wordsLoading = false;
+    function loadWords() {   /* the SSE prefs event only carries wordsRev/wordCount; fetch the (possibly huge) list separately */
+      if (wordsLoading) return; wordsLoading = true;
+      fetch('/ytchat/words', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+        wordsLoading = false;
+        applyPrefs({ words: d.words || [], wordsRev: d.rev, wordCount: (d.words || []).length });
+      }).catch(function () { wordsLoading = false; });
+    }
     function applyPrefs(p) {
-      prefs = Object.assign(prefs, p || {});
+      p = p || {};
+      var needWords = p.words === undefined && p.wordsRev !== undefined && p.wordsRev !== prefs.wordsRev;
+      if (needWords) { p = Object.assign({}, p); delete p.wordsRev; }   // keep the old list until the new one arrives
+      prefs = Object.assign(prefs, p);
+      if (needWords) loadWords();
       feed.style.setProperty('--fs', prefs.fs + 'px');
       feed.style.setProperty('--av', Math.round(prefs.fs * 2.27) + 'px');
       feed.classList.toggle('no-photo', !prefs.photos);

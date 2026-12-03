@@ -18,6 +18,7 @@ router.post('/ytchat/connect', async (req, res) => {
 });
 router.post('/ytchat/demo', (req, res) => { yt.startDemo(); res.json({ ok: true }); });
 router.post('/ytchat/disconnect', (req, res) => { yt.disconnect(); res.json({ ok: true }); });
+router.get('/ytchat/words', (req, res) => res.set('Cache-Control', 'no-store').json(yt.getWords()));
 router.post('/ytchat/prefs', (req, res) => res.json({ ok: true, prefs: yt.setPrefs(req.body || {}) }));
 
 router.get('/ytchat/replay', (req, res) => yt.handleReplay(req, res, new URL(req.originalUrl, 'http://localhost')));

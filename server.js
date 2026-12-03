@@ -5,6 +5,7 @@ const path    = require('path');
 const { PORT } = require('./lib/config');
 
 const app = express();
+app.use('/ytchat/prefs', express.json({ limit: '100mb' }));  // filter-word lists can be 100k+ entries (default 100kb limit rejected them)
 app.use(express.json());
 
 // CORS
