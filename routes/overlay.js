@@ -272,6 +272,19 @@ router.get('/api/fs-bg', (req, res) => res.set('Cache-Control', 'no-store').json
   res.set('Cache-Control', 'no-store').json({ ok: true, on: fsBackground });
 }));
 
+// GET /overlay/heatmappage/show|hide (heatmap.html) and /overlay/heatmappage2/show|hide (heatmap2.html, box only) — each standalone
+// heatmap page's own on/off (checkOverlays pattern, REBROADCAST Control -> Heatmap). Hidden = the page stops its RAF loop and all
+// fetches and removes its layer, so an unused heatmap source costs no GPU. Both ride the one 'heatmappage' SSE event; heatmap2's
+// payload carries name:'heatmap2' (heatmap.html ignores named events), so the two toggle independently.
+[['heatmappage', null], ['heatmappage2', 'heatmap2']].forEach(([key, name]) => ['show', 'hide'].forEach(action => {
+  router.get('/overlay/' + key + '/' + action, (req, res) => {
+    state.checkOverlays[key] = action === 'show';
+    const line = 'event: heatmappage\ndata: ' + JSON.stringify(name ? { action, name } : { action }) + '\n\n';
+    state.overlayClients.forEach(c => { try { c.write(line); } catch {} });
+    res.set({ 'Cache-Control': 'no-store' }).json({ ok: true, action });
+  });
+}));
+
 // GET /overlay/check-overlays — current shown/hidden state of the
 // sliding "check" overlays, so the dashboard toggle can restore its
 // position on load instead of guessing.
