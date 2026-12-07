@@ -70,7 +70,7 @@
   "series": "BO1",
   "game": 1,
   "match": 1,
-  "swapped": false,
+  "swapped": true,
   "official": true,
   "week": 8,
   "day": 1,

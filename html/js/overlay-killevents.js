@@ -76,7 +76,11 @@ function killEventConfiguredLogo(video) {
 function killEventIsPlayoffs() {
   return document.documentElement.getAttribute('data-theme') === 'playoffs';
 }
+/* Master switch: kill events run WITHOUT a sponsor for now (no logo, no "Sponsored by" pill) — animations / popups are unchanged.
+   Set to true to bring the per-event sponsors (Sponsors tab -> Event sponsors) back. */
+var KILL_EVENT_SPONSORS_ENABLED = false;
 function killEventSponsorLogo(video) {
+  if (!KILL_EVENT_SPONSORS_ENABLED) return null;
   /* MCT: the sponsor pill shows on every event that has a player popup (the reference has it on Triple Kill AND Lord Slain); an event with its own
      slot uses it, everything else falls back to the Triple Kill sponsor. */
   if (killEventIsMct()) {

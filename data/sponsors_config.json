@@ -39,10 +39,10 @@
         "maniac": "",
         "savage": "",
         "lordslain": "",
-        "turtleslain": "assets/sponsor/MAIN/events/TOSHIBA.png",
-        "turtlespawn": "assets/sponsor/MAIN/events/TOSHIBA.png",
+        "turtleslain": "",
+        "turtlespawn": "",
         "lordspawn": "",
-        "golddiff": "builtin"
+        "golddiff": ""
       },
       "placement": {
         "turtlespawn": {

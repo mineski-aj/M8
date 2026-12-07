@@ -142,6 +142,7 @@ function readSponsorsConfig(set) {
     hiddenInSponsorsPage: Array.isArray(c.hiddenInSponsorsPage) ? c.hiddenInSponsorsPage : [],
     events: cleanEvents(set || DEFAULT_SPONSOR_SET, c.events),
     placement: cleanPlacement(c.placement),
+    eventsEnabled: c.eventsEnabled === true,   // master switch for the kill / spawn event sponsors (default OFF); the Gold Diff chip is not affected
   };
 }
 function writeSponsorsConfig(set, cfg) {
@@ -193,15 +194,23 @@ router.get('/api/sponsors-config', (req, res) => {
     hiddenInSponsorsPage: config.hiddenInSponsorsPage,
     events: config.events,
     placement: config.placement,
+    eventsEnabled: config.eventsEnabled,
     availableFiles: readSponsorFiles(set),
     availableEventFiles: readEventFiles(set),
   });
 });
 
+// What overlays see: with the master switch off every slot except the Gold Diff chip reads as '' (= no sponsor).
+function eventSponsorsForOverlay(set) {
+  const c = readSponsorsConfig(set);
+  const events = {};
+  EVENT_SLOTS.forEach(k => { events[k] = (c.eventsEnabled || k === 'golddiff') ? c.events[k] : ''; });
+  return { set, events, placement: c.placement, enabled: c.eventsEnabled };
+}
 // Ingame overlays read their country's event sponsors from here (kill-event logos, Gold Diff chip).
 router.get('/api/event-sponsors', (req, res) => {
   const set = sponsorSet(req);
-  res.set('Cache-Control', 'no-store').json({ set, events: readSponsorsConfig(set).events, placement: readSponsorsConfig(set).placement });
+  res.set('Cache-Control', 'no-store').json(eventSponsorsForOverlay(set));
 });
 
 router.post('/api/sponsors-config', (req, res) => {
@@ -216,7 +225,7 @@ router.post('/api/sponsors-config', (req, res) => {
   const hiddenInIngame = Array.isArray(data.hiddenInIngame) ? data.hiddenInIngame.filter(f => typeof f === 'string') : [];
   const hiddenInSponsorsPage = Array.isArray(data.hiddenInSponsorsPage) ? data.hiddenInSponsorsPage.filter(f => typeof f === 'string') : [];
   try {
-    writeSponsorsConfig(set, { categories: data.categories, hiddenInIngame, hiddenInSponsorsPage, events: cleanEvents(set, data.events), placement: cleanPlacement(data.placement) });
+    writeSponsorsConfig(set, { categories: data.categories, hiddenInIngame, hiddenInSponsorsPage, events: cleanEvents(set, data.events), placement: cleanPlacement(data.placement), eventsEnabled: data.eventsEnabled === true });
     res.json({ ok: true, set });
   } catch (e) {
     res.status(500).json({ error: 'Could not write sponsors_config.json' });

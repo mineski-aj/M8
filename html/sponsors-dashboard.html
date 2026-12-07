@@ -176,6 +176,13 @@
     .ev-thumb { width: 150px; height: 58px; background: repeating-conic-gradient(#1b1b28 0 25%, #14141e 0 50%) 0 0 / 14px 14px; border: 1px solid #2a2a3a; border-radius: 6px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
     .ev-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
     .ev-thumb span { font-size: 11px; color: #556; }
+    .ev-master { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; text-transform: none; letter-spacing: 0; font-size: 12px; color: #aab; }
+    .ev-master input { display: none; }
+    .ev-switch { width: 38px; height: 20px; border-radius: 10px; background: #2a2a3a; position: relative; transition: background .15s; }
+    .ev-switch::after { content: ''; position: absolute; left: 2px; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: #aab; transition: left .15s, background .15s; }
+    .ev-master input:checked + .ev-switch { background: #16a34a; }
+    .ev-master input:checked + .ev-switch::after { left: 20px; background: #fff; }
+    #events-list.off { opacity: .4; }
     .ev-gear { margin-left: auto; width: 38px; height: 38px; border-radius: 8px; border: 1px solid #2a2a3a; background: #0f0f18; color: #aab; font-size: 20px; cursor: pointer; line-height: 1; }
     .ev-gear:hover:not(:disabled) { background: #22223a; color: #fff; }
     .ev-gear:disabled { opacity: .3; cursor: default; }
@@ -264,7 +271,8 @@
     </div>
 
     <div class="panel">
-      <div class="panel-title">Event sponsors — a custom sponsor on specific Ingame events</div>
+      <div class="panel-title" style="display:flex;align-items:center;gap:12px;">Event sponsors — a custom sponsor on specific Ingame events
+        <label class="ev-master"><input type="checkbox" id="ev-enabled"><span class="ev-switch"></span><b id="ev-enabled-txt">Disabled</b></label></div>
       <div class="panel-hint">Pick art from <code id="events-dir">assets/sponsor/MAIN/events/</code> (transparent PNG/WebP — it is fitted into the event's on-screen box, positionable in the Edit tab). <b>— none —</b> means that event runs without a sponsor for this country. Live overlays pick up a saved change within ~20 seconds.</div>
       <div id="events-list"></div>
     </div>
@@ -366,7 +374,7 @@
     return fetch('/api/sponsors-config?set=' + currentSet, { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (data) {
-        config = { categories: data.categories || [], hiddenInIngame: data.hiddenInIngame || [], hiddenInSponsorsPage: data.hiddenInSponsorsPage || [], events: data.events || {}, placement: data.placement || {} };
+        config = { categories: data.categories || [], hiddenInIngame: data.hiddenInIngame || [], hiddenInSponsorsPage: data.hiddenInSponsorsPage || [], events: data.events || {}, placement: data.placement || {}, eventsEnabled: data.eventsEnabled === true };
         files  = data.availableFiles || [];
         eventFiles = data.availableEventFiles || [];
         if (data.base) sponsorBase = data.base;
@@ -593,6 +601,10 @@
   function renderEvents() {
     document.getElementById('events-dir').textContent = 'assets/sponsor/' + currentSet + '/events/';
     var root = document.getElementById('events-list');
+    var evOn = config.eventsEnabled === true;
+    document.getElementById('ev-enabled').checked = evOn;
+    document.getElementById('ev-enabled-txt').textContent = evOn ? 'Enabled' : 'Disabled';
+    root.classList.toggle('off', !evOn);
     root.innerHTML = '';
     EVENT_SLOTS.forEach(function (slot) {
       var cur = (config.events && config.events[slot.key]) || '';
@@ -622,6 +634,10 @@
       root.appendChild(row);
     });
   }
+
+  document.getElementById('ev-enabled').addEventListener('change', function () {
+    config.eventsEnabled = this.checked; setDirty(true); renderEvents();
+  });
 
   /* ── LOGO PLACEMENT (gear button on each event row) ── */
   var pl = { slot: null, r: null };
