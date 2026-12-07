@@ -1130,6 +1130,18 @@
       sse.addEventListener('reload', () => { window.location.reload(); });
     })();
 
+    /* Control-tab ◈ Preview button (dashboard buildPreviewToggleBtn → window.previewTrigger): LOCAL ONLY — shows the layer inside this
+       ?preview=1&follow=1 iframe so it can be checked before going live (no server route, no SSE). Hide puts the iframe back on the real state. */
+    if (/[?&]preview=1(?:&|$)/.test(location.search)) {
+      window.previewTrigger = function (ev, action) {
+        if (action !== 'hide') return hmShow();
+        hmHide();
+        setTimeout(() => {
+          fetch(buildUrl('/overlay/check-overlays'), { cache: 'no-store' }).then(r => r.json()).then(st => { if (st && st.heatmappage2) hmShow(); }).catch(() => {});
+        }, 500);
+      };
+    }
+
     /* Edit-tab position/size overrides — the SAME saved styles the Post Heatmap scene in mplfs.html uses
        (overlay_styles.json "mplfs" bucket, theme-scoped server-side), restricted to this scene's own
        selectors, so tuning it in the dashboard's Edit tab (Post Heatmap · mplfs) moves both. */

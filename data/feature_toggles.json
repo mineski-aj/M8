@@ -9,7 +9,7 @@
   "lvl4": true,
   "conceal": false,
   "fights": false,
-  "objectivespawn": false,
+  "objectivespawn": true,
   "debugphotos": false,
   "credits_v2": false,
   "ggc_v2": false,

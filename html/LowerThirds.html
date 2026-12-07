@@ -761,22 +761,47 @@
     });
   }
   var sse = createOverlaySSE();
-  sse.addEventListener('lowerthird', function (e) {
-    try {
-      var d = JSON.parse(e.data);
-      var m = /^nametag([123])$/.exec(d.name);
-      if (m) { if (d.action === 'show') NameTag.show(+m[1]); else NameTag.hide(+m[1]); return; }
-      if (d.name === 'audiencecomment') {
-        if (d.action === 'line') AudienceComment.setRow(d.row);
-        else if (d.action === 'show') AudienceComment.show(); else AudienceComment.hide();
+  var ltOn = {};   // which lower thirds this page currently has up (real or preview) — used by the preview to restore what it displaced
+  function applyLT(d) {
+    var m = /^nametag([123])$/.exec(d.name);
+    if (d.action === 'show' || d.action === 'hide') ltOn[d.name] = d.action === 'show';
+    if (m) { if (d.action === 'show') NameTag.show(+m[1]); else NameTag.hide(+m[1]); return; }
+    if (d.name === 'audiencecomment') {
+      if (d.action === 'line') AudienceComment.setRow(d.row);
+      else if (d.action === 'show') AudienceComment.show(); else AudienceComment.hide();
+      return;
+    }
+    if (d.name === 'countdownbug') { if (d.action === 'show') CountdownBug.show(); else CountdownBug.hide(); return; }
+    if (d.name === 'talentpredict') { if (d.action === 'show') TalentPredict.show(); else TalentPredict.hide(); return; }
+    if (d.name !== 'headline') return;
+    if (d.action === 'show') show(); else Headline.hide();
+  }
+  sse.addEventListener('lowerthird', function (e) { try { applyLT(JSON.parse(e.data)); } catch (err) {} });
+  /* Control-tab ◈ Preview buttons (dashboard buildPreviewToggleBtn → window.previewTrigger('lt_<name>', 'show'|'hide')): LOCAL ONLY — shows the
+     lower third inside this ?preview=1 iframe so it can be checked before going live (no server route, no SSE, nothing reaches the browser
+     sources). Same quadrant rule as the real routes: showing one takes down whatever else shares its quadrant here; hiding it brings those back. */
+  if (isPreview) {
+    var ltPv = null;
+    var LT_QUAD = { top: ['countdownbug'], bottom: ['headline', 'nametag1', 'nametag2', 'nametag3', 'audiencecomment', 'talentpredict'] };
+    window.previewTrigger = function (ev, action) {
+      var name = String(ev || '').replace(/^lt_/, '');
+      if (action === 'hide') {
+        if (ltPv === name) ltPv = null;
+        applyLT({ name: name, action: 'hide' });
+        setTimeout(function () {   // after the exit has played: put the iframe back on the real on-air state (anything on air that the preview took down)
+          if (ltPv) return;        // another preview started meanwhile
+          fetch('/overlay/lowerthird-state', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (st) {
+            if (st) Object.keys(st).forEach(function (k) { if (st[k] && !ltOn[k]) applyLT({ name: k, action: 'show' }); });
+          }).catch(function () {});
+        }, 800);
         return;
       }
-      if (d.name === 'countdownbug') { if (d.action === 'show') CountdownBug.show(); else CountdownBug.hide(); return; }
-      if (d.name === 'talentpredict') { if (d.action === 'show') TalentPredict.show(); else TalentPredict.hide(); return; }
-      if (d.name !== 'headline') return;
-      if (d.action === 'show') show(); else Headline.hide();
-    } catch (err) {}
-  });
+      ltPv = name;
+      var quad = LT_QUAD.top.indexOf(name) !== -1 ? LT_QUAD.top : LT_QUAD.bottom, displaced = false;
+      quad.forEach(function (k) { if (k !== name && ltOn[k]) { displaced = true; applyLT({ name: k, action: 'hide' }); } });
+      setTimeout(function () { applyLT({ name: name, action: 'show' }); }, displaced ? 750 : 0);
+    };
+  }
   fetch('/overlay/lowerthird-state', { cache: 'no-store' }).then(function (r) { return r.json(); })
     .then(function (s) { if (!s) return; if (s.countdownbug) CountdownBug.show(); if (s.talentpredict) TalentPredict.show(); if (s.headline) show(); [1, 2, 3].forEach(function (n) { if (s['nametag' + n]) NameTag.show(n); }); }).catch(function () {});
   fetch('/api/audience-comment', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (a) {

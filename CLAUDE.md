@@ -302,7 +302,7 @@ Transparent 1920x1080 page; first scene = **Waiting Screen**, hidden until shown
 
 ## Adding a scene to the Control dashboard — house UI (REBROADCAST overlays: Fullscreen, Lower Thirds, future pages)
 
-**Every on-air scene = its own card with ONE Showing/Hidden toggle + two copy icons (show route, hide route)** — exactly like the Live Win Rate card. No separate Show / Hide buttons, no `extraActionGroups` button lists, no ◈ Preview buttons for these pages. Build it with `checkToggles` on the page's `OVERLAYS` entry in `html/dashboard.html`:
+**Every on-air scene = its own card with ONE Showing/Hidden toggle + two copy icons (show route, hide route)** — exactly like the Live Win Rate card. No separate Show / Hide buttons, no `extraActionGroups` button lists. **Each card also gets a `◈ Preview` button (`previewButton: true` on its `checkToggles` entry)** — it calls the iframe page's `window.previewTrigger('<key>', 'show'|'hide')`, which shows the scene LOCALLY in the `?preview=1` iframe only (no route, no SSE; showing one replaces the others, hiding it returns the iframe to the real on-air state, with a guard so a delayed "back to real" never clobbers a newer preview). Every new REBROADCAST page must define `previewTrigger` (only when `?preview=1`) — see the end of Fullscreen.html / LowerThirds.html / heatmap*.html. Build it with `checkToggles` on the page's `OVERLAYS` entry in `html/dashboard.html`:
 ```js
 { id:'lowerthirds', name:'Lower Thirds', file:'LowerThirds.html', rebroadcastOnly:true, checkLabel:'Lower Thirds',
   checkToggles:[ { name:'Headline', key:'lt_headline', show:'/overlay/lowerthird/headline/show', hide:'/overlay/lowerthird/headline/hide' }, … ] }

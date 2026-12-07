@@ -2826,11 +2826,11 @@
       checkLabel: 'Fullscreen',
       /* one card per Fullscreen scene (state key fs_<name>, synced from the 'fullscreen' SSE event); the Control preview follows the real on-air state */
       checkToggles: [
-        { name: 'Waiting Screen', key: 'fs_waiting', show: '/overlay/fullscreen/waiting/show', hide: '/overlay/fullscreen/waiting/hide' },
-        { name: 'Waiting TVC', key: 'fs_waitingtvc', show: '/overlay/fullscreen/waitingtvc/show', hide: '/overlay/fullscreen/waitingtvc/hide' },
-        { name: 'Waiting Lobby', key: 'fs_lobby', show: '/overlay/fullscreen/lobby/show', hide: '/overlay/fullscreen/lobby/hide' },
-        { name: "Today's Schedule", key: 'fs_schedule', show: '/overlay/fullscreen/schedule/show', hide: '/overlay/fullscreen/schedule/hide', scheduleControls: true },
-        { name: "Tomorrow's Schedule", key: 'fs_tomorrow', show: '/overlay/fullscreen/tomorrow/show', hide: '/overlay/fullscreen/tomorrow/hide' },
+        { name: 'Waiting Screen', key: 'fs_waiting', show: '/overlay/fullscreen/waiting/show', hide: '/overlay/fullscreen/waiting/hide', previewButton: true },
+        { name: 'Waiting TVC', key: 'fs_waitingtvc', show: '/overlay/fullscreen/waitingtvc/show', hide: '/overlay/fullscreen/waitingtvc/hide', previewButton: true },
+        { name: 'Waiting Lobby', key: 'fs_lobby', show: '/overlay/fullscreen/lobby/show', hide: '/overlay/fullscreen/lobby/hide', previewButton: true },
+        { name: "Today's Schedule", key: 'fs_schedule', show: '/overlay/fullscreen/schedule/show', hide: '/overlay/fullscreen/schedule/hide', scheduleControls: true, previewButton: true },
+        { name: "Tomorrow's Schedule", key: 'fs_tomorrow', show: '/overlay/fullscreen/tomorrow/show', hide: '/overlay/fullscreen/tomorrow/hide', previewButton: true },
       ],
     },
     {
@@ -2853,7 +2853,7 @@
       heatmapStyleControls: true,
       checkLabel: 'Heatmap',
       checkToggles: [
-        { name: 'Heatmap', key: 'heatmappage', show: '/overlay/heatmappage/show', hide: '/overlay/heatmappage/hide' },
+        { name: 'Heatmap', key: 'heatmappage', show: '/overlay/heatmappage/show', hide: '/overlay/heatmappage/hide', previewButton: true },
       ],
     },
     {
@@ -2866,7 +2866,7 @@
       heatmapStyleControls: true,
       checkLabel: 'Heatmap 2',
       checkToggles: [
-        { name: 'Heatmap 2 · Box Only', key: 'heatmappage2', show: '/overlay/heatmappage2/show', hide: '/overlay/heatmappage2/hide' },
+        { name: 'Heatmap 2 · Box Only', key: 'heatmappage2', show: '/overlay/heatmappage2/show', hide: '/overlay/heatmappage2/hide', previewButton: true },
       ],
     },
     {
@@ -2878,14 +2878,14 @@
       /* each lower third = its own card with a Showing/Hidden toggle + copy buttons (state key lt_<name> synced from the 'lowerthird' SSE event).
          The Control preview of this page follows the real on-air state, so the toggle shows up in it directly. */
       checkToggles: [
-        { name: 'Headline',                   key: 'lt_headline', show: '/overlay/lowerthird/headline/show', hide: '/overlay/lowerthird/headline/hide' },
-        { name: 'Name Tag 1 · Panel Host',    key: 'lt_nametag1', show: '/overlay/lowerthird/nametag1/show', hide: '/overlay/lowerthird/nametag1/hide' },
-        { name: 'Name Tag 2 · Casters 1 + 2', key: 'lt_nametag2', show: '/overlay/lowerthird/nametag2/show', hide: '/overlay/lowerthird/nametag2/hide' },
-        { name: 'Name Tag 3 · Host + Casters', key: 'lt_nametag3', show: '/overlay/lowerthird/nametag3/show', hide: '/overlay/lowerthird/nametag3/hide' },
+        { name: 'Headline',                   key: 'lt_headline', show: '/overlay/lowerthird/headline/show', hide: '/overlay/lowerthird/headline/hide', previewButton: true },
+        { name: 'Name Tag 1 · Panel Host',    key: 'lt_nametag1', show: '/overlay/lowerthird/nametag1/show', hide: '/overlay/lowerthird/nametag1/hide', previewButton: true },
+        { name: 'Name Tag 2 · Casters 1 + 2', key: 'lt_nametag2', show: '/overlay/lowerthird/nametag2/show', hide: '/overlay/lowerthird/nametag2/hide', previewButton: true },
+        { name: 'Name Tag 3 · Host + Casters', key: 'lt_nametag3', show: '/overlay/lowerthird/nametag3/show', hide: '/overlay/lowerthird/nametag3/hide', previewButton: true },
         /* Audience Comment: rolls through the Community Responses sheet; card also carries "Start from line" + "Seconds per comment" */
-        { name: 'Countdown Bug', key: 'lt_countdownbug', show: '/overlay/lowerthird/countdownbug/show', hide: '/overlay/lowerthird/countdownbug/hide' },
-        { name: 'Talent Predict', key: 'lt_talentpredict', show: '/overlay/lowerthird/talentpredict/show', hide: '/overlay/lowerthird/talentpredict/hide' },
-        { name: 'Audience Comment', key: 'lt_audiencecomment', show: '/overlay/lowerthird/audiencecomment/show', hide: '/overlay/lowerthird/audiencecomment/hide', audienceControls: true },
+        { name: 'Countdown Bug', key: 'lt_countdownbug', show: '/overlay/lowerthird/countdownbug/show', hide: '/overlay/lowerthird/countdownbug/hide', previewButton: true },
+        { name: 'Talent Predict', key: 'lt_talentpredict', show: '/overlay/lowerthird/talentpredict/show', hide: '/overlay/lowerthird/talentpredict/hide', previewButton: true },
+        { name: 'Audience Comment', key: 'lt_audiencecomment', show: '/overlay/lowerthird/audiencecomment/show', hide: '/overlay/lowerthird/audiencecomment/hide', audienceControls: true, previewButton: true },
       ],
     },
     {
@@ -4066,7 +4066,7 @@
 
   /* MCT theme: Ingame only lists the overlays/effects that have an MCT look (kill events stay). Mirrors MCT_OFF_FEATURES + the hidden panels in the page. */
   var MCT_HIDDEN_CHECKS   = ['teamfightcheck', 'golddiffcheck', 'livewinrate', 'sideexpcheck', 'sidetakencheck', 'sidegolddistricheck', 'sidekdadistricheck', 'bpmmeter', 'stolengold'];
-  var MCT_HIDDEN_FEATURES = ['items', 'skypiercer', 'lordadv', 'swap', 'lvl15', 'conceal', 'fights', 'objectivespawn', 'stolengold'];
+  var MCT_HIDDEN_FEATURES = ['items', 'skypiercer', 'lordadv', 'swap', 'lvl15', 'conceal', 'fights', 'stolengold'];
   function mctFilter(ov, list, keyName, hidden) {
     return (currentTheme === 'mct' && ov.id === 'mploverlay7') ? list.filter(function (x) { return hidden.indexOf(x[keyName]) === -1; }) : list;
   }

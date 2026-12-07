@@ -959,6 +959,35 @@
     fetch('/api/fs-bg', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { bgOn = !(d && d.on === false); sync(); }).catch(function () {});
     return { scene: function (name, shown) { on[name] = shown; sync(); }, setBg: function (v) { bgOn = v; sync(); } };
   })();
+  /* ── Control-tab ◈ Preview buttons (dashboard buildPreviewToggleBtn → window.previewTrigger('fs_<scene>', 'show'|'hide')) ──
+        LOCAL ONLY: shows the scene inside this ?preview=1 iframe so it can be checked before going live — no server route, no SSE, nothing
+        reaches the browser sources. Showing one replaces whatever else is up in the iframe (same one-at-a-time rule as the real toggles);
+        hiding it puts the iframe back on the real on-air state. The iframe otherwise stays a monitor of the real state. */
+  var SCENES = {
+    waiting:    { on: function () { Waiting.show('waiting'); },  off: function () { Waiting.hide(); }, bg: true },
+    waitingtvc: { on: function () { Waiting.show('tvc'); },      off: function () { Waiting.hide(); }, bg: true },
+    lobby:      { on: function () { Lobby.show(); },             off: function () { Lobby.hide(); },   bg: true },
+    schedule:   { on: function () { Schedule.show(); },          off: function () { Schedule.hide(); } },
+    tomorrow:   { on: function () { Tomorrow.show(); },          off: function () { Tomorrow.hide(); } }
+  };
+  var pvName = null;   // the scene currently being previewed (a delayed syncReal must not clobber a newer preview)
+  function syncReal() {   /* put the iframe back on the real on-air state (scenes that are on air are shown; nothing else is touched) */
+    if (pvName) return;
+    fetch('/overlay/fullscreen-state', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (st) {
+      Object.keys(SCENES).forEach(function (k) { if (st && st[k]) { SCENES[k].on(); if (SCENES[k].bg) FsBg.scene(k, true); } });
+      if (st && st.schedule) fetch('/overlay/schedule-highlight', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (h) { Schedule.highlight(h.index); }).catch(function () {});
+    }).catch(function () {});
+  }
+  if (/[?&]preview=1/.test(location.search)) {
+    window.previewTrigger = function (ev, action) {
+      var name = String(ev || '').replace(/^fs_/, ''), sc = SCENES[name];
+      if (!sc) return;
+      if (action === 'hide') { if (pvName === name) pvName = null; sc.off(); FsBg.scene(name, false); setTimeout(syncReal, 450); return; }
+      pvName = name;
+      Object.keys(SCENES).forEach(function (k) { if (k !== name) { SCENES[k].off(); FsBg.scene(k, false); } });
+      sc.on(); FsBg.scene(name, !!sc.bg);
+    };
+  }
   (function () {
     var sse = createOverlaySSE();
     sse.addEventListener('fullscreen', function (e) {
