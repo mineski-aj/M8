@@ -124,7 +124,7 @@ window.icPreviewLayout = function(partial) {
 };
 
 
-/* ── MCT theme: Item Build panel (mct_item<lane>.png rows, mct_itemvisa.png title) ─────────────
+/* ── MCT theme: Item Build panel (mct_item<lane>.png rows, mct_itemtitle.png title) ─────────────
    Everything is scoped to data-theme-name="mct"; other themes keep the code above. Row art is
    1084x52 per lane (exp, jungle, mid, roam, gold = seats 1..5); the hero shows through the
    pure-black "mask" hole on each side (a mask is derived from the art's own black pixels, so a
@@ -234,7 +234,7 @@ function icMctBuildPanel(overlay) {
   const title = document.createElement('div');
   title.className = 'ic-mtitle';
   const timg = document.createElement('img');
-  timg.src = IC_MCT_DIR + 'mct_itemvisa.png';
+  timg.src = IC_MCT_DIR + 'mct_itemtitle.png';
   timg.alt = '';
   title.append(timg);
   overlay.appendChild(title);

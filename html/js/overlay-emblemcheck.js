@@ -80,7 +80,7 @@ function eccBuildCard(i) {
 }
 
 
-/* ── MCT theme: Emblem panel (mct_emblembacker.png sliced into 5 rows + mct_emblemvisa.png title) ──────────
+/* ── MCT theme: Emblem panel (mct_emblembacker.png sliced into 5 rows + mct_emblemtitle.png title) ──────────
    Same construction and animation language as the MCT Item Build panel (overlay-itemcheck.js): the combined
    812x264 backer is sliced into five 812x52 rows (pitch 53) so each row animates on its own, the post hero shows
    through the backer's pure-black holes via a mask derived from the art, and only opacity/transform ever animate. */
@@ -149,7 +149,7 @@ function eccMctBuildPanel(overlay) {
   const title = document.createElement('div');
   title.className = 'ecc-mtitle';
   const timg = document.createElement('img');
-  timg.src = ECC_MCT_DIR + 'mct_emblemvisa.png';
+  timg.src = ECC_MCT_DIR + 'mct_emblemtitle.png';
   timg.alt = '';
   title.appendChild(timg);
   overlay.appendChild(title);
