@@ -88,6 +88,17 @@ function scheduleBroadcast() {
 router.get('/overlay/schedule-highlight', (req, res) => {
   res.set({ 'Cache-Control': 'no-store' }).json({ index: state.scheduleHighlight, count: scheduleCount() });
 });
+// Hide every fullscreen scene that is up — re-broadcasts each scene's own hide event (no new SSE event / client change).
+router.get('/overlay/fullscreen/hide-all', (req, res) => {
+  const hidden = [];
+  FULLSCREENS.forEach(n => {
+    if (!state.fullscreens[n]) return;
+    state.fullscreens[n] = false;
+    hidden.push(n);
+    state.overlayClients.forEach(c => { try { c.write('event: fullscreen\ndata: ' + JSON.stringify({ name: n, action: 'hide' }) + '\n\n'); } catch {} });
+  });
+  res.set({ 'Cache-Control': 'no-store' }).json({ ok: true, hidden });
+});
 router.get('/overlay/fullscreen/schedule/next', (req, res) => {
   state.scheduleHighlight = (state.scheduleHighlight + 1) % (scheduleCount() + 1);
   scheduleBroadcast();
@@ -117,6 +128,18 @@ const LT_EXIT_MS = 750;   // longest lower-third exit animation
 function ltBroadcast(name, action) { state.overlayClients.forEach(c => { try { c.write('event: lowerthird\ndata: ' + JSON.stringify({ name, action }) + '\n\n'); } catch {} }); }
 router.get('/overlay/lowerthird-state', (req, res) => {
   res.set({ 'Cache-Control': 'no-store' }).json(state.lowerThirds || {});
+});
+// Hide every lower third that is up (each gets its own hide event).
+router.get('/overlay/lowerthird/hide-all', (req, res) => {
+  const hidden = [];
+  LOWER_THIRDS.forEach(k => {
+    if (!state.lowerThirds[k]) return;
+    state.lowerThirds[k] = false;
+    hidden.push(k);
+    ltBroadcast(k, 'hide');
+    if (k === 'audiencecomment') audienceComment.stop();
+  });
+  res.set({ 'Cache-Control': 'no-store' }).json({ ok: true, hidden });
 });
 ['show', 'hide'].forEach(action => {
   router.get('/overlay/lowerthird/:name/' + action, (req, res) => {

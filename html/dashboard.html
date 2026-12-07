@@ -2824,6 +2824,7 @@
       file: 'Fullscreen.html',
       rebroadcastOnly: true,   /* listed in the Control sidebar only while Server Mode = REBROADCAST */
       checkLabel: 'Fullscreen',
+      hideAll: '/overlay/fullscreen/hide-all',
       /* one card per Fullscreen scene (state key fs_<name>, synced from the 'fullscreen' SSE event); the Control preview follows the real on-air state */
       checkToggles: [
         { name: 'Waiting Screen', key: 'fs_waiting', show: '/overlay/fullscreen/waiting/show', hide: '/overlay/fullscreen/waiting/hide', previewButton: true },
@@ -2875,6 +2876,7 @@
       file: 'LowerThirds.html',
       rebroadcastOnly: true,
       checkLabel: 'Lower Thirds',
+      hideAll: '/overlay/lowerthird/hide-all',
       /* each lower third = its own card with a Showing/Hidden toggle + copy buttons (state key lt_<name> synced from the 'lowerthird' SSE event).
          The Control preview of this page follows the real on-air state, so the toggle shows up in it directly. */
       checkToggles: [
@@ -4349,6 +4351,23 @@
         if (ct.scheduleControls) fr.appendChild(buildScheduleControls());
         body.appendChild(fr);
       });
+
+      /* Optional "Hide All" row (Rebroadcast Fullscreen / Lower Thirds): one route that hides every scene of the family,
+         re-broadcasting each scene's own hide event so the toggles above follow via their normal SSE listeners. */
+      if (ov.hideAll) {
+        var har = el('div', 'feature-row');
+        har.appendChild(el('div', 'feature-name', 'Hide All'));
+        var hag = el('div', 'feature-btns');
+        hag.appendChild(btn('✕ Hide All', 'btn-action', function () { hit(ov.hideAll, body); }));
+        var hcb = document.createElement('button');
+        hcb.className = 'btn btn-copy';
+        hcb.title = 'Copy Hide All route';
+        hcb.innerHTML = '<span class="copy-icon">⧉</span>';
+        hcb.addEventListener('click', function () { copyRoute(ov.hideAll, ov.name + ' Hide All route', hcb); });
+        hag.appendChild(hcb);
+        har.appendChild(hag);
+        body.appendChild(har);
+      }
     }
 
     /* Preview debug tester */
