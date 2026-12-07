@@ -66,10 +66,10 @@ router.get('/api/battledata-m8', (req, res) => {
 // Sponsor logos + categorization — logos live in /assets/sponsor/<SET>/, categorization
 // (grouping, per-category loop duration, display order) is edited from the
 // dashboard's Sponsors tab and persisted to sponsors_config.json.
-// Four independent sponsor sets (MAIN, ID, MY, PH — one per country/feed), each with its OWN logo folder
+// Four independent sponsor sets (MAIN, ID, MY, PH, TH — one per country/feed), each with its OWN logo folder
 // (assets/sponsor/<SET>/, + white/) and its OWN categories / order / durations (data/sponsors_config.json -> sets.<SET>).
-// Every sponsor route takes ?set=MAIN|ID|MY|PH (default MAIN); overlay pages pass it from their own ?set= URL parameter.
-const SPONSOR_SETS         = ['MAIN', 'ID', 'MY', 'PH'];
+// Every sponsor route takes ?set=MAIN|ID|MY|PH|TH (default MAIN); overlay pages pass it from their own ?set= URL parameter.
+const SPONSOR_SETS         = ['MAIN', 'ID', 'MY', 'PH', 'TH'];
 const DEFAULT_SPONSOR_SET  = 'MAIN';
 const SPONSORS_ROOT        = path.join(__dirname, '..', 'assets', 'sponsor');
 function sponsorSet(req) {
@@ -589,6 +589,20 @@ router.get('/api/game-refresh', (req, res) => {
 router.post('/api/game-refresh', (req, res) => {
   try { res.json({ ok: true, ms: setGameRefreshMs((req.body || {}).ms), min: GAME_REFRESH_MIN, max: GAME_REFRESH_MAX }); }
   catch (e) { res.status(400).json({ error: e.message }); }
+});
+
+// "Disable flags" (Settings -> API Mode). { disabled: bool } in data/disable_flags.json; read by html/js/flags-setting.js
+// on the REBROADCAST pages (Waiting TVC, Waiting Lobby, Countdown Bug, Talent Predict).
+const DISABLE_FLAGS_FILE = path.join(__dirname, '..', 'data', 'disable_flags.json');
+router.get('/api/disable-flags', (req, res) => {
+  let disabled = false;
+  try { disabled = !!JSON.parse(fs.readFileSync(DISABLE_FLAGS_FILE, 'utf8')).disabled; } catch (e) {}
+  res.set('Cache-Control', 'no-store').json({ disabled });
+});
+router.post('/api/disable-flags', (req, res) => {
+  const disabled = !!(req.body || {}).disabled;
+  try { fs.writeFileSync(DISABLE_FLAGS_FILE, JSON.stringify({ disabled })); res.json({ ok: true, disabled }); }
+  catch (e) { res.status(500).json({ error: e.message }); }
 });
 
 router.get('/api/gamedata-proxy', async (req, res) => {

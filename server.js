@@ -132,7 +132,7 @@ app.post('/match/team-lineups', function (req, res) {
   const file = page === 'ingame' ? 'ingame.html' : page === 'draft' ? 'Draft.html' : 'postgame.html';
   app.get(['/' + page, '/' + page + '/:set'], function (req, res) {
     const set = String(req.params.set || 'MAIN').toUpperCase().replace(/[^A-Z]/g, '');
-    res.redirect('/html/' + file + '?set=' + (['MAIN', 'ID', 'MY', 'PH'].includes(set) ? set : 'MAIN'));
+    res.redirect('/html/' + file + '?set=' + (['MAIN', 'ID', 'MY', 'PH', 'TH'].includes(set) ? set : 'MAIN'));
   });
 });
 

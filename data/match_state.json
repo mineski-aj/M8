@@ -1,5 +1,39 @@
 {
   "home": {
+    "teamId": "ESB",
+    "name": "ESB TITANS",
+    "short": "ESB",
+    "score": 0,
+    "lineup": [
+      {
+        "role": "EXP LANER",
+        "ign": "Cepp",
+        "id": "local1796614921178350"
+      },
+      {
+        "role": "JUNGLER",
+        "ign": "Muqri",
+        "id": "local1796614921833674"
+      },
+      {
+        "role": "MID LANER",
+        "ign": "Zenxx",
+        "id": "local1796614922318114"
+      },
+      {
+        "role": "ROAMER",
+        "ign": "Gkapz",
+        "id": "local179661492280093"
+      },
+      {
+        "role": "GOLD LANER",
+        "ign": "Venerop",
+        "id": "local1796614923308732"
+      }
+    ],
+    "coach": "Wizzking"
+  },
+  "away": {
     "teamId": "189",
     "name": "189 ESPORTS",
     "short": "189",
@@ -32,40 +66,6 @@
       }
     ],
     "coach": "TOTOYA SUB"
-  },
-  "away": {
-    "teamId": "BAC",
-    "name": "BACON TIME",
-    "short": "BAC",
-    "score": 0,
-    "lineup": [
-      {
-        "role": "EXP LANER",
-        "ign": "Piper",
-        "id": "local1796613118582525"
-      },
-      {
-        "role": "JUNGLER",
-        "ign": "Gann",
-        "id": "local1796613132568485"
-      },
-      {
-        "role": "MID LANER",
-        "ign": "Exort",
-        "id": "local1796613145518755"
-      },
-      {
-        "role": "ROAMER",
-        "ign": "Ormson",
-        "id": "local1796613154469772"
-      },
-      {
-        "role": "GOLD LANER",
-        "ign": "Grifith",
-        "id": "local1796613157966823"
-      }
-    ],
-    "coach": "kng"
   },
   "series": "BO3",
   "game": 1,

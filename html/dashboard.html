@@ -991,6 +991,7 @@
           <button type="button" class="set-btn" data-set="ID">ID</button>
           <button type="button" class="set-btn" data-set="MY">MY</button>
           <button type="button" class="set-btn" data-set="PH">PH</button>
+          <button type="button" class="set-btn" data-set="TH">TH</button>
         </div>
         <a id="control-panel-open" class="btn btn-open" target="_blank" style="display:none">Open ↗</a>
       </div>
@@ -1176,6 +1177,11 @@
         <input type="text" id="dire-judge-input" class="settings-input" inputmode="numeric" spellcheck="false" autocomplete="off" placeholder="judge id" style="max-width:190px" />
         <button id="dire-judge-apply" class="settings-btn" title="Saved to data/dire_config.json — press Refresh to load this judge's current battle">Apply</button>
         <span id="dire-judge-status" class="settings-status"></span>
+      </div>
+      <div class="settings-row" id="disable-flags-row">
+        <label for="disable-flags-chk">Disable flags</label>
+        <input type="checkbox" id="disable-flags-chk" />
+        <span id="disable-flags-status" class="settings-status">Hides country flags on Waiting TVC, Waiting Lobby, Countdown Bug and Talent Predict.</span>
       </div>
       <div class="settings-row" id="dire-status-row">
         <label></label>
@@ -1813,6 +1819,18 @@
 
   gameApiApply.addEventListener('click', saveGameApiUrl);
   gameApiInput.addEventListener('keydown', function(e){ if (e.key === 'Enter') saveGameApiUrl(); });
+
+  /* ── Disable flags (server-wide, read by Fullscreen.html / LowerThirds.html via flags-setting.js) ── */
+  (function(){
+    var chk = document.getElementById('disable-flags-chk');
+    if (!chk) return;
+    fetch('/api/disable-flags', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(d){ chk.checked = !!d.disabled; }).catch(function(){});
+    chk.addEventListener('change', function(){
+      var want = chk.checked;
+      fetch('/api/disable-flags', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ disabled: want }) })
+        .then(function(r){ return r.json(); }).then(function(d){ chk.checked = !!d.disabled; }).catch(function(){ chk.checked = !want; });
+    });
+  })();
 
   /* ── Game API refresh rate (ms) ───────────────────────────── */
   var grInput  = document.getElementById('game-refresh-input');
@@ -3150,7 +3168,7 @@
   /* Ingame country set (Main / ID / MY / PH): the preview + Open link load ingame.html?set=<SET>, so sponsors etc. match that feed */
   var ingameSetBtns = document.getElementById('ingame-set-btns');
   var ingameSet = 'MAIN';
-  try { var _s = (localStorage.getItem('ingameSet') || '').toUpperCase(); if (['MAIN','ID','MY','PH'].indexOf(_s) !== -1) ingameSet = _s; } catch (e) {}
+  try { var _s = (localStorage.getItem('ingameSet') || '').toUpperCase(); if (['MAIN','ID','MY','PH','TH'].indexOf(_s) !== -1) ingameSet = _s; } catch (e) {}
   function ingameSetQs(lead) { return ingameSet === 'MAIN' ? '' : lead + 'set=' + ingameSet; }
   function paintIngameSetBtns() {
     Array.prototype.forEach.call(ingameSetBtns.querySelectorAll('.set-btn'), function (b) { b.classList.toggle('active', b.dataset.set === ingameSet); });

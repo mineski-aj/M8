@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <base href="/">
   <script src="html/js/cache-bust.js"></script>
+  <script src="html/js/flags-setting.js"></script>
   <script src="html/js/sponsor-set.js"></script>
   <script src="html/js/sponsor-cursor.js"></script>
   <script src="html/js/event-log-client.js"></script>
@@ -571,7 +572,18 @@
      from assets/photo/hires/<POSE>_web/. Both sides move to the next player every 4 s.
      LOBBY_DEBUG: RORA vs FLCN with the M8 roster (/data/mainroster.json) until the MCT players + photos exist. */
   var Lobby = (function () {
-    var LOBBY_DEBUG = true, DEBUG_TEAMS = ['RORA', 'FLCN'];
+    /* LOBBY_DEBUG follows Settings -> API Mode: DEBUG = RORA vs FLCN test data, LIVE = Match Board teams + /api/roster only.
+       Re-checked every 5 s; a change resets the roster cache and repaints from the last Match Board state. */
+    var LOBBY_DEBUG = false, DEBUG_TEAMS = ['RORA', 'FLCN'], lastState = null;
+    function syncApiMode() {
+      fetch('/api/api-mode', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (m) {
+        var dbg = String(m && m.mode).toLowerCase() === 'debug';
+        if (dbg === LOBBY_DEBUG) return;
+        LOBBY_DEBUG = dbg; rosterP = null; teams = ['', ''];
+        if (lastState) applyMatch(lastState);
+      }).catch(function () {});
+    }
+    setTimeout(syncApiMode, 0); setInterval(syncApiMode, 5000);
     var ROLE_ORDER = ['EXP LANER', 'JUNGLER', 'MID LANER', 'ROAMER', 'GOLD LANER'];
     var ROLE_ART = { 'EXP LANER': 'EXP LANE', 'JUNGLER': 'JUNGLER', 'MID LANER': 'MID LANE', 'ROAMER': 'ROAMER', 'GOLD LANER': 'GOLD LANE' };
     var OUT = 'cubic-bezier(.16,.84,.24,1)', BACK = 'cubic-bezier(.34,1.4,.64,1)', EXIT = 'cubic-bezier(.5,0,.75,0)';
@@ -632,6 +644,7 @@
     }
     function setImg(img, src, fb) { if (!src) { img.removeAttribute('src'); return; } img.onerror = function () { img.onerror = function () { img.removeAttribute('src'); }; if (fb) img.src = fb; else img.removeAttribute('src'); }; img.src = src; }
     function applyMatch(s) {
+      lastState = s;
       var h = s.home || {}, a = s.away || {};
       var tris = LOBBY_DEBUG ? DEBUG_TEAMS : [String(h.short || '').toUpperCase(), String(a.short || '').toUpperCase()];
       $('lb-stage').textContent = String(s.stage || '').toUpperCase() + (s.day ? ' — DAY ' + s.day : '');

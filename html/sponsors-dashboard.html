@@ -224,6 +224,7 @@
     <button class="set-tab" data-set="ID">ID<span class="set-count"></span></button>
     <button class="set-tab" data-set="MY">MY<span class="set-count"></span></button>
     <button class="set-tab" data-set="PH">PH<span class="set-count"></span></button>
+    <button class="set-tab" data-set="TH">TH<span class="set-count"></span></button>
   </div>
   <div id="set-info"></div>
   <div id="set-urls"></div>
@@ -269,10 +270,10 @@
   ];
   var dirty   = false;
   var dragFile = null; /* filename currently being dragged, or null */
-  var SETS = ['MAIN', 'ID', 'MY', 'PH'];
+  var SETS = ['MAIN', 'ID', 'MY', 'PH', 'TH'];
   var currentSet = (function () { var v = sessionStorage.getItem('sponsor_set'); return SETS.indexOf(v) !== -1 ? v : 'MAIN'; })();
   var configLoaded = false;
-  var ALL_SETS = ['MAIN', 'ID', 'MY', 'PH'], rebroadcastMode = false;
+  var ALL_SETS = ['MAIN', 'ID', 'MY', 'PH', 'TH'], rebroadcastMode = false;
   /* REBROADCAST server mode: PH is the only set — hide MAIN / ID / MY. Re-checked every 3 s so a Settings switch applies live. */
   function applyServerMode() {
     fetch('/api/server-mode', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {

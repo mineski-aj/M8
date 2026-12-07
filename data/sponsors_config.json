@@ -17,6 +17,15 @@
           "logos": [
             "Toshiba.png"
           ]
+        },
+        {
+          "id": "cat_mxcvg97p760",
+          "name": "Supported By",
+          "duration": 3,
+          "logos": [
+            "SAT-White.png",
+            "TEST-White.png"
+          ]
         }
       ],
       "hiddenInIngame": [],
@@ -63,6 +72,53 @@
     },
     "PH": {
       "categories": [],
+      "hiddenInIngame": [],
+      "hiddenInSponsorsPage": [],
+      "events": {
+        "doublekill": "",
+        "triplekill": "",
+        "turtleslain": "",
+        "golddiff": ""
+      }
+    },
+    "TH": {
+      "categories": [
+        {
+          "id": "cat_mxcvgwl3360",
+          "name": "Powered By",
+          "duration": 3,
+          "logos": [
+            "Moonton.png"
+          ]
+        },
+        {
+          "id": "cat_mxcvh5s8878",
+          "name": "Premium Partner",
+          "duration": 3,
+          "logos": [
+            "Toshiba.png"
+          ]
+        },
+        {
+          "id": "cat_mxcvhccc256",
+          "name": "Supplier",
+          "duration": 3,
+          "logos": [
+            "TODAK-WHITE.png",
+            "TRUE5G.png",
+            "RICHMANSHOP.png"
+          ]
+        },
+        {
+          "id": "cat_mxcvhr48213",
+          "name": "Supported By",
+          "duration": 3,
+          "logos": [
+            "SAT-White.png",
+            "TEST-White.png"
+          ]
+        }
+      ],
       "hiddenInIngame": [],
       "hiddenInSponsorsPage": [],
       "events": {
