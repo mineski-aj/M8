@@ -2880,6 +2880,7 @@
       /* each lower third = its own card with a Showing/Hidden toggle + copy buttons (state key lt_<name> synced from the 'lowerthird' SSE event).
          The Control preview of this page follows the real on-air state, so the toggle shows up in it directly. */
       checkToggles: [
+        { name: 'Headline Ticker', key: 'lt_headlineticker', show: '/overlay/lowerthird/headlineticker/show', hide: '/overlay/lowerthird/headlineticker/hide', previewButton: true },
         { name: 'Headline',                   key: 'lt_headline', show: '/overlay/lowerthird/headline/show', hide: '/overlay/lowerthird/headline/hide', previewButton: true },
         { name: 'Name Tag 1 · Panel Host',    key: 'lt_nametag1', show: '/overlay/lowerthird/nametag1/show', hide: '/overlay/lowerthird/nametag1/hide', previewButton: true },
         { name: 'Name Tag 2 · Casters 1 + 2', key: 'lt_nametag2', show: '/overlay/lowerthird/nametag2/show', hide: '/overlay/lowerthird/nametag2/hide', previewButton: true },
@@ -4452,9 +4453,10 @@
         ['turtlesteal.webm', 'Turtle Steal (MCT)'],
         ['perfectturtle.webm', 'Perfect Turtle (MCT)'],
         ['perfectlord.webm', 'Perfect Lord (MCT · no video yet)'],
+        ['lordevolve.webm', 'Lord Evolve (MCT · 18:00)'],
       ].filter(function(opt) {
         /* the steal / perfect events only exist for the MCT theme; Double Kill has no MCT video */
-        if (/steal|perfect/.test(opt[0])) return currentTheme === 'mct';
+        if (/steal|perfect|evolve/.test(opt[0])) return currentTheme === 'mct';
         if (opt[0] === 'doublekill.webm') return currentTheme !== 'mct';
         return true;
       }).forEach(function(opt) {
@@ -4466,7 +4468,7 @@
       keTrigger.addEventListener('click', function() {
         var video = keSelect.value;
         var url = '/overlay/killevent?video=' + encodeURIComponent(video);
-        if (video === 'wipedout.webm') {
+        if (video === 'wipedout.webm' || video === 'perfectturtle.webm') {
           /* Wipe Out has no acting player — 10th Anniversary shows the
              wiping team's logo instead (see killEventTeamLogoSrc in
              overlay-killevents.js), so Random Test picks a random tricode

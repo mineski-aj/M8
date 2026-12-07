@@ -474,7 +474,7 @@ router.post('/api/seat-arrangement', (req, res) => {
 // Dynamic content (the Dashboard's Dynamic tab) — GET to read, POST { ph_ticker, en_ticker, ph_headline, en_headline, match_headline, superfan_text, superfan_title } to update.
 // Lower Thirds → Headline reads match_headline (Universal Match Headline). The Dynamic tab only edits ph_ticker, ph_headline, match_headline; the other keys are kept for old saved data.
 const DYNAMIC_FILE = path.join(__dirname, '..', 'data', 'dynamic_content.json');
-const DYNAMIC_DEFAULTS = { ph_ticker: '', en_ticker: '', ph_headline: '', en_headline: '', match_headline: '', superfan_text: '', superfan_title: '' };
+const DYNAMIC_DEFAULTS = { ph_ticker: '', en_ticker: '', ph_headline: '', ph_title: '', en_headline: '', match_headline: '', superfan_text: '', superfan_title: '' };
 
 router.get('/api/dynamic-content', (req, res) => {
   try {

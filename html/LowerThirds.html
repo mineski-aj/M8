@@ -37,6 +37,18 @@
       font-family: 'Tandelle', 'Impact', sans-serif; font-weight: 700; line-height: 70px; color: #fff; letter-spacing: 0; }
     #hl-text .ch { display: inline-block; will-change: transform; transform: translateY(115%); }
 
+    /* ───────── HEADLINE TICKER (Dynamic tab -> PH Headline / Ticker / Title). Art 1667x136 at (131,873); guide Headline-Ticker-Guide.png ───────── */
+    #ht-bar { left: 131px; top: 873px; width: 1667px; height: 136px; opacity: 0; will-change: transform, opacity; }
+    #ht-head { left: 396px; top: 883px; width: 1215px; height: 80px; overflow: hidden; white-space: pre; font-family: 'Monument Extended', sans-serif; font-weight: 800;
+      line-height: 80px; color: #fff; }
+    #ht-title { left: 136px; top: 972px; width: 245px; height: 33px; overflow: hidden; white-space: pre; text-align: center; font-family: 'Monument Extended', sans-serif; font-weight: 800;
+      line-height: 33px; color: #0a1426; }
+    #ht-head .ch, #ht-title .ch { display: inline-block; will-change: transform; transform: translateY(115%); }
+    #ht-ticker { left: 396px; top: 975px; width: 1325px; height: 27px; overflow: hidden; opacity: 0; will-change: opacity; }
+    #ht-strip { position: absolute; left: 0; top: 0; height: 27px; white-space: pre; font-family: 'Source Han Sans', 'General Sans', sans-serif; font-weight: 500; font-size: 20px;
+      line-height: 27px; color: #43fff0; will-change: transform; }
+    #ht-strip span { display: inline-block; padding-right: 140px; }
+
     /* ───────── NAME TAG (1 tag = panel host, 2 tags = caster 1 + 2, 3 tags = host + caster 1 + 2) ───────── */
     .nt-bg { top: 896px; height: 99px; opacity: 0; will-change: transform, opacity; }
     .nt-icon { width: 64px; height: 48px; opacity: 0; will-change: transform, opacity; }
@@ -129,6 +141,10 @@
   <img id="hl-backer" src="/assets/overlay/MCT/L3/mct-headline-backer.png" alt="">
   <img id="hl-logo" src="/assets/overlay/MCT/L3/mct-headlinelogo.png" alt="">
   <div id="hl-text"></div>
+  <img id="ht-bar" src="/assets/overlay/MCT/L3/Headline-Ticker.png" alt="">
+  <div id="ht-head"></div>
+  <div id="ht-title"></div>
+  <div id="ht-ticker"><div id="ht-strip"></div></div>
   <img id="ac-bg" src="/assets/overlay/MCT/L3/mct_doublebg.png" alt="">
   <img id="ac-icon" src="/assets/overlay/MCT/L3/mct_tagicon.png" alt="">
   <div id="ac-title"></div>
@@ -247,6 +263,82 @@
       show: function (text) { if (visible) return; visible = true; queue(function () { return playIn(text); }); },
       hide: function () { if (!visible) return; visible = false; queue(playOut); },
       setText: function (text) { if (!visible) return; queue(function () { return visible ? swapText(text) : null; }); },
+      isVisible: function () { return visible; }
+    };
+  })();
+
+
+  /* ═════════ HEADLINE TICKER ═════════ */
+  var HeadlineTicker = (function () {
+    var bar = $('ht-bar'), head = $('ht-head'), title = $('ht-title'), tick = $('ht-ticker'), strip = $('ht-strip');
+    var HEAD_W = 1215, HEAD_MAX = 55.7, HEAD_MIN = 18, TITLE_W = 245, TITLE_MAX = 25.8, TITLE_MIN = 10, TICK_W = 1325, SPEED = 110;   // SPEED = ticker px per second
+    var visible = false, busy = Promise.resolve(), cur = { head: '', title: '', ticker: '' }, loop = null;
+    function anim(el, frames, opts) { return el.animate(frames, Object.assign({ fill: 'both' }, opts)).finished.catch(function () {}); }
+    function fitPx(text, weight, family, maxW, maxPx, minPx) {
+      var c = document.createElement('canvas').getContext('2d'); c.font = weight + ' 100px "' + family + '"';
+      var w = c.measureText(text).width || 1;
+      return Math.max(minPx, Math.min(maxPx, 100 * maxW / w * 0.985));
+    }
+    function build(box, text, maxW, maxPx, minPx) {
+      box.innerHTML = ''; box.style.fontSize = fitPx(text, 800, 'Monument Extended', maxW, maxPx, minPx) + 'px';
+      var chars = text.split('').map(function (ch) { var s = document.createElement('span'); s.className = 'ch'; s.textContent = ch; box.appendChild(s); return s; });
+      for (var k = 0; k < 4 && box.scrollWidth > maxW; k++) box.style.fontSize = (parseFloat(box.style.fontSize) * maxW / box.scrollWidth * 0.99) + 'px';
+      return chars;
+    }
+    function charsIn(chars, base) { return Promise.all(chars.map(function (s, i) { return anim(s, [{ transform: 'translateY(115%)' }, { transform: 'translateY(0)' }], { duration: 480, delay: base + i * 14, easing: EASE_OUT }); })); }
+    function charsOut(chars, base) { return Promise.all(chars.map(function (s, i) { return anim(s, [{ transform: 'translateY(0)' }, { transform: 'translateY(-115%)' }], { duration: 300, delay: base + i * 7, easing: EASE_IN }); })); }
+    function kids(box) { return Array.prototype.slice.call(box.children); }
+
+    /* Ticker: the phrase repeated end to end (gap = padding), sliding right -> left forever. First pass enters from the right edge, then a seamless loop. */
+    function startTicker(text) {
+      if (loop) { loop.forEach(function (a) { a.cancel(); }); loop = null; }
+      strip.getAnimations().forEach(function (a) { a.cancel(); }); strip.innerHTML = '';
+      if (!text) return;
+      var probe = document.createElement('span'); probe.textContent = text; strip.appendChild(probe);
+      var unit = probe.getBoundingClientRect().width || probe.offsetWidth || 1;
+      var n = Math.ceil(TICK_W / unit) + 2;
+      for (var i = 1; i < n; i++) { var sp = document.createElement('span'); sp.textContent = text; strip.appendChild(sp); }
+      var intro = strip.animate([{ transform: 'translateX(' + TICK_W + 'px)' }, { transform: 'translateX(0)' }], { duration: TICK_W / SPEED * 1000, easing: 'linear', fill: 'both' });
+      loop = [intro];
+      intro.finished.then(function () {
+        if (!loop || loop[0] !== intro) return;
+        var main = strip.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(' + (-unit) + 'px)' }], { duration: unit / SPEED * 1000, easing: 'linear', iterations: Infinity });
+        loop = [main]; intro.cancel();
+      }).catch(function () {});
+    }
+    function stopTicker() { if (loop) { loop.forEach(function (a) { a.cancel(); }); loop = null; } strip.getAnimations().forEach(function (a) { a.cancel(); }); strip.innerHTML = ''; }
+
+    function playIn(d) {
+      cur = { head: d.head, title: d.title, ticker: d.ticker };
+      bar.getAnimations().forEach(function (a) { a.cancel(); }); tick.getAnimations().forEach(function (a) { a.cancel(); });
+      var ps = [
+        anim(bar, [{ opacity: 0, transform: 'translateY(28px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 720, easing: EASE_OUT }),
+        charsIn(build(head, d.head, HEAD_W, HEAD_MAX, HEAD_MIN), 420),
+        charsIn(build(title, d.title, TITLE_W, TITLE_MAX, TITLE_MIN), 560),
+        anim(tick, [{ opacity: 0 }, { opacity: 1 }], { duration: 420, delay: 600, easing: EASE_OUT })
+      ];
+      setTimeout(function () { if (visible) startTicker(d.ticker); }, 600);
+      return Promise.all(ps);
+    }
+    function playOut() {
+      return Promise.all([
+        charsOut(kids(head), 0), charsOut(kids(title), 40),
+        anim(tick, [{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: EASE_IN }),
+        anim(bar, [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(22px)' }], { duration: 520, delay: 220, easing: EASE_IN })
+      ]).then(function () { head.innerHTML = ''; title.innerHTML = ''; stopTicker(); cur = { head: '', title: '', ticker: '' }; });
+    }
+    function update(d) {                                    // live edit while on air: only what changed re-rolls
+      var ps = [];
+      if (d.head !== cur.head) { cur.head = d.head; ps.push(charsOut(kids(head), 0).then(function () { return charsIn(build(head, d.head, HEAD_W, HEAD_MAX, HEAD_MIN), 40); })); }
+      if (d.title !== cur.title) { cur.title = d.title; ps.push(charsOut(kids(title), 0).then(function () { return charsIn(build(title, d.title, TITLE_W, TITLE_MAX, TITLE_MIN), 40); })); }
+      if (d.ticker !== cur.ticker) { cur.ticker = d.ticker; startTicker(d.ticker); }
+      return Promise.all(ps);
+    }
+    function queue(fn) { busy = busy.then(fn, fn); return busy; }
+    return {
+      show: function (d) { if (visible) return; visible = true; queue(function () { return playIn(d); }); },
+      hide: function () { if (!visible) return; visible = false; queue(playOut); },
+      setData: function (d) { if (!visible) return; queue(function () { return visible ? update(d) : null; }); },
       isVisible: function () { return visible; }
     };
   })();
@@ -737,8 +829,24 @@
     var t = draft !== null ? draft : headlineText;
     return (t || (isPreview && !loaded ? SAMPLE : '')).toUpperCase();   // sample only if the saved value couldn't be read
   }
+  var htSaved = { head: '', title: '', ticker: '' }, htDraft = {}, htLoaded = false;
+  var HT_SAMPLE = { head: 'WELCOME TO MCT SEA 2026!', title: 'SWISS STAGE', ticker: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.' };
+  function htData() {
+    var o = {};
+    ['head', 'title', 'ticker'].forEach(function (k) {
+      var v = htDraft[k] !== undefined ? htDraft[k] : htSaved[k];
+      o[k] = String(v || (isPreview && !htLoaded ? HT_SAMPLE[k] : '')).replace(/\s+/g, ' ').trim();
+      if (k !== 'ticker') o[k] = o[k].toUpperCase();
+    });
+    return o;
+  }
+  function htShow() { fontsReady.then(function () { HeadlineTicker.show(htData()); }); }
   function pollText() {
     fetch('/api/dynamic-content', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+      var clean = function (v) { return String(v || '').replace(/\s+/g, ' ').trim(); };
+      var nh = { head: clean(d.ph_headline), title: clean(d.ph_title), ticker: clean(d.ph_ticker) };
+      htLoaded = true;
+      if (nh.head !== htSaved.head || nh.title !== htSaved.title || nh.ticker !== htSaved.ticker) { htSaved = nh; HeadlineTicker.setData(htData()); }
       var t = String((d && d.match_headline) || '').replace(/\s+/g, ' ').trim();
       loaded = true;
       if (t === headlineText) return;
@@ -746,7 +854,7 @@
       if (draft === null) Headline.setText(currentText());                      // only does anything while the headline is on air
     }).catch(function () {});
   }
-  var fontsReady = (document.fonts && document.fonts.load) ? document.fonts.load('700 65px "Tandelle"') : Promise.resolve();
+  var fontsReady = (document.fonts && document.fonts.load) ? Promise.all([document.fonts.load('700 65px "Tandelle"'), document.fonts.load('800 40px "Monument Extended"'), document.fonts.load('500 22px "Source Han Sans"')]) : Promise.resolve();
   function show() { fontsReady.then(function () { Headline.show(currentText()); }); }
   pollText(); setInterval(pollText, 1000);
 
@@ -755,6 +863,7 @@
      the only controls) and just fills empty names with samples + mirrors the headline being typed in the Dynamic tab. */
   if (isPreview) {
     window.addEventListener('message', function (e) {
+      if (e.origin === location.origin && e.data && e.data.type === 'dynamic-draft-ph') { htDraft = { head: e.data.ph_headline, title: e.data.ph_title, ticker: e.data.ph_ticker }; HeadlineTicker.setData(htData()); return; }
       if (e.origin !== location.origin || !e.data || e.data.type !== 'dynamic-draft') return;
       draft = String(e.data.match_headline || '').replace(/\s+/g, ' ').trim();
       Headline.setText(currentText());
@@ -771,6 +880,7 @@
       else if (d.action === 'show') AudienceComment.show(); else AudienceComment.hide();
       return;
     }
+    if (d.name === 'headlineticker') { if (d.action === 'show') htShow(); else HeadlineTicker.hide(); return; }
     if (d.name === 'countdownbug') { if (d.action === 'show') CountdownBug.show(); else CountdownBug.hide(); return; }
     if (d.name === 'talentpredict') { if (d.action === 'show') TalentPredict.show(); else TalentPredict.hide(); return; }
     if (d.name !== 'headline') return;
@@ -782,7 +892,7 @@
      sources). Same quadrant rule as the real routes: showing one takes down whatever else shares its quadrant here; hiding it brings those back. */
   if (isPreview) {
     var ltPv = null;
-    var LT_QUAD = { top: ['countdownbug'], bottom: ['headline', 'nametag1', 'nametag2', 'nametag3', 'audiencecomment', 'talentpredict'] };
+    var LT_QUAD = { top: ['countdownbug'], bottom: ['headline', 'headlineticker', 'nametag1', 'nametag2', 'nametag3', 'audiencecomment', 'talentpredict'] };
     window.previewTrigger = function (ev, action) {
       var name = String(ev || '').replace(/^lt_/, '');
       if (action === 'hide') {
@@ -803,7 +913,7 @@
     };
   }
   fetch('/overlay/lowerthird-state', { cache: 'no-store' }).then(function (r) { return r.json(); })
-    .then(function (s) { if (!s) return; if (s.countdownbug) CountdownBug.show(); if (s.talentpredict) TalentPredict.show(); if (s.headline) show(); [1, 2, 3].forEach(function (n) { if (s['nametag' + n]) NameTag.show(n); }); }).catch(function () {});
+    .then(function (s) { if (!s) return; if (s.countdownbug) CountdownBug.show(); if (s.talentpredict) TalentPredict.show(); if (s.headline) show(); if (s.headlineticker) htShow(); [1, 2, 3].forEach(function (n) { if (s['nametag' + n]) NameTag.show(n); }); }).catch(function () {});
   fetch('/api/audience-comment', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (a) {
     if (a && a.active) { AudienceComment.setRow(a.row); AudienceComment.show(); }
   }).catch(function () {});

@@ -211,6 +211,7 @@ var KILL_EVENT_MCT_VIDEO = {
   'perfectturtle.webm':'C15-PERFECT TURTLE.webm',
   'lordsteal.webm':    'C16-LORD STEAL.webm',
   'turtlesteal.webm':  'C17-TURTLE STEAL.webm',
+  'lordevolve.webm':   'C32-LORD EVOLVE.webm',   /* plays once at 18:00 game time (lib/pollers.js) — no player popup */
 };
 function killEventVideoPath(video) {
   if (killEventIsMct() && KILL_EVENT_MCT_VIDEO[video]) return 'assets/webm/motion/mct/' + encodeURIComponent(KILL_EVENT_MCT_VIDEO[video]);
@@ -733,7 +734,8 @@ function playNextKillEvent() {
      generic playerName branch below. */
   var isAnniversaryTheme = document.documentElement.getAttribute('data-theme') === '10th_anniversary' || killEventIsPlayoffs(); /* team-logo Wipe Out: anniversary + playoffs */
   if (killEventIsMct()) {
-    if (/^perfect(turtle|lord)\.webm$/.test(entry.video)) hideKillEventPlayer();   /* Perfect Turtle / Lord: just the webm, no player popup */
+    if (entry.video === 'perfectturtle.webm' && (entry.camp || entry.teamTricode)) ketShowTeam(entry.camp, killEventHoldExtensionMs(entry.video), entry.teamTricode);   /* Perfect Turtle: team logo + tricode on the Wipe Out plate */
+    else if (/^perfect(turtle|lord)\.webm$/.test(entry.video)) hideKillEventPlayer();   /* Perfect Lord (no plate yet): just the webm, no player popup */
     else if (entry.video === 'wipedout.webm' && (entry.camp || entry.teamTricode)) ketShowTeam(entry.camp, killEventHoldExtensionMs(entry.video), entry.teamTricode);
     else if (entry.playerName) ketShowPlayer(entry.playerName, entry.role, entry.camp, killEventSponsorLogo(entry.video), killEventHoldExtensionMs(entry.video));
     else hideKillEventPlayer();
@@ -766,7 +768,7 @@ function enqueueKillEvent(video, priority, playerIdx, playerName, role, camp, te
   if (killEventIsMct()) {
     if (!KILL_EVENT_MCT_VIDEO[video]) return;                   /* no MCT video for this one (Double Kill, Perfect Lord) */
   } else {
-    if (video === 'perfectturtle.webm' || video === 'perfectlord.webm') return;   /* MCT-only */
+    if (video === 'perfectturtle.webm' || video === 'perfectlord.webm' || video === 'lordevolve.webm') return;   /* MCT-only */
     if (video === 'lordsteal.webm') video = 'lordslain.webm';  /* other themes: a steal is just a normal slain */
     if (video === 'turtlesteal.webm') video = 'turtleslain.webm';
   }
