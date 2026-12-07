@@ -347,13 +347,16 @@
   "tomorrowMatchCount": 9,
   "timezone": "GMT+8",
   "predictions": [
-    "2-1",
-    "2-0",
-    "1-2"
+    "0-1",
+    "1-0",
+    "1-0"
   ],
   "bugTimer": {
     "running": false,
     "endAt": null,
     "remaining": 0
-  }
+  },
+  "tomorrowSeries": "BO1",
+  "todayTitle": "Group Stage",
+  "tomorrowTitle": "Knockouts"
 }

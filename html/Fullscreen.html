@@ -17,6 +17,8 @@
       src: url('/assets/fonts/MCT/MonumentExtended-Regular.ttf') format('truetype'); }
     @font-face { font-family: 'Source Han Sans'; font-weight: 500; font-display: block;
       src: url('/assets/fonts/MCT/SourceHanSans/SourceHanSansCN-Medium.otf') format('opentype'); }
+    @font-face { font-family: 'Source Han Sans'; font-weight: 700; font-display: block;
+      src: url('/assets/fonts/MCT/SourceHanSans/SourceHanSansCN-Bold.otf') format('opentype'); }
     @font-face { font-family: 'General Sans'; font-weight: 500; font-display: block;
       src: url('/assets/fonts/GeneralSans-Medium.otf') format('opentype'); }
 
@@ -194,8 +196,8 @@
     #schedule .sc-m, #tomorrow .sc-m { left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none;
       transition: opacity 350ms ease, transform 450ms cubic-bezier(.16,.84,.24,1); }   /* highlight: others dim, the chosen match lifts */
     .sc-title-img { left: 1184px; top: 305px; width: 494px; height: 44px; }
-    .sc-title-txt { left: 1184px; top: 305px; width: 494px; height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; white-space: pre;
-      font: 500 26px/1 'Source Han Sans', 'General Sans', sans-serif; color: #0d1b4c; text-transform: uppercase; }
+    .sc-title-txt { left: 1184px; top: 305px; width: 494px; height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; white-space: pre; overflow: hidden;
+      font: 700 36px/1 'Source Han Sans', 'General Sans', sans-serif; color: #0a1426; text-transform: uppercase; }   /* text = the Match Board's Title box, shrunk to fit in fillTitle() */
     .sc-tile { background: url('/assets/overlay/MCT/Waiting Screen/mct_waiting_matchcontainer.png') center / 100% 100% no-repeat; }
     .sc-tile .sc-hl { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 350ms ease;
       background: url('/assets/overlay/MCT/Waiting Screen/mct_waiting_nextmatch.png') center / 100% 100% no-repeat; }   /* the lit (gradient) container, same art as the Waiting Screen's upcoming tile */
@@ -833,7 +835,23 @@
       }
       paintHl();
     }
+    /* title text (Match Board Title box) — shrink to fit the title plate, 14 px minimum */
+    /* usable area of the cyan plate (x 1184-1678): the wave swirl takes the left ~115 px and the right end curves in, so text stays inside x 1300-1655 */
+    var TITLE_MAX = 36, TITLE_W = 350, TITLE_X0 = 1300, TITLE_X1 = 1655, TITLE_CX = 1427, titleShown = null;
+    function fillTitle() {
+      var t = String(state[cfg.titleKey] || '').replace(/\s+/g, ' ').trim().toUpperCase();
+      if (t === titleShown) return; titleShown = t;
+      titleTxt.textContent = t;
+      var c = document.createElement('canvas').getContext('2d'); c.font = '700 100px "Source Han Sans"';
+      var w = c.measureText(t).width || 1;
+      var px = Math.max(14, Math.min(TITLE_MAX, 100 * TITLE_W / w));
+      titleTxt.style.fontSize = px + 'px';
+      var tw = Math.min(TITLE_X1 - TITLE_X0, w * px / 100), cx = Math.max(TITLE_X0 + tw / 2, Math.min(TITLE_X1 - tw / 2, TITLE_CX));   // centred on the plate's mark, nudged to stay inside the usable area
+      titleTxt.style.left = (cx - 247) + 'px';   /* box is 494 wide, so left = centre - 247 */
+    }
+    if (document.fonts && document.fonts.load) document.fonts.load('700 36px "Source Han Sans"').then(function () { titleShown = null; if (state) fillTitle(); });
     function fill() {
+      fillTitle();
       var total = allItems().length, pages = isPaged(total) ? Math.max(1, Math.ceil(total / 3)) : 1;
       if (page >= pages) page = 0;
       var it = items(), lay = layoutName(total);
@@ -942,8 +960,8 @@
   }
   /* Match Board count + list helpers: today = todayMatches / todayMatchCount (default 2), tomorrow = tomorrowMatches / tomorrowMatchCount (default 3) */
   function listOf(arr, cnt, dflt) { var n = parseInt(cnt, 10); n = (n >= 1 && n <= 10) ? n : dflt; return (arr || []).slice(0, n); }
-  var Schedule = makeSchedule({ id: 'schedule', global: '__schedule', highlight: true, auto: false, list: function (s) { return teamsOf(s); } });
-  var Tomorrow = makeSchedule({ id: 'tomorrow', global: '__tomorrow', highlight: false, auto: true, list: function (s) { return listOf(s.tomorrowMatches, s.tomorrowMatchCount, 3); } });
+  var Schedule = makeSchedule({ id: 'schedule', global: '__schedule', titleKey: 'todayTitle', highlight: true, auto: false, list: function (s) { return teamsOf(s); } });
+  var Tomorrow = makeSchedule({ id: 'tomorrow', global: '__tomorrow', titleKey: 'tomorrowTitle', highlight: false, auto: true, list: function (s) { return listOf(s.tomorrowMatches, s.tomorrowMatchCount, 3); } });
 
   /* ── looping background: shown while Waiting Screen or Waiting Lobby is on air and Scene Background is on ── */
   var FsBg = (function () {

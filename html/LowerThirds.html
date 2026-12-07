@@ -595,10 +595,12 @@
       });
     }
     function cardsOf(d) {                                   // [{name, a, b}] for the 3 slots ('' name = slot unused)
-      return [0, 1, 2].map(function (i) {
+      var list = [];                                        // only talents WITH a prediction get a card; they pack left to right
+      [0, 1, 2].forEach(function (i) {
         var p = String((d.preds[i] || '')).split('-');
-        return { name: d.names[i], a: p.length === 2 ? p[0] : '-', b: p.length === 2 ? p[1] : '-' };
+        if (d.names[i] && p.length === 2 && p[0] !== '' && p[1] !== '') list.push({ name: d.names[i], a: p[0], b: p[1] });
       });
+      return [0, 1, 2].map(function (k) { return list[k] || { name: '', a: '-', b: '-' }; });
     }
     function fillStatic(d) {                                // teams / flags / logos / match line (no animation)
       $('tp-match').textContent = d.matchLine;

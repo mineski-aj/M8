@@ -1411,6 +1411,10 @@
       var el = document.getElementById(id);
       if (el && document.activeElement !== el) el.value = tzValue();
     });
+    [['title-today', 'todayTitle'], ['title-tomorrow', 'tomorrowTitle']].forEach(function (p) {   /* schedule title text (Fullscreen Today's / Tomorrow's Schedule) */
+      var el = document.getElementById(p[0]);
+      if (el && document.activeElement !== el) el.value = (typeof localState[p[1]] === 'string') ? localState[p[1]] : '';
+    });
   }
   function matchCountOf(key) { var n = parseInt(localState[key], 10); return (n >= 1 && n <= maxMatchesFor(key)) ? n : (n > maxMatchesFor(key) ? maxMatchesFor(key) : 2); }
   function poMatchCount(day) { return rebroadcastMode ? matchCountOf('todayMatchCount') : ((day || 1) >= 4 ? 1 : 2); }
@@ -2111,7 +2115,21 @@
     var topRow = document.createElement('div');
     topRow.style.cssText = 'display:flex;align-items:flex-end;gap:28px;margin-bottom:12px;';
     wrap.style.marginBottom = '0';
-    topRow.appendChild(wrap); topRow.appendChild(tzWrap);
+    var tKey = c[0] + 'Title';
+    var titleWrap = document.createElement('div');
+    titleWrap.className = 'meta-field';
+    titleWrap.innerHTML = '<div class="meta-label">Title</div><input type="text" class="tz-input" id="title-' + c[0] + '" maxlength="60" placeholder="e.g. Swiss Stage Day 1" style="width:260px" autocomplete="off" spellcheck="false">';
+    topRow.appendChild(wrap); topRow.appendChild(tzWrap); topRow.appendChild(titleWrap);
+    (function (inp) {
+      inp.value = (typeof localState[tKey] === 'string') ? localState[tKey] : '';
+      inp.addEventListener('blur', function () {
+        var v = inp.value.trim();
+        if (v === (localState[tKey] || '')) return;
+        localState[tKey] = v;
+        var p = {}; p[tKey] = v; push(p);
+      });
+      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') inp.blur(); });
+    })(titleWrap.querySelector('input'));
     tab.insertBefore(topRow, tab.firstChild);
     (function (inp) {
       inp.value = tzValue();
@@ -2164,7 +2182,7 @@
     if (mode === appliedServerMode) return;
     appliedServerMode = mode;
     var rb = mode === 'REBROADCAST';
-    ['caster-row', 'panel-tab-today', 'panel-tab-tomorrow', 'tomorrow-format-field'].forEach(function (id) { var el = document.getElementById(id); if (el) el.style.display = rb ? '' : 'none'; });
+    ['caster-row', 'panel-tab-today', 'panel-tab-tomorrow'].forEach(function (id) { var el = document.getElementById(id); if (el) el.style.display = rb ? '' : 'none'; });
     var tw = document.getElementById('countdown-min'); tw = tw && tw.closest('.show-label-wrap'); if (tw) tw.style.display = rb ? '' : 'none';
     (rb ? ['Panel Host', 'Caster 1', 'Caster 2'] : ['Caster 1', 'Caster 2', 'Caster 3']).forEach(function (n, k) { var el = document.getElementById('caster-label-' + k); if (el) el.textContent = n; });
     /* leaving REBROADCAST while a now-hidden tab is open -> back to Details */
