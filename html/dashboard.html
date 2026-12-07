@@ -2533,6 +2533,29 @@
     return wrap;
   }
 
+  /* Today's Schedule highlight (inside its Fullscreen card): "Show" steps the highlight 1 → 2 → … → last → none (0) → 1 …
+     The cursor lives on the server (GET /overlay/fullscreen/schedule/next); the readout follows the 'fullscreen' SSE event {action:'highlight'}. */
+  var scheduleUI = null;
+  function scheduleReadout(h) {
+    if (!scheduleUI) return;
+    scheduleUI.readout.textContent = h.index ? ('Highlighting match ' + h.index + ' of ' + h.count + (h.count < 9 && h.count > 3 ? ' · page ' + Math.ceil(h.index / 3) + ' of ' + Math.ceil(h.count / 3) : '')) : (h.count ? ('No highlight · ' + h.count + ' matches') : 'No matches with teams');
+  }
+  function buildScheduleControls() {
+    var wrap = el('div', 'feature-btns');
+    wrap.style.cssText = 'margin-top:8px;display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;';
+    var btn = el('button', 'btn btn-show', 'Show');
+    btn.title = 'Highlight the next match (1 → 2 → … → last → none → 1). Click only fires the request; the readout updates from the SSE echo.';
+    btn.addEventListener('click', function () { fetch('/overlay/fullscreen/schedule/next', { cache: 'no-store' }).catch(function () {}); });
+    var cb = document.createElement('button');
+    cb.className = 'btn btn-copy'; cb.title = "Copy Today's Schedule highlight route"; cb.innerHTML = '<span class="copy-icon">⧉</span>';
+    cb.addEventListener('click', function () { copyRoute('/overlay/fullscreen/schedule/next', "Today's Schedule highlight route", cb); });
+    var readout = el('span', '', ''); readout.style.cssText = 'font-size:12px;color:#889;';
+    wrap.appendChild(btn); wrap.appendChild(cb); wrap.appendChild(readout);
+    scheduleUI = { readout: readout };
+    fetch('/overlay/schedule-highlight', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(scheduleReadout).catch(function () {});
+    return wrap;
+  }
+
   /* Lower Thirds (REBROADCAST): one SSE event 'lowerthird' {name, action}; toggle state keys are lt_<name>. Name tags are mutually exclusive. */
   function setLowerThird(name, shown) {
     checkOverlayStates['lt_' + name] = shown;
@@ -2559,7 +2582,12 @@
     Object.keys(d || {}).forEach(function (k) { setFullscreenScene(k, !!d[k]); });
   }).catch(function () {});
   dashboardSSE.addEventListener('fullscreen', function (e) {
-    try { var d = JSON.parse(e.data); setFullscreenScene(d.name, d.action === 'show'); } catch (err) {}
+    try {
+      var d = JSON.parse(e.data);
+      if (d.action === 'highlight') { scheduleReadout({ index: d.index, count: d.count }); return; }   // Today's Schedule cursor moved — not a show/hide
+      setFullscreenScene(d.name, d.action === 'show');
+      if (d.name === 'schedule' && d.action === 'show') fetch('/overlay/schedule-highlight', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(scheduleReadout).catch(function () {});
+    } catch (err) {}
   });
 
   dashboardSSE.addEventListener('sidecheck', function (e) {
@@ -2801,6 +2829,8 @@
         { name: 'Waiting Screen', key: 'fs_waiting', show: '/overlay/fullscreen/waiting/show', hide: '/overlay/fullscreen/waiting/hide' },
         { name: 'Waiting TVC', key: 'fs_waitingtvc', show: '/overlay/fullscreen/waitingtvc/show', hide: '/overlay/fullscreen/waitingtvc/hide' },
         { name: 'Waiting Lobby', key: 'fs_lobby', show: '/overlay/fullscreen/lobby/show', hide: '/overlay/fullscreen/lobby/hide' },
+        { name: "Today's Schedule", key: 'fs_schedule', show: '/overlay/fullscreen/schedule/show', hide: '/overlay/fullscreen/schedule/hide', scheduleControls: true },
+        { name: "Tomorrow's Schedule", key: 'fs_tomorrow', show: '/overlay/fullscreen/tomorrow/show', hide: '/overlay/fullscreen/tomorrow/hide' },
       ],
     },
     {
@@ -4316,6 +4346,7 @@
 
         fr.appendChild(btnGroup);
         if (ct.audienceControls) fr.appendChild(buildAudienceControls());
+        if (ct.scheduleControls) fr.appendChild(buildScheduleControls());
         body.appendChild(fr);
       });
     }

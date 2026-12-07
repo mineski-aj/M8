@@ -68,9 +68,30 @@ router.get('/overlay/draft-state', (req, res) => {
 });
 
 // Fullscreen.html scenes (REBROADCAST): 'waiting' (Waiting Screen), 'lobby' (Waiting Lobby). One on air at a time. SSE event 'fullscreen' {name, action}.
-const FULLSCREENS = ['waiting', 'waitingtvc', 'lobby'];   // waitingtvc = Waiting TVC (same page/scene as waiting, TVC layout)
+const FULLSCREENS = ['waiting', 'waitingtvc', 'lobby', 'schedule', 'tomorrow'];   // waitingtvc = Waiting TVC (same page/scene as waiting, TVC layout); schedule = Today's Schedule, tomorrow = Tomorrow's Schedule (both transparent, no background loop)
 router.get('/overlay/fullscreen-state', (req, res) => {
   res.set({ 'Cache-Control': 'no-store' }).json(state.fullscreens || {});
+});
+// Today's Schedule highlight cursor: 0 = nothing highlighted, 1..N = that match. Each press of the dashboard's "Show" button (…/schedule/next)
+// advances it; after the last match it goes back to 0, then loops to 1. Lives on the server so every page + the Control preview agree.
+// N = Match Board today's matches that have teams (same filter + 9 cap as Fullscreen.html's Schedule scene). A fresh show resets it to 0.
+state.scheduleHighlight = 0;
+function scheduleCount() {
+  const ms = require('../lib/matchState').get() || {};
+  let n = parseInt(ms.todayMatchCount, 10); n = (n >= 1 && n <= 10) ? n : 2;
+  return Math.min(9, (ms.todayMatches || []).slice(0, n).filter(m => m && (m.team1Short || m.team2Short)).length);
+}
+function scheduleBroadcast() {
+  const msg = 'event: fullscreen\ndata: ' + JSON.stringify({ name: 'schedule', action: 'highlight', index: state.scheduleHighlight, count: scheduleCount() }) + '\n\n';
+  state.overlayClients.forEach(c => { try { c.write(msg); } catch {} });
+}
+router.get('/overlay/schedule-highlight', (req, res) => {
+  res.set({ 'Cache-Control': 'no-store' }).json({ index: state.scheduleHighlight, count: scheduleCount() });
+});
+router.get('/overlay/fullscreen/schedule/next', (req, res) => {
+  state.scheduleHighlight = (state.scheduleHighlight + 1) % (scheduleCount() + 1);
+  scheduleBroadcast();
+  res.set({ 'Cache-Control': 'no-store' }).json({ ok: true, index: state.scheduleHighlight, count: scheduleCount() });
 });
 ['show', 'hide'].forEach(action => {
   router.get('/overlay/fullscreen/:name/' + action, (req, res) => {
@@ -80,6 +101,7 @@ router.get('/overlay/fullscreen-state', (req, res) => {
       if (k !== name && state.fullscreens[k]) { state.fullscreens[k] = false; state.overlayClients.forEach(c => { try { c.write('event: fullscreen\ndata: ' + JSON.stringify({ name: k, action: 'hide' }) + '\n\n'); } catch {} }); }
     });
     state.fullscreens[name] = action === 'show';
+    if (name === 'schedule' && action === 'show') state.scheduleHighlight = 0;   // every fresh show starts with nothing highlighted
     state.overlayClients.forEach(c => { try { c.write('event: fullscreen\ndata: ' + JSON.stringify({ name, action }) + '\n\n'); } catch {} });
     res.set({ 'Cache-Control': 'no-store' }).json({ ok: true, name, action });
   });

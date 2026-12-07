@@ -183,6 +183,27 @@
     .lb-name { top: 924px; width: 380px; height: 44px;   /* measured: baseline = top + 33, cap height 25.6 -> caps centred on the plate's centre line (y 944.5) */ overflow: hidden; text-align: center; white-space: pre; font: 800 36.6px/44px 'Monument Extended', sans-serif; color: #13246b; }
     #lb-name1 { left: 198px; } #lb-name2 { left: 1357px; }
     .lb-name .ch { display: inline-block; }
+
+    /* ───────── TODAY'S SCHEDULE (REBROADCAST; fully transparent — no background loop) ─────────
+       Guides: assets/overlay/MCT/Today's Schedule/MCT-TODAY-SCHEDULE-3-MATCHES-Guide.png (1-3 matches, one per row) and
+       ...SCHEDULE9-MATCHES-guide.png (4-9 matches, 3 columns x 3 rows). Title box = Today's Sched Title.png (text left empty for now).
+       Tiles / logos / tricodes / label / time reuse the Waiting Screen art + fonts. The DOM is built by the Schedule module (positions in its LAY table). */
+    #schedule, #tomorrow { left: 0; top: 0; width: 1920px; height: 1080px; }
+    #schedule.off, #tomorrow.off { visibility: hidden; pointer-events: none; }
+    #schedule > *, #schedule .sc-m > *, #tomorrow > *, #tomorrow .sc-m > * { position: absolute; }
+    #schedule .sc-m, #tomorrow .sc-m { left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none;
+      transition: opacity 350ms ease, transform 450ms cubic-bezier(.16,.84,.24,1); }   /* highlight: others dim, the chosen match lifts */
+    .sc-title-img { left: 1184px; top: 305px; width: 494px; height: 44px; }
+    .sc-title-txt { left: 1184px; top: 305px; width: 494px; height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; white-space: pre;
+      font: 500 26px/1 'Source Han Sans', 'General Sans', sans-serif; color: #0d1b4c; text-transform: uppercase; }
+    .sc-tile { background: url('/assets/overlay/MCT/Waiting Screen/mct_waiting_matchcontainer.png') center / 100% 100% no-repeat; }
+    .sc-tile .sc-hl { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 350ms ease;
+      background: url('/assets/overlay/MCT/Waiting Screen/mct_waiting_nextmatch.png') center / 100% 100% no-repeat; }   /* the lit (gradient) container, same art as the Waiting Screen's upcoming tile */
+    .sc-m.hl .sc-tile .sc-hl { opacity: 1; }
+    .sc-tile img.sc-logo { position: absolute; left: 10%; top: 10%; width: 80%; height: 80%; object-fit: contain; }
+    .sc-lab, .sc-bo { text-align: center; font-family: 'Monument Extended', sans-serif; font-weight: 400; color: var(--cyan); text-transform: uppercase; white-space: nowrap; display: flex; align-items: center; justify-content: center; }
+    .sc-vs, .sc-tri { text-align: center; font-family: 'Monument Extended', sans-serif; font-weight: 800; color: #fff; white-space: nowrap; display: flex; align-items: center; justify-content: center; }
+    .sc-time { text-align: center; font-family: 'Source Han Sans', 'General Sans', sans-serif; font-weight: 500; color: #fff; white-space: nowrap; text-transform: uppercase; display: flex; align-items: center; justify-content: center; }
   </style>
 </head>
 <body>
@@ -207,6 +228,12 @@
     <img id="lb-nbox1" class="lb-nbox" src="/assets/overlay/MCT/waiting%20lobby/mctlobby_playernamecontainer.png" alt=""><img id="lb-nbox2" class="lb-nbox" src="/assets/overlay/MCT/waiting%20lobby/mctlobby_playernamecontainer.png" alt="">
     <img id="lb-role1" class="lb-role" alt=""><img id="lb-role2" class="lb-role" alt="">
     <div id="lb-name1" class="lb-name"></div><div id="lb-name2" class="lb-name"></div>
+  </div>
+  <div id="schedule" class="off">
+    <img class="sc-title-img" src="/assets/overlay/MCT/Today's Schedule/Today's Sched Title.png" alt=""><div class="sc-title-txt"></div>
+  </div>
+  <div id="tomorrow" class="off">
+    <img class="sc-title-img" src="/assets/overlay/MCT/Today's Schedule/Today's Sched Title.png" alt=""><div class="sc-title-txt"></div>
   </div>
   <div id="waiting" class="off">
     <div id="wt-timer"></div>
@@ -378,6 +405,8 @@
     if (typeof s.serverNow === 'number') clockOffset = s.serverNow - Date.now();
     if (s.timer) timer = s.timer;
     if (window.__lobby) window.__lobby.apply(s);   /* Waiting Lobby: live match + stage */
+    if (window.__schedule) window.__schedule.refresh();   /* Today's Schedule: matches from the Match Board */
+    if (window.__tomorrow) window.__tomorrow.refresh();   /* Tomorrow's Schedule */
     renderTimer();
     $('wt-stage').textContent = (s.stage || '') + (s.day ? ' - Day ' + s.day : '');
     var list = teamsOf(s);
@@ -546,6 +575,7 @@
     function go(show) {
       if (show === visible && !live.length) return;
       visible = show; var my = ++seq;
+      clearTimeout(autoT);
       cancelAll();
       if (show) scene.classList.remove('off');
       build(show).then(function () {
@@ -743,6 +773,178 @@
   })();
   window.__lobby = Lobby;
 
+  /* ═════════ TODAY'S + TOMORROW'S SCHEDULE (Dashboard → Control → Fullscreen → Today's Schedule; SSE 'fullscreen' {name:'schedule'}) ═════════
+     Data: Match Board today's matches (teams, time + timezone, series, matchLabel) — only matches that have teams, max 9.
+     Layout: 1-3 matches = the 3-match guide (one per row, big tiles); 4-9 = the 9-match guide (3 columns x 3 rows, row-major).
+     Highlight (Today's only): SSE action 'highlight' {index}; 0 = none, n = the n-th shown match (others dim, the chosen one lifts + lights its container).
+     Fewer than 9 matches = the 3-match layout paged 3 at a time. Today's pages follow the highlight cursor; Tomorrow's (no highlight, no Show button — SSE name 'tomorrow')
+     auto-flips every 5 s and loops back to page 1. Tomorrow reads tomorrowMatches / tomorrowMatchCount. */
+  function makeSchedule(cfg) {   /* cfg: {id, global, list(state), highlight, auto} — one factory for Today's Schedule (highlight) and Tomorrow's (auto-paging) */
+    var OUT = 'cubic-bezier(.16,.84,.24,1)', BACK = 'cubic-bezier(.34,1.4,.64,1)', EXIT = 'cubic-bezier(.5,0,.75,0)';
+    var builtLay = '';
+    var scene = $(cfg.id), visible = false, live = [], seq = 0, hl = 0, builtN = -1, M = [], page = 0, flipping = false, pendingHl = null;
+    var titleImg = scene.querySelector('.sc-title-img'), titleTxt = scene.querySelector('.sc-title-txt'), autoT = null, AUTO_MS = 5000;
+    /* positions measured from the two guides (tile boxes + text rows); *Y values are offsets from the tile's top, centres of the text rows */
+    var LAY = {
+      three: { tw: 134, th: 132, y0: 391, pitch: 226, cols: [{ l: 1144, r: 1582 }], lab: 16, labY: 9, bo: 16, boY: 122, vs: 72, vsY: 66, tri: 31.5, triY: 171, time: 20, timeY: 171, boPre: 'BO ' },
+      nine:  { tw: 100, th: 98,  y0: 400, pitch: 193, cols: [{ l: 967, r: 1148 }, { l: 1292, r: 1473 }, { l: 1617, r: 1798 }], lab: 12, labY: 5, bo: 12, boY: 72, vs: 36, vsY: 39, tri: 23.46, triY: 128, time: 12, timeY: 128, boPre: 'BO ' }
+    };
+    function A(el, frames, o) { if (!el) return null; var a = el.animate(frames, Object.assign({ fill: 'both' }, o)); live.push(a); return a.finished.catch(function () {}); }
+    function cancelAll() { live.forEach(function (a) { try { a.cancel(); } catch (e) {} }); live = []; }
+    var fadeUp = function (y) { return [{ opacity: 0, transform: 'translateY(' + y + 'px)' }, { opacity: 1, transform: 'translateY(0)' }]; };
+    function mk(cls, parent, css) { var d = document.createElement('div'); d.className = cls; d.style.cssText = css || ''; parent.appendChild(d); return d; }
+    function allItems() {
+      return cfg.list(state).map(function (m, i) { return { m: m, i: i }; }).filter(function (x) { return hasTeams(x.m); }).slice(0, 9);
+    }
+    /* exactly 9 matches = the 9-match guide on one page; fewer = the 3-match guide, paged 3 at a time (page 1 = matches 1-3, page 2 = 4-6, page 3 = 7-8…) */
+    function isPaged(total) { return total < 9; }
+    function pageOf(i, total) { return (isPaged(total) && i > 0) ? Math.floor((i - 1) / 3) : 0; }   // which page the highlight cursor i (1-based, 0 = none) lives on
+    function items() {
+      var all = allItems();
+      return isPaged(all.length) ? all.slice(page * 3, page * 3 + 3) : all;
+    }
+    function layoutName(total) { return total === 9 ? 'nine' : 'three'; }
+    /* (re)build the match DOM for n matches */
+    function build(n) {
+      cancelAll();
+      M.forEach(function (o) { o.w.remove(); }); M = [];
+      builtN = n;
+      var L = LAY[layoutName(allItems().length)], per = L.cols.length;
+      for (var k = 0; k < n; k++) {
+        var col = L.cols[k % per], row = Math.floor(k / per), ty = L.y0 + row * L.pitch;
+        var lc = col.l + L.tw / 2, rc = col.r + L.tw / 2, mid = (lc + rc) / 2, gap = col.r - (col.l + L.tw), tb = ty;
+        var w = mk('sc-m', scene, 'transform-origin:' + mid + 'px ' + (ty + L.th / 2) + 'px;');
+        var o = { w: w };
+        function tile(left) {
+          var t = mk('sc-tile', w, 'left:' + left + 'px;top:' + ty + 'px;width:' + L.tw + 'px;height:' + L.th + 'px;');
+          mk('sc-hl', t); var img = document.createElement('img'); img.className = 'sc-logo'; img.alt = ''; t.appendChild(img); return { t: t, img: img };
+        }
+        function text(cls, cy, fs, width, cx) {
+          var h = Math.ceil(fs * 1.4);
+          return mk(cls, w, 'left:' + (cx - width / 2) + 'px;top:' + (tb + cy - h / 2) + 'px;width:' + width + 'px;height:' + h + 'px;font-size:' + fs + 'px;');
+        }
+        var a = tile(col.l), b = tile(col.r);
+        o.tl = a.t; o.tr = b.t; o.il = a.img; o.ir = b.img;
+        o.lab = text('sc-lab', L.labY, L.lab, gap + 80, mid);
+        o.vs = text('sc-vs', L.vsY, L.vs, gap + 60, mid); o.vs.textContent = 'VS';
+        o.bo = text('sc-bo', L.boY, L.bo, gap + 80, mid);
+        o.nl = text('sc-tri', L.triY, L.tri, L.tw, lc); o.nr = text('sc-tri', L.triY, L.tri, L.tw, rc);
+        o.time = text('sc-time', L.timeY, L.time, gap + 40, mid);
+        M.push(o);
+      }
+      paintHl();
+    }
+    function fill() {
+      var total = allItems().length, pages = isPaged(total) ? Math.max(1, Math.ceil(total / 3)) : 1;
+      if (page >= pages) page = 0;
+      var it = items(), lay = layoutName(total);
+      if (it.length !== builtN || builtLay !== lay) { builtLay = lay; build(it.length); }
+      it.forEach(function (x, k) {
+        var o = M[k], m = x.m;
+        logo(o.il, m.team1Short); logo(o.ir, m.team2Short);
+        o.lab.textContent = ((m.matchLabel || '').trim() || ('MATCH ' + (x.i + 1)));
+        o.bo.textContent = LAY[lay].boPre + String((m && m.series) || state.series || 'BO3').toUpperCase().replace(/\D/g, '');
+        o.nl.textContent = m.team1Short || 'TBD'; o.nr.textContent = m.team2Short || 'TBD';
+        o.time.textContent = timeText(m);
+      });
+    }
+    function paintHl() {
+      var base = isPaged(allItems().length) ? page * 3 : 0;   // M[k] is match number base + k + 1
+      M.forEach(function (o, k) {
+        var on = hl === base + k + 1;
+        o.w.classList.toggle('hl', on);
+        o.w.style.opacity = (hl && !on) ? '.4' : '1';
+        o.w.style.transform = on ? 'scale(1.07)' : 'none';
+      });
+    }
+    function refresh() { if (state) fill(); }
+    /* highlight cursor moved. When it lands on another page (fewer than 9 matches, 3 per page) the current three animate out and the next
+       three animate in (title stays), then the highlight applies. A move during a page flip is held and applied after it. */
+    /* animate the current page out and page np in (title stays); afterwards run done(). One flip at a time (flipping), newer requests are held. */
+    function flipTo(np, newHl, done) {
+      flipping = true; var my = ++seq;
+      clearTimeout(autoT);
+      anim(false, true).then(function () {
+        if (my !== seq) { flipping = false; return; }
+        page = np; hl = newHl; builtN = -1; fill(); paintHl();   // rebuild with the new page's matches (starts hidden by the in-animation's backwards fill)
+        return anim(true, true).then(function () {
+          if (my === seq) cancelAll();
+          flipping = false;
+          if (done) done();
+          if (pendingHl !== null) { var p = pendingHl; pendingHl = null; setHighlight(p); }
+          autoSchedule();
+        });
+      });
+    }
+    function setHighlight(i) {
+      if (!cfg.highlight) return;
+      i = Math.max(0, parseInt(i, 10) || 0);
+      if (flipping) { pendingHl = i; return; }
+      var np = pageOf(i, allItems().length);
+      if (np === page) { hl = i; paintHl(); return; }
+      if (!visible || live.length) { page = np; hl = i; if (state) { builtN = -1; fill(); } paintHl(); return; }   // off air / still animating in: jump without a flip
+      flipTo(np, i);
+    }
+    /* Tomorrow's Schedule: with fewer than 9 matches (more than one page) stay AUTO_MS on a page, flip to the next, loop back to the first */
+    function autoSchedule() {
+      clearTimeout(autoT);
+      if (!cfg.auto || !visible) return;
+      var total = allItems().length, pages = isPaged(total) ? Math.ceil(total / 3) : 1;
+      if (pages < 2) return;
+      autoT = setTimeout(function () {
+        if (!visible) return;
+        var t = allItems().length, pg = isPaged(t) ? Math.ceil(t / 3) : 1;
+        if (flipping || live.length || pg < 2) { autoSchedule(); return; }
+        flipTo((page + 1) % pg, 0);
+      }, AUTO_MS);
+    }
+    /* in: title fades up, then each match builds from the centre (tiles pop out, texts rise), staggered 70 ms; out: faster, in reverse.
+       matchesOnly = a page flip: the title box stays put. */
+    function anim(dirIn, matchesOnly) {
+      var P = [];
+      if (dirIn) {
+        if (!matchesOnly) P.push(A(titleImg, fadeUp(16), { duration: 560, easing: OUT }), A(titleTxt, fadeUp(16), { duration: 560, delay: 80, easing: OUT }));
+        M.forEach(function (o, k) {
+          var s = k * 70;
+          P.push(A(o.tl, [{ opacity: 0, transform: 'translateX(46px) scale(.82)' }, { opacity: 1, transform: 'translateX(0) scale(1)' }], { duration: 560, delay: 160 + s, easing: BACK }));
+          P.push(A(o.tr, [{ opacity: 0, transform: 'translateX(-46px) scale(.82)' }, { opacity: 1, transform: 'translateX(0) scale(1)' }], { duration: 560, delay: 160 + s, easing: BACK }));
+          [o.lab, o.vs, o.bo].forEach(function (e, i) { P.push(A(e, fadeUp(16), { duration: 480, delay: 300 + s + i * 60, easing: OUT })); });
+          [o.nl, o.nr, o.time].forEach(function (e, i) { P.push(A(e, fadeUp(14), { duration: 460, delay: 380 + s + i * 50, easing: OUT })); });
+        });
+      } else {
+        var n = M.length;
+        M.forEach(function (o, k) {
+          var s = (n - 1 - k) * 22;
+          [o.time, o.nr, o.nl, o.bo, o.vs, o.lab].forEach(function (e, i) { P.push(A(e, [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(12px)' }], { duration: 260, delay: s + i * 18, easing: EXIT })); });
+          P.push(A(o.tl, [{ opacity: 1, transform: 'translateX(0) scale(1)' }, { opacity: 0, transform: 'translateX(30px) scale(.86)' }], { duration: 320, delay: 100 + s, easing: EXIT }));
+          P.push(A(o.tr, [{ opacity: 1, transform: 'translateX(0) scale(1)' }, { opacity: 0, transform: 'translateX(-30px) scale(.86)' }], { duration: 320, delay: 100 + s, easing: EXIT }));
+        });
+        if (!matchesOnly) {
+          P.push(A(titleTxt, [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(12px)' }], { duration: 300, delay: 120, easing: EXIT }));
+          P.push(A(titleImg, [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(12px)' }], { duration: 320, delay: 160, easing: EXIT }));
+        }
+      }
+      return Promise.all(P);
+    }
+    function go(show) {
+      if (show === visible && !live.length) return;
+      visible = show; var my = ++seq;
+      cancelAll();
+      if (show) { hl = 0; page = 0; flipping = false; pendingHl = null; if (state) { builtN = -1; fill(); } paintHl(); scene.classList.remove('off'); }
+      anim(show).then(function () {
+        if (my !== seq) return;                              // superseded by a newer toggle
+        if (show) { cancelAll(); autoSchedule(); } else { scene.classList.add('off'); cancelAll(); }
+      });
+    }
+    var api = { show: function () { go(true); }, hide: function () { go(false); }, refresh: refresh, highlight: setHighlight };
+    window[cfg.global] = api;   // handy for testing from the console
+    return api;
+  }
+  /* Match Board count + list helpers: today = todayMatches / todayMatchCount (default 2), tomorrow = tomorrowMatches / tomorrowMatchCount (default 3) */
+  function listOf(arr, cnt, dflt) { var n = parseInt(cnt, 10); n = (n >= 1 && n <= 10) ? n : dflt; return (arr || []).slice(0, n); }
+  var Schedule = makeSchedule({ id: 'schedule', global: '__schedule', highlight: true, auto: false, list: function (s) { return teamsOf(s); } });
+  var Tomorrow = makeSchedule({ id: 'tomorrow', global: '__tomorrow', highlight: false, auto: true, list: function (s) { return listOf(s.tomorrowMatches, s.tomorrowMatchCount, 3); } });
+
   /* ── looping background: shown while Waiting Screen or Waiting Lobby is on air and Scene Background is on ── */
   var FsBg = (function () {
     var bgOn = true, on = { waiting: false, waitingtvc: false, lobby: false }, pauseT = null, img = $('fs-bg'), vid = $('fs-bg-video');
@@ -761,12 +963,14 @@
     var sse = createOverlaySSE();
     sse.addEventListener('fullscreen', function (e) {
       try { var d = JSON.parse(e.data);
+        if (d.name === 'tomorrow') { if (d.action === 'show') Tomorrow.show(); else if (d.action === 'hide') Tomorrow.hide(); }   /* transparent: no FsBg */
         if (d.name === 'waiting' || d.name === 'waitingtvc') { var wm = d.name === 'waitingtvc' ? 'tvc' : 'waiting'; if (d.action === 'show') Waiting.show(wm); else Waiting.hide(wm); }
         if (d.name === 'lobby') { if (d.action === 'show') Lobby.show(); else Lobby.hide(); }
+        if (d.name === 'schedule') { if (d.action === 'highlight') Schedule.highlight(d.index); else if (d.action === 'show') Schedule.show(); else Schedule.hide(); }   /* transparent: no FsBg */
         if (d.name === 'waiting' || d.name === 'waitingtvc' || d.name === 'lobby') FsBg.scene(d.name, d.action === 'show'); } catch (err) {}
     });
     fetch('/overlay/fullscreen-state', { cache: 'no-store' }).then(function (r) { return r.json(); })
-      .then(function (st) { if (st && st.waiting) { Waiting.show('waiting'); FsBg.scene('waiting', true); } if (st && st.waitingtvc) { Waiting.show('tvc'); FsBg.scene('waitingtvc', true); } if (st && st.lobby) { Lobby.show(); FsBg.scene('lobby', true); } }).catch(function () {});
+      .then(function (st) { if (st && st.waiting) { Waiting.show('waiting'); FsBg.scene('waiting', true); } if (st && st.waitingtvc) { Waiting.show('tvc'); FsBg.scene('waitingtvc', true); } if (st && st.lobby) { Lobby.show(); FsBg.scene('lobby', true); } if (st && st.tomorrow) Tomorrow.show(); if (st && st.schedule) { Schedule.show(); fetch('/overlay/schedule-highlight', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (h) { Schedule.highlight(h.index); }).catch(function () {}); } }).catch(function () {});
     sse.addEventListener('fsbg', function (e) { try { FsBg.setBg(JSON.parse(e.data).on !== false); } catch (err) {} });
   })();
 })();
