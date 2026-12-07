@@ -1,37 +1,37 @@
 {
   "home": {
-    "teamId": "BTRA",
-    "name": "BIGETRON ACADEMY",
-    "short": "BTRA",
+    "teamId": "189",
+    "name": "189 ESPORTS",
+    "short": "189",
     "score": 0,
     "lineup": [
       {
         "role": "EXP LANER",
-        "ign": "",
-        "id": ""
+        "ign": "AIzhen",
+        "id": "local1796614855977455"
       },
       {
         "role": "JUNGLER",
-        "ign": "",
-        "id": ""
+        "ign": "Hal jordan",
+        "id": "local17966148565008"
       },
       {
         "role": "MID LANER",
-        "ign": "",
-        "id": ""
+        "ign": "SuperJ1nzhi",
+        "id": "local1796614856950655"
       },
       {
         "role": "ROAMER",
-        "ign": "",
-        "id": ""
+        "ign": "BisTom",
+        "id": "local1796614857413654"
       },
       {
         "role": "GOLD LANER",
-        "ign": "",
-        "id": ""
+        "ign": "Fakeplayz",
+        "id": "local1796614857923927"
       }
     ],
-    "coach": ""
+    "coach": "TOTOYA SUB"
   },
   "away": {
     "teamId": "BAC",
@@ -41,31 +41,31 @@
     "lineup": [
       {
         "role": "EXP LANER",
-        "ign": "",
-        "id": ""
+        "ign": "Piper",
+        "id": "local1796613118582525"
       },
       {
         "role": "JUNGLER",
-        "ign": "",
-        "id": ""
+        "ign": "Gann",
+        "id": "local1796613132568485"
       },
       {
         "role": "MID LANER",
-        "ign": "",
-        "id": ""
+        "ign": "Exort",
+        "id": "local1796613145518755"
       },
       {
         "role": "ROAMER",
-        "ign": "",
-        "id": ""
+        "ign": "Ormson",
+        "id": "local1796613154469772"
       },
       {
         "role": "GOLD LANER",
-        "ign": "",
-        "id": ""
+        "ign": "Grifith",
+        "id": "local1796613157966823"
       }
     ],
-    "coach": ""
+    "coach": "kng"
   },
   "series": "BO3",
   "game": 1,
