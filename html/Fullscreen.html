@@ -575,7 +575,6 @@
     function go(show) {
       if (show === visible && !live.length) return;
       visible = show; var my = ++seq;
-      clearTimeout(autoT);
       cancelAll();
       if (show) scene.classList.remove('off');
       build(show).then(function () {
@@ -929,6 +928,7 @@
     function go(show) {
       if (show === visible && !live.length) return;
       visible = show; var my = ++seq;
+      clearTimeout(autoT);
       cancelAll();
       if (show) { hl = 0; page = 0; flipping = false; pendingHl = null; if (state) { builtN = -1; fill(); } paintHl(); scene.classList.remove('off'); }
       anim(show).then(function () {

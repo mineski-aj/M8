@@ -71,7 +71,33 @@
       }
     },
     "PH": {
-      "categories": [],
+      "categories": [
+        {
+          "id": "cat_mxcyb7bd689",
+          "name": "Powered By",
+          "duration": 3,
+          "logos": [
+            "Moonton.png"
+          ]
+        },
+        {
+          "id": "cat_mxcyb7zh434",
+          "name": "Premium Partner",
+          "duration": 3,
+          "logos": [
+            "Toshiba.png"
+          ]
+        },
+        {
+          "id": "cat_mxcyb8nk268",
+          "name": "Supported by",
+          "duration": 3,
+          "logos": [
+            "SAT-White.png",
+            "TEST-White.png"
+          ]
+        }
+      ],
       "hiddenInIngame": [],
       "hiddenInSponsorsPage": [],
       "events": {
