@@ -1164,6 +1164,7 @@ const KILL_EVENT_PRIORITIES = {
   'firstblood.webm': 1, 'doublekill.webm': 2, 'triplekill.webm': 3,
   'maniac.webm': 4, 'savage.webm': 5,
   'lordslain.webm': 1, 'turtleslain.webm': 1, 'wipedout.webm': 3,
+  'lordspawn.webm': 1, 'turtlespawn.webm': 1,
   'lordsteal.webm': 1, 'turtlesteal.webm': 1, 'perfectturtle.webm': 1, 'perfectlord.webm': 1,
 };
 router.get('/overlay/killevent', (req, res) => {

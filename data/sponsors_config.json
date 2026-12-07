@@ -33,10 +33,24 @@
         "JOYTIFY.png"
       ],
       "events": {
+        "firstblood": "",
         "doublekill": "",
         "triplekill": "",
-        "turtleslain": "",
+        "maniac": "",
+        "savage": "",
+        "lordslain": "",
+        "turtleslain": "assets/sponsor/MAIN/events/TOSHIBA.png",
+        "turtlespawn": "assets/sponsor/MAIN/events/TOSHIBA.png",
+        "lordspawn": "",
         "golddiff": "builtin"
+      },
+      "placement": {
+        "turtlespawn": {
+          "x": 1098,
+          "y": 988,
+          "w": 224,
+          "h": 42
+        }
       }
     },
     "ID": {
@@ -44,11 +58,18 @@
       "hiddenInIngame": [],
       "hiddenInSponsorsPage": [],
       "events": {
+        "firstblood": "",
         "doublekill": "",
         "triplekill": "",
+        "maniac": "",
+        "savage": "",
+        "lordslain": "",
         "turtleslain": "",
+        "turtlespawn": "",
+        "lordspawn": "",
         "golddiff": ""
-      }
+      },
+      "placement": {}
     },
     "MY": {
       "categories": [
@@ -64,11 +85,18 @@
       "hiddenInIngame": [],
       "hiddenInSponsorsPage": [],
       "events": {
+        "firstblood": "",
         "doublekill": "",
         "triplekill": "",
+        "maniac": "",
+        "savage": "",
+        "lordslain": "",
         "turtleslain": "",
+        "turtlespawn": "",
+        "lordspawn": "",
         "golddiff": ""
-      }
+      },
+      "placement": {}
     },
     "PH": {
       "categories": [
@@ -101,11 +129,18 @@
       "hiddenInIngame": [],
       "hiddenInSponsorsPage": [],
       "events": {
+        "firstblood": "",
         "doublekill": "",
         "triplekill": "",
+        "maniac": "",
+        "savage": "",
+        "lordslain": "",
         "turtleslain": "",
+        "turtlespawn": "",
+        "lordspawn": "",
         "golddiff": ""
-      }
+      },
+      "placement": {}
     },
     "TH": {
       "categories": [
@@ -148,11 +183,18 @@
       "hiddenInIngame": [],
       "hiddenInSponsorsPage": [],
       "events": {
+        "firstblood": "",
         "doublekill": "",
         "triplekill": "",
+        "maniac": "",
+        "savage": "",
+        "lordslain": "",
         "turtleslain": "",
+        "turtlespawn": "",
+        "lordspawn": "",
         "golddiff": ""
-      }
+      },
+      "placement": {}
     }
   }
 }

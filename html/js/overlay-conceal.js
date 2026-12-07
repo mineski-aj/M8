@@ -106,6 +106,7 @@ function resetConceal(side) {
 }
 
 function triggerConceal(category, side, timeStr) {
+  if (document.documentElement.getAttribute('data-theme-name') === 'mct') return;   /* MCT: this effect has no MCT art — never plays (live or test button) */
   if (side === undefined) side = 'left';
   if (isPlayingConceal[side]) return;
   isPlayingConceal[side] = true;

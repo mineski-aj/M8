@@ -64,6 +64,7 @@ function getFirstItemData(player) {
 
 /* The M8 art has no time / phase-2 slots, so timeStr and core are accepted (old call sites pass them) but not shown. */
 function triggerItem(i, itemId, timeStr, core) {
+  if (document.documentElement.getAttribute('data-theme-name') === 'mct') return;   /* MCT: Item Pickup has no MCT art — never plays (live or test button) */
   if (isPlayingItem[i]) return;
   isPlayingItem[i] = true;
   const btn = document.querySelector(`.item-debug-btn[data-player="${i}"]`);

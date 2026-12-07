@@ -53,39 +53,58 @@ var pendingLordGameTime   = null; /* scheduled game_time for the first (transfor
 var firstLordHandled      = false; /* once true, resume trusting lord_left_time's own countdown */
 var objSpawnHasPolled     = false; /* true after the first poll this page load has ever seen */
 
+/* Event sponsor logo (Sponsors tab -> Lord Spawn / Turtle Spawn) shown over the spawn video, at the saved placement. */
+var objSpawnSponsorEl = document.getElementById('objective-spawn-sponsor');
+function objSpawnShowSponsor(kind) {
+  if (!objSpawnSponsorEl) return;
+  var slot = kind + 'spawn', u = EventSponsors.get(slot), p = EventSponsors.place(slot);
+  if (!u || u === 'builtin') { objSpawnHideSponsor(); return; }
+  var s = objSpawnSponsorEl.style;
+  s.left = p ? p.x + 'px' : ''; s.top = p ? p.y + 'px' : ''; s.width = p ? p.w + 'px' : ''; s.height = p ? p.h + 'px' : '';
+  objSpawnSponsorEl.src = '/' + u;
+  s.display = 'block'; void objSpawnSponsorEl.offsetWidth; s.opacity = '1';
+}
+function objSpawnHideSponsor() {
+  if (!objSpawnSponsorEl) return;
+  objSpawnSponsorEl.style.opacity = '0'; objSpawnSponsorEl.style.display = 'none';
+}
+
 function objSpawnPlayNext() {
   if (objSpawnPlaying || objSpawnQueue.length === 0) return;
   objSpawnPlaying = true;
   var entry = objSpawnQueue.shift();
   /* 10th Anniversary and Playoffs each have their own lordspawn/turtlespawn.webm. */
   var spawnTheme = document.documentElement.getAttribute('data-theme');
-  objSpawnVideoEl.src = spawnTheme === '10th_anniversary'
+  objSpawnVideoEl.src = document.documentElement.getAttribute('data-theme-name') === 'mct'
+    ? 'assets/webm/motion/mct/' + (entry.kind === 'lord' ? 'C18-LORD SPAWN' : 'C19-TURTLE SPAWN') + '.webm'
+    : spawnTheme === '10th_anniversary'
     ? 'assets/overlay/ingame/anniversary/' + entry.video
     : spawnTheme === 'playoffs'
     ? 'assets/overlay/ingame/playoffs/' + entry.video
     : 'assets/overlay/ingame/' + entry.video;
   objSpawnOverlayEl.style.display = 'block';
+  objSpawnShowSponsor(entry.kind);
   objSpawnVideoEl.play().catch(function() {
-    objSpawnOverlayEl.style.display = 'none';
+    objSpawnOverlayEl.style.display = 'none'; objSpawnHideSponsor();
     objSpawnPlaying = false;
     objSpawnPlayNext();
   });
 }
 
 objSpawnVideoEl.addEventListener('ended', function() {
-  objSpawnOverlayEl.style.display = 'none';
+  objSpawnOverlayEl.style.display = 'none'; objSpawnHideSponsor();
   objSpawnPlaying = false;
   objSpawnPlayNext();
 });
 /* safety net: if the video stalls or errors, don't get stuck showing it forever */
 objSpawnVideoEl.addEventListener('error', function() {
-  objSpawnOverlayEl.style.display = 'none';
+  objSpawnOverlayEl.style.display = 'none'; objSpawnHideSponsor();
   objSpawnPlaying = false;
   objSpawnPlayNext();
 });
 
-function objSpawnEnqueue(kind) {
-  if (!featureEnabled.objectivespawn) return;
+function objSpawnEnqueue(kind, force) {
+  if (!force && !featureEnabled.objectivespawn) return;
   if (objSpawnQueue.some(function(e) { return e.kind === kind; })) return;
   objSpawnQueue.push({ kind: kind, video: OBJ_SPAWN_VIDEO[kind] });
   objSpawnPlayNext();

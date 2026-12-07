@@ -91,6 +91,7 @@ function skyPiercerSchedule(i, cleanup) {
 
 /* Already up: just swap the number and push the hide time out by 1s (no re-animation). */
 function triggerSkyPiercer(i, stacks) {
+  if (document.documentElement.getAttribute('data-theme-name') === 'mct') return;   /* MCT: this effect has no MCT art — never plays (live or test button) */
   if (isPlayingSkyPiercer[i]) {
     const st = skyPiercerState[i];
     skyPiercerRefs[i].timeNum.textContent = String(stacks);

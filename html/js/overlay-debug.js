@@ -385,6 +385,8 @@ if (window.GameRefresh) GameRefresh.loop(masterPoll); else { setInterval(masterP
   sse.addEventListener('killevent', function(e) {
     try {
       var d = JSON.parse(e.data);
+      /* test triggers from the dashboard's Kill Event Trigger: spawn videos go to the objective-spawn player (works even if the arm toggle is off) */
+      if (d.video === 'lordspawn.webm' || d.video === 'turtlespawn.webm') { objSpawnEnqueue(d.video === 'lordspawn.webm' ? 'lord' : 'turtle', true); return; }
       if (d.video) enqueueKillEvent(d.video, d.priority, d.playerIdx, d.playerName, d.role, d.camp, d.teamTricode);
     } catch {}
   });

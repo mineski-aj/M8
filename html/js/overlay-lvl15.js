@@ -39,6 +39,7 @@ function resetLvl15(i) {
 }
 
 function triggerLvl15(i, timeStr) {
+  if (document.documentElement.getAttribute('data-theme-name') === 'mct') return;   /* MCT: this effect has no MCT art — never plays (live or test button) */
   if (isPlayingLvl[i]) return;
   isPlayingLvl[i] = true;
   const btn = document.querySelector(`.debug-btn[data-player="${i}"]`);

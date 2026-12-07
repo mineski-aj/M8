@@ -3026,6 +3026,11 @@
     width: 100%; height: 100%;
     display: block;
   }
+  /* event sponsor (Sponsors tab -> Lord/Turtle Spawn); box + fade set from JS (overlay-objectivespawn.js) */
+  #objective-spawn-sponsor {
+    position: absolute; left: 760px; top: 900px; width: 400px; height: 100px;
+    object-fit: contain; display: none; opacity: 0; transition: opacity 350ms ease-out;
+  }
 
   /* ── [FEATURE: stolen-gold] "Jungle Resource Stolen" banner — manually
      shown/hidden from the dashboard Control tab (see overlay-stolengold.js),

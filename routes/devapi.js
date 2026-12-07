@@ -99,7 +99,19 @@ function readSponsorFiles(set) {
 // — one independent category/order/duration setup per country set. A legacy flat file ({categories,...}) is read as MAIN.
 // Event sponsors = the custom sponsor shown on specific Ingame events, per country set. slot -> '' (none) | 'builtin' (golddiff only:
 // the themed chip that ships with the overlay) | 'assets/sponsor/<SET>/events/<file>'.
-const EVENT_SLOTS = ['doublekill', 'triplekill', 'turtleslain', 'golddiff'];
+const EVENT_SLOTS = ['firstblood', 'doublekill', 'triplekill', 'maniac', 'savage', 'lordslain', 'turtleslain', 'turtlespawn', 'lordspawn', 'golddiff'];
+// Per-slot logo placement (1920x1080 canvas px: x,y = top-left, w,h = box the logo is fitted into). Missing slot = the overlay's built-in position.
+function cleanPlacement(p) {
+  const out = {};
+  EVENT_SLOTS.forEach(k => {
+    const v = p && p[k];
+    if (!v || typeof v !== 'object') return;
+    const n = x => Math.round(Number(x));
+    const x = n(v.x), y = n(v.y), w = n(v.w), h = n(v.h);
+    if ([x, y, w, h].every(Number.isFinite) && w >= 4 && h >= 4 && w <= 1920 && h <= 1080 && x > -1920 && x < 1920 && y > -1080 && y < 1080) out[k] = { x, y, w, h };
+  });
+  return out;
+}
 function cleanEvents(set, ev) {
   const out = {};
   EVENT_SLOTS.forEach(k => {
@@ -129,6 +141,7 @@ function readSponsorsConfig(set) {
     hiddenInIngame: Array.isArray(c.hiddenInIngame) ? c.hiddenInIngame : [],
     hiddenInSponsorsPage: Array.isArray(c.hiddenInSponsorsPage) ? c.hiddenInSponsorsPage : [],
     events: cleanEvents(set || DEFAULT_SPONSOR_SET, c.events),
+    placement: cleanPlacement(c.placement),
   };
 }
 function writeSponsorsConfig(set, cfg) {
@@ -179,6 +192,7 @@ router.get('/api/sponsors-config', (req, res) => {
     hiddenInIngame: config.hiddenInIngame,
     hiddenInSponsorsPage: config.hiddenInSponsorsPage,
     events: config.events,
+    placement: config.placement,
     availableFiles: readSponsorFiles(set),
     availableEventFiles: readEventFiles(set),
   });
@@ -187,7 +201,7 @@ router.get('/api/sponsors-config', (req, res) => {
 // Ingame overlays read their country's event sponsors from here (kill-event logos, Gold Diff chip).
 router.get('/api/event-sponsors', (req, res) => {
   const set = sponsorSet(req);
-  res.set('Cache-Control', 'no-store').json({ set, events: readSponsorsConfig(set).events });
+  res.set('Cache-Control', 'no-store').json({ set, events: readSponsorsConfig(set).events, placement: readSponsorsConfig(set).placement });
 });
 
 router.post('/api/sponsors-config', (req, res) => {
@@ -202,7 +216,7 @@ router.post('/api/sponsors-config', (req, res) => {
   const hiddenInIngame = Array.isArray(data.hiddenInIngame) ? data.hiddenInIngame.filter(f => typeof f === 'string') : [];
   const hiddenInSponsorsPage = Array.isArray(data.hiddenInSponsorsPage) ? data.hiddenInSponsorsPage.filter(f => typeof f === 'string') : [];
   try {
-    writeSponsorsConfig(set, { categories: data.categories, hiddenInIngame, hiddenInSponsorsPage, events: cleanEvents(set, data.events) });
+    writeSponsorsConfig(set, { categories: data.categories, hiddenInIngame, hiddenInSponsorsPage, events: cleanEvents(set, data.events), placement: cleanPlacement(data.placement) });
     res.json({ ok: true, set });
   } catch (e) {
     res.status(500).json({ error: 'Could not write sponsors_config.json' });

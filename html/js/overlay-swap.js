@@ -73,6 +73,7 @@ function resetSwap(i) {
 }
 
 function triggerSwap(i, soldId, boughtId) {
+  if (document.documentElement.getAttribute('data-theme-name') === 'mct') return;   /* MCT: this effect has no MCT art — never plays (live or test button) */
   if (isPlayingSwap[i]) return;
   isPlayingSwap[i] = true;
   const btn = document.querySelector(`.swap-debug-btn[data-player="${i}"]`);

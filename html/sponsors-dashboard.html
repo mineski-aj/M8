@@ -176,6 +176,26 @@
     .ev-thumb { width: 150px; height: 58px; background: repeating-conic-gradient(#1b1b28 0 25%, #14141e 0 50%) 0 0 / 14px 14px; border: 1px solid #2a2a3a; border-radius: 6px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
     .ev-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
     .ev-thumb span { font-size: 11px; color: #556; }
+    .ev-gear { margin-left: auto; width: 38px; height: 38px; border-radius: 8px; border: 1px solid #2a2a3a; background: #0f0f18; color: #aab; font-size: 20px; cursor: pointer; line-height: 1; }
+    .ev-gear:hover:not(:disabled) { background: #22223a; color: #fff; }
+    .ev-gear:disabled { opacity: .3; cursor: default; }
+    .ev-gear.set { border-color: #6c78ff; color: #9aa4ff; }
+    #pl-modal { position: fixed; inset: 0; background: rgba(0,0,0,.7); display: none; align-items: center; justify-content: center; z-index: 50; }
+    #pl-modal.open { display: flex; }
+    #pl-box { background: #14141e; border: 1px solid #2a2a3a; border-radius: 10px; padding: 16px 18px; width: 1000px; max-width: 96vw; }
+    #pl-box h3 { margin: 0 0 4px; font-size: 15px; color: #e0e0f0; }
+    #pl-box p { margin: 0 0 10px; font-size: 12px; color: #778; }
+    #pl-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; background: repeating-conic-gradient(#1b1b28 0 25%, #14141e 0 50%) 0 0 / 24px 24px; border: 1px solid #2a2a3a; overflow: hidden; }
+    #pl-vid { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    #pl-scrub { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 12px; color: #99a; }
+    #pl-scrub input[type=range] { flex: 1; }
+    #pl-logo { position: absolute; outline: 1px solid #6c78ff; background: rgba(108,120,255,.12); cursor: move; }
+    #pl-logo img { width: 100%; height: 100%; object-fit: contain; object-position: left center; pointer-events: none; display: block; }
+    #pl-handle { position: absolute; right: -6px; bottom: -6px; width: 12px; height: 12px; background: #6c78ff; cursor: nwse-resize; }
+    #pl-fields { display: flex; gap: 12px; align-items: center; margin-top: 12px; }
+    #pl-fields label { font-size: 12px; color: #99a; display: flex; align-items: center; gap: 5px; }
+    #pl-fields input { width: 72px; background: #0f0f18; border: 1px solid #2a2a3a; border-radius: 6px; color: #e0e0f0; padding: 6px 8px; font-size: 13px; }
+    #pl-fields .sp { flex: 1; }
 
     /* ── Toast ── */
     #saved-toast {
@@ -250,6 +270,20 @@
     </div>
   </div>
 
+  <div id="pl-modal"><div id="pl-box">
+    <h3 id="pl-title">Logo placement</h3>
+    <p>Drag the logo to move it, drag the corner square to resize (1920x1080 canvas). The background is a frame of the event video — slide <b>Frame</b> to the moment it is fully shown (MCT version). Press Save Changes afterwards — live overlays pick it up within ~20 s.</p>
+    <div id="pl-stage"><video id="pl-vid" muted playsinline preload="auto"></video><div id="pl-logo"><img id="pl-img" alt=""><div id="pl-handle"></div></div></div>
+    <div id="pl-scrub"><span>Frame</span><input type="range" id="pl-t" min="0" max="4" step="0.02" value="2"><span id="pl-tv">2.00s</span></div>
+    <div id="pl-fields">
+      <label>X <input type="number" id="pl-x"></label><label>Y <input type="number" id="pl-y"></label>
+      <label>W <input type="number" id="pl-w" min="4"></label><label>H <input type="number" id="pl-h" min="4"></label>
+      <span class="sp"></span>
+      <button class="btn-copy-url" id="pl-reset" type="button">Reset to default</button>
+      <button class="btn-copy-url" id="pl-done" type="button">Done</button>
+    </div>
+  </div></div>
+
   <div id="actions-row">
     <button class="btn btn-save" id="save-btn">Save Changes</button>
     <span id="dirty-hint"></span>
@@ -262,10 +296,18 @@
   var config  = { categories: [], hiddenInIngame: [], hiddenInSponsorsPage: [] };
   var files   = [];   /* every logo file found in the set's folder */
   var eventFiles = []; /* art files in the set's events/ folder */
+  /* default logo boxes (1920x1080 canvas px) — what the overlay uses until a placement is saved: MCT kill pill logo / spawn-video logo */
+  var KILL_DEF  = { x: 1102, y: 1004, w: 54,  h: 18 };
+  var SPAWN_DEF = { x: 760,  y: 900,  w: 400, h: 100 };
   var EVENT_SLOTS = [
-    { key: 'doublekill',  label: 'Double Kill',   note: 'logo beside the kill popup' },
-    { key: 'triplekill',  label: 'Triple Kill',   note: 'logo beside the kill popup' },
-    { key: 'turtleslain', label: 'Turtle Slain',  note: 'not shown under the 10th Anniversary theme' },
+    { key: 'firstblood',  label: 'First Blood',   note: 'logo beside the kill popup', def: KILL_DEF },
+    { key: 'triplekill',  label: 'Triple Kill',   note: 'logo beside the kill popup', def: KILL_DEF },
+    { key: 'maniac',      label: 'Maniac',        note: 'logo beside the kill popup', def: KILL_DEF },
+    { key: 'savage',      label: 'Savage',        note: 'logo beside the kill popup', def: KILL_DEF },
+    { key: 'lordslain',   label: 'Lord Slain',    note: 'logo beside the kill popup', def: KILL_DEF },
+    { key: 'turtleslain', label: 'Turtle Slain',  note: 'not shown under the 10th Anniversary theme', def: KILL_DEF },
+    { key: 'turtlespawn', label: 'Turtle Spawn',  note: 'logo over the spawn video', def: SPAWN_DEF },
+    { key: 'lordspawn',   label: 'Lord Spawn',    note: 'logo over the spawn video', def: SPAWN_DEF },
     { key: 'golddiff',    label: 'Gold Diff chip', note: 'chip above the Gold Diff panel', builtin: true },
   ];
   var dirty   = false;
@@ -324,7 +366,7 @@
     return fetch('/api/sponsors-config?set=' + currentSet, { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (data) {
-        config = { categories: data.categories || [], hiddenInIngame: data.hiddenInIngame || [], hiddenInSponsorsPage: data.hiddenInSponsorsPage || [], events: data.events || {} };
+        config = { categories: data.categories || [], hiddenInIngame: data.hiddenInIngame || [], hiddenInSponsorsPage: data.hiddenInSponsorsPage || [], events: data.events || {}, placement: data.placement || {} };
         files  = data.availableFiles || [];
         eventFiles = data.availableEventFiles || [];
         if (data.base) sponsorBase = data.base;
@@ -572,10 +614,79 @@
       var thumb = document.createElement('div'); thumb.className = 'ev-thumb';
       if (cur && cur !== 'builtin') { var im = document.createElement('img'); im.src = '/' + cur; thumb.appendChild(im); }
       else { var sp = document.createElement('span'); sp.textContent = cur === 'builtin' ? 'built-in' : 'no sponsor'; thumb.appendChild(sp); }
-      row.appendChild(lab); row.appendChild(sel); row.appendChild(thumb);
+      var gear = document.createElement('button'); gear.className = 'ev-gear'; gear.type = 'button'; gear.title = 'Adjust logo placement'; gear.innerHTML = '&#9881;';
+      if (config.placement && config.placement[slot.key]) gear.classList.add('set');
+      gear.disabled = !cur || cur === 'builtin';
+      gear.addEventListener('click', function () { openPlacement(slot); });
+      row.appendChild(lab); row.appendChild(sel); row.appendChild(thumb); row.appendChild(gear);
       root.appendChild(row);
     });
   }
+
+  /* ── LOGO PLACEMENT (gear button on each event row) ── */
+  var pl = { slot: null, r: null };
+  var plLogo = document.getElementById('pl-logo'), plStage = document.getElementById('pl-stage'), plVid = document.getElementById('pl-vid'), SC = 0.5;
+  function plScale() { SC = (plStage.clientWidth || 960) / 1920; }
+  var KILL_VID = { firstblood: 'C07-FIRST BLOOD', triplekill: 'C09-TRIPLE KILL', maniac: 'C10-MANIAC', savage: 'C11-SAVAGE', turtleslain: 'C13-TURTLE SLAIN', lordslain: 'C14-LORD SLAIN', turtlespawn: 'C19-TURTLE SPAWN', lordspawn: 'C18-LORD SPAWN' };
+  function plVideoFor(key) {
+    if (key === 'doublekill') return '/assets/webm/motion/playoffs/doublekill.webm';   /* no MCT Double Kill video */
+    return KILL_VID[key] ? '/assets/webm/motion/mct/' + encodeURIComponent(KILL_VID[key]) + '.webm' : '';
+  }
+  var plT = document.getElementById('pl-t');
+  plT.addEventListener('input', function () { plVid.currentTime = Number(plT.value); document.getElementById('pl-tv').textContent = Number(plT.value).toFixed(2) + 's'; });
+  plVid.addEventListener('loadedmetadata', function () {
+    var d = plVid.duration || 4; plT.max = d.toFixed(2);
+    var t = Math.min(2, d / 2); plT.value = t; plVid.currentTime = t; document.getElementById('pl-tv').textContent = t.toFixed(2) + 's';
+  });
+  window.addEventListener('resize', function () { if (pl.r && document.getElementById('pl-modal').classList.contains('open')) { plScale(); plPaint(); } });
+  function plPaint() {
+    var r = pl.r; plScale();
+    plLogo.style.left = r.x * SC + 'px'; plLogo.style.top = r.y * SC + 'px'; plLogo.style.width = r.w * SC + 'px'; plLogo.style.height = r.h * SC + 'px';
+    ['x', 'y', 'w', 'h'].forEach(function (k) { document.getElementById('pl-' + k).value = Math.round(r[k]); });
+  }
+  function plCommit() {
+    var r = pl.r;
+    config.placement = config.placement || {};
+    config.placement[pl.slot.key] = { x: Math.round(r.x), y: Math.round(r.y), w: Math.max(4, Math.round(r.w)), h: Math.max(4, Math.round(r.h)) };
+    setDirty(true);
+  }
+  function openPlacement(slot) {
+    var cur = (config.events && config.events[slot.key]) || '';
+    pl.slot = slot;
+    var saved = config.placement && config.placement[slot.key];
+    pl.r = Object.assign({}, saved || slot.def);
+    plVid.src = plVideoFor(slot.key);
+    document.getElementById('pl-title').textContent = slot.label + ' — logo placement';
+    document.getElementById('pl-img').src = '/' + cur;
+    document.getElementById('pl-modal').classList.add('open');
+    plScale(); plPaint();
+  }
+  function plClose() { plVid.pause(); plVid.removeAttribute('src'); document.getElementById('pl-modal').classList.remove('open'); renderEvents(); }
+  document.getElementById('pl-done').addEventListener('click', plClose);
+  document.getElementById('pl-reset').addEventListener('click', function () {
+    if (config.placement) delete config.placement[pl.slot.key];
+    setDirty(true); pl.r = Object.assign({}, pl.slot.def); plPaint();
+  });
+  ['x', 'y', 'w', 'h'].forEach(function (k) {
+    document.getElementById('pl-' + k).addEventListener('input', function () {
+      var v = Number(this.value); if (!isFinite(v)) return;
+      pl.r[k] = v; plPaint(); plCommit();
+    });
+  });
+  (function () {
+    var mode = null, sx, sy, orig;
+    function down(e, m) { mode = m; sx = e.clientX; sy = e.clientY; orig = Object.assign({}, pl.r); e.preventDefault(); e.stopPropagation(); }
+    plLogo.addEventListener('mousedown', function (e) { down(e, 'move'); });
+    document.getElementById('pl-handle').addEventListener('mousedown', function (e) { down(e, 'size'); });
+    window.addEventListener('mousemove', function (e) {
+      if (!mode) return;
+      var dx = (e.clientX - sx) / SC, dy = (e.clientY - sy) / SC;
+      if (mode === 'move') { pl.r.x = orig.x + dx; pl.r.y = orig.y + dy; }
+      else { pl.r.w = Math.max(4, orig.w + dx); pl.r.h = Math.max(4, orig.h + dy); }
+      plPaint();
+    });
+    window.addEventListener('mouseup', function () { if (mode) { mode = null; plCommit(); } });
+  })();
 
   /* ── COPY URLS (one browser source per country) ── */
   function copyText(text, btn) {

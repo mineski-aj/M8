@@ -50,7 +50,21 @@ function killEventTeamLogoSrc(camp, tricodeOverride) {
    shows for these videos, popping in alongside the photo. */
 /* Which logo (if any) goes with which video comes from the COUNTRY set this page was opened with (?set=ID …) — see
    overlay-eventsponsors.js; configured per set in the dashboard's Sponsors tab. No logo configured = the event runs unsponsored. */
-var KILL_EVENT_SPONSOR_SLOT = { 'doublekill.webm': 'doublekill', 'triplekill.webm': 'triplekill', 'turtleslain.webm': 'turtleslain' };   /* MCT adds no new slots: the other MCT events run unsponsored */
+var KILL_EVENT_SPONSOR_SLOT = { 'firstblood.webm': 'firstblood', 'doublekill.webm': 'doublekill', 'triplekill.webm': 'triplekill', 'maniac.webm': 'maniac', 'savage.webm': 'savage', 'lordslain.webm': 'lordslain', 'turtleslain.webm': 'turtleslain' };
+/* Saved placement (Sponsors tab ⚙) for the event now playing: applied to the logo box, cleared when the event has none */
+function killEventApplyPlacement(video) {
+  var p = KILL_EVENT_SPONSOR_SLOT[video] ? EventSponsors.place(KILL_EVENT_SPONSOR_SLOT[video]) : null;
+  if (killEventIsMct()) {
+    var img = document.getElementById('ket-sponsor-img'); if (!img) return;
+    var pill = document.getElementById('ket-sponsor');
+    var pl = pill ? pill.offsetLeft : 986, pt = pill ? pill.offsetTop : 998;   /* the logo is a child of the pill: convert canvas px to pill-relative */
+    img.style.left = p ? (p.x - pl) + 'px' : ''; img.style.top = p ? (p.y - pt) + 'px' : '';
+    img.style.width = p ? p.w + 'px' : ''; img.style.height = p ? p.h + 'px' : '';
+  } else {
+    var c = killSponsorLogoClipEl.style;
+    c.left = p ? p.x + 'px' : ''; c.top = p ? p.y + 'px' : ''; c.width = p ? p.w + 'px' : ''; c.height = p ? p.h + 'px' : '';
+  }
+}
 function killEventConfiguredLogo(video) {
   var u = KILL_EVENT_SPONSOR_SLOT[video] ? EventSponsors.get(KILL_EVENT_SPONSOR_SLOT[video]) : '';
   return (u && u !== 'builtin') ? u : null;
@@ -66,7 +80,7 @@ function killEventSponsorLogo(video) {
   /* MCT: the sponsor pill shows on every event that has a player popup (the reference has it on Triple Kill AND Lord Slain); an event with its own
      slot uses it, everything else falls back to the Triple Kill sponsor. */
   if (killEventIsMct()) {
-    var mu = EventSponsors.get(KILL_EVENT_SPONSOR_SLOT[video] || 'triplekill') || EventSponsors.get('triplekill');
+    var mu = EventSponsors.get(KILL_EVENT_SPONSOR_SLOT[video] || 'triplekill');   /* each event has its own slot now — empty = no sponsor on that event */
     return (mu && mu !== 'builtin') ? mu : null;
   }
   /* Playoffs — the updated kill-event webms no longer have the sponsor baked in (the previous ones had Smart / Visa
@@ -385,6 +399,7 @@ function showKillEventPlayer(playerName, role, camp, sponsorLogo, extraHoldMs) {
     killNametagClipEl.classList.add('ke-in');
     if (sponsorLogo) {
       killEventApplySponsorFit(sponsorLogo);
+      killEventApplyPlacement(killEventCurrent);
       killSponsorLogoEl.src = sponsorLogo;
       killSponsorLogoClipEl.classList.add('ke-in');
     }
@@ -595,6 +610,7 @@ if (killEventIsMct()) {
 
 function ketShowPlayer(playerName, role, camp, sponsorLogo, extraHoldMs) {
   var e = ketInit();
+  var ketApplyPlacement_ = function() { killEventApplyPlacement(killEventCurrent); };
   extraHoldMs = extraHoldMs || 0;
   clearKillTimers();
   ketSnapHide();
@@ -610,7 +626,7 @@ function ketShowPlayer(playerName, role, camp, sponsorLogo, extraHoldMs) {
     var showSponsor = function(src) { if (src) { e.sponsorImg.src = src; e.sponsor.classList.add('ket-in'); } };
     e.wo.classList.remove('ket-in');
     [e.photoClip, e.logo, e.role, e.name].forEach(function(n) { n.classList.add('ket-in'); });
-    if (sponsorLogo) ketCropArt(sponsorLogo).then(showSponsor);
+    if (sponsorLogo) { ketApplyPlacement_(); ketCropArt(sponsorLogo).then(showSponsor); }
     killBounceTimer = setTimeout(function() {
       killBounceTimer = null; e.photo.classList.remove('ke-bounce'); void e.photo.offsetWidth; e.photo.classList.add('ke-bounce');
     }, KILL_POP_ENTER_MS);
