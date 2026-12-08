@@ -9937,6 +9937,9 @@
       "top": "1001px",
       "width": "176px",
       "height": "18px"
+    },
+    "#hmm-hero": {
+      "left": "0px"
     }
   },
   "Fullscreen::mct": {
@@ -9987,6 +9990,14 @@
     "#tmr-n9": {
       "left": "1617px",
       "top": "786px"
+    }
+  },
+  "Heatmap::mct": {
+    "#hmm-hero": {
+      "left": "0px"
+    },
+    "#hmm-photo": {
+      "left": "823px"
     }
   }
 }

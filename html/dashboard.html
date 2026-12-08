@@ -3034,20 +3034,21 @@
   var NUDGE_STEP = 10;
   var nudgeLeftCache = {}; // selector -> current left (px, number)
   var nudgeTopCache = {};  // selector -> current top (px, number)
-  function nudgeGetCurrentProp(cache, prop, selector, fallback) {
-    if (cache[selector] !== undefined) return Promise.resolve(cache[selector]);
-    return fetch('/api/overlay-styles?file=mplfs').then(function (r) { return r.json(); }).then(function (saved) {
+  function nudgeGetCurrentProp(cache, prop, selector, fallback, file) {
+    file = file || 'mplfs';
+    if (cache[file + '|' + selector] !== undefined) return Promise.resolve(cache[file + '|' + selector]);
+    return fetch('/api/overlay-styles?file=' + file).then(function (r) { return r.json(); }).then(function (saved) {
       var v = saved && saved[selector] && saved[selector][prop];
       var val = v !== undefined ? parseFloat(v) : fallback;
-      cache[selector] = val;
+      cache[file + '|' + selector] = val;
       return val;
     }).catch(function () { return fallback; });
   }
-  function nudgeGetCurrentLeft(selector, fallback) {
-    return nudgeGetCurrentProp(nudgeLeftCache, 'left', selector, fallback);
+  function nudgeGetCurrentLeft(selector, fallback, file) {
+    return nudgeGetCurrentProp(nudgeLeftCache, 'left', selector, fallback, file);
   }
-  function nudgeGetCurrentTop(selector, fallback) {
-    return nudgeGetCurrentProp(nudgeTopCache, 'top', selector, fallback);
+  function nudgeGetCurrentTop(selector, fallback, file) {
+    return nudgeGetCurrentProp(nudgeTopCache, 'top', selector, fallback, file);
   }
   /* Generic single-axis nudge for a non-left/top numeric prop (e.g. Final
      Team's per-photo Crop X, see #ft-photo-0..9's `nudges` below) — keyed
@@ -3098,25 +3099,25 @@
     }
     function doNudge(delta) {
       var t = nudgeTarget();
-      nudgeGetCurrentLeft(t.selector, t.fallback).then(function (cur) {
+      nudgeGetCurrentLeft(t.selector, t.fallback, n.file).then(function (cur) {
         var next = cur + delta;
-        nudgeLeftCache[t.selector] = next;
+        nudgeLeftCache[(n.file || 'mplfs') + '|' + t.selector] = next;
         fetch('/api/overlay-nudge', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ file: 'mplfs', selector: t.selector, props: { left: next + 'px' } }),
+          body: JSON.stringify({ file: n.file || 'mplfs', selector: t.selector, props: { left: next + 'px' } }),
         }).catch(function () {});
       });
     }
     function doNudgeTop(delta) {
       var t = nudgeTarget();
-      nudgeGetCurrentTop(t.selector, t.topFallback).then(function (cur) {
+      nudgeGetCurrentTop(t.selector, t.topFallback, n.file).then(function (cur) {
         var next = cur + delta;
-        nudgeTopCache[t.selector] = next;
+        nudgeTopCache[(n.file || 'mplfs') + '|' + t.selector] = next;
         fetch('/api/overlay-nudge', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ file: 'mplfs', selector: t.selector, props: { top: next + 'px' } }),
+          body: JSON.stringify({ file: n.file || 'mplfs', selector: t.selector, props: { top: next + 'px' } }),
         }).catch(function () {});
       });
     }
@@ -3478,7 +3479,7 @@
     /* MCT: the same Hero / Photo nudge tools as the MVP Scene card (they move #hmm-hero / #hmm-photo in the Edit-tab
        styles, like MVP's #mvm-*); the old cfg.photoOffsetX row is only for the other themes. */
     if (currentTheme === 'mct') {
-      [{ label: 'Photo', selector: '#hmm-photo', fallback: 903, topFallback: 39 }].forEach(function (n) {
+      [{ label: 'Hero', selector: '#hmm-hero', fallback: 0, topFallback: 0, file: 'Heatmap' }, { label: 'Photo', selector: '#hmm-photo', fallback: 903, topFallback: 39, file: 'Heatmap' }].forEach(function (n) {
         var r = el('div', 'pdebug-row');
         r.appendChild(buildNudgeControl(n));
         body.appendChild(r);
@@ -7466,6 +7467,13 @@
   }
   EDIT_CONFIGS.fs_waiting    = fsWaitConfig('fs_waiting',    'Waiting Screen', '#waiting:not(.tvc)', '__edWaiting',    { cu: [72, 798],  st: [72, 962] });
   EDIT_CONFIGS.fs_waitingtvc = fsWaitConfig('fs_waitingtvc', 'Waiting TVC',    '#waiting.tvc',       '__edWaitingTvc', { cu: [664, 783], st: [664, 942] });
+
+  /* ── Rebroadcast Mode - Heatmap 1 (heatmap.html; its own style bucket 'Heatmap', separate from the Postgame MCT heatmap) ── */
+  EDIT_CONFIGS.rb_heatmap1 = {
+    label: 'Rebroadcast Mode - Heatmap 1 · Heatmap', file: 'heatmap.html', styleFile: 'Heatmap', defaultsKey: 'sb_edit_defaults_rb_heatmap1',
+    elements: [{ group: 'Hero', id: '#hmm-hero', name: 'Hero Image' }, { group: 'Player Photo', id: '#hmm-photo', name: 'Player Photo' }],
+    defaults: { '#hmm-hero': { left: 0, top: 0, width: 1920, height: 1080 }, '#hmm-photo': { left: 903, top: 39, width: 1550, height: 1550 } }
+  };
 
   var currentConfigKey = 'mploverlay_v7';
 

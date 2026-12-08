@@ -163,7 +163,7 @@
     #hmm-page > * { position: absolute; }
     #hmm-hud { z-index: 100; left: 47px; top: 50px; width: 1826px; height: 1017px; pointer-events: none; }
     #hmm-logo { left: 129px; top: 29px; width: 219px; height: 71px; }
-    #hmm-hero { left: 0 !important; top: 0 !important; width: 1920px !important; height: 1080px !important; object-fit: fill; transform: none; }   /* assets/hero/potg/<id>.webp, same full 1920x1080 frame as the MVP — never moved/scaled */
+    #hmm-hero { left: 0; top: 0; width: 1920px; height: 1080px; object-fit: contain; transform: none; }   /* (not pinned with !important here, unlike postgame: the Control-tab Hero nudge moves it) */   /* assets/hero/potg/<id>.webp, same full 1920x1080 frame as the MVP — never moved/scaled */
     #hmm-map { left: 219px; top: 146px; width: 786px; height: 532px; overflow: hidden; }
     #hmm-heat-canvas { opacity: .88; }
     #hmm-container { left: 219px; top: 675px; width: 1248px; height: 357px; }
@@ -1044,6 +1044,8 @@
       sse.addEventListener('heatmap_style', (e) => { try { hmApplyStyle(JSON.parse(e.data)); } catch {} });
       /* Edit-tab Save broadcasts 'reload' so every open page picks up the new positions */
       sse.addEventListener('reload', () => { window.location.reload(); });
+      /* Control-tab Hero / Photo nudge (routes/overlayStyles.js /api/overlay-nudge): apply the patched #hmm-* position live */
+      sse.addEventListener('stylepatch', (e) => { try { const m = JSON.parse(e.data); if (m && m.file === 'Heatmap' && /^#hmm-/.test(m.selector || '') && m.props) hmmApplyStyles({ [m.selector]: m.props }); } catch {} });
     })();
 
     /* Control-tab ◈ Preview button (dashboard buildPreviewToggleBtn → window.previewTrigger): LOCAL ONLY — shows the layer inside this
@@ -1060,22 +1062,22 @@
 
     /* Edit-tab position/size overrides — the SAME saved styles the Post Heatmap scene in mplfs.html uses
        (overlay_styles.json "mplfs" bucket, theme-scoped server-side), restricted to this scene's own
-       selectors, so tuning it in the dashboard's Edit tab (Post Heatmap MCT · mplfs) moves both. */
-    fetch(buildUrl('/api/overlay-styles?file=mplfs'), { cache: 'no-store' })
+       selectors, so tuning it in the dashboard's Edit tab (Rebroadcast Mode - Heatmap 1) moves both. */
+    const hmmStyles = {};
+    function hmmApplyStyles(styles) {
+      for (const sel of Object.keys(styles || {})) if (/^#hmm-/.test(sel)) hmmStyles[sel] = Object.assign(hmmStyles[sel] || {}, styles[sel]);
+      const css = Object.keys(hmmStyles).map(sel => {
+        const decls = Object.keys(hmmStyles[sel]).filter(p => p !== 'cropX' && p !== 'cropY').map(p =>
+          (p === 'fontSize' ? 'font-size' : p) + ':' + hmmStyles[sel][p] + ' !important');
+        return sel + '{' + decls.join(';') + '}';
+      }).join(' ');
+      let style = document.getElementById('heatmap-overrides');
+      if (!style) { style = document.createElement('style'); style.id = 'heatmap-overrides'; document.head.appendChild(style); }
+      style.textContent = css;
+    }
+    fetch(buildUrl('/api/overlay-styles?file=Heatmap'), { cache: 'no-store' })
       .then(r => r.json())
-      .then(styles => {
-        if (!styles) return;
-        const css = Object.keys(styles).filter(sel => /^#hmm-/.test(sel)).map(sel => {
-          const decls = Object.keys(styles[sel]).filter(p => p !== 'cropX' && p !== 'cropY').map(p =>
-            (p === 'fontSize' ? 'font-size' : p) + ':' + styles[sel][p] + ' !important');
-          return sel + '{' + decls.join(';') + '}';
-        }).join('\n');
-        if (!css) return;
-        const style = document.createElement('style');
-        style.id = 'heatmap-overrides';
-        style.textContent = css;
-        document.head.appendChild(style);
-      })
+      .then(styles => { if (styles) hmmApplyStyles(styles); })
       .catch(() => {});
   </script>
 </body>
