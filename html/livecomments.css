@@ -37,4 +37,24 @@
 .yc-feed.no-photo .paid { grid-template-columns: 1fr auto; }
 .yc-feed.no-photo :is(.msg, .paid) > :is(img, .avatar) { display: none; }
 .yc-feed .filtered { display: none !important; }
+/* pinned comment cards (max 5) above the feed — bigger than normal comments (ytchat-view.js sets --fs/--av on .yc-pins) */
+.yc-pins { --fs: 18px; --av: 42px; flex: none; max-height: 60%; overflow: hidden; display: flex; flex-direction: column; gap: 8px; padding: 8px 12px 4px; font: 600 var(--fs)/1.35 var(--yc-font); color: var(--yc-text); }
+.yc-pins *, .yc-pins *::before { box-sizing: border-box; }
+.yc-pin { position: relative; flex: none; padding: 6px 0 6px; border-radius: 12px; background: linear-gradient(135deg, rgba(255,201,74,.24), rgba(255,201,74,.08)); border: 2px solid var(--yc-owner); box-shadow: 0 4px 18px rgba(0,0,0,.35); }
+.yc-pin .yc-pin-label { font: 700 12px var(--yc-font); letter-spacing: .08em; text-transform: uppercase; color: var(--yc-owner); padding: 0 16px; }
+.yc-pin .msg { display: grid; grid-template-columns: var(--av) 1fr; gap: 14px; padding: 4px 16px; border-left: 0; }
+.yc-pins.no-photo .msg { grid-template-columns: 1fr; }
+.yc-pins.no-photo .msg > :is(img, .avatar) { display: none; }
+.yc-pin .msg img, .yc-pin .avatar { width: var(--av); height: var(--av); border-radius: 50%; object-fit: cover; margin-top: 2px; display: grid; place-items: center; background: var(--yc-panel-2); font: 700 calc(var(--fs) * .9) var(--yc-font); color: var(--yc-bg); }
+.yc-pin .who { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.yc-pin .name { font-weight: 700; font-size: calc(var(--fs) * .9); }
+.yc-pin .tag { font-size: 13px; font-weight: 600; padding: 1px 8px; border-radius: 99px; border: 1px solid currentColor; }
+.yc-pin .time { color: var(--yc-muted); font-size: 13px; margin-left: auto; padding-right: 26px; }
+.yc-pin .text { overflow-wrap: anywhere; }
+.yc-pin .paid { margin: 4px 12px; border-radius: 10px; padding: 8px 12px; display: grid; grid-template-columns: auto 1fr auto; gap: 10px; }
+.yc-pin .yc-pin-x { position: absolute; top: 6px; right: 8px; border: 0; background: rgba(255,255,255,.12); color: var(--yc-text); width: 22px; height: 22px; border-radius: 50%; cursor: pointer; font-size: 11px; }
+.yc-pin .yc-pin-x:hover { background: var(--yc-danger); }
+.yc-feed.pinnable .msg, .yc-feed.pinnable .paid { cursor: pointer; }
+.yc-feed.pinnable .msg:hover { background: rgba(255,255,255,.05); }
+.yc-feed .is-pinned { background: rgba(255,201,74,.13) !important; box-shadow: inset 3px 0 0 var(--yc-owner); }
 @media (prefers-reduced-motion: reduce) { .yc-feed .msg.new { animation: none; } }

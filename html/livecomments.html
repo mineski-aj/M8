@@ -11,9 +11,9 @@
   <style>
     html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
     /* The output canvas: width x height come from the Live Comments tab (Output canvas), centred in the frame. */
-    #wall { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 480px; height: 1080px; overflow: hidden; background: var(--yc-bg); }
+    #wall { display: flex; flex-direction: column; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 480px; height: 1080px; overflow: hidden; background: var(--yc-bg); }
     #wall.transparent { background: transparent; }
-    #feed { position: absolute; left: 0; top: 0; right: 0; bottom: 0; overflow: hidden; padding-bottom: 8px; }
+    #feed { position: relative; flex: 1; min-height: 0; overflow: hidden; padding-bottom: 8px; }
   </style>
 </head>
 <body>

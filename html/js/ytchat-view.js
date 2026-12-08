@@ -13,7 +13,7 @@
 
   function createView(opts) {
     var feed = opts.feed, jump = opts.jump || null;
-    var prefs = { fs: 15, speed: 5, photos: true, words: [], width: 480, height: 900, bg: 'solid' };
+    var prefs = { fs: 15, speed: 5, photos: true, words: [], width: 480, height: 900, bg: 'solid', pin: 122 };
     var stick = true, queue = [], credit = 0, lastTick = performance.now(), seen = {}, seenN = 0, emptyEl = null;
     feed.classList.add('yc-feed');
 
@@ -75,7 +75,7 @@
     }
     function scrollEnd() { if (stick || opts.stickAlways) feed.scrollTop = feed.scrollHeight; }
 
-    function render(m) {
+    function render(m, forPin) {
       if (emptyEl) { emptyEl.remove(); emptyEl = null; }
       var node;
       if (m.type === 'paid' || m.type === 'member') {
@@ -101,6 +101,8 @@
         b.appendChild(who); b.appendChild(el('div', 'text', m.text));
         node.appendChild(b);
       }
+      node._m = m;
+      if (forPin) return node;
       node.dataset.t = (m.author + ' ' + (m.text || '')).toLowerCase();
       if (hasEmoji(m)) node.dataset.e = '1';
       applyFilter(node);
@@ -109,6 +111,7 @@
         if (!hits.length) hits = ['(emoji)'];
         opts.onFiltered(m, hits);
       }
+      if (isPinned(m)) node.classList.add('is-pinned');
       feed.appendChild(node);
       while (feed.children.length > MAX_DOM) feed.removeChild(feed.firstChild);
     }
@@ -123,6 +126,37 @@
       list.forEach(show);
       if (stick || opts.stickAlways) { scrollEnd(); if (jump) jump.classList.remove('show'); }
       else if (jump) jump.classList.add('show');
+    }
+
+    /* Pinned comment: one highlighted card above the feed (server state, SSE {t:'pin'}). Click a comment in the feed (opts.pinnable) to pin it; click it again / the X to unpin. */
+    var MAX_PINS = 5, pinEl = el('div', 'yc-pins'), pins = [];
+    pinEl.style.display = 'none';
+    feed.parentNode.insertBefore(pinEl, feed);
+    function postPins(list) { fetch('/ytchat/pin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pins: list }) }).catch(function () {}); }
+    function pinKey(m) { return m ? (m.id || (m.author + m.text + m.time)) : ''; }
+    function isPinned(m) { var k = pinKey(m); return pins.some(function (p) { return pinKey(p) === k; }); }
+    function setPinned(list) {
+      pins = Array.isArray(list) ? list.slice(-MAX_PINS) : [];
+      pinEl.replaceChildren();
+      pinEl.style.display = pins.length ? '' : 'none';
+      pins.forEach(function (m) {
+        var card = el('div', 'yc-pin');
+        card.appendChild(el('div', 'yc-pin-label', '\uD83D\uDCCC Pinned'));
+        card.appendChild(render(m, true));
+        if (opts.pinnable) { var x = el('button', 'yc-pin-x', '\u2715'); x.title = 'Unpin'; x.onclick = function (e) { e.stopPropagation(); var k = pinKey(m); postPins(pins.filter(function (p) { return pinKey(p) !== k; })); }; card.appendChild(x); }
+        pinEl.appendChild(card);
+      });
+      Array.prototype.forEach.call(feed.querySelectorAll('[data-t]'), function (n) { n.classList.toggle('is-pinned', !!n._m && isPinned(n._m)); });
+      scrollEnd();
+    }
+    if (opts.pinnable) {
+      feed.classList.add('pinnable');
+      feed.addEventListener('click', function (e) {
+        var n = e.target.closest('[data-t]'); if (!n || !n._m) return;
+        var k = pinKey(n._m);
+        /* click a pinned comment again = unpin; pinning a 6th drops the oldest pin */
+        postPins(isPinned(n._m) ? pins.filter(function (p) { return pinKey(p) !== k; }) : pins.concat([n._m]).slice(-MAX_PINS));
+      });
     }
 
     var wordsLoading = false;
@@ -142,13 +176,16 @@
       feed.style.setProperty('--fs', prefs.fs + 'px');
       feed.style.setProperty('--av', Math.round(prefs.fs * 2.27) + 'px');
       feed.classList.toggle('no-photo', !prefs.photos);
+      pinEl.style.setProperty('--fs', Math.round(prefs.fs * prefs.pin / 100) + 'px');   /* pinned cards are bigger than normal comments */
+      pinEl.style.setProperty('--av', Math.round(prefs.fs * prefs.pin / 100 * 2.3) + 'px');
+      pinEl.classList.toggle('no-photo', !prefs.photos);
       Array.prototype.forEach.call(feed.querySelectorAll('[data-t]'), applyFilter);
       scrollEnd();
       if (opts.onPrefs) opts.onPrefs(prefs);
     }
     function reset(placeholder) {
       queue.length = 0; credit = 0; seen = {}; seenN = 0;
-      feed.replaceChildren();
+      feed.replaceChildren(); setPinned(null);
       emptyEl = null;
       if (placeholder) { emptyEl = el('div', 'empty'); emptyEl.innerHTML = placeholder; feed.appendChild(emptyEl); }
       stick = true; if (jump) jump.classList.remove('show');
@@ -178,6 +215,7 @@
       if (!d) return;
       if (d.t === 'msg') queue.push(d.m);
       else if (d.t === 'reset') reset(placeholderHtml);
+      else if (d.t === 'pin') setPinned(d.pins);
       else if (d.t === 'prefs') applyPrefs(d.prefs);
       else if (d.t === 'status') { if (opts.onStatus) opts.onStatus(d); }
       else if (d.t === 'info') { if (opts.onInfo) opts.onInfo(d.title); }
@@ -190,6 +228,7 @@
     /* restore: prefs + status + the recent messages (shown at once, not through the speed queue) */
     fetch('/ytchat/state', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (s) {
       applyPrefs(s.prefs);
+      if (s.pinned && s.pinned.length) setPinned(s.pinned);
       if (opts.onInfo) opts.onInfo(s.title);
       if (opts.onStatus) opts.onStatus(s.status);
       if (s.backlog && s.backlog.length) { if (emptyEl) { emptyEl.remove(); emptyEl = null; } showBatch(s.backlog); }
