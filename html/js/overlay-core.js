@@ -258,7 +258,7 @@ function playNextQueued(i) {
     setTimeout(() => triggerSkyPiercer(i, q.stacks), 300);
   } else if (lvl15Queue[i] && !isPlayingLvl[i]) {
     const q = lvl15Queue[i]; lvl15Queue[i] = null;
-    setTimeout(() => triggerLvl15(i, q.timeStr, q.heroId), 300);
+    setTimeout(() => triggerLvl15(i, q.timeStr, q.heroId, q.name), 300);
   } else if (typeof lvl4Queue !== 'undefined' && lvl4Queue[i] && !isPlayingLvl4[i]) {
     const q = lvl4Queue[i]; lvl4Queue[i] = null;
     setTimeout(() => triggerLvl4(i, q.name), 300);
@@ -295,7 +295,7 @@ const featureEnabled = {
 };
 /* MCT theme: only the overlays/effects that have an MCT look run; the rest are switched off here (their panels are hidden in
    mploverlay_v7.css too). Kill events are kept (still on the old look). Decided at page load, like every other theme lookup. */
-const MCT_OFF_FEATURES = ['items', 'skypiercer', 'lordadv', 'swap', 'lvl15', 'conceal', 'fights', 'stolengold'];
+const MCT_OFF_FEATURES = ['skypiercer', 'lordadv', 'conceal', 'fights', 'stolengold'];
 if (document.documentElement.getAttribute('data-theme-name') === 'mct') {
   MCT_OFF_FEATURES.forEach(k => Object.defineProperty(featureEnabled, k, { get: () => false, set: () => {}, enumerable: true, configurable: true }));
 }

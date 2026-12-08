@@ -10,9 +10,9 @@ for (let i = 1; i <= 10; i++) {
       const r       = getPlayerArranged(data, i);
       const timeStr = r?.player?.level_eta || '--:--';
       const heroId  = r?.player?.heroid;
-      triggerLvl15(i, timeStr, heroId);
+      triggerLvl15(i, timeStr, heroId, r?.player?.name || 'PLAYER');
     }
-    catch { triggerLvl15(i, '--:--'); }
+    catch { triggerLvl15(i, '--:--', undefined, 'PLAYER'); }
   });
   document.getElementById(i <= 5 ? 'team-left' : 'team-right').appendChild(btn);
 }
@@ -187,7 +187,7 @@ window.iframeTest = async function(playerIdx, feature) {
     if (feature === 'lvl4') {
       triggerLvl4(playerIdx, player.name || 'PLAYER');
     } else if (feature === 'lvl15') {
-      triggerLvl15(playerIdx, formatTime(data.game_time || 0), player.heroid);
+      triggerLvl15(playerIdx, formatTime(data.game_time || 0), player.heroid, player.name || 'PLAYER');
     } else if (feature === 'item') {
       const itemId = t3s.length > 0 ? t3s[0] : Object.keys(T3_RECIPES)[0];
       triggerItem(playerIdx, itemId, formatTime(data.game_time || 0));
@@ -283,9 +283,9 @@ registerPollHandler(function(data) {
     if (featureEnabled.lvl15 && prev !== undefined && prev < 15 && lvl >= 15) {
       const timeStr = formatTime(data.game_time || 0);
       if (isAnyPlaying(pidx)) {
-        lvl15Queue[pidx] = { timeStr, heroId: player.heroid };
+        lvl15Queue[pidx] = { timeStr, heroId: player.heroid, name: player.name };
       } else {
-        triggerLvl15(pidx, timeStr, player.heroid);
+        triggerLvl15(pidx, timeStr, player.heroid, player.name);
       }
     }
     if (featureEnabled.lvl4 && prev !== undefined && prev < 4 && lvl >= 4) {

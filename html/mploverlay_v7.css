@@ -3583,6 +3583,37 @@ html[data-theme-name="mct"] .lv4-name > span { font-family: 'Source Han Sans SC'
 .trn2-item { position: absolute; width: 60px; height: 60px; border-radius: 50%; overflow: hidden; }
 .trn2-icon { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 
+/* ═══ MCT FIRST ITEM PRIORITY — mct_firstitembacker.png (388x90; the Trinity backer with the rings painted out; home art, away flipped).
+   [navy disc + role glyph] [FIRST ITEM PRIORITY / player IGN, left-aligned, white, Source Han Sans] [navy disc + item]. ═══ */
+html[data-theme-name="mct"] .fip2-clip { width: 388px; height: 90px; }
+html[data-theme-name="mct"] .fip2-card { width: 388px; height: 90px; transform: translateX(-388px); }
+html[data-theme-name="mct"] .fip2-clip.away .fip2-card { transform: translateX(388px); }
+html[data-theme-name="mct"] .fip2-clip.fip2-in .fip2-card { transform: translateX(0); }
+html[data-theme-name="mct"] .fip2-bg { width: 388px; height: 90px; }
+html[data-theme-name="mct"] .fip2-bg.flip { transform: scaleX(-1); }
+.fip2-mlabel { position: absolute; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.fip2-mlabel > span { display: inline-block; white-space: nowrap; font-family: 'Source Han Sans MCT', 'Spline Sans', sans-serif; font-weight: 400; font-size: 20px; line-height: 1; color: #fff; }
+.fip2-mname { position: absolute; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.fip2-mname > span { display: inline-block; white-space: nowrap; font-family: 'Source Han Sans MCT', 'Spline Sans', sans-serif; font-weight: 700; font-size: 36px; line-height: 1;
+  text-transform: uppercase; color: #fff; }
+.fip2-mname.swp2-name > span { font-family: 'Monument Extended', 'Panchang', sans-serif; font-weight: 800; font-size: 34px; }   /* Fast Item Swap IGN only */
+.fip2-mlabel.swp2-l, .fip2-mname.swp2-l { justify-content: flex-start; padding-left: 0; }    /* Fast Item Swap: home = left-aligned */
+.fip2-mlabel.swp2-r, .fip2-mname.swp2-r { justify-content: flex-end; padding-right: 0; }    /* away = right-aligned */
+.fip2-mrole { position: absolute; object-fit: contain; }
+
+/* ═══ MCT QUICK SWAP (FAST ITEM SWAP) — SIDE_OVERLAY_CONTAINER_LEFT.png (388x90); shell + text styles shared with First Item Priority (.fip2-*) ═══ */
+.swp2-item { position: absolute; border-radius: 50%; background: #0a255d; overflow: hidden; }
+.swp2-item.new { box-shadow: 0 0 0 2px #43fff0, 0 0 10px 1px rgba(67,255,240,.55); overflow: visible; }
+.swp2-item.new .swp2-icon { border-radius: 50%; }
+.swp2-item.old { box-shadow: 0 0 0 2px #8c93a3; }
+.swp2-icon { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.swp2-item.old .swp2-icon { filter: grayscale(.7) brightness(.6); }
+.swp2-item.new .evt-sheen { border-radius: 50%; overflow: hidden; }
+.swp2-sold { position: absolute; width: 42px; height: 18px; border-radius: 3px; background: #c8102e; color: #fff; text-align: center; font-family: 'Source Han Sans MCT', 'Spline Sans', sans-serif;
+  font-weight: 700; font-size: 11px; line-height: 18px; letter-spacing: .5px; }
+.swp2-arrow { position: absolute; width: 16px; height: 18px; background: #ff3b30; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.swp2-arrow.flip { transform: scaleX(-1); }
+
 /* ═══ MCT TRINITY — mct_trinitybacker.png (388x90; home art, away flipped). Title = two lines (kind / TRINITY), Tandelle Bold 22.24pt (x2 = 44.5px), cream. ═══ */
 @font-face { font-family: 'Tandelle'; font-weight: 700; font-display: block; src: url('/assets/fonts/MCT/TandelleRg-Bold.otf') format('opentype'); }
 html[data-theme-name="mct"] .trn2-clip { width: 388px; height: 90px; }

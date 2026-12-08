@@ -1,10 +1,10 @@
 {
-  "battleid": "3602888121829003388",
+  "battleid": "3602888203433387330",
   "date": "2026-12-08",
-  "roomname": "MCT20261208TEST2",
-  "game_start_time": "2026-12-08T05:16:33.892Z",
-  "game_end_time": "2026-12-08T05:17:31.170Z",
-  "game_duration": "03:45",
+  "roomname": "MCT20261208TEST3",
+  "game_start_time": "2026-12-08T06:51:17.326Z",
+  "game_end_time": "2026-12-08T06:59:31.713Z",
+  "game_duration": "18:06",
   "camp1_tricode": "BTRA",
   "camp2_tricode": "FLCA",
   "camp1": {
@@ -14,7 +14,7 @@
         "player1": {
           "slot": "slot10",
           "name": "watch10",
-          "player_name": "Glenn",
+          "player_name": "AIzhen",
           "role": "EXP LANER",
           "hero_id": 99,
           "avg_bpm": null,
@@ -26,25 +26,81 @@
           "bpm_on_end": null,
           "item_timeline": [
             {
-              "game_time_s": 169,
-              "game_time_fmt": "02:49",
-              "item_id": 1001,
-              "item_name": null,
-              "is_tier3": false
-            },
-            {
-              "game_time_s": 195,
-              "game_time_fmt": "03:15",
+              "game_time_s": 608,
+              "game_time_fmt": "10:08",
               "item_id": 1205,
               "item_name": null,
               "is_tier3": false
             },
             {
-              "game_time_s": 203,
-              "game_time_fmt": "03:23",
-              "item_id": 1103,
+              "game_time_s": 639,
+              "game_time_fmt": "10:39",
+              "item_id": 1008,
               "item_name": null,
               "is_tier3": false
+            },
+            {
+              "game_time_s": 698,
+              "game_time_fmt": "11:38",
+              "item_id": 2208,
+              "item_name": "Queen's Wings",
+              "is_tier3": true
+            },
+            {
+              "game_time_s": 722,
+              "game_time_fmt": "12:02",
+              "item_id": 1202,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 726,
+              "game_time_fmt": "12:06",
+              "item_id": 2206,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 759,
+              "game_time_fmt": "12:39",
+              "item_id": 1201,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 773,
+              "game_time_fmt": "12:53",
+              "item_id": 2201,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 813,
+              "game_time_fmt": "13:33",
+              "item_id": 3212,
+              "item_name": "Chastise Pauldron",
+              "is_tier3": true
+            },
+            {
+              "game_time_s": 823,
+              "game_time_fmt": "13:43",
+              "item_id": 1201,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 858,
+              "game_time_fmt": "14:18",
+              "item_id": 2201,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 988,
+              "game_time_fmt": "16:28",
+              "item_id": 3202,
+              "item_name": "Guardian Helmet",
+              "is_tier3": true
             }
           ]
         }
@@ -53,9 +109,9 @@
         "player2": {
           "slot": "slot9",
           "name": "watch9",
-          "player_name": "Sanera",
+          "player_name": "HalJordan",
           "role": "JUNGLER",
-          "hero_id": 17,
+          "hero_id": 133,
           "avg_bpm": null,
           "peak_bpm": null,
           "pct_above_120": null,
@@ -65,9 +121,72 @@
           "bpm_on_end": null,
           "item_timeline": [
             {
-              "game_time_s": 203,
-              "game_time_fmt": "03:23",
-              "item_id": 2004,
+              "game_time_s": 617,
+              "game_time_fmt": "10:17",
+              "item_id": 1001,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 629,
+              "game_time_fmt": "10:29",
+              "item_id": 2001,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 658,
+              "game_time_fmt": "10:58",
+              "item_id": 1001,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 691,
+              "game_time_fmt": "11:31",
+              "item_id": 2001,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 754,
+              "game_time_fmt": "12:34",
+              "item_id": 3008,
+              "item_name": "Blade of Despair",
+              "is_tier3": true
+            },
+            {
+              "game_time_s": 790,
+              "game_time_fmt": "13:10",
+              "item_id": 1001,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 820,
+              "game_time_fmt": "13:40",
+              "item_id": 2001,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 1069,
+              "game_time_fmt": "17:49",
+              "item_id": 3207,
+              "item_name": "Immortality",
+              "is_tier3": true
+            },
+            {
+              "game_time_s": 1073,
+              "game_time_fmt": "17:53",
+              "item_id": 2107,
+              "item_name": "Winter Crown",
+              "is_tier3": true
+            },
+            {
+              "game_time_s": 1076,
+              "game_time_fmt": "17:56",
+              "item_id": 2005,
               "item_name": null,
               "is_tier3": false
             }
@@ -78,9 +197,9 @@
         "player3": {
           "slot": "slot8",
           "name": "watch8",
-          "player_name": "Ebioway",
+          "player_name": "SuperJ1nzhi",
           "role": "MID LANER",
-          "hero_id": 30,
+          "hero_id": 63,
           "avg_bpm": null,
           "peak_bpm": null,
           "pct_above_120": null,
@@ -90,18 +209,81 @@
           "bpm_on_end": null,
           "item_timeline": [
             {
-              "game_time_s": 170,
-              "game_time_fmt": "02:50",
-              "item_id": 1005,
+              "game_time_s": 608,
+              "game_time_fmt": "10:08",
+              "item_id": 2101,
               "item_name": null,
               "is_tier3": false
             },
             {
-              "game_time_s": 214,
-              "game_time_fmt": "03:34",
-              "item_id": 1205,
+              "game_time_s": 618,
+              "game_time_fmt": "10:18",
+              "item_id": 1104,
               "item_name": null,
               "is_tier3": false
+            },
+            {
+              "game_time_s": 629,
+              "game_time_fmt": "10:29",
+              "item_id": 1102,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 691,
+              "game_time_fmt": "11:31",
+              "item_id": 2112,
+              "item_name": "Wishing Lantern",
+              "is_tier3": true
+            },
+            {
+              "game_time_s": 704,
+              "game_time_fmt": "11:44",
+              "item_id": 1101,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 729,
+              "game_time_fmt": "12:09",
+              "item_id": 2101,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 765,
+              "game_time_fmt": "12:45",
+              "item_id": 1104,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 823,
+              "game_time_fmt": "13:43",
+              "item_id": 3110,
+              "item_name": "Lightning Truncheon",
+              "is_tier3": true
+            },
+            {
+              "game_time_s": 847,
+              "game_time_fmt": "14:07",
+              "item_id": 1101,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 894,
+              "game_time_fmt": "14:54",
+              "item_id": 2101,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 1037,
+              "game_time_fmt": "17:17",
+              "item_id": 3102,
+              "item_name": "Holy Crystal",
+              "is_tier3": true
             }
           ]
         }
@@ -110,9 +292,9 @@
         "player4": {
           "slot": "slot7",
           "name": "watch7",
-          "player_name": "Vanz",
+          "player_name": "BisTom",
           "role": "ROAMER",
-          "hero_id": 93,
+          "hero_id": 120,
           "avg_bpm": null,
           "peak_bpm": null,
           "pct_above_120": null,
@@ -122,16 +304,37 @@
           "bpm_on_end": null,
           "item_timeline": [
             {
-              "game_time_s": 170,
-              "game_time_fmt": "02:50",
+              "game_time_s": 690,
+              "game_time_fmt": "11:30",
+              "item_id": 2204,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 701,
+              "game_time_fmt": "11:41",
               "item_id": 1202,
               "item_name": null,
               "is_tier3": false
             },
             {
-              "game_time_s": 198,
-              "game_time_fmt": "03:18",
-              "item_id": 1203,
+              "game_time_s": 757,
+              "game_time_fmt": "12:37",
+              "item_id": 3206,
+              "item_name": "Dominance Ice",
+              "is_tier3": true
+            },
+            {
+              "game_time_s": 797,
+              "game_time_fmt": "13:17",
+              "item_id": 2205,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 900,
+              "game_time_fmt": "15:00",
+              "item_id": 2201,
               "item_name": null,
               "is_tier3": false
             }
@@ -142,9 +345,9 @@
         "player5": {
           "slot": "slot6",
           "name": "watch6",
-          "player_name": "DigimonDigi",
+          "player_name": "Fakeplayz",
           "role": "GOLD LANER",
-          "hero_id": 51,
+          "hero_id": 105,
           "avg_bpm": null,
           "peak_bpm": null,
           "pct_above_120": null,
@@ -154,8 +357,99 @@
           "bpm_on_end": null,
           "item_timeline": [
             {
-              "game_time_s": 192,
-              "game_time_fmt": "03:12",
+              "game_time_s": 608,
+              "game_time_fmt": "10:08",
+              "item_id": 1001,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 620,
+              "game_time_fmt": "10:20",
+              "item_id": 2001,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 629,
+              "game_time_fmt": "10:29",
+              "item_id": 1002,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 672,
+              "game_time_fmt": "11:12",
+              "item_id": 1001,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 678,
+              "game_time_fmt": "11:18",
+              "item_id": 1006,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 707,
+              "game_time_fmt": "11:47",
+              "item_id": 3013,
+              "item_name": "Sea Halberd",
+              "is_tier3": true
+            },
+            {
+              "game_time_s": 721,
+              "game_time_fmt": "12:01",
+              "item_id": 1001,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 729,
+              "game_time_fmt": "12:09",
+              "item_id": 1004,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 758,
+              "game_time_fmt": "12:38",
+              "item_id": 2005,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 759,
+              "game_time_fmt": "12:39",
+              "item_id": 1002,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 798,
+              "game_time_fmt": "13:18",
+              "item_id": 3012,
+              "item_name": "Rose Gold Meteor",
+              "is_tier3": true
+            },
+            {
+              "game_time_s": 827,
+              "game_time_fmt": "13:47",
+              "item_id": 1004,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 906,
+              "game_time_fmt": "15:06",
+              "item_id": 3002,
+              "item_name": "Haas's Claws",
+              "is_tier3": true
+            },
+            {
+              "game_time_s": 1045,
+              "game_time_fmt": "17:25",
               "item_id": 3007,
               "item_name": "Blade of the Heptaseas",
               "is_tier3": true
@@ -172,26 +466,9 @@
         "player1": {
           "slot": "slot1",
           "name": "watch1",
-          "player_name": "Rhylie",
+          "player_name": "Meow",
           "role": "EXP LANER",
-          "hero_id": 10,
-          "avg_bpm": null,
-          "peak_bpm": null,
-          "pct_above_120": null,
-          "avg_bpm_at_objectives": null,
-          "peak_bpm_at_objectives": null,
-          "avg_clash_bpm": null,
-          "bpm_on_end": null,
-          "item_timeline": []
-        }
-      },
-      {
-        "player2": {
-          "slot": "slot2",
-          "name": "watch2",
-          "player_name": "Veyn",
-          "role": "JUNGLER",
-          "hero_id": 6,
+          "hero_id": 26,
           "avg_bpm": null,
           "peak_bpm": null,
           "pct_above_120": null,
@@ -201,9 +478,209 @@
           "bpm_on_end": null,
           "item_timeline": [
             {
-              "game_time_s": 209,
-              "game_time_fmt": "03:29",
+              "game_time_s": 698,
+              "game_time_fmt": "11:38",
+              "item_id": 3008,
+              "item_name": "Blade of Despair",
+              "is_tier3": true
+            },
+            {
+              "game_time_s": 723,
+              "game_time_fmt": "12:03",
+              "item_id": 1001,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 786,
+              "game_time_fmt": "13:06",
+              "item_id": 1001,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 838,
+              "game_time_fmt": "13:58",
+              "item_id": 2001,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 901,
+              "game_time_fmt": "15:01",
+              "item_id": 1002,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 932,
+              "game_time_fmt": "15:32",
+              "item_id": 1006,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 956,
+              "game_time_fmt": "15:56",
+              "item_id": 3013,
+              "item_name": "Sea Halberd",
+              "is_tier3": true
+            },
+            {
+              "game_time_s": 974,
+              "game_time_fmt": "16:14",
+              "item_id": 1001,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 1018,
+              "game_time_fmt": "16:58",
+              "item_id": 3207,
+              "item_name": "Immortality",
+              "is_tier3": true
+            },
+            {
+              "game_time_s": 1019,
+              "game_time_fmt": "16:59",
+              "item_id": 2001,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 1023,
+              "game_time_fmt": "17:03",
+              "item_id": 1008,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 1058,
+              "game_time_fmt": "17:38",
+              "item_id": 2107,
+              "item_name": "Winter Crown",
+              "is_tier3": true
+            }
+          ]
+        }
+      },
+      {
+        "player2": {
+          "slot": "slot2",
+          "name": "watch2",
+          "player_name": "Joww",
+          "role": "JUNGLER",
+          "hero_id": 17,
+          "avg_bpm": null,
+          "peak_bpm": null,
+          "pct_above_120": null,
+          "avg_bpm_at_objectives": null,
+          "peak_bpm_at_objectives": null,
+          "avg_clash_bpm": null,
+          "bpm_on_end": null,
+          "item_timeline": [
+            {
+              "game_time_s": 629,
+              "game_time_fmt": "10:29",
+              "item_id": 2201,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 642,
+              "game_time_fmt": "10:42",
               "item_id": 1205,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 735,
+              "game_time_fmt": "12:15",
+              "item_id": 3208,
+              "item_name": "Brute Force Breastplate",
+              "is_tier3": true
+            },
+            {
+              "game_time_s": 741,
+              "game_time_fmt": "12:21",
+              "item_id": 1201,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 763,
+              "game_time_fmt": "12:43",
+              "item_id": 1001,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 803,
+              "game_time_fmt": "13:23",
+              "item_id": 2005,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 820,
+              "game_time_fmt": "13:40",
+              "item_id": 1006,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 820,
+              "game_time_fmt": "13:40",
+              "item_id": 2008,
+              "item_name": "Corrosion Scythe",
+              "is_tier3": true
+            },
+            {
+              "game_time_s": 820,
+              "game_time_fmt": "13:40",
+              "item_id": 2009,
+              "item_name": "Golden Staff",
+              "is_tier3": true
+            },
+            {
+              "game_time_s": 821,
+              "game_time_fmt": "13:41",
+              "item_id": 1004,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 823,
+              "game_time_fmt": "13:43",
+              "item_id": 1002,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 878,
+              "game_time_fmt": "14:38",
+              "item_id": 2006,
+              "item_name": "Demon Hunter Sword",
+              "is_tier3": true
+            },
+            {
+              "game_time_s": 916,
+              "game_time_fmt": "15:16",
+              "item_id": 1001,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 1042,
+              "game_time_fmt": "17:22",
+              "item_id": 1005,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 1042,
+              "game_time_fmt": "17:22",
+              "item_id": 2002,
               "item_name": null,
               "is_tier3": false
             }
@@ -214,26 +691,9 @@
         "player3": {
           "slot": "slot3",
           "name": "watch3",
-          "player_name": "Stella",
+          "player_name": "HeHeHeHeHe",
           "role": "MID LANER",
-          "hero_id": 15,
-          "avg_bpm": null,
-          "peak_bpm": null,
-          "pct_above_120": null,
-          "avg_bpm_at_objectives": null,
-          "peak_bpm_at_objectives": null,
-          "avg_clash_bpm": null,
-          "bpm_on_end": null,
-          "item_timeline": []
-        }
-      },
-      {
-        "player4": {
-          "slot": "slot4",
-          "name": "watch4",
-          "player_name": "Lawrencio",
-          "role": "ROAMER",
-          "hero_id": 3,
+          "hero_id": 25,
           "avg_bpm": null,
           "peak_bpm": null,
           "pct_above_120": null,
@@ -243,9 +703,111 @@
           "bpm_on_end": null,
           "item_timeline": [
             {
-              "game_time_s": 223,
-              "game_time_fmt": "03:43",
-              "item_id": 1001,
+              "game_time_s": 653,
+              "game_time_fmt": "10:53",
+              "item_id": 2101,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 682,
+              "game_time_fmt": "11:22",
+              "item_id": 1101,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 722,
+              "game_time_fmt": "12:02",
+              "item_id": 2101,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 860,
+              "game_time_fmt": "14:20",
+              "item_id": 3102,
+              "item_name": "Holy Crystal",
+              "is_tier3": true
+            },
+            {
+              "game_time_s": 932,
+              "game_time_fmt": "15:32",
+              "item_id": 1101,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 952,
+              "game_time_fmt": "15:52",
+              "item_id": 2101,
+              "item_name": null,
+              "is_tier3": false
+            }
+          ]
+        }
+      },
+      {
+        "player4": {
+          "slot": "slot4",
+          "name": "watch4",
+          "player_name": "Gnart",
+          "role": "ROAMER",
+          "hero_id": 11,
+          "avg_bpm": null,
+          "peak_bpm": null,
+          "pct_above_120": null,
+          "avg_bpm_at_objectives": null,
+          "peak_bpm_at_objectives": null,
+          "avg_clash_bpm": null,
+          "bpm_on_end": null,
+          "item_timeline": [
+            {
+              "game_time_s": 615,
+              "game_time_fmt": "10:15",
+              "item_id": 2103,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 641,
+              "game_time_fmt": "10:41",
+              "item_id": 1104,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 716,
+              "game_time_fmt": "11:56",
+              "item_id": 3106,
+              "item_name": "Starlium Scythe",
+              "is_tier3": true
+            },
+            {
+              "game_time_s": 746,
+              "game_time_fmt": "12:26",
+              "item_id": 1101,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 835,
+              "game_time_fmt": "13:55",
+              "item_id": 2101,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 932,
+              "game_time_fmt": "15:32",
+              "item_id": 3110,
+              "item_name": "Lightning Truncheon",
+              "is_tier3": true
+            },
+            {
+              "game_time_s": 940,
+              "game_time_fmt": "15:40",
+              "item_id": 1008,
               "item_name": null,
               "is_tier3": false
             }
@@ -256,9 +818,9 @@
         "player5": {
           "slot": "slot5",
           "name": "watch5",
-          "player_name": "ARISZE",
+          "player_name": "Daylight",
           "role": "GOLD LANER",
-          "hero_id": 130,
+          "hero_id": 34,
           "avg_bpm": null,
           "peak_bpm": null,
           "pct_above_120": null,
@@ -268,11 +830,32 @@
           "bpm_on_end": null,
           "item_timeline": [
             {
-              "game_time_s": 190,
-              "game_time_fmt": "03:10",
-              "item_id": 1003,
+              "game_time_s": 628,
+              "game_time_fmt": "10:28",
+              "item_id": 1205,
               "item_name": null,
               "is_tier3": false
+            },
+            {
+              "game_time_s": 735,
+              "game_time_fmt": "12:15",
+              "item_id": 2107,
+              "item_name": "Winter Crown",
+              "is_tier3": true
+            },
+            {
+              "game_time_s": 813,
+              "game_time_fmt": "13:33",
+              "item_id": 1205,
+              "item_name": null,
+              "is_tier3": false
+            },
+            {
+              "game_time_s": 973,
+              "game_time_fmt": "16:13",
+              "item_id": 3109,
+              "item_name": "Fleeting Time",
+              "is_tier3": true
             }
           ]
         }
@@ -289,21 +872,98 @@
     "highest_avg_clash_bpm": null
   },
   "clashes": {
-    "clash_count": 2,
+    "clash_count": 13,
     "camp1_avg_bpm_in_clashes": null,
     "camp2_avg_bpm_in_clashes": null,
     "clashes": [
       {
-        "fight_id": 149,
-        "game_time": "02:53",
-        "duration_s": 24,
+        "fight_id": 151,
+        "game_time": "09:55",
+        "duration_s": 23,
         "camp1_avg_bpm": null,
         "camp2_avg_bpm": null
       },
       {
-        "fight_id": 150,
-        "game_time": "03:24",
-        "duration_s": 15,
+        "fight_id": 153,
+        "game_time": "10:29",
+        "duration_s": 43,
+        "camp1_avg_bpm": null,
+        "camp2_avg_bpm": null
+      },
+      {
+        "fight_id": 154,
+        "game_time": "11:24",
+        "duration_s": 43,
+        "camp1_avg_bpm": null,
+        "camp2_avg_bpm": null
+      },
+      {
+        "fight_id": 155,
+        "game_time": "12:12",
+        "duration_s": 22,
+        "camp1_avg_bpm": null,
+        "camp2_avg_bpm": null
+      },
+      {
+        "fight_id": 156,
+        "game_time": "12:43",
+        "duration_s": 6,
+        "camp1_avg_bpm": null,
+        "camp2_avg_bpm": null
+      },
+      {
+        "fight_id": 157,
+        "game_time": "13:11",
+        "duration_s": 17,
+        "camp1_avg_bpm": null,
+        "camp2_avg_bpm": null
+      },
+      {
+        "fight_id": 159,
+        "game_time": "13:36",
+        "duration_s": 20,
+        "camp1_avg_bpm": null,
+        "camp2_avg_bpm": null
+      },
+      {
+        "fight_id": 160,
+        "game_time": "14:13",
+        "duration_s": 16,
+        "camp1_avg_bpm": null,
+        "camp2_avg_bpm": null
+      },
+      {
+        "fight_id": 161,
+        "game_time": "14:33",
+        "duration_s": 8,
+        "camp1_avg_bpm": null,
+        "camp2_avg_bpm": null
+      },
+      {
+        "fight_id": 163,
+        "game_time": "15:05",
+        "duration_s": 7,
+        "camp1_avg_bpm": null,
+        "camp2_avg_bpm": null
+      },
+      {
+        "fight_id": 166,
+        "game_time": "15:46",
+        "duration_s": 70,
+        "camp1_avg_bpm": null,
+        "camp2_avg_bpm": null
+      },
+      {
+        "fight_id": 169,
+        "game_time": "17:27",
+        "duration_s": 10,
+        "camp1_avg_bpm": null,
+        "camp2_avg_bpm": null
+      },
+      {
+        "fight_id": 170,
+        "game_time": "17:41",
+        "duration_s": 14,
         "camp1_avg_bpm": null,
         "camp2_avg_bpm": null
       }

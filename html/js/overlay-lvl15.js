@@ -1,7 +1,32 @@
 /* ── Level 15 "eventer" overlay ── */
+/* MCT (data-theme-name="mct"): same look and motion as the MCT Level 4 side event (overlay-lvl4.js, .lv4-* CSS) — 168x90 art, one file per
+   side (mct_level15left/right.png, "LV.15" baked in, never mirrored), the player name centred on the top band, slides in from the outer edge. */
+const LV15_MCT = document.documentElement.getAttribute('data-theme-name') === 'mct';
 function buildLvl15Overlay(i) {
   const side = i <= 5 ? 'home' : 'away';
   const pos  = i <= 5 ? i - 1 : i - 6;
+  if (LV15_MCT) {
+    const clip = document.createElement('div');
+    clip.className = 'lv4-clip ' + side;
+    clip.id = `lvl15-evt-${i}`;
+    clip.style.left = (side === 'home' ? 0 : 1920 - 168) + 'px';
+    clip.style.top  = [345, 435, 525, 615, 705][pos] + 'px';
+    const card = document.createElement('div');
+    card.className = 'lv4-card';
+    const bg = document.createElement('img');
+    bg.className = 'lv4-bg';
+    bg.src = 'assets/overlay/M8/Ingame/mct_level15' + (side === 'home' ? 'right' : 'left') + '.png';
+    bg.alt = '';
+    const nameBox = document.createElement('div');
+    nameBox.className = 'lv4-name';
+    const nameTxt = document.createElement('span');
+    nameBox.appendChild(nameTxt);
+    card.appendChild(bg); card.appendChild(nameBox);
+    clip.appendChild(card);
+    document.getElementById('scene').insertBefore(clip, document.getElementById('player-ui-overlay'));
+    lvl15Refs[i] = { clip, nameTxt, mct: true };
+    return;
+  }
 
   const clip = document.createElement('div');
   clip.className = side === 'away' ? 'evt-clip away' : 'evt-clip';
@@ -35,16 +60,15 @@ function buildLvl15Overlay(i) {
 }
 
 function resetLvl15(i) {
-  lvl15Refs[i].clip.classList.remove('evt-in');
+  lvl15Refs[i].clip.classList.remove(lvl15Refs[i].mct ? 'lv4-in' : 'evt-in');
 }
 
-function triggerLvl15(i, timeStr) {
-  if (document.documentElement.getAttribute('data-theme-name') === 'mct') return;   /* MCT: this effect has no MCT art — never plays (live or test button) */
+function triggerLvl15(i, timeStr, heroId, name) {
   if (isPlayingLvl[i]) return;
   isPlayingLvl[i] = true;
   const btn = document.querySelector(`.debug-btn[data-player="${i}"]`);
   if (btn) btn.disabled = true;
-  const { clip, value } = lvl15Refs[i];
+  const { clip, value, nameTxt, mct } = lvl15Refs[i];
 
   let outerGuard;
   let cleanedUp = false;
@@ -60,6 +84,16 @@ function triggerLvl15(i, timeStr) {
   };
   outerGuard = setTimeout(cleanup, 3500);
 
+  if (mct) {   /* MCT: Level 4's timing (slide in 400ms, hold, slide out 380ms) */
+    outerGuard = setTimeout(cleanup, 4500);
+    nameTxt.textContent = name || '';
+    resetLvl15(i);
+    clip.style.display = 'block';
+    lv4FitName(nameTxt, 150);                              /* measured while display:block (never while hidden) */
+    requestAnimationFrame(() => requestAnimationFrame(() => clip.classList.add('lv4-in')));
+    setTimeout(() => { clip.classList.remove('lv4-in'); setTimeout(cleanup, 380); }, 2700);
+    return;
+  }
   value.textContent = `${timeStr || '--:--'} MIN`;
   resetLvl15(i);
   clip.style.display = 'block';

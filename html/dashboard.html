@@ -1759,9 +1759,11 @@
   function applyThemeSelect(theme) {
     var changed = theme !== currentTheme;
     currentTheme = theme;
+    window.__dashTheme = theme;   /* read by the Edit tab (per-theme defaults / element lists) */
     window.renderDashTitle();
     themeSelect.value = theme;
     if (changed && window.__rebuildControlForTheme) window.__rebuildControlForTheme();
+    if (window.editThemeChanged) window.editThemeChanged();   /* Edit tab: reload a theme-aware scene with this theme's defaults */
   }
 
   fetch('/api/theme').then(function(r){ return r.json(); }).then(function(d){
@@ -4069,7 +4071,7 @@
 
   /* MCT theme: Ingame only lists the overlays/effects that have an MCT look (kill events stay). Mirrors MCT_OFF_FEATURES + the hidden panels in the page. */
   var MCT_HIDDEN_CHECKS   = ['teamfightcheck', 'golddiffcheck', 'livewinrate', 'sideexpcheck', 'sidetakencheck', 'sidegolddistricheck', 'sidekdadistricheck', 'bpmmeter', 'stolengold'];
-  var MCT_HIDDEN_FEATURES = ['items', 'skypiercer', 'lordadv', 'swap', 'lvl15', 'conceal', 'fights', 'stolengold'];
+  var MCT_HIDDEN_FEATURES = ['skypiercer', 'lordadv', 'conceal', 'fights', 'stolengold'];
   function mctFilter(ov, list, keyName, hidden) {
     return (currentTheme === 'mct' && ov.id === 'mploverlay7') ? list.filter(function (x) { return hidden.indexOf(x[keyName]) === -1; }) : list;
   }
@@ -4400,7 +4402,7 @@
         ['conceal', 'Conceal'],
       ].filter(function(opt) {
         /* MCT theme: only the effects that have an MCT look (Level 4, Trinity) */
-        return currentTheme !== 'mct' || opt[0] === 'lvl4' || opt[0] === 'trinity';
+        return currentTheme !== 'mct' || opt[0] === 'lvl4' || opt[0] === 'lvl15' || opt[0] === 'item' || opt[0] === 'swap' || opt[0] === 'trinity';
       }).forEach(function(opt) {
         var o = document.createElement('option');
         o.value = opt[0]; o.textContent = opt[1];
@@ -4796,6 +4798,32 @@
     '#sb-mi-patch':           { left: 1808,    top: 101, width: 108, height: 24, fontSize: 11 },
     '#sb-mi-casters':         { left: 1603,    top: 101, width: 182, height: 24, fontSize: 11 },
   };
+  /* MCT scoreboard (data-theme-name="mct"): the real rendered positions of the same elements, measured off ingame.html. The plain
+     SB_DEFAULTS above are the M8 layout. Name boxes and the Patch box are hidden under MCT, so they are not editable there. */
+  var SB_DEFAULTS_MCT = {
+    '#scoreboard-gametime':    { left: 959,   top: 16,   fontSize: 20 },
+    '#scoreboard-kills-c1':    { left: 857,   top: 18,   fontSize: 40 },
+    '#scoreboard-kills-c2':    { left: 1060,  top: 18,   fontSize: 40 },
+    '#scoreboard-tricode-c1':  { left: 492,   top: 102,  fontSize: 18 },
+    '#scoreboard-tricode-c2':  { left: 1424,  top: 102,  fontSize: 18 },
+    '#scoreboard-turtle-c1':   { left: 558,   top: 61,   fontSize: 19.4 },
+    '#scoreboard-lord-c1':     { left: 615,   top: 61,   fontSize: 19.4 },
+    '#scoreboard-tower-c1':    { left: 671,   top: 61,   fontSize: 19.4 },
+    '#scoreboard-gold-c1':     { left: 741,   top: 61,   fontSize: 19.4 },
+    '#sb-goldlead-c1':         { left: 595.5, top: 102.5, fontSize: 16 },
+    '#scoreboard-turtle-c2':   { left: 1358,  top: 61,   fontSize: 19.4 },
+    '#scoreboard-lord-c2':     { left: 1300,  top: 61,   fontSize: 19.4 },
+    '#scoreboard-tower-c2':    { left: 1245,  top: 61,   fontSize: 19.4 },
+    '#scoreboard-gold-c2':     { left: 1173,  top: 61,   fontSize: 19.4 },
+    '#sb-goldlead-c2':         { left: 1324.5, top: 102.5, fontSize: 16 },
+    '#sb-score-c1':            { left: 829,   top: 70 },
+    '#sb-score-c2':            { left: 1033,  top: 70 },
+    '#sb-sponsor-loop':        { left: 1536,  top: 0 },
+    '#sb-map':                 { left: 1775,  top: 90 },
+    '#sb-logo-c1':             { left: 442,   top: 8 },
+    '#sb-logo-c2':             { left: 1406,  top: 8 },
+    '#sb-mi-casters':          { left: 1532,  top: 90, width: 243, height: 23, fontSize: 13 },
+  };
   var ARROW_MAP = { ArrowLeft:[-1,0], ArrowRight:[1,0], ArrowUp:[0,-1], ArrowDown:[0,1] };
 
   var SB_ELEMENTS = [
@@ -4825,6 +4853,8 @@
     { group: 'Patch Box',   id: '#sb-mi-patch',          name: 'Patch Box'        },
     { group: 'Caster Box',  id: '#sb-mi-casters',        name: 'Caster Box'       },
   ];
+
+  var SB_ELEMENTS_MCT = SB_ELEMENTS.filter(function (e) { return !!SB_DEFAULTS_MCT[e.id]; });
 
   /* ── Kill Event Sponsor Logo (ingame.html) ──────────────────
      One shared element reused for whichever sponsored kill event is
@@ -7061,6 +7091,8 @@
       defaultsKey: 'sb_edit_defaults_mploverlay_v7',
       elements:    SB_ELEMENTS,
       defaults:    SB_DEFAULTS,
+      elementsMct: SB_ELEMENTS_MCT,     /* MCT theme: its own element list + real positions (see SB_DEFAULTS_MCT) */
+      defaultsMct: SB_DEFAULTS_MCT,
     },
     mploverlay_v7_sidecheck: {
       label:       'Side Events · Ingame',
@@ -8313,6 +8345,11 @@
     }, { once: true });
   }
 
+  window.editThemeChanged = function () {
+    var c = EDIT_CONFIGS[currentConfigKey];
+    if (c && c.defaultsMct && document.getElementById('edit-config-select')) loadConfig(currentConfigKey);
+  };
+
   function loadConfig(key) {
     var config = EDIT_CONFIGS[key];
     if (!config) return;
@@ -8320,11 +8357,12 @@
     var cfgSel = document.getElementById('edit-config-select');
     if (cfgSel && cfgSel.value !== key) cfgSel.value = key;
     if (window.editComboSync) window.editComboSync();
-    SB_ELEMENTS      = config.elements;
-    SB_DEFAULTS      = config.defaults;
+    var themed = window.__dashTheme === 'mct' && config.defaultsMct;   /* a scene may carry its own MCT element list + defaults */
+    SB_ELEMENTS      = themed ? (config.elementsMct || config.elements) : config.elements;
+    SB_DEFAULTS      = themed ? config.defaultsMct : config.defaults;
     window.SB_ELEMENTS = SB_ELEMENTS;
     window.SB_DEFAULTS = SB_DEFAULTS;
-    USER_DEFAULTS_KEY   = config.defaultsKey;
+    USER_DEFAULTS_KEY   = config.defaultsKey + (themed ? '_mct' : '');
 
     editValues        = deepClone(SB_DEFAULTS);
     editHistory        = [];

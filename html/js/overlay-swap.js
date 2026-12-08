@@ -2,7 +2,84 @@
 const SWAP_OLD_LEFT = 31;
 const SWAP_NEW_LEFT = 79; /* phase 1 position; slides to centered (55) in phase 2 */
 
+/* MCT (data-theme-name="mct"): SIDE_OVERLAY_CONTAINER_LEFT.png (388x90, empty wave container) = HOME art; away = the same image flipped and every box mirrored
+   (x' = 388 - x - w), like the First Item Priority. Text block (FAST ITEM SWAP above, player IGN below — same style as First Item Priority), then the
+   sold item (darkened, red SOLD tag), an arrow, and the bought item (cyan ring). Reuses the .fip2-clip/.fip2-card slide-in shell (388x90 under MCT). */
+const SWP_MCT = document.documentElement.getAttribute('data-theme-name') === 'mct';
+const SWPM_W = 388, SWPM_TOPS = [345, 435, 525, 615, 705];
+const SWPM_LABEL = { x: 12, y: 14, w: 203, h: 28 }, SWPM_NAME = { x: 12, y: 43, w: 203, h: 40 };   /* IGN box = the user's red guide rectangle (x12 y43 203x40) */   /* text pair centred on the card, tight gap; left-aligned (home) / right-aligned (away) */
+const SWPM_OLD = { cx: 246, cy: 41 }, SWPM_NEW = { cx: 338, cy: 41 }, SWPM_D = 60, SWPM_ARROW = { cx: 292, cy: 41 };
+function buildSwapOverlayMct(i) {
+  const side = i <= 5 ? 'home' : 'away';
+  const pos  = i <= 5 ? i - 1 : i - 6;
+  const flip = side === 'away';
+  const mxBox = b => flip ? SWPM_W - b.x - b.w : b.x;
+  const mxC = cx => flip ? SWPM_W - cx : cx;
+
+  const clip = document.createElement('div');
+  clip.className = 'fip2-clip ' + side;
+  clip.id = `swap-evt-${i}`;
+  clip.style.left = (side === 'home' ? 0 : 1920 - SWPM_W) + 'px';
+  clip.style.top  = SWPM_TOPS[pos] + 'px';
+  const card = document.createElement('div');
+  card.className = 'fip2-card';
+  const bg = document.createElement('img');
+  bg.className = 'fip2-bg' + (flip ? ' flip' : '');
+  bg.src = 'assets/overlay/M8/Ingame/SIDE_OVERLAY_CONTAINER_LEFT.png';
+  bg.alt = '';
+  card.appendChild(bg);
+
+  const label = document.createElement('div');
+  label.className = 'fip2-mlabel ' + (flip ? 'swp2-r' : 'swp2-l');
+  label.style.cssText = `left:${mxBox(SWPM_LABEL)}px;top:${SWPM_LABEL.y}px;width:${SWPM_LABEL.w}px;height:${SWPM_LABEL.h}px;`;
+  const labelTxt = document.createElement('span');
+  labelTxt.textContent = 'FAST ITEM SWAP';
+  label.appendChild(labelTxt);
+  card.appendChild(label);
+  const nameBox = document.createElement('div');
+  nameBox.className = 'fip2-mname swp2-name ' + (flip ? 'swp2-r' : 'swp2-l');
+  nameBox.style.cssText = `left:${mxBox(SWPM_NAME)}px;top:${SWPM_NAME.y}px;width:${SWPM_NAME.w}px;height:${SWPM_NAME.h}px;`;
+  const nameTxt = document.createElement('span');
+  nameBox.appendChild(nameTxt);
+  card.appendChild(nameBox);
+
+  const mkItem = (c, cls) => {
+    const box = document.createElement('div');
+    box.className = 'swp2-item ' + cls;
+    box.style.cssText = `left:${mxC(c.cx) - SWPM_D / 2}px;top:${c.cy - SWPM_D / 2}px;width:${SWPM_D}px;height:${SWPM_D}px;`;
+    const icon = document.createElement('img');
+    icon.className = 'swp2-icon';
+    icon.alt = '';
+    box.appendChild(icon);
+    card.appendChild(box);
+    return { box, icon };
+  };
+  const old = mkItem(SWPM_OLD, 'old');
+  const nw  = mkItem(SWPM_NEW, 'new');
+  const sheen = document.createElement('div');
+  sheen.className = 'evt-sheen';
+  nw.box.appendChild(sheen);
+
+  const sold = document.createElement('div');
+  sold.className = 'swp2-sold';
+  sold.textContent = 'SOLD';
+  sold.style.left = (mxC(SWPM_OLD.cx) - 21) + 'px';
+  sold.style.top = (SWPM_OLD.cy + SWPM_D / 2 - 9) + 'px';
+  card.appendChild(sold);
+
+  const arrow = document.createElement('div');
+  arrow.className = 'swp2-arrow' + (flip ? ' flip' : '');
+  arrow.style.left = (mxC(SWPM_ARROW.cx) - 8) + 'px';
+  arrow.style.top = (SWPM_ARROW.cy - 9) + 'px';
+  card.appendChild(arrow);
+
+  clip.appendChild(card);
+  document.getElementById('scene').insertBefore(clip, document.getElementById('player-ui-overlay'));
+  swapRefs[i] = { clip, oldIcon: old.icon, newIcon: nw.icon, sheen, nameTxt, labelTxt, mct: true };
+}
+
 function buildSwapOverlay(i) {
+  if (SWP_MCT) { buildSwapOverlayMct(i); return; }
   const side = i <= 5 ? 'home' : 'away';
   const pos  = i <= 5 ? i - 1 : i - 6;
 
@@ -64,6 +141,7 @@ function buildSwapOverlay(i) {
 }
 
 function resetSwap(i) {
+  if (swapRefs[i].mct) { swapRefs[i].clip.classList.remove('fip2-in'); swapRefs[i].sheen.classList.remove('sweep'); return; }
   const { clip, oldBox, newBox, sheen, swapIcon } = swapRefs[i];
   clip.classList.remove('evt-in');
   oldBox.classList.remove('swap-out');
@@ -73,12 +151,11 @@ function resetSwap(i) {
 }
 
 function triggerSwap(i, soldId, boughtId) {
-  if (document.documentElement.getAttribute('data-theme-name') === 'mct') return;   /* MCT: this effect has no MCT art — never plays (live or test button) */
   if (isPlayingSwap[i]) return;
   isPlayingSwap[i] = true;
   const btn = document.querySelector(`.swap-debug-btn[data-player="${i}"]`);
   if (btn) btn.disabled = true;
-  const { clip, oldBox, oldIcon, newBox, newIcon, sheen, swapIcon } = swapRefs[i];
+  const { clip, oldBox, oldIcon, newBox, newIcon, sheen, swapIcon, mct, nameTxt, labelTxt } = swapRefs[i];
 
   let outerGuard;
   let cleanedUp = false;
@@ -98,6 +175,17 @@ function triggerSwap(i, soldId, boughtId) {
   newIcon.src = boughtId ? `assets/game/items/${boughtId}.png` : '';
   resetSwap(i);
   clip.style.display = 'block';
+  if (mct) {   /* MCT: slide in, sheen on the bought item, hold, slide out (First Item Priority timing) */
+    let nm = '';
+    try { nm = getPlayerArranged(lastData, i).player.name || ''; } catch (e) {}
+    nameTxt.textContent = nm;
+    fipFitName(labelTxt, 203, 20);
+    fipFitName(nameTxt, 203, 34);
+    requestAnimationFrame(() => requestAnimationFrame(() => clip.classList.add('fip2-in')));
+    setTimeout(() => { sheen.classList.add('sweep'); }, 500);
+    setTimeout(() => { clip.classList.remove('fip2-in'); setTimeout(cleanup, 350); }, 2600);
+    return;
+  }
   requestAnimationFrame(() => requestAnimationFrame(() => {
     clip.classList.add('evt-in');
   }));
