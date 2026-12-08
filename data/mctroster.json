@@ -229,7 +229,7 @@
       "secondaryRole": ""
     },
     "local1796613519164602": {
-      "ign": "Ps",
+      "ign": "PS",
       "tag": "FCON",
       "teamId": "FCON",
       "role": "MID LANER",
@@ -243,14 +243,14 @@
       "secondaryRole": ""
     },
     "local1796613520123947": {
-      "ign": "Op",
+      "ign": "OP",
       "tag": "FCON",
       "teamId": "FCON",
       "role": "GOLD LANER",
       "secondaryRole": ""
     },
     "local179661359725196": {
-      "ign": "Royal Milk",
+      "ign": "RoyalMilk",
       "tag": "FCON",
       "teamId": "FCON",
       "role": "MULTIROLE",
@@ -320,14 +320,14 @@
       "secondaryRole": ""
     },
     "local1796614313543502": {
-      "ign": "D I F F",
+      "ign": "DIFF",
       "tag": "SRGA",
       "teamId": "SRGA",
       "role": "MID LANER",
       "secondaryRole": ""
     },
     "local1796614314176715": {
-      "ign": "A LA VENJ",
+      "ign": "AlaVenj",
       "tag": "SRGA",
       "teamId": "SRGA",
       "role": "ROAMER",
@@ -342,13 +342,6 @@
     },
     "local179661436648788": {
       "ign": "MalGais",
-      "tag": "SRGA",
-      "teamId": "SRGA",
-      "role": "MULTIROLE",
-      "secondaryRole": ""
-    },
-    "local1796614367560467": {
-      "ign": "",
       "tag": "SRGA",
       "teamId": "SRGA",
       "role": "MULTIROLE",
@@ -383,7 +376,7 @@
       "secondaryRole": ""
     },
     "local1796614399084378": {
-      "ign": "Digimon Digi",
+      "ign": "DigimonDigi",
       "tag": "BTRA",
       "teamId": "BTRA",
       "role": "GOLD LANER",
@@ -446,7 +439,7 @@
       "secondaryRole": ""
     },
     "local17966148565008": {
-      "ign": "Hal jordan",
+      "ign": "Haljordan",
       "tag": "189",
       "teamId": "189",
       "role": "JUNGLER",
@@ -565,7 +558,7 @@
       "secondaryRole": ""
     },
     "local1796615089183725": {
-      "ign": "R a i z e L",
+      "ign": "RaizeL",
       "tag": "3V",
       "teamId": "3V",
       "role": "MULTIROLE",

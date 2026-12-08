@@ -813,11 +813,15 @@
       home: String(h.short || '').toUpperCase(), away: String(a.short || '').toUpperCase(),
       matchLine: 'MATCH ' + (parseInt(st.match, 10) || 1) + ' - GAME ' + (sc + 1) };
   }
+  /* Edit tab (dashboard → Edit → Lower Thirds): the lower third being edited is shown with sample data (edLT), whatever the Match Board holds */
+  var edLT = false;
+  var TP_SAMPLE = { names: ['PANEL HOST', 'CASTER 1', 'CASTER 2'], preds: ['3-0', '2-1', '1-2'], home: 'ESB', away: '189', matchLine: 'MATCH 1 - GAME 1' };
+  var BUG_SAMPLE = { stage: 'GROUP STAGE', match: 'MATCH 1', bo: 'BO 3', home: 'ESB', away: '189', s1: '1', s2: '0', timer: { running: false, remaining: 300 }, offset: 0 };
   function pollMatch() {
     fetch('/match/state', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (st) {
       var c = parseCasters(st);
-      TalentPredict.setData(talentData(st, c));
-      CountdownBug.setData(bugData(st));
+      TalentPredict.setData(edLT ? TP_SAMPLE : talentData(st, c));
+      CountdownBug.setData(edLT ? BUG_SAMPLE : bugData(st));
       if (c.join('\u0001') === pollMatch.last) return;
       pollMatch.last = c.join('\u0001');
       NameTag.setCasters(c);
@@ -914,6 +918,30 @@
       setTimeout(function () { applyLT({ name: name, action: 'show' }); }, displaced ? 750 : 0);
     };
   }
+  /* Edit tab showFns (window.__edLT_<name>): put just that lower third on screen with sample data so its elements can be dragged. */
+  ['headline', 'headlineticker', 'nametag1', 'nametag2', 'nametag3', 'audiencecomment', 'countdownbug', 'talentpredict'].forEach(function (nm) {
+    window['__edLT_' + nm] = function () {
+      edLT = true;
+      ['headline', 'headlineticker', 'nametag1', 'nametag2', 'nametag3', 'audiencecomment', 'countdownbug', 'talentpredict'].forEach(function (o) { if (o !== nm) applyLT({ name: o, action: 'hide' }); });
+      if (nm === 'headline') draft = SAMPLE;
+      if (nm === 'headlineticker') htDraft = { head: HT_SAMPLE.head, title: HT_SAMPLE.title, ticker: HT_SAMPLE.ticker };
+      applyLT({ name: nm, action: 'show' });
+      if (nm === 'audiencecomment') AudienceComment.setRow({ name: 'SocialMediaNameHere', message: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida.' });
+      if (nm === 'countdownbug') CountdownBug.setData(BUG_SAMPLE);
+      if (nm === 'talentpredict') TalentPredict.setData(TP_SAMPLE);
+    };
+  });
+  /* Edit-tab position overrides (overlay_styles.json "LowerThirds" bucket, theme-scoped server-side). Skipped inside the Edit tab itself
+     (its own <style id="sb-live-edit"> is the source of truth while dragging). */
+  fetch('/api/overlay-styles?file=LowerThirds', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (styles) {
+    if (!styles || document.getElementById('sb-live-edit')) return;
+    var css = Object.keys(styles).filter(function (sel) { return /^#(hl|ht|nt[123]|ac|cb|tp)-/.test(sel); }).map(function (sel) {
+      var d = Object.keys(styles[sel]).filter(function (p) { return ['left', 'top', 'width', 'height'].indexOf(p) !== -1; }).map(function (p) { return p + ':' + styles[sel][p] + ' !important'; });
+      return sel + '{' + d.join(';') + '}';
+    }).join('\n');
+    if (!css) return;
+    var st = document.createElement('style'); st.id = 'lt-overrides'; st.textContent = css; document.head.appendChild(st);
+  }).catch(function () {});
   fetch('/overlay/lowerthird-state', { cache: 'no-store' }).then(function (r) { return r.json(); })
     .then(function (s) { if (!s) return; if (s.countdownbug) CountdownBug.show(); if (s.talentpredict) TalentPredict.show(); if (s.headline) show(); if (s.headlineticker) htShow(); [1, 2, 3].forEach(function (n) { if (s['nametag' + n]) NameTag.show(n); }); }).catch(function () {});
   fetch('/api/audience-comment', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (a) {

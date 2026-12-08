@@ -9938,5 +9938,55 @@
       "width": "176px",
       "height": "18px"
     }
+  },
+  "Fullscreen::mct": {
+    "#tmr-title-img": {
+      "left": "1184px",
+      "top": "305px",
+      "width": "494px",
+      "height": "44px"
+    },
+    "#tmr-title-txt": {
+      "left": "1190px",
+      "top": "305px",
+      "width": "494px",
+      "height": "44px"
+    },
+    "#tmr-n1": {
+      "left": "967px",
+      "top": "400px"
+    },
+    "#tmr-n2": {
+      "left": "1292px",
+      "top": "400px"
+    },
+    "#tmr-n3": {
+      "left": "1617px",
+      "top": "400px"
+    },
+    "#tmr-n4": {
+      "left": "967px",
+      "top": "593px"
+    },
+    "#tmr-n5": {
+      "left": "1292px",
+      "top": "593px"
+    },
+    "#tmr-n6": {
+      "left": "1617px",
+      "top": "593px"
+    },
+    "#tmr-n7": {
+      "left": "967px",
+      "top": "786px"
+    },
+    "#tmr-n8": {
+      "left": "1292px",
+      "top": "786px"
+    },
+    "#tmr-n9": {
+      "left": "1617px",
+      "top": "786px"
+    }
   }
 }

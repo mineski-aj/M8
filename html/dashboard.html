@@ -4729,6 +4729,7 @@
     });
     window.__dashMode = mode;
     if (window.renderDashTitle) window.renderDashTitle();
+    if (window.editModeChanged) window.editModeChanged();   /* Edit tab: only list the scenes that belong to this server mode */
     rebroadcastItems.forEach(function (it) { it.style.display = mode === 'REBROADCAST' ? '' : 'none'; });
     mainItems.forEach(function (m) { m.item.style.display = mode === 'REBROADCAST' ? 'none' : ''; });
     /* if the overlay being viewed just got hidden, move to the first one that's still listed */
@@ -7314,7 +7315,7 @@
       showFn:      'showCreditsSceneV2',
     },
     mplfs_tomorrowschedule: {
-      label:       "Tomorrow's Schedule · mplfs",
+      label:       "Tomorrow's Schedule · Postgame",
       file:        'postgame.html',
       styleFile:   'mplfs',
       defaultsKey: 'sb_edit_defaults_mplfs_tomorrowschedule',
@@ -7323,7 +7324,7 @@
       showFn:      'showTomorrowSchedule',
     },
     mplfs_tomorrowschedule_2m: {
-      label:       "Tomorrow's Schedule — 2 Matches",
+      label:       "Tomorrow's Schedule — 2 Matches · Postgame",
       file:        'postgame.html',
       styleFile:   'mplfs',
       defaultsKey: 'sb_edit_defaults_mplfs_tomorrowschedule_2m',
@@ -7332,7 +7333,7 @@
       showFn:      'showTomorrowScheduleEdit2',
     },
     mplfs_tomorrowschedule_3m: {
-      label:       "Tomorrow's Schedule — 3 Matches",
+      label:       "Tomorrow's Schedule — 3 Matches · Postgame",
       file:        'postgame.html',
       styleFile:   'mplfs',
       defaultsKey: 'sb_edit_defaults_mplfs_tomorrowschedule_3m',
@@ -7341,6 +7342,86 @@
       showFn:      'showTomorrowScheduleEdit3',
     },
   };
+
+  /* ── Rebroadcast: Fullscreen Today's / Tomorrow's Schedule (REBROADCAST mode only — see modeOf in the Edit picker) ──
+     Every match slot is its own element (#sch-n1..9 / #sch-t1..3, #tmr-n1..9 / #tmr-t1..3); its tiles + texts are positioned relative to it, so
+     dragging a slot moves the whole match. Title plate + title text are their own elements. Position-only (left/top); styleFile 'Fullscreen'. */
+  var FS_SCHED_LAY = {
+    nine:  { tag: 'n', y0: 400, pitch: 193, cols: [967, 1292, 1617], n: 9 },
+    three: { tag: 't', y0: 391, pitch: 226, cols: [1144],            n: 3 }
+  };
+  function fsSchedConfig(pfx, scene, lay, key, showFn) {
+    var L = FS_SCHED_LAY[lay], els = [], defs = {};
+    [['title-img', 'Title Plate'], ['title-txt', 'Title Text']].forEach(function (t) {
+      var id = '#' + pfx + '-' + t[0];
+      els.push({ group: 'Title', id: id, name: t[1] });
+      defs[id] = { left: 1184, top: 305, width: 494, height: 44 };
+    });
+    for (var k = 0; k < L.n; k++) {
+      var id = '#' + pfx + '-' + L.tag + (k + 1), per = L.cols.length;
+      els.push({ group: 'Match ' + (k + 1), id: id, name: 'Match ' + (k + 1) + ' Slot' });
+      defs[id] = { left: L.cols[k % per], top: L.y0 + Math.floor(k / per) * L.pitch };
+    }
+    return { label: scene + ' — ' + L.n + ' Matches · Fullscreen', file: 'Fullscreen.html', styleFile: 'Fullscreen',
+             defaultsKey: 'sb_edit_defaults_' + key, elements: els, defaults: defs, preFn: showFn, showFn: showFn };
+  }
+  EDIT_CONFIGS.fs_sched9 = fsSchedConfig('sch', "Today's Schedule",    'nine',  'fs_sched9', '__edSchedule9');
+  EDIT_CONFIGS.fs_sched3 = fsSchedConfig('sch', "Today's Schedule",    'three', 'fs_sched3', '__edSchedule3');
+  EDIT_CONFIGS.fs_tmr9   = fsSchedConfig('tmr', "Tomorrow's Schedule", 'nine',  'fs_tmr9',   '__edTomorrow9');
+  EDIT_CONFIGS.fs_tmr3   = fsSchedConfig('tmr', "Tomorrow's Schedule", 'three', 'fs_tmr3',   '__edTomorrow3');
+
+  /* ── Rebroadcast: Lower Thirds (LowerThirds.html, styleFile 'LowerThirds'; REBROADCAST mode only) ──
+     Every element keeps its own id; text boxes are position-only (their size is auto-fitted by the page). showFn __edLT_<name> shows that lower third with sample data. */
+  function ltConfig(key, label, showFn, list) {
+    var els = [], defs = {};
+    list.forEach(function (e) {   /* [id, name, group, left, top, width?, height?] */
+      els.push({ group: e[2], id: '#' + e[0], name: e[1] });
+      var d = { left: e[3], top: e[4] };
+      if (e[5] !== undefined) { d.width = e[5]; d.height = e[6]; }
+      defs['#' + e[0]] = d;
+    });
+    return { label: label + ' · Lower Thirds', file: 'LowerThirds.html', styleFile: 'LowerThirds', defaultsKey: 'sb_edit_defaults_' + key,
+             elements: els, defaults: defs, showFn: showFn };
+  }
+  EDIT_CONFIGS.lt_headline = ltConfig('lt_headline', 'Headline', '__edLT_headline', [
+    ['hl-backer', 'Backer', 'Art', 298, 896, 1324, 99], ['hl-logo', 'Logo', 'Art', 433, 910, 209, 67], ['hl-text', 'Headline Text', 'Text', 681, 911]]);
+  EDIT_CONFIGS.lt_headlineticker = ltConfig('lt_headlineticker', 'Headline Ticker', '__edLT_headlineticker', [
+    ['ht-bar', 'Container', 'Art', 131, 873, 1667, 136], ['ht-head', 'Headline Text', 'Text', 396, 883, 1215, 80],
+    ['ht-title', 'Title Text', 'Text', 136, 972, 245, 33], ['ht-ticker', 'Ticker Text', 'Text', 396, 975, 1325, 27]]);
+  [[1, 636, 648, 656, 923, [756]], [2, 298, 1324, 928, 922, [350, 1047]], [3, 69, 1782, null, 0, [223.5, 719.5, 1216.5]]].forEach(function (v) {
+    var n = v[0], list = [['nt' + n + '-bg', 'Background', 'Art', v[1], 896, v[2], 99]];
+    if (v[3] !== null) list.push(['nt' + n + '-icon', 'Tag Icon', 'Art', v[3], v[4], 64, 48]);
+    v[5].forEach(function (x, i) {
+      list.push(['nt' + n + '-name' + i, 'Name ' + (i + 1), 'Text', x, 905], ['nt' + n + '-sub' + i, 'Role Line ' + (i + 1), 'Text', x, 953]);
+    });
+    EDIT_CONFIGS['lt_nametag' + n] = ltConfig('lt_nametag' + n, 'Name Tag ' + n, '__edLT_nametag' + n, list);
+  });
+  EDIT_CONFIGS.lt_audience = ltConfig('lt_audience', 'Audience Comment', '__edLT_audiencecomment', [
+    ['ac-bg', 'Background', 'Art', 298, 896, 1324, 99], ['ac-icon', 'Tag Icon', 'Art', 448, 922, 64, 48],
+    ['ac-title', 'Title', 'Text', 549, 914, 230, 59], ['ac-name', 'Commenter Name', 'Text', 799, 903], ['ac-text', 'Comment Text', 'Text', 803, 926]]);
+  EDIT_CONFIGS.lt_countdownbug = ltConfig('lt_countdownbug', 'Countdown Bug', '__edLT_countdownbug', [
+    ['cb-main', 'Main Plate', 'Art', 50, 83, 406, 92], ['cb-grouper', 'Stage Strip', 'Art', 168, 57, 288, 26], ['cb-sea', 'SEA Logo', 'Art', 50, 49, 113, 32],
+    ['cb-plate1', 'Name Plate Left', 'Art', 50, 175, 99, 27], ['cb-plate2', 'Name Plate Right', 'Art', 357, 175, 99, 27],
+    ['cb-tbg', 'Timer Backing', 'Art', 149, 175, 208, 27], ['cb-marq', 'Draft Pick Marquee', 'Art', 149, 175, 208, 27],
+    ['cb-flag1', 'Flag Left', 'Art', 88, 85, 24, 24], ['cb-flag2', 'Flag Right', 'Art', 395, 85, 24, 24],
+    ['cb-logo1', 'Team Logo Left', 'Art', 68, 115, 66, 50], ['cb-logo2', 'Team Logo Right', 'Art', 373, 113, 66, 50],
+    ['cb-stage', 'Stage Text', 'Text', 250, 57], ['cb-timer', 'Timer', 'Text', 149, 175], ['cb-tri1', 'Tricode Left', 'Text', 50, 175], ['cb-tri2', 'Tricode Right', 'Text', 357, 175],
+    ['cb-score1', 'Score Left', 'Text', 139.5, 92], ['cb-vs', 'VS', 'Text', 214, 116], ['cb-score2', 'Score Right', 'Text', 288.75, 92],
+    ['cb-match', 'Match Label', 'Text', 203, 89], ['cb-bo', 'Best Of', 'Text', 203, 155]]);
+  (function () {
+    var list = [['tp-main', 'Main Container', 'Art', 363, 905, 447, 125], ['tp-wave', 'Wave', 'Art', 257, 895, 256, 142], ['tp-sea', 'SEA Logo', 'Art', 680, 922, 107, 30],
+      ['tp-corner1', 'Corner Top', 'Art', 799, 896, 20, 21], ['tp-corner2', 'Corner Bottom', 'Art', 799, 1019, 20, 21],
+      ['tp-t1', 'Title Line 1', 'Text', 439, 914], ['tp-t2', 'Title Line 2', 'Text', 439, 956], ['tp-match', 'Match Line', 'Text', 583, 1002]];
+    [0, 1, 2].forEach(function (k) {
+      var x = 257 * k, g = 'Card ' + (k + 1), n = ' ' + (k + 1);
+      list.push(['tp-card' + k, 'Card' + n, g, 839 + x, 905, 247, 125], ['tp-photo' + k, 'Photo' + n, g, 839 + x, 838, 150, 170], ['tp-front' + k, 'Photo Wave' + n, g, 839 + x, 926, 100, 81],
+        ['tp-flagA' + k, 'Flag Top' + n, g, 942 + x, 919, 24, 24], ['tp-logoA' + k, 'Logo Top' + n, g, 974 + x, 914, 46, 34], ['tp-scA' + k, 'Score Top' + n, g, 1021 + x, 912],
+        ['tp-flagB' + k, 'Flag Bottom' + n, g, 942 + x, 970, 24, 24], ['tp-logoB' + k, 'Logo Bottom' + n, g, 972 + x, 965, 46, 34], ['tp-scB' + k, 'Score Bottom' + n, g, 1021 + x, 962],
+        ['tp-name' + k, 'Talent Name' + n, g, 839 + x, 1009]);
+    });
+    EDIT_CONFIGS.lt_talentpredict = ltConfig('lt_talentpredict', 'Talent Predict', '__edLT_talentpredict', list);
+  })();
+
   var currentConfigKey = 'mploverlay_v7';
 
   function deepClone(obj) { return JSON.parse(JSON.stringify(obj)); }
@@ -8140,6 +8221,7 @@
   })();
 
   document.getElementById('edit-btn-save').addEventListener('click', function() {
+    if (!EDIT_CONFIGS[currentConfigKey]) return;   /* empty mode: nothing to save */
     var statusEl = document.getElementById('edit-save-status');
     var out = {};
     Object.keys(editValues).forEach(function(sel) {
@@ -8404,10 +8486,17 @@
        (matches scene OR page, every typed word must match), arrow keys + Enter, Esc closes. */
     var input = document.getElementById('edit-combo-input'), list = document.getElementById('edit-combo-list');
     var clearBtn = document.getElementById('edit-combo-clear');
-    var items = keys.map(function(k) {
+    /* Scenes are split by server mode: Draft / Ingame / Postgame pages belong to MAIN, the Rebroadcast-only pages (Fullscreen, Lower Thirds,
+       Heatmap, Heatmap 2, Live Comments) to REBROADCAST. The picker lists only the current mode's scenes. */
+    function modeOf(k) { if (!EDIT_CONFIGS[k]) return ''; return /^(Fullscreen|LowerThirds|heatmap2?|livecomments)\.html$/i.test(EDIT_CONFIGS[k].file || '') ? 'REBROADCAST' : 'MAIN'; }
+    function curMode() { return window.__dashMode === 'REBROADCAST' ? 'REBROADCAST' : 'MAIN'; }
+    var allItems = keys.map(function(k) {
       var label = EDIT_CONFIGS[k].label, i = label.lastIndexOf(' · ');
       return { key: k, label: label, name: i < 0 ? label : label.slice(0, i), group: i < 0 ? 'Other' : label.slice(i + 3) };
     });
+    var items = allItems;   /* the current mode's subset — rebuilt by refreshItems() */
+    function refreshItems() { items = allItems.filter(function(it) { return modeOf(it.key) === curMode(); }); }
+    refreshItems();
     var shown = [], hi = 0;
     function esc(t) { return t.replace(/[&<>]/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
     function mark(text, words) {
@@ -8426,7 +8515,7 @@
         return a.group.localeCompare(b.group) || a.name.localeCompare(b.name);
       });
       list.innerHTML = '';
-      if (!shown.length) { list.innerHTML = '<div class="ec-empty">No scene matches “' + esc(query) + '”</div>'; return; }
+      if (!shown.length) { list.innerHTML = '<div class="ec-empty">' + (items.length ? 'No scene matches “' + esc(query) + '”' : 'No editable scenes for ' + (curMode() === 'REBROADCAST' ? 'Rebroadcast' : 'Main') + ' mode yet') + '</div>'; return; }
       var lastGroup = null;
       shown.forEach(function(it, idx) {
         if (it.group !== lastGroup) {
@@ -8471,7 +8560,30 @@
       else if (e.key === 'Escape') { close(); input.blur(); }
     });
     window.editComboSync = function() { if (document.activeElement !== input) input.value = currentLabel(); };
+    /* server mode switched: re-filter; if the open scene belongs to the other mode, move to this mode's first scene (or an empty state) */
+    window.editModeChanged = function() {
+      refreshItems();
+      if (!list.hidden) render(input.dataset.typed === '1' ? input.value : '');
+      if (modeOf(currentConfigKey) === curMode()) return;
+      var first = items.slice().sort(function(a, b) { return a.group.localeCompare(b.group) || a.name.localeCompare(b.name); })[0];
+      var editActive = document.querySelector('.tab-btn[data-page="edit"]').classList.contains('active');
+      if (first) { if (editActive) loadConfig(first.key); else { currentConfigKey = first.key; sel.value = first.key; input.value = currentLabel(); } return; }
+      /* no scenes for this mode: blank canvas + empty element list */
+      currentConfigKey = '';
+      input.value = ''; input.placeholder = 'No editable scenes yet';
+      if (editActive) editEmptyState();
+    };
+    window.editModeChanged();
   })();
+
+  function editEmptyState() {
+    editIfLoaded = false;
+    editIframe.src = 'about:blank';
+    SB_ELEMENTS = []; SB_DEFAULTS = {}; window.SB_ELEMENTS = SB_ELEMENTS; window.SB_DEFAULTS = SB_DEFAULTS;
+    editValues = {}; selectedElId = null; selectedGroupName = null;
+    document.getElementById('edit-controls').innerHTML = '<div class="edit-no-sel">No editable scenes for this mode yet</div>';
+    buildEditList();
+  }
 
   /* Init: load iframe on first Edit tab click */
   (function initEditPage() {
@@ -8479,9 +8591,9 @@
     var initialized = false;
 
     editTabBtn.addEventListener('click', function() {
-      if (initialized) { requestAnimationFrame(scaleEditIframe); return; }
+      if (initialized) { requestAnimationFrame(scaleEditIframe); if (!currentConfigKey) editEmptyState(); return; }
       initialized = true;
-      loadConfig(currentConfigKey);
+      if (!currentConfigKey) editEmptyState(); else loadConfig(currentConfigKey);
     });
   })();
 

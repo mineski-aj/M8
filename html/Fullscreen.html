@@ -193,7 +193,7 @@
     #schedule, #tomorrow { left: 0; top: 0; width: 1920px; height: 1080px; }
     #schedule.off, #tomorrow.off { visibility: hidden; pointer-events: none; }
     #schedule > *, #schedule .sc-m > *, #tomorrow > *, #tomorrow .sc-m > * { position: absolute; }
-    #schedule .sc-m, #tomorrow .sc-m { left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none;
+    #schedule .sc-m, #tomorrow .sc-m { pointer-events: none;   /* the slot box (left/top/width/height) is set inline in build() — Edit tab moves it via #sch-n1.. / #sch-t1.. / #tmr-n1.. / #tmr-t1.. */
       transition: opacity 350ms ease, transform 450ms cubic-bezier(.16,.84,.24,1); }   /* highlight: others dim, the chosen match lifts */
     .sc-title-img { left: 1184px; top: 305px; width: 494px; height: 44px; }
     .sc-title-txt { left: 1184px; top: 305px; width: 494px; height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; white-space: pre; overflow: hidden;
@@ -232,10 +232,10 @@
     <div id="lb-name1" class="lb-name"></div><div id="lb-name2" class="lb-name"></div>
   </div>
   <div id="schedule" class="off">
-    <img class="sc-title-img" src="/assets/overlay/MCT/Today's Schedule/Today's Sched Title.png" alt=""><div class="sc-title-txt"></div>
+    <img id="sch-title-img" class="sc-title-img" src="/assets/overlay/MCT/Today's Schedule/Today's Sched Title.png" alt=""><div id="sch-title-txt" class="sc-title-txt"></div>
   </div>
   <div id="tomorrow" class="off">
-    <img class="sc-title-img" src="/assets/overlay/MCT/Today's Schedule/Today's Sched Title.png" alt=""><div class="sc-title-txt"></div>
+    <img id="tmr-title-img" class="sc-title-img" src="/assets/overlay/MCT/Today's Schedule/Today's Sched Title.png" alt=""><div id="tmr-title-txt" class="sc-title-txt"></div>
   </div>
   <div id="waiting" class="off">
     <div id="wt-timer"></div>
@@ -402,7 +402,14 @@
   }
 
   /* ── state poll ── */
+  /* Edit tab (dashboard → Edit → Fullscreen schedules): showFn sets __edSampleN so the layout being edited is filled with sample matches regardless of the Match Board */
+  var edSampleN = 0, ED_TEAMS = ['ESB', '189', 'TEN', 'EV', 'FCON', 'BAC', 'SGP', '3V', 'VGR', 'FLCA'];
+  function edSample(s) {
+    var arr = []; for (var i = 0; i < edSampleN; i++) arr.push({ team1Short: ED_TEAMS[i % 10], team2Short: ED_TEAMS[(i + 3) % 10], time: (2 + i) + ':30 PM', series: 'BO3', matchLabel: 'MATCH ' + (i + 1) });
+    return Object.assign({}, s, { todayMatches: arr, tomorrowMatches: arr, todayMatchCount: edSampleN, tomorrowMatchCount: edSampleN, todayTitle: s.todayTitle || 'SAMPLE TITLE', tomorrowTitle: s.tomorrowTitle || 'SAMPLE TITLE' });
+  }
   function apply(s) {
+    if (edSampleN) s = edSample(s);
     state = s;
     if (typeof s.serverNow === 'number') clockOffset = s.serverNow - Date.now();
     if (s.timer) timer = s.timer;
@@ -810,19 +817,22 @@
       cancelAll();
       M.forEach(function (o) { o.w.remove(); }); M = [];
       builtN = n;
-      var L = LAY[layoutName(allItems().length)], per = L.cols.length;
+      var lname = layoutName(allItems().length), L = LAY[lname], per = L.cols.length;
       for (var k = 0; k < n; k++) {
         var col = L.cols[k % per], row = Math.floor(k / per), ty = L.y0 + row * L.pitch;
-        var lc = col.l + L.tw / 2, rc = col.r + L.tw / 2, mid = (lc + rc) / 2, gap = col.r - (col.l + L.tw), tb = ty;
-        var w = mk('sc-m', scene, 'transform-origin:' + mid + 'px ' + (ty + L.th / 2) + 'px;');
+        var lc = col.l + L.tw / 2, rc = col.r + L.tw / 2, mid = (lc + rc) / 2, gap = col.r - (col.l + L.tw);
+        var sw = col.r + L.tw - col.l, sh = L.triY + Math.ceil(L.tri * 1.4 / 2);   // slot box: from the left tile's left edge to the right tile's right edge, down to the tricode row
+        /* the wrapper IS the slot (id <pfx>-n<k> for the 9-layout, <pfx>-t<k> for the 3-layout): children are positioned relative to it so the Edit tab can move a whole match */
+        var w = mk('sc-m', scene, 'left:' + col.l + 'px;top:' + ty + 'px;width:' + sw + 'px;height:' + sh + 'px;transform-origin:' + (mid - col.l) + 'px ' + (L.th / 2) + 'px;');
+        w.id = cfg.pfx + '-' + (lname === 'nine' ? 'n' : 't') + (k + 1);
         var o = { w: w };
         function tile(left) {
-          var t = mk('sc-tile', w, 'left:' + left + 'px;top:' + ty + 'px;width:' + L.tw + 'px;height:' + L.th + 'px;');
+          var t = mk('sc-tile', w, 'left:' + (left - col.l) + 'px;top:0px;width:' + L.tw + 'px;height:' + L.th + 'px;');
           mk('sc-hl', t); var img = document.createElement('img'); img.className = 'sc-logo'; img.alt = ''; t.appendChild(img); return { t: t, img: img };
         }
         function text(cls, cy, fs, width, cx) {
           var h = Math.ceil(fs * 1.4);
-          return mk(cls, w, 'left:' + (cx - width / 2) + 'px;top:' + (tb + cy - h / 2) + 'px;width:' + width + 'px;height:' + h + 'px;font-size:' + fs + 'px;');
+          return mk(cls, w, 'left:' + (cx - width / 2 - col.l) + 'px;top:' + (cy - h / 2) + 'px;width:' + width + 'px;height:' + h + 'px;font-size:' + fs + 'px;');
         }
         var a = tile(col.l), b = tile(col.r);
         o.tl = a.t; o.tr = b.t; o.il = a.img; o.ir = b.img;
@@ -836,8 +846,8 @@
       paintHl();
     }
     /* title text (Match Board Title box) — shrink to fit the title plate, 14 px minimum */
-    /* usable area of the cyan plate (x 1184-1678): the wave swirl takes the left ~115 px and the right end curves in, so text stays inside x 1300-1655 */
-    var TITLE_MAX = 36, TITLE_W = 350, TITLE_X0 = 1300, TITLE_X1 = 1655, TITLE_CX = 1427, titleShown = null;
+    /* title is always centred on the cyan plate (x 1427); max width 380 keeps it clear of the right end */
+    var TITLE_MAX = 36, TITLE_W = 380, TITLE_CX = 1427, titleShown = null;
     function fillTitle() {
       var t = String(state[cfg.titleKey] || '').replace(/\s+/g, ' ').trim().toUpperCase();
       if (t === titleShown) return; titleShown = t;
@@ -846,8 +856,7 @@
       var w = c.measureText(t).width || 1;
       var px = Math.max(14, Math.min(TITLE_MAX, 100 * TITLE_W / w));
       titleTxt.style.fontSize = px + 'px';
-      var tw = Math.min(TITLE_X1 - TITLE_X0, w * px / 100), cx = Math.max(TITLE_X0 + tw / 2, Math.min(TITLE_X1 - tw / 2, TITLE_CX));   // centred on the plate's mark, nudged to stay inside the usable area
-      titleTxt.style.left = (cx - 247) + 'px';   /* box is 494 wide, so left = centre - 247 */
+      titleTxt.style.left = (TITLE_CX - 247) + 'px';   /* always centred on the plate's mark (box is 494 wide) */
     }
     if (document.fonts && document.fonts.load) document.fonts.load('700 36px "Source Han Sans"').then(function () { titleShown = null; if (state) fillTitle(); });
     function fill() {
@@ -960,8 +969,8 @@
   }
   /* Match Board count + list helpers: today = todayMatches / todayMatchCount (default 2), tomorrow = tomorrowMatches / tomorrowMatchCount (default 3) */
   function listOf(arr, cnt, dflt) { var n = parseInt(cnt, 10); n = (n >= 1 && n <= 10) ? n : dflt; return (arr || []).slice(0, n); }
-  var Schedule = makeSchedule({ id: 'schedule', global: '__schedule', titleKey: 'todayTitle', highlight: true, auto: false, list: function (s) { return teamsOf(s); } });
-  var Tomorrow = makeSchedule({ id: 'tomorrow', global: '__tomorrow', titleKey: 'tomorrowTitle', highlight: false, auto: true, list: function (s) { return listOf(s.tomorrowMatches, s.tomorrowMatchCount, 3); } });
+  var Schedule = makeSchedule({ id: 'schedule', global: '__schedule', pfx: 'sch', titleKey: 'todayTitle', highlight: true, auto: false, list: function (s) { return teamsOf(s); } });
+  var Tomorrow = makeSchedule({ id: 'tomorrow', global: '__tomorrow', pfx: 'tmr', titleKey: 'tomorrowTitle', highlight: false, auto: true, list: function (s) { return listOf(s.tomorrowMatches, s.tomorrowMatchCount, 3); } });
 
   /* ── looping background: shown while Waiting Screen or Waiting Lobby is on air and Scene Background is on ── */
   var FsBg = (function () {
@@ -981,6 +990,25 @@
         LOCAL ONLY: shows the scene inside this ?preview=1 iframe so it can be checked before going live — no server route, no SSE, nothing
         reaches the browser sources. Showing one replaces whatever else is up in the iframe (same one-at-a-time rule as the real toggles);
         hiding it puts the iframe back on the real on-air state. The iframe otherwise stays a monitor of the real state. */
+  [['__edSchedule9', 9, 'schedule'], ['__edSchedule3', 3, 'schedule'], ['__edTomorrow9', 9, 'tomorrow'], ['__edTomorrow3', 3, 'tomorrow']].forEach(function (d) {
+    window[d[0]] = function () {   /* Edit tab showFn: sample matches + the scene up (and the other scene down) */
+      edSampleN = d[1];
+      (d[2] === 'schedule' ? Tomorrow : Schedule).hide();
+      state = edSample(state || {}); apply(state);   /* synchronous: the slots must exist before the Edit tab attaches its drag handlers (preFn) */
+      (d[2] === 'schedule' ? Schedule : Tomorrow).show();
+    };
+  });
+  /* Edit-tab position overrides for the schedules (overlay_styles.json "Fullscreen" bucket, theme-scoped server-side): selectors #sch-* / #tmr-*.
+     Skipped inside the Edit tab itself (its own live <style id="sb-live-edit"> is the source of truth while dragging). */
+  fetch('/api/overlay-styles?file=Fullscreen', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (styles) {
+    if (!styles || document.getElementById('sb-live-edit')) return;
+    var css = Object.keys(styles).filter(function (sel) { return /^#(sch|tmr)-/.test(sel); }).map(function (sel) {
+      var d = Object.keys(styles[sel]).filter(function (p) { return ['left', 'top', 'width', 'height'].indexOf(p) !== -1; }).map(function (p) { return p + ':' + styles[sel][p] + ' !important'; });
+      return sel + '{' + d.join(';') + '}';
+    }).join('\n');
+    if (!css) return;
+    var st = document.createElement('style'); st.id = 'fs-overrides'; st.textContent = css; document.head.appendChild(st);
+  }).catch(function () {});
   var SCENES = {
     waiting:    { on: function () { Waiting.show('waiting'); },  off: function () { Waiting.hide(); }, bg: true },
     waitingtvc: { on: function () { Waiting.show('tvc'); },      off: function () { Waiting.hide(); }, bg: true },
