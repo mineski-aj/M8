@@ -7454,6 +7454,19 @@
     EDIT_CONFIGS.lt_talentpredict = ltConfig('lt_talentpredict', 'Talent Predict', '__edLT_talentpredict', list);
   })();
 
+  /* Waiting Screen / Waiting TVC text placement (Fullscreen.html; selectors are mode-scoped because the TVC re-lays the same elements out) */
+  function fsWaitConfig(key, label, pre, showFn, d) {
+    var els = [], defs = {};
+    [['#wt-comingup', 'Coming Up Text', d.cu], ['#wt-stage', 'Stage - Day Text', d.st]].forEach(function (e) {
+      var id = pre + ' ' + e[0];
+      els.push({ group: e[1], id: id, name: e[1] }); defs[id] = { left: e[2][0], top: e[2][1] };
+    });
+    return { label: label + ' · Fullscreen', file: 'Fullscreen.html', styleFile: 'Fullscreen', defaultsKey: 'sb_edit_defaults_' + key,
+             elements: els, defaults: defs, preFn: showFn, showFn: showFn };
+  }
+  EDIT_CONFIGS.fs_waiting    = fsWaitConfig('fs_waiting',    'Waiting Screen', '#waiting:not(.tvc)', '__edWaiting',    { cu: [72, 798],  st: [72, 962] });
+  EDIT_CONFIGS.fs_waitingtvc = fsWaitConfig('fs_waitingtvc', 'Waiting TVC',    '#waiting.tvc',       '__edWaitingTvc', { cu: [664, 783], st: [664, 942] });
+
   var currentConfigKey = 'mploverlay_v7';
 
   function deepClone(obj) { return JSON.parse(JSON.stringify(obj)); }

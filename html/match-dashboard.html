@@ -389,6 +389,10 @@
         <div class="meta-label">Game</div>
         <div id="game-display" class="game-display">Game 1</div>
       </div>
+      <div class="meta-field" id="comingup-field">
+        <div class="meta-label">Coming Up Text</div>
+        <input type="text" class="tz-input" id="comingup-input" maxlength="40" placeholder="Coming up" style="width:170px" autocomplete="off" spellcheck="false">   <!-- Fullscreen Waiting Screen / Waiting TVC label above the timer -->
+      </div>
       <div class="meta-field" style="justify-content:flex-end;">
         <button class="btn btn-reset" id="reset-btn">Reset Scores</button>
       </div>
@@ -787,6 +791,7 @@
     var s = localState;
     document.getElementById('series').value = s.series || 'BO5';
     document.getElementById('series-tomorrow').value = s.tomorrowSeries || 'BO7';
+    syncComingUp();
     document.getElementById('stage').value = s.stage || 'Wild Card';
     applyStageOptions();
     document.getElementById('game-display').textContent = 'Game ' + computeGame();
@@ -1406,7 +1411,23 @@
   function dayMax() { return rebroadcastMode ? 15 : (poTheme ? 5 : 3); }
   /* Playoffs only: Days 1-3 run 2 matches, Days 4-5 run 1 (Today's AND Tomorrow's lists; Tomorrow's looks at tomorrow's day). */
   function tzValue() { return (typeof localState.timezone === 'string') ? localState.timezone : 'GMT+8'; }
+  /* "Coming Up Text" (state comingUpText, default "Coming up") — the label above the Waiting Screen / Waiting TVC timer */
+  function syncComingUp() {
+    var el = document.getElementById('comingup-input');
+    if (el && document.activeElement !== el) el.value = (typeof localState.comingUpText === 'string') ? localState.comingUpText : 'Coming up';
+  }
+  (function () {
+    var el = document.getElementById('comingup-input');
+    if (!el) return;
+    el.addEventListener('blur', function () {
+      var v = el.value.trim();
+      if (v === ((typeof localState.comingUpText === 'string') ? localState.comingUpText : 'Coming up')) return;
+      localState.comingUpText = v; push({ comingUpText: v });
+    });
+    el.addEventListener('keydown', function (e) { if (e.key === 'Enter') el.blur(); });
+  })();
   function syncTz() {
+    syncComingUp();
     ['tz-today', 'tz-tomorrow'].forEach(function (id) {
       var el = document.getElementById(id);
       if (el && document.activeElement !== el) el.value = tzValue();

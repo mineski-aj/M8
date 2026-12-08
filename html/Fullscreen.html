@@ -417,6 +417,7 @@
     if (window.__schedule) window.__schedule.refresh();   /* Today's Schedule: matches from the Match Board */
     if (window.__tomorrow) window.__tomorrow.refresh();   /* Tomorrow's Schedule */
     renderTimer();
+    $('wt-comingup').textContent = (typeof s.comingUpText === 'string') ? s.comingUpText : 'Coming up';   /* Match Board "Coming Up Text" */
     $('wt-stage').textContent = (s.stage || '') + (s.day ? ' - Day ' + s.day : '');
     var list = teamsOf(s);
     if (cur === -1 || cur >= list.length) { cur = -1; showCurrent(Math.max(0, list.findIndex(hasTeams))); }
@@ -990,6 +991,9 @@
         LOCAL ONLY: shows the scene inside this ?preview=1 iframe so it can be checked before going live — no server route, no SSE, nothing
         reaches the browser sources. Showing one replaces whatever else is up in the iframe (same one-at-a-time rule as the real toggles);
         hiding it puts the iframe back on the real on-air state. The iframe otherwise stays a monitor of the real state. */
+  [['__edWaiting', 'waiting'], ['__edWaitingTvc', 'tvc']].forEach(function (d) {   /* Edit tab showFn/preFn for the Waiting Screen / Waiting TVC (sets the .tvc class synchronously) */
+    window[d[0]] = function () { Waiting.show(d[1]); FsBg.scene(d[1] === 'tvc' ? 'waitingtvc' : 'waiting', true); };
+  });
   [['__edSchedule9', 9, 'schedule'], ['__edSchedule3', 3, 'schedule'], ['__edTomorrow9', 9, 'tomorrow'], ['__edTomorrow3', 3, 'tomorrow']].forEach(function (d) {
     window[d[0]] = function () {   /* Edit tab showFn: sample matches + the scene up (and the other scene down) */
       edSampleN = d[1];
@@ -1002,7 +1006,7 @@
      Skipped inside the Edit tab itself (its own live <style id="sb-live-edit"> is the source of truth while dragging). */
   fetch('/api/overlay-styles?file=Fullscreen', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (styles) {
     if (!styles || document.getElementById('sb-live-edit')) return;
-    var css = Object.keys(styles).filter(function (sel) { return /^#(sch|tmr)-/.test(sel); }).map(function (sel) {
+    var css = Object.keys(styles).filter(function (sel) { return /^#(sch|tmr)-/.test(sel) || /^#waiting[: .]/.test(sel); }).map(function (sel) {
       var d = Object.keys(styles[sel]).filter(function (p) { return ['left', 'top', 'width', 'height'].indexOf(p) !== -1; }).map(function (p) { return p + ':' + styles[sel][p] + ' !important'; });
       return sel + '{' + d.join(';') + '}';
     }).join('\n');
