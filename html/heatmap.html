@@ -50,40 +50,6 @@
        Controls box, see buildHeatmapControls in dashboard.html) via
        /api/heatmap-config, fetched fresh every time this scene is shown,
        same pattern as Credit Reel's credits_speed.json. */
-    #heatmap-page {
-      position: absolute; top: 0; left: 0; width: 1920px; height: 1080px;
-      display: none; overflow: hidden;
-      background: transparent; /* #scene-video shows through — see showSceneVideo */
-      opacity: 0; transition: opacity 400ms ease;
-    }
-    #heatmap-page.hm-on { display: block; }
-    #heatmap-page.hm-visible { opacity: 1; }
-
-    #hm-title {
-      position: absolute; left: 52px; top: 95px; width: 641px; height: 94px; z-index: 32;
-      display: flex; align-items: center; justify-content: flex-start;
-      font-family: 'Anton', sans-serif; font-size: 103px; line-height: 1;
-      color: #0a0a0a; text-transform: uppercase; text-align: left; white-space: nowrap;
-    }
-    /* 10th Anniversary — "PLAYER HEATMAP" title, white with the same
-       subtle glow used for every other white-on-video text this theme
-       adds elsewhere in this file (MVP Highlights title, scoreboard
-       stats, tricode, etc.), so it lifts off annivloopwavesnosun.webm.
-       Drop shadow deepened twice now (bigger blur + offset each time)
-       and the title recentered above the map box's top edge (.hm-map-box:
-       left 60px, width 740px → center x 430px; #hm-title is 641px wide,
-       so left 110px centers it on that same 430px), then nudged 5px
-       right of that centered position per a follow-up request — all
-       10th Anniversary only, Regular keeps its original left-aligned
-       placement. */
-    [data-theme="10th_anniversary"] #hm-title {
-      color: #ffffff;
-      text-shadow: 0 0 16px rgba(0, 0, 0, 0.6), 3px 3px 5px rgba(0, 0, 0, 0.65);
-      left: 115px;
-      justify-content: center;
-      text-align: center;
-    }
-
     /* Independently positioned/sized top-level pieces — each can be
        dragged/resized on its own from the dashboard Edit tab (see
        HM_DEFAULTS/HM_ELEMENTS in dashboard.html). The canvases/scanlines/
@@ -91,11 +57,9 @@
        move together with their parent (shared canvas coordinate system),
        same exception already used for .postbacker's internal .psb-inner. */
     .hm-map-box {
-      position: absolute; left: 60px; top: 200px; width: 740px; height: 740px;
-      z-index: 10; overflow: hidden; border-radius: 4px;
-      background: #000000; /* fallback fill if .hm-map-bg's image is ever missing */
-      border: 1px solid #1a2240;
-      box-shadow: 0 0 40px rgba(0,229,255,0.07), inset 0 0 60px rgba(0,0,0,0.5);
+      position: absolute; left: 50%; top: 0; height: 100%; aspect-ratio: 1 / 1; transform: translateX(-50%);   /* the flat square map, centred in the MCT map slot (#hmm-map) */
+      overflow: hidden; border-radius: 4px;
+      background: transparent; border: 0; box-shadow: none;   /* no map art: only the heat + dots on the transparent page */
     }
     /* Terrain backdrop, sitting behind the heat/dot canvases (first in DOM
        order among this box's un-z-indexed children) — same map art
@@ -150,180 +114,121 @@
       100% { transform: scale(1);    opacity: 1; }
     }
 
-    .hm-hud {
-      position: absolute; left: 60px; top: 950px; width: 740px; height: 40px;
-      z-index: 10; display: flex; align-items: center; gap: 14px;
-      padding: 0 14px; background: #0a0e1a; border: 1px solid #1a2240; border-radius: 3px;
-    }
-    #hm-timer { font-family: 'Courier New', monospace; font-size: 22px; color: #00e5ff; text-shadow: 0 0 10px rgba(0,229,255,0.6); min-width: 54px; }
-    .hm-progress-outer { flex: 1; height: 6px; background: #111827; border-radius: 3px; overflow: hidden; border: 1px solid #1a2240; }
-    #hm-progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #0050ff, #00e5ff, #ff6b00); border-radius: 3px; transition: width 0.1s linear; }
+    /* ══ MCT Post Heatmap — copied from postgame.html (#hmm-page); everything except the background loop, the map and the heat is identical ══ */
+    @font-face { font-family: 'Monument Ext MCT'; font-weight: 800; font-display: block; src: url('/assets/fonts/MCT/MonumentExtended-Ultrabold.otf') format('opentype'); }
+    @font-face { font-family: 'Monument Ext MCT'; font-weight: 400; font-display: block; src: url('/assets/fonts/MCT/MonumentExtended-Regular.ttf') format('truetype'); }
+    @font-face { font-family: 'Source Han Sans MCT'; font-weight: 400; font-display: block; src: url('/assets/fonts/MCT/SourceHanSans/SourceHanSansCN-Regular.otf') format('opentype'); }
+    #mvm-hud .mvm-hs, #hmm-hud .mvm-hs, #mch-hud .mvm-hs { position: absolute; background-image: url('/assets/overlay/MCT/postgame/mvp/mvp_hud.png'); background-size: 1826px 1017px; background-repeat: no-repeat; }
+    /* HUD build (same language as the Waiting screen): corner emblems spin/pop in, the footer lines draw outward from the "2026 SEA" text,
+       the end swooshes slide in from the edges, and the text rises letter-slice by letter-slice. */
+    #mvm-page.mvm-visible .mvm-hs-emb, #hmm-page.hmm-visible .mvm-hs-emb, #mct-hdr.mch-visible .mvm-hs-emb { animation: mvmHsEmb 700ms cubic-bezier(.34,1.56,.64,1) 300ms both, mvmHsEmbIdle 7s cubic-bezier(.65,0,.35,1) 2s infinite; }
+    #mvm-page.mvm-visible .mvm-hs-line-l, #hmm-page.hmm-visible .mvm-hs-line-l, #mct-hdr.mch-visible .mvm-hs-line-l { transform-origin: 100% 50%; animation: mvmHsLine 800ms cubic-bezier(.16,.84,.24,1) 600ms both, mvmHsGlow 3.6s ease-in-out 1.6s infinite; }
+    #mvm-page.mvm-visible .mvm-hs-line-r, #hmm-page.hmm-visible .mvm-hs-line-r, #mct-hdr.mch-visible .mvm-hs-line-r { transform-origin: 0% 50%; animation: mvmHsLine 800ms cubic-bezier(.16,.84,.24,1) 600ms both, mvmHsGlow 3.6s ease-in-out 1.6s infinite; }
+    #mvm-page.mvm-visible .mvm-hs-sw-l, #hmm-page.hmm-visible .mvm-hs-sw-l, #mct-hdr.mch-visible .mvm-hs-sw-l { animation: mvmHsSwL 600ms cubic-bezier(.16,.84,.24,1) 900ms both, mvmHsSwIdleL 5s ease-in-out 1.6s infinite; }
+    #mvm-page.mvm-visible .mvm-hs-sw-r, #hmm-page.hmm-visible .mvm-hs-sw-r, #mct-hdr.mch-visible .mvm-hs-sw-r { animation: mvmHsSwR 600ms cubic-bezier(.16,.84,.24,1) 900ms both, mvmHsSwIdleR 5s ease-in-out 1.6s infinite; }
+    /* "2026 SEA": ONE strip in a clip box (#…-hud .mvm-hs-tbox) — rises in once, then every 7.5 s a fresh copy drops in from above and pushes
+       the current one down and out (two copies, -ta / -tb, alternating). The old version cut the text into 16 px slices and spread them
+       apart, which split letters in half. */
+    .mvm-hs-tbox { position: absolute; overflow: hidden; }
+    #mvm-page.mvm-visible .mvm-hs-tbox, #hmm-page.hmm-visible .mvm-hs-tbox, #mct-hdr.mch-visible .mvm-hs-tbox { animation: mvmHsTxt 520ms cubic-bezier(.16,.84,.24,1) 450ms both; }
+    .mvm-hs-tb { transform: translateY(-100%); }
+    #mvm-page.mvm-visible .mvm-hs-ta, #hmm-page.hmm-visible .mvm-hs-ta, #mct-hdr.mch-visible .mvm-hs-ta { animation: mvmHsPushA 15s linear 2.4s infinite; }
+    #mvm-page.mvm-visible .mvm-hs-tb, #hmm-page.hmm-visible .mvm-hs-tb, #mct-hdr.mch-visible .mvm-hs-tb { animation: mvmHsPushB 15s linear 2.4s infinite; }
+    @keyframes mvmHsPushA { 0%, 45% { transform: translateY(0); animation-timing-function: cubic-bezier(.6,0,.25,1); } 50% { transform: translateY(100%); }
+                            50.01%, 95% { transform: translateY(-100%); animation-timing-function: cubic-bezier(.6,0,.25,1); } 100% { transform: translateY(0); } }
+    @keyframes mvmHsPushB { 0%, 45% { transform: translateY(-100%); animation-timing-function: cubic-bezier(.6,0,.25,1); } 50% { transform: translateY(0); }
+                            95% { transform: translateY(0); animation-timing-function: cubic-bezier(.6,0,.25,1); } 99.99% { transform: translateY(100%); } 100% { transform: translateY(-100%); } }
+    /* idle motion (loops after the intro): emblems do a full spin every few seconds, footer lines pulse, swooshes drift, and the footer text opens its letter spacing
+       (tracking sweep, like the Waiting screen) every 7.5 s */
+    @keyframes mvmHsEmbIdle { 0%, 66% { transform: rotate(0); filter: drop-shadow(0 0 0 rgba(67,255,240,0)); } 78% { filter: drop-shadow(0 0 9px rgba(67,255,240,.9)); } 100% { transform: rotate(360deg); filter: drop-shadow(0 0 0 rgba(67,255,240,0)); } }
+    @keyframes mvmHsGlow { 0%, 100% { opacity: .7; filter: brightness(1); } 50% { opacity: 1; filter: brightness(1.7); } }
+    @keyframes mvmHsSwIdleL { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(7px); } }
+    @keyframes mvmHsSwIdleR { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-7px); } }
+    @keyframes mvmHsEmb { from { opacity: 0; transform: scale(.2) rotate(-120deg); } to { opacity: 1; transform: none; } }
+    @keyframes mvmHsLine { from { opacity: 0; transform: scaleX(0); } to { opacity: 1; transform: scaleX(1); } }
+    @keyframes mvmHsSwL { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
+    @keyframes mvmHsSwR { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+    @keyframes mvmHsTxt { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    @keyframes mvmFade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes mvmFromLeft { from { opacity: 0; transform: translateX(-120px); } to { opacity: 1; transform: none; } }
+    @keyframes mvmFromRight { from { opacity: 0; transform: translateX(140px); } to { opacity: 1; transform: none; } }
+    @keyframes mvmRise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+    /* ── MCT Post Heatmap (#hmm-page) — used instead of #heatmap-page under data-theme-name="mct" (same 'heatmap' feature slot).
+       Hero / photo / front water / HUD / logo are the MCT MVP scene's; coordinates from assets/overlay/MCT/postgame/heatmap/heatmap_reference.jpg.
+       The map is the skewed in-game render (heatmap_map.png, 786x532): positions are drawn through a 4-corner perspective map
+       (HMM_QUAD in the heatmap script, corners from heatmap_map_guide.png), so the canvases share the map image's own pixel grid. */
+    #hmm-page { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; display: none; overflow: hidden; background: transparent; opacity: 0; transition: opacity 400ms ease; }
+    #hmm-page.hmm-on { display: block; }
+    #hmm-page.hmm-visible { opacity: 1; }
+    #hmm-page > * { position: absolute; }
+    #hmm-hud { z-index: 100; left: 47px; top: 50px; width: 1826px; height: 1017px; pointer-events: none; }
+    #hmm-logo { left: 129px; top: 29px; width: 219px; height: 71px; }
+    #hmm-hero { left: 0 !important; top: 0 !important; width: 1920px !important; height: 1080px !important; object-fit: fill; transform: none; }   /* assets/hero/potg/<id>.webp, same full 1920x1080 frame as the MVP — never moved/scaled */
+    #hmm-map { left: 219px; top: 146px; width: 786px; height: 532px; overflow: hidden; }
+    #hmm-heat-canvas { opacity: .88; }
+    #hmm-container { left: 219px; top: 675px; width: 1248px; height: 357px; }
+    #hmm-photo { left: 903px; top: 39px; width: 1550px; height: 1550px; object-fit: contain; }
+    #hmm-water { left: 785px; top: 0; width: 1135px; height: 1080px; pointer-events: none; }
+    #hmm-title { left: 78px; top: 147px; width: 89px; height: 865px; }
+    .hmm-label { font: 400 19px/26px 'Source Han Sans MCT', sans-serif; color: #43fff0; text-transform: uppercase; white-space: nowrap; }
+    .hmm-value { height: 70px; white-space: nowrap; font: 800 57px/70px 'Monument Ext MCT', sans-serif; color: #fff; display: flex; align-items: center; }
+    #hmm-dur-label { left: 263px; top: 704px; width: 400px; height: 26px; }
+    #hmm-dur { left: 263px; top: 719px; width: 640px; }
+    #hmm-dur .hmm-dash { display: block; flex: none; width: 0.86em; height: 0.09em; margin: 0 0.05em; background: currentColor; }   /* the font's own dash is far too long — same fix as the Waiting screen score */
+    #hmm-stat-label { left: 263px; top: 791px; width: 260px; height: 26px; }
+    #hmm-stat { left: 263px; top: 806px; width: 262px; }
+    #hmm-kp-label { left: 535px; top: 791px; width: 260px; height: 26px; }
+    #hmm-kp { left: 535px; top: 806px; width: 360px; }
+    #hmm-line { left: 305px; top: 896px; width: 612px; height: 2px; background: rgba(67, 255, 240, .55); }
+    #hmm-teamlogo { left: 417px; top: 928px; width: 104px; height: 73px; object-fit: contain; }
+    #hmm-role { left: 546px; top: 933px; width: 57px; height: 57px; border-radius: 4px; background: #47fff0; overflow: hidden; }
+    #hmm-role-glyph { position: absolute; left: 12%; top: 12%; width: 76%; height: 76%; background: #20195a; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
+    #hmm-name { left: 620px; top: 920px; width: 560px; height: 96px; white-space: nowrap; font: 800 84px/96px 'Monument Ext MCT', sans-serif; color: #43fff0; }
+    #hmm-hero:not([src]), #hmm-teamlogo:not([src]), #hmm-photo:not([src]) { visibility: hidden; }
+    #hmm-page.hmm-visible #hmm-container, #hmm-page.hmm-visible #hmm-hud { animation: mvmFade 500ms ease both; }
+    #hmm-page.hmm-visible #hmm-title { animation: mvmFromLeft 600ms cubic-bezier(.16,.84,.24,1) 80ms both; }
+    #hmm-page.hmm-visible #hmm-map { animation: mvmRise 600ms cubic-bezier(.16,.84,.24,1) 100ms both; }
+    #hmm-page.hmm-visible #hmm-hero { animation: mvmFade 600ms ease 150ms both; }
+    /* front water first, then the player slides in behind it (the photo entering before the water read as the water popping in front of him) */
+    #hmm-page.hmm-visible #hmm-water { animation: mvmFade 450ms ease 0ms both; }
+    #hmm-page.hmm-visible #hmm-photo { animation: mvmFromRight 650ms cubic-bezier(.16,.84,.24,1) 380ms both; }
+    #hmm-page.hmm-visible .hmm-label, #hmm-page.hmm-visible .hmm-value, #hmm-page.hmm-visible #hmm-line { animation: mvmRise 520ms cubic-bezier(.16,.84,.24,1) 260ms both; }
+    #hmm-page.hmm-visible #hmm-teamlogo, #hmm-page.hmm-visible #hmm-role, #hmm-page.hmm-visible #hmm-name { animation: mvmRise 520ms cubic-bezier(.16,.84,.24,1) 340ms both; }
 
-    /* ── Focus-player plaque — same mvphlblue/red.png plaque, hero art,
-       and stats-backer graphic as MVP Highlights (#hl-plaque etc.),
-       just its own hm-prefixed ids/classes so the two scenes' Edit-tab
-       overrides (selector-string based) never collide. Fed by
-       hmApplyPlayerCard from the Post-Info API's hero_list — see that
-       function for field sourcing (KDA/KP%/GPM computed from
-       kill_num/dead_num/assist_num/total_money/game_time, since Post-Info
-       has no ready-made kda-string/kp/gpm fields of its own). */
-    .hm-player-photo-wrap {
-      position: absolute; left: 720px; top: 0px; width: 1292px; height: 1292px;
-      overflow: hidden; z-index: 40;
-    }
-    .hm-nophoto .hm-player-photo-wrap { display: none; }   /* dashboard Control -> Heatmap -> Heatmap Style -> Player Photo off */
-    .hm-player-photo { width: 100%; height: 100%; object-fit: contain; object-position: 50% 0%; display: block; transition: transform 200ms ease; }
-    #hm-plaque {
-      position: absolute; left: 901px; top: 744px; width: 462px; height: 174px;
-      z-index: 42; background: url('/assets/overlay/highlights/mvphlblue.png') no-repeat; background-size: 100% 100%;
-    }
-    /* ── Time Focus — new panel next to the plaque (flush against its
-       right edge: plaque spans x901–1363, this spans x1363–1825), showing
-       the configured from/to window as plain text. heatmap_timeback.png
-       is a dark-header/light-body banner (same "labeled backer" idea as
-       mvphlstats.png) — the header strip (top 56px) holds a static title,
-       the lighter body below (remaining 118px) holds the actual selected
-       range, filled by hmApplyPlayerCard/hmFormatTimeRange. */
-    #hm-timefocus {
-      position: absolute; left: 1363px; top: 744px; width: 462px; height: 174px;
-      z-index: 41; background: url('/assets/overlay/postgame/heatmap_timeback.png') no-repeat; background-size: 100% 100%;
-    }
-    #hm-timefocus-title {
-      position: absolute; left: 0; top: 0; width: 462px; height: 56px;
-      display: flex; align-items: center; justify-content: center;
-      font-family: 'General Sans', sans-serif; font-weight: 700; font-size: 28.3px;
-      color: #fff; text-transform: uppercase; text-align: center;
-    }
-    #hm-timefocus-range {
-      position: absolute; left: 0; top: 56px; width: 462px; height: 118px;
-      display: flex; align-items: center; justify-content: center;
-      font-family: 'Anton', sans-serif; font-size: 75px;
-      color: #0a0a0a; text-align: center; white-space: nowrap;
-    }
-    .hm-logo {
-      position: absolute; left: 11px; top: 3px; width: 49px; height: 49px;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .hm-logo img { width: 100%; height: 100%; object-fit: contain; }
-    .hm-role {
-      position: absolute; left: 77px; top: 5px; width: 45px; height: 45px;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .hm-role img { width: 100%; height: 100%; object-fit: contain; filter: brightness(0); } /* role/*.png icons — forced solid black */
-    .hm-name {
-      position: absolute; left: 157px; top: 5px; width: 298px; height: 43px;
-      display: flex; align-items: center; justify-content: center;
-      font-family: 'General Sans', sans-serif; font-weight: 700; color: #fff;
-      text-transform: uppercase; white-space: nowrap; text-align: center;
-    }
-    .hm-hero {
-      position: absolute; left: 1px; top: 55px; width: 460px; height: 118px;
-      overflow: hidden;
-    }
-    .hm-hero-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
-    .hm-hero-name {
-      position: absolute; left: 10px; top: 83px;
-      font-family: 'General Sans', sans-serif; font-weight: 700; font-size: 22px;
-      color: #fff; text-transform: uppercase; text-shadow: 0 1px 6px rgba(0,0,0,0.85);
-    }
-    /* Stats backer — KDA / KP% / GPM (fixed labels, unlike MVP Highlights'
-       dynamic mvp_title 3rd slot — there's no single API-named "MVP stat"
-       for an arbitrary focus player). Same internal layout/positions as
-       MVP Highlights' #hl-stats-backer. */
-    #hm-stats-backer {
-      position: absolute; left: 902px; top: 917px; width: 463px; height: 48px;
-      z-index: 40;
-      background: url('/assets/overlay/highlights/mvphlstats.png') no-repeat;
-      background-size: 100% 100%;
-    }
-    .hmst-label {
-      position: absolute; top: 2px; height: 44px;
-      display: flex; align-items: center; justify-content: center;
-      font-family: 'General Sans', sans-serif; font-weight: 600; font-size: 12.4px;
-      color: #0a0a0a; text-transform: uppercase; text-align: center;
-    }
-    .hmst-value {
-      position: absolute; top: 2px; height: 44px;
-      display: flex; align-items: center; justify-content: center;
-      font-family: 'Anton', sans-serif; font-size: 25.4px;
-      color: #0a0a0a; text-align: center; white-space: nowrap;
-    }
-    #hmst-kda-label { left: 2px;   width: 53px;  z-index: 9;  white-space: nowrap; }
-    #hmst-kda-value { left: 55px;  width: 118px; z-index: 10; }
-    #hmst-kp-label  { left: 187px; width: 40px;  z-index: 13; white-space: nowrap; }
-    #hmst-kp-value  { left: 227px; width: 90px;  z-index: 11; }
-    #hmst-gpm-label { left: 331px; width: 52px;  z-index: 14; white-space: nowrap; }
-    #hmst-gpm-value { left: 383px; width: 78px;  z-index: 12; }
-
-    /* ── Event-icon legend — explains the Kill/Assist/Death badges
-       hmTriggerEventIcon stamps onto the map (see HM_EVENT_ICONS).
-       Populated at load time by hmInitLegendIcons(), which reuses the
-       exact same hmEventSvg(type) markup the live map badges use —
-       so the legend can never drift out of sync with what the map
-       actually draws (no hand-copied second icon set to maintain). */
-    #hm-legend {
-      position: absolute; left: 810px; top: 205px; width: 190px; height: 96px;
-      z-index: 40; box-sizing: border-box;
-      display: flex; flex-direction: column; justify-content: center; gap: 6px;
-      background: #0a0e1a; border: 1px solid #1a2240; border-radius: 3px;
-      padding: 8px 12px;
-    }
-    .hm-legend-row { display: flex; align-items: center; gap: 10px; }
-    .hm-legend-icon { width: 24px; height: 24px; flex: 0 0 24px; }
-    .hm-legend-icon svg { display: block; width: 100%; height: 100%; }
-    .hm-legend-label {
-      font-family: 'General Sans', sans-serif; font-weight: 600; font-size: 16px;
-      color: #ffffff; text-transform: uppercase;
-    }
-
+    .hm-map-box { display: none; }   /* heat trace + dots hidden for now (delete this rule to bring them back) */
+    .hm-nophoto #hmm-photo { display: none; }   /* dashboard Control -> Heatmap -> Heatmap Style -> Player Photo off */
+    #hm-unused { display: none; }               /* old-design widgets the shared heat/dot code still writes to (timer, progress, legend icons) — not part of the MCT layout */
+    /* identical to Post Heatmap (#hmm-page) in postgame.html, except: transparent page (no background loop) and the map is the flat square map. */
 
     /* Shown/hidden from the dashboard (hm-on / hm-visible, see hmShow/hmHide); display:none while hidden so an idle page costs nothing. */
   </style>
 </head>
 <body>
   <div id="canvas">
-    <div id="heatmap-page">
-      <div id="hm-title">PLAYER HEATMAP</div>
-      <div class="hm-map-box">
-        <img class="hm-map-bg" src="/assets/overlay/consolidated_post/consomap.png" alt="">
-        <canvas id="hm-heat-canvas"></canvas>
-        <canvas id="hm-dot-canvas"></canvas>
-        <div class="hm-scanlines"></div>
-        <div class="hm-corner hm-tl"></div>
-        <div class="hm-corner hm-tr"></div>
-        <div class="hm-corner hm-bl"></div>
-        <div class="hm-corner hm-br"></div>
-      </div>
-      <div class="hm-hud">
-        <div id="hm-timer">0:00</div>
-        <div class="hm-progress-outer"><div id="hm-progress-bar"></div></div>
-      </div>
-      <div class="hm-player-photo-wrap"><img class="hm-player-photo" id="hm-player-photo" src="" alt=""></div>
-      <div id="hm-plaque">
-        <div class="hm-logo"><img id="hm-team-logo" src="" alt="" onerror="this.style.display='none'"></div>
-        <div class="hm-role"><img id="hm-role-icon" src="" alt="" onerror="this.style.display='none'"></div>
-        <div class="hm-name" id="hm-name"></div>
-        <div class="hm-hero">
-          <img class="hm-hero-img" id="hm-hero-img" src="" alt="" onerror="this.style.display='none'">
-          <div class="hm-hero-name" id="hm-hero-name"></div>
+    <div id="hmm-page">
+      <img id="hmm-hero" src="" alt="">
+      <div id="hmm-map">
+        <div class="hm-map-box">
+          <canvas id="hm-heat-canvas"></canvas>
+          <canvas id="hm-dot-canvas"></canvas>
         </div>
       </div>
-      <div id="hm-timefocus">
-        <div id="hm-timefocus-title">HEAT MAP TIME FOCUS</div>
-        <div id="hm-timefocus-range"></div>
-      </div>
-      <div id="hm-stats-backer">
-        <div id="hmst-kda-label" class="hmst-label">KDA</div>
-        <div id="hmst-kda-value" class="hmst-value"></div>
-        <div id="hmst-kp-label" class="hmst-label">KP%</div>
-        <div id="hmst-kp-value" class="hmst-value"></div>
-        <div id="hmst-gpm-label" class="hmst-label">GPM</div>
-        <div id="hmst-gpm-value" class="hmst-value"></div>
-      </div>
-      <div id="hm-legend">
-        <div class="hm-legend-row"><span class="hm-legend-icon" id="hm-legend-icon-kill"></span><span class="hm-legend-label">Kill</span></div>
-        <div class="hm-legend-row"><span class="hm-legend-icon" id="hm-legend-icon-assist"></span><span class="hm-legend-label">Assist</span></div>
-        <div class="hm-legend-row"><span class="hm-legend-icon" id="hm-legend-icon-death"></span><span class="hm-legend-label">Death</span></div>
+      <img id="hmm-container" src="/assets/overlay/MCT/postgame/heatmap/heatmap_container.png" alt="">
+      <img id="hmm-photo" src="" alt="">
+      <img id="hmm-water" src="/assets/overlay/MCT/postgame/mvp/mvp_frontwater.png" alt="">
+      <img id="hmm-title" src="/assets/overlay/MCT/postgame/heatmap/heatmap_text.png" alt="">
+      <img id="hmm-logo" src="/assets/overlay/MCT/postgame/mvp/mvp_logomct.png" alt="">
+      <div id="hmm-dur-label" class="hmm-label">GAME DURATION</div><div id="hmm-dur" class="hmm-value"></div>
+      <div id="hmm-stat-label" class="hmm-label">DAMAGE TAKEN</div><div id="hmm-stat" class="hmm-value">-</div>
+      <div id="hmm-kp-label" class="hmm-label">KP%</div><div id="hmm-kp" class="hmm-value">-</div>
+      <div id="hmm-line"></div>
+      <img id="hmm-teamlogo" src="" alt="">
+      <div id="hmm-role"><div id="hmm-role-glyph"></div></div>
+      <div id="hmm-name"></div>
+      <div id="hmm-hud"><div class="mvm-hs mvm-hs-emb mvm-hs-emb-l" style="left:-3px;top:-4px;width:42px;height:42px;background-position:3px 4px;"></div><div class="mvm-hs mvm-hs-emb mvm-hs-emb-r" style="left:1787px;top:-4px;width:42px;height:42px;background-position:-1787px 4px;"></div><div class="mvm-hs mvm-hs-sw mvm-hs-sw-l" style="left:1px;top:996px;width:42px;height:22px;background-position:-1px -996px;"></div><div class="mvm-hs mvm-hs-line mvm-hs-line-l" style="left:43px;top:996px;width:768px;height:22px;background-position:-43px -996px;"></div><div class="mvm-hs mvm-hs-line mvm-hs-line-r" style="left:1015px;top:996px;width:770px;height:22px;background-position:-1015px -996px;"></div><div class="mvm-hs mvm-hs-sw mvm-hs-sw-r" style="left:1785px;top:996px;width:42px;height:22px;background-position:-1785px -996px;"></div><div class="mvm-hs-tbox" style="left:833px;top:990px;width:160px;height:36px;"><div class="mvm-hs mvm-hs-tl mvm-hs-ta" style="left:0;top:0;width:160px;height:36px;background-position:-833px -990px;"></div><div class="mvm-hs mvm-hs-tl mvm-hs-tb" style="left:0;top:0;width:160px;height:36px;background-position:-833px -990px;"></div></div></div>
+      <div id="hm-unused">
+        <div id="hm-timer">0:00</div><div id="hm-progress-bar"></div>
+        <span id="hm-legend-icon-kill"></span><span id="hm-legend-icon-assist"></span><span id="hm-legend-icon-death"></span>
       </div>
     </div>
   </div>
@@ -392,7 +297,6 @@
     }
 
     /* Playoffs gold header text (po-gold-text.js; every layer is hidden under other themes). */
-    PoGoldText.textTitle(document.getElementById('hm-title'));
 
     const HM_CANVAS_SIZE   = 600;
     const HM_HEAT_RADIUS   = 64;
@@ -887,74 +791,94 @@
        seat_N objects already carry `role`, `kp` (kill participation %),
        `hero_name`, and extra_param.gpm directly — no roster cross-check
        or manual KP/GPM math needed, unlike Post-Info. */
-    async function hmApplyPlayerCard(cfg) {
-      const cardCamp = Number(cfg.camp) || 1;
-      const cardSeat = Number(cfg.seat) || 1;
-      document.getElementById('hm-plaque').style.backgroundImage =
-        `url('/assets/overlay/highlights/${cardCamp === 2 ? 'mvphlred' : 'mvphlblue'}.png')`;
-
-      const logoEl   = document.getElementById('hm-team-logo');
-      const roleEl   = document.getElementById('hm-role-icon');
-      const nameEl   = document.getElementById('hm-name');
-      const heroImg  = document.getElementById('hm-hero-img');
-      const heroName = document.getElementById('hm-hero-name');
-      const photoEl  = document.getElementById('hm-player-photo');
-
-      try {
-        const r = await fetch(buildUrl('/api/gamedata-proxy?fresh=1'), { cache: 'no-store' });
-        if (!r.ok) return;
-        const json = await r.json();
-        const gd = json.data;
-        if (!gd) return;
-
-        document.getElementById('hm-timefocus-range').textContent = hmFormatTimeRange(cfg, gd.game_time);
-
-        const camp = (gd.camp_list || []).find(c => c.campid === cardCamp);
-        if (!camp) return;
-        const seats  = ['seat_1', 'seat_2', 'seat_3', 'seat_4', 'seat_5'].map(k => camp[k]).filter(Boolean);
-        const player = seats[cardSeat - 1] || seats[0];
-        if (!player) return;
-
-        const tricode = (player.team_simple_name || '').toUpperCase();
-        logoEl.onerror = () => { logoEl.style.display = 'none'; };
-        logoEl.style.display = '';
-        logoEl.src = tricode ? '/assets/team/logos/' + encodeURIComponent(tricode) + '.png' : '';
-
-        roleEl.onerror = () => { roleEl.style.display = 'none'; };
-        roleEl.style.display = '';
-        roleEl.src = player.role ? '/assets/game/role/' + encodeURIComponent(roleFile(player.role)) + '.png' : '';
-
-        nameEl.textContent = player.name || '';
-        /* Not fit here — see hlApply's identical comment: #heatmap-page is
-           still display:none at this point, fit again once shown instead
-           (see showPostHeatmap). */
-
-        heroImg.onerror = () => { heroImg.style.display = 'none'; };
-        heroImg.style.display = '';
-        heroImg.src = hlHeroImg(player.heroid);
-        /* hero_name is a plain string on this feed (unlike the MVP
-           endpoint's hero_name[] array hlApply reads) — handle either
-           shape defensively rather than assume, since indexing a plain
-           string with [0] would silently truncate it to one character. */
-        heroName.textContent = (Array.isArray(player.hero_name) ? player.hero_name[0] : player.hero_name) || '';
-
-        photoEl.onerror = () => { photoEl.style.display = 'none'; };
-        photoEl.style.display = '';
-        photoEl.src = hlPhotoUrl(player.name);
-        /* Dashboard's "Player Photo Nudge" left/right buttons — some
-           source photos aren't centered on the player within their own
-           frame, so this shifts the image inside its overflow:hidden
-           wrap rather than moving the wrap itself (which the Edit tab
-           already handles). Tuned per-broadcast via /api/heatmap-config,
-           same live-refresh path as the rest of this cfg object. */
-        photoEl.style.transform = `translateX(${cfg.photoOffsetX || 0}px)`;
-
-        document.getElementById('hmst-kda-value').textContent = `${player.kill_num || 0}/${player.dead_num || 0}/${player.assist_num || 0}`;
-        document.getElementById('hmst-kp-value').textContent  = (player.kp != null ? Math.round(player.kp) : 0) + '%';
-        document.getElementById('hmst-gpm-value').textContent = mvFormatStatValue((player.extra_param && player.extra_param.gpm) || 0);
-      } catch {}
+    /* ── MCT player card (copied from postgame.html #hmm-page) ── */
+    const MCT_ROLE_ART = { 'GOLD LANER': 'GOLD LANE', 'EXP LANER': 'EXP LANE', 'MID LANER': 'MID LANE', 'ROAMER': 'ROAMER', 'JUNGLER': 'JUNGLER' };
+    function mctHeroArt(set, heroid) { return heroid ? '/assets/hero/' + set + '/' + heroid + '.webp' : ''; }
+    function mvmRoleGlyph(roleStr) {
+      const f = MCT_ROLE_ART[roleFile(roleStr)];
+      return Promise.resolve(f ? '/assets/overlay/MCT/roles/' + encodeURIComponent(f) + '.webp' : '');
     }
-
+    function mvmSetIcon(id, url) {
+      const el = document.getElementById(id);
+      el.onerror = () => { el.style.visibility = 'hidden'; };
+      el.style.visibility = url ? '' : 'hidden';
+      if (url) el.src = url; else el.removeAttribute('src');
+    }
+    /* Player identity block shared by the MCT MVP (pfx 'mvm') and MCT Post Heatmap (pfx 'hmm') scenes:
+       <pfx>-name, -hero, -teamlogo, -photo, -role-glyph. */
+    async function mctSetIdentity(pfx, pl) {
+      document.getElementById(pfx + '-name').textContent = pl.name || '';
+      mvmSetIcon(pfx + '-hero', mctHeroArt('potg', pl.heroid));
+      /* team logo: the white version (<TAG>_3.png) like the reference, else the normal one */
+      { const tl = document.getElementById(pfx + '-teamlogo'), tag = pl.team_simple_name ? encodeURIComponent(String(pl.team_simple_name).toUpperCase()) : '';
+        tl.style.visibility = tag ? '' : 'hidden';
+        tl.onerror = () => { tl.onerror = () => { tl.style.visibility = 'hidden'; }; tl.src = '/assets/team/logos/' + tag + '.png'; };
+        if (tag) tl.src = '/assets/team/logos/' + tag + '_3.png'; else tl.removeAttribute('src'); }
+      /* signature photo, else the placeholder (no player photos yet) */
+      const ph = document.getElementById(pfx + '-photo');
+      ph.style.visibility = '';
+      ph.onerror = () => { ph.onerror = () => { ph.style.visibility = 'hidden'; }; ph.src = '/assets/photo/placeholder.png'; };
+      ph.src = hlPhotoUrl(pl.name) || '/assets/photo/placeholder.png';
+      const glyph = await mvmRoleGlyph(pl.role), g = document.getElementById(pfx + '-role-glyph');
+      g.style.webkitMaskImage = g.style.maskImage = glyph ? 'url(' + glyph + ')' : 'none';
+    }
+    const HMM_ROLE_STAT = {
+      exp_laner:  { label: 'DAMAGE TAKEN', field: 'total_hurt',   game: pl => pl.total_hurt },
+      gold_laner: { label: 'GPM',          field: 'gold', perMin: true, game: pl => (pl.extra_param || {}).gpm },
+      mid_laner:  { label: 'DAMAGE DEALT', field: 'total_damage', game: pl => pl.total_damage },
+      jungler:    { label: 'GPM',          field: 'gold', perMin: true, game: pl => (pl.extra_param || {}).gpm },
+      roamer:     { label: 'ASSISTS',      field: 'assist_num',   game: pl => pl.assist_num },
+    };
+    function hmmRoleStat(role) {
+      const r = String(role || '').toLowerCase().replace(/[\s-]+/g, '_');
+      const key = /exp/.test(r) ? 'exp_laner' : /gold/.test(r) ? 'gold_laner' : /mid/.test(r) ? 'mid_laner' : /jung/.test(r) ? 'jungler' : /roam/.test(r) ? 'roamer' : 'gold_laner';
+      return HMM_ROLE_STAT[key];
+    }
+    async function hmmWindowStats(camp, seat, cfg, stat) {
+      try {
+        const qs = new URLSearchParams({ camp, from: cfg.from || 0, to: cfg.to });
+        const pos = ((await (await fetch(buildUrl('/positions?' + qs), { cache: 'no-store' })).json()).positions) || [];
+        const bySeat = {};
+        for (const p of pos) (bySeat[p.seat] = bySeat[p.seat] || []).push(p);
+        const mine = bySeat[seat];
+        if (!mine || mine.length < 2) return null;
+        const delta = (arr, f) => {
+          arr.sort((a, b) => a.game_time_s - b.game_time_s);
+          const a = arr[0][f], b = arr[arr.length - 1][f];
+          return a == null || b == null ? null : Math.max(0, b - a);
+        };
+        let teamKills = 0;
+        for (const s in bySeat) teamKills += delta(bySeat[s], 'kill_num') || 0;
+        const ka = (delta(mine, 'kill_num') || 0) + (delta(mine, 'assist_num') || 0);
+        let v = delta(mine, stat.field);
+        if (v != null && stat.perMin) { const mins = (mine[mine.length - 1].game_time_s - mine[0].game_time_s) / 60; v = mins > 0 ? v / mins : null; }
+        return { stat: v, kp: teamKills > 0 ? Math.min(100, ka / teamKills * 100) : 0 };
+      } catch (e) { return null; }
+    }
+    function hmmSetDuration(fromS, toS) {
+      const el = document.getElementById('hmm-dur');
+      el.innerHTML = '<span>' + hmFmtPadded(fromS) + '</span><span class="hmm-dash"></span><span>' + hmFmtPadded(toS) + '</span>';
+    }
+    async function hmApplyPlayerCard(cfg) {
+      const cardCamp = Number(cfg.camp) || 1, cardSeat = Number(cfg.seat) || 1;
+      let gd = null, pl = null;
+      try { const j = await (await fetch(buildUrl('/api/gamedata-proxy?fresh=1'), { cache: 'no-store' })).json(); gd = j.data || null; } catch (e) {}
+      if (gd) {
+        const camp = (gd.camp_list || []).find(c => c.campid === cardCamp);
+        pl = camp && camp['seat_' + cardSeat];
+        if (pl && !pl.name) pl = null;
+      }
+      hmmSetDuration(cfg.from || 0, cfg.to >= 99999 ? ((gd && gd.game_time) || 0) : cfg.to);
+      if (!pl) return;
+      await mctSetIdentity('hmm', pl);
+      const stat = hmmRoleStat(pl.role);
+      const w = await hmmWindowStats(cardCamp, cardSeat, cfg, stat);
+      const val = w && w.stat != null ? w.stat : stat.game(pl);
+      const kp  = w && w.kp   != null ? w.kp   : pl.kp;
+      document.getElementById('hmm-stat-label').textContent = stat.label;
+      document.getElementById('hmm-stat').textContent = val != null ? String(Math.round(val)) : '-';
+      document.getElementById('hmm-kp').textContent  = kp  != null ? Math.round(kp) + '%' : '-';
+    }
     /* Shared by the initial show AND the live 'heatmap_config' SSE
        refresh below — fetches positions+player card for a given config
        and applies them to the already-existing DOM/canvas state. Caller
@@ -1001,10 +925,13 @@
        a live focus-player change via hmLiveRefresh (a new name/value can
        be a different length than whatever the font-size last shrank to). */
     function hmFitPlayerText() {
-      hlFitName(document.getElementById('hm-name'));
-      mvFitStatValue(document.getElementById('hmst-kda-value'), 25.4, 14);
-      mvFitStatValue(document.getElementById('hmst-kp-value'), 25.4, 14);
-      mvFitStatValue(document.getElementById('hmst-gpm-value'), 25.4, 14);
+      /* measure with the real font: before Monument has loaded the fallback is narrower and nothing would shrink */
+      if (!document.fonts.check('800 57px "Monument Ext MCT"')) { document.fonts.load('800 57px "Monument Ext MCT"').then(() => { if (hmVisible) hmFitPlayerText(); }); }
+      const fit = (el, max, min, w) => { let px = max; el.style.fontSize = px + 'px'; while (el.scrollWidth > w && px > min) { px -= 2; el.style.fontSize = px + 'px'; } };
+      fit(document.getElementById('hmm-name'), 84, 40, 560);
+      fit(document.getElementById('hmm-stat'), 57, 30, 262);
+      fit(document.getElementById('hmm-kp'), 57, 30, 360);
+      fit(document.getElementById('hmm-dur'), 57, 30, 640);
     }
 
 
@@ -1015,7 +942,7 @@
     let hmSharedBrightness = 0.25;
     function hmApplyMapFilter() {
       const b = hmStyle.mapBrightness != null ? hmStyle.mapBrightness : hmSharedBrightness;
-      document.querySelector('.hm-map-bg').style.filter = `brightness(${b}) contrast(${hmStyle.mapContrast})`;
+      const bg = document.querySelector('.hm-map-bg'); if (bg) bg.style.filter = `brightness(${b}) contrast(${hmStyle.mapContrast})`;   /* map art removed from this page (transparent: heat + dots only) */
     }
     function hmApplyStyle(st) {
       if (!st || !st.markers || !Array.isArray(st.heat)) return;
@@ -1035,7 +962,7 @@
     }
 
     /* ── always-up lifecycle ── */
-    const hmPage = document.getElementById('heatmap-page');
+    const hmPage = document.getElementById('hmm-page');
     let hmRefreshing = false;
 
     /* Re-pull config + positions + player card. Called at every loop wrap and when the dashboard applies new
@@ -1078,9 +1005,9 @@
         await hmPreloadImages(hmPage, 1500);
         if (!hmWanted) return;            /* hidden again while loading */
         hmVisible = true;
-        hmPage.classList.add('hm-on');
+        hmPage.classList.add('hmm-on');
         void hmPage.offsetWidth;
-        hmPage.classList.add('hm-visible');
+        hmPage.classList.add('hmm-visible');
         hmFitPlayerText();
         requestAnimationFrame(hmFrame);
       } finally { hmBusy = false; }
@@ -1090,10 +1017,10 @@
       hmWanted = false;
       if (!hmVisible) return;
       hmVisible = false;                  /* stops the RAF loop on its next tick */
-      hmPage.classList.remove('hm-visible');
+      hmPage.classList.remove('hmm-visible');
       setTimeout(() => {
         if (hmVisible) return;            /* shown again during the fade */
-        hmPage.classList.remove('hm-on');
+        hmPage.classList.remove('hmm-on');
         hmResetLoop();
       }, 420);
     }
@@ -1133,12 +1060,12 @@
 
     /* Edit-tab position/size overrides — the SAME saved styles the Post Heatmap scene in mplfs.html uses
        (overlay_styles.json "mplfs" bucket, theme-scoped server-side), restricted to this scene's own
-       selectors, so tuning it in the dashboard's Edit tab (Post Heatmap · mplfs) moves both. */
+       selectors, so tuning it in the dashboard's Edit tab (Post Heatmap MCT · mplfs) moves both. */
     fetch(buildUrl('/api/overlay-styles?file=mplfs'), { cache: 'no-store' })
       .then(r => r.json())
       .then(styles => {
         if (!styles) return;
-        const css = Object.keys(styles).filter(sel => /^[#.](hm-|hmst-|heatmap)/.test(sel)).map(sel => {
+        const css = Object.keys(styles).filter(sel => /^#hmm-/.test(sel)).map(sel => {
           const decls = Object.keys(styles[sel]).filter(p => p !== 'cropX' && p !== 'cropY').map(p =>
             (p === 'fontSize' ? 'font-size' : p) + ':' + styles[sel][p] + ' !important');
           return sel + '{' + decls.join(';') + '}';
