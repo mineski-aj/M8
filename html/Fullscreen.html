@@ -362,13 +362,14 @@
     var n = parseInt(s.todayMatchCount, 10); n = (n >= 1 && n <= 10) ? n : 2;   /* Match Board allows up to 10 (M8) / 9 (MCT) */
     return (s.todayMatches || []).slice(0, n);
   }
+  function padTo(arr, n) { var a = (arr || []).slice(0, n); while (a.length < n) a.push({}); return a; }   /* a match not filled in yet = TBD vs TBD */
   function hasTeams(m) { return !!(m && (m.team1Short || m.team2Short)); }
   function boText(m, s) { var v = String((m && m.series) || s.series || 'BO3').toUpperCase(); return 'BEST OF ' + v.replace('BO', ''); }
   /* match time + the Match Board's timezone box (default GMT+8), e.g. "2:30 PM GMT+8" */
-  function timeText(m) {
+  function timeText(m, tzOverride) {
     var t = String((m && m.time) || '').trim();
     if (!t) return '';
-    var tz = (typeof state.timezone === 'string') ? state.timezone.trim() : 'GMT+8';
+    var tz = (typeof tzOverride === 'string') ? tzOverride.trim() : (typeof state.timezone === 'string') ? state.timezone.trim() : 'GMT+8';
     return (tz && !/GMT|UTC/i.test(t)) ? t + ' ' + tz : t;
   }
   /* a side with no team yet (Match Board "TBD") shows the MCT logo + "TBD" (a match with NO teams at all is still skipped, hasTeams) */
@@ -836,8 +837,9 @@
   function makeSchedule(cfg) {   /* cfg: {id, global, list(state), highlight, auto} — one factory for Today's Schedule (highlight) and Tomorrow's (auto-paging) */
     var OUT = 'cubic-bezier(.16,.84,.24,1)', BACK = 'cubic-bezier(.34,1.4,.64,1)', EXIT = 'cubic-bezier(.5,0,.75,0)';
     var builtLay = '';
-    var scene = $(cfg.id), visible = false, live = [], seq = 0, hl = 0, builtN = -1, M = [], page = 0, flipping = false, pendingHl = null;
-    var titleImg = scene.querySelector('.sc-title-img'), titleTxt = scene.querySelector('.sc-title-txt'), autoT = null, AUTO_MS = 5000;
+    var scene = $(cfg.id), visible = false, live = [], seq = 0, hl = 0, builtN = -1, M = [], page = 0, flipping = false, pendingHl = null, pendingPos = null;   /* pendingHl = {i, s} (cursor + slide) */
+    var titleImg = scene.querySelector('.sc-title-img'), titleTxt = scene.querySelector('.sc-title-txt'), autoT = null;
+    function autoMs() { var v = cfg.ms ? parseFloat(cfg.ms(state || {})) : 5; return (v >= 2 && v <= 120 ? v : 5) * 1000; }   /* Tomorrow's: Match Board "Seconds per page" */
     /* positions measured from the two guides (tile boxes + text rows); *Y values are offsets from the tile's top, centres of the text rows */
     var LAY = {
       three: { tw: 134, th: 132, y0: 391, pitch: 226, cols: [{ l: 1144, r: 1582 }], lab: 16, labY: 9, bo: 16, boY: 122, vs: 72, vsY: 66, tri: 31.5, triY: 171, time: 20, timeY: 171, boPre: 'BO ' },
@@ -848,7 +850,7 @@
     var fadeUp = function (y) { return [{ opacity: 0, transform: 'translateY(' + y + 'px)' }, { opacity: 1, transform: 'translateY(0)' }]; };
     function mk(cls, parent, css) { var d = document.createElement('div'); d.className = cls; d.style.cssText = css || ''; parent.appendChild(d); return d; }
     function allItems() {
-      return cfg.list(state).map(function (m, i) { return { m: m, i: i }; }).filter(function (x) { return hasTeams(x.m); }).slice(0, 9);
+      return cfg.list(state).map(function (m, i) { return { m: m || {}, i: i }; }).slice(0, 9);   /* every match up to the count — an unpicked team shows the MCT logo + TBD */
     }
     /* exactly 9 matches = the 9-match guide on one page; fewer = the 3-match guide, paged 3 at a time (page 1 = matches 1-3, page 2 = 4-6, page 3 = 7-8…) */
     function isPaged(total) { return total < 9; }
@@ -895,7 +897,7 @@
     /* title is always centred on the cyan plate (x 1427); max width 380 keeps it clear of the right end */
     var TITLE_MAX = 36, TITLE_W = 380, TITLE_CX = 1427, titleShown = null;
     function fillTitle() {
-      var t = String(state[cfg.titleKey] || '').replace(/\s+/g, ' ').trim().toUpperCase();
+      var t = String((cfg.title ? cfg.title(state) : state[cfg.titleKey]) || '').replace(/\s+/g, ' ').trim().toUpperCase();
       if (t === titleShown) return; titleShown = t;
       titleTxt.textContent = t;
       var c = document.createElement('canvas').getContext('2d'); c.font = '700 100px "Source Han Sans"';
@@ -917,7 +919,7 @@
         o.lab.textContent = ((m.matchLabel || '').trim() || ('MATCH ' + (x.i + 1)));
         o.bo.textContent = LAY[lay].boPre + String((m && m.series) || state.series || 'BO3').toUpperCase().replace(/\D/g, '');
         o.nl.textContent = m.team1Short || 'TBD'; o.nr.textContent = m.team2Short || 'TBD';
-        o.time.textContent = timeText(m);
+        o.time.textContent = timeText(m, cfg.tz ? cfg.tz(state) : undefined);
       });
     }
     function paintHl() {
@@ -943,15 +945,51 @@
           if (my === seq) cancelAll();
           flipping = false;
           if (done) done();
-          if (pendingHl !== null) { var p = pendingHl; pendingHl = null; setHighlight(p); }
+          if (pendingHl !== null) { var p = pendingHl; pendingHl = null; setHighlight(p.i, p.s); }
+          if (pendingPos !== null) { var q = pendingPos; pendingPos = null; goto(q.s, q.p); }
           autoSchedule();
         });
       });
     }
-    function setHighlight(i) {
+    /* Today's Schedule SLIDES (Match Board "Number of slides"): the whole slide — title and matches — animates out, the next slide's title and matches animate in */
+    function flipSlide(ns, newHl, pg) {
+      flipping = true; var my = ++seq;
+      clearTimeout(autoT);
+      anim(false).then(function () {
+        if (my !== seq) { flipping = false; return; }
+        cfg.setSlide(ns); page = pg || 0; hl = newHl; titleShown = null; builtN = -1; fill(); paintHl();
+        return anim(true).then(function () {
+          if (my === seq) cancelAll();
+          flipping = false;
+          if (pendingHl !== null) { var p = pendingHl; pendingHl = null; setHighlight(p.i, p.s); }
+          if (pendingPos !== null) { var q = pendingPos; pendingPos = null; goto(q.s, q.p); }
+          autoSchedule();
+        });
+      });
+    }
+    /* Tomorrow's Schedule (Control "Next" button, server cursor): move to slide ns / page pg — page flip inside a slide, full slide swap (title + matches) across slides */
+    function goto(ns, pg) {
+      ns = Math.max(0, parseInt(ns, 10) || 0); pg = Math.max(0, parseInt(pg, 10) || 0);
+      var cs = cfg.getSlide ? cfg.getSlide() : 0;
+      if (flipping) { pendingPos = { s: ns, p: pg }; return; }
+      if (ns !== cs) {
+        if (!visible || live.length) { cfg.setSlide(ns); page = pg; titleShown = null; if (state) { builtN = -1; fill(); } paintHl(); return; }
+        flipSlide(ns, 0, pg); return;
+      }
+      if (pg !== page) {
+        if (!visible || live.length) { page = pg; if (state) { builtN = -1; fill(); } paintHl(); return; }
+        flipTo(pg, 0);
+      }
+    }
+    function setHighlight(i, slide) {
       if (!cfg.highlight) return;
       i = Math.max(0, parseInt(i, 10) || 0);
-      if (flipping) { pendingHl = i; return; }
+      slide = (slide === undefined || slide === null) ? cfg.getSlide() : Math.max(0, parseInt(slide, 10) || 0);
+      if (flipping) { pendingHl = { i: i, s: slide }; return; }
+      if (slide !== cfg.getSlide()) {
+        if (!visible || live.length) { cfg.setSlide(slide); page = pageOf(i, allItems().length); hl = i; titleShown = null; if (state) { builtN = -1; fill(); } paintHl(); return; }   // off air / still animating in: jump
+        flipSlide(slide, i); return;
+      }
       var np = pageOf(i, allItems().length);
       if (np === page) { hl = i; paintHl(); return; }
       if (!visible || live.length) { page = np; hl = i; if (state) { builtN = -1; fill(); } paintHl(); return; }   // off air / still animating in: jump without a flip
@@ -961,14 +999,16 @@
     function autoSchedule() {
       clearTimeout(autoT);
       if (!cfg.auto || !visible) return;
-      var total = allItems().length, pages = isPaged(total) ? Math.ceil(total / 3) : 1;
-      if (pages < 2) return;
+      var total = allItems().length, pages = isPaged(total) ? Math.ceil(total / 3) : 1, slides = cfg.slides ? cfg.slides(state || {}) : 1;
+      if (pages < 2 && slides < 2) return;
       autoT = setTimeout(function () {
         if (!visible) return;
-        var t = allItems().length, pg = isPaged(t) ? Math.ceil(t / 3) : 1;
-        if (flipping || live.length || pg < 2) { autoSchedule(); return; }
-        flipTo((page + 1) % pg, 0);
-      }, AUTO_MS);
+        var t = allItems().length, pg = isPaged(t) ? Math.ceil(t / 3) : 1, sl = cfg.slides ? cfg.slides(state || {}) : 1;
+        if (flipping || live.length || (pg < 2 && sl < 2)) { autoSchedule(); return; }
+        if (page + 1 < pg) flipTo(page + 1, 0);                                   // next page of this slide
+        else if (sl > 1) flipSlide(((cfg.getSlide() || 0) + 1) % sl, 0);          // last page: next slide (title + matches), after the last slide back to slide 1
+        else flipTo(0, 0);
+      }, autoMs());
     }
     /* in: title fades up, then each match builds from the centre (tiles pop out, texts rise), staggered 70 ms; out: faster, in reverse.
        matchesOnly = a page flip: the title box stays put. */
@@ -1003,20 +1043,35 @@
       visible = show; var my = ++seq;
       clearTimeout(autoT);
       cancelAll();
-      if (show) { hl = 0; page = 0; flipping = false; pendingHl = null; if (state) { builtN = -1; fill(); } paintHl(); scene.classList.remove('off'); }
+      if (show) { hl = 0; page = 0; flipping = false; pendingHl = null; if (cfg.setSlide) cfg.setSlide(0); titleShown = null; if (state) { builtN = -1; fill(); } paintHl(); scene.classList.remove('off'); }
       anim(show).then(function () {
         if (my !== seq) return;                              // superseded by a newer toggle
         if (show) { cancelAll(); autoSchedule(); } else { scene.classList.add('off'); cancelAll(); }
       });
     }
-    var api = { show: function () { go(true); }, hide: function () { go(false); }, refresh: refresh, highlight: setHighlight };
+    var api = { show: function () { go(true); }, hide: function () { go(false); }, refresh: refresh, highlight: setHighlight, goto: goto };
     window[cfg.global] = api;   // handy for testing from the console
     return api;
   }
   /* Match Board count + list helpers: today = todayMatches / todayMatchCount (default 2), tomorrow = tomorrowMatches / tomorrowMatchCount (default 3) */
   function listOf(arr, cnt, dflt) { var n = parseInt(cnt, 10); n = (n >= 1 && n <= 10) ? n : dflt; return (arr || []).slice(0, n); }
-  var Schedule = makeSchedule({ id: 'schedule', global: '__schedule', pfx: 'sch', titleKey: 'todayTitle', highlight: true, auto: false, list: function (s) { return teamsOf(s); } });
-  var Tomorrow = makeSchedule({ id: 'tomorrow', global: '__tomorrow', pfx: 'tmr', titleKey: 'tomorrowTitle', highlight: false, auto: true, list: function (s) { return listOf(s.tomorrowMatches, s.tomorrowMatchCount, 3); } });
+  /* Today's Schedule slides: slide 0 = the Match Board's normal Today's Matches, slide n = state.todaySlides[n-1] { count, timezone, title, matches } */
+  var schedSlide = 0;
+  function slideData(s) { return schedSlide > 0 ? ((s.todaySlides || [])[schedSlide - 1] || {}) : null; }
+  var Schedule = makeSchedule({ id: 'schedule', global: '__schedule', pfx: 'sch', titleKey: 'todayTitle', highlight: true, auto: false,
+    getSlide: function () { return schedSlide; }, setSlide: function (n) { schedSlide = n; },
+    title: function (s) { var d = slideData(s); return d ? d.title : s.todayTitle; },
+    tz: function (s) { var d = slideData(s); return d && typeof d.timezone === 'string' ? d.timezone : undefined; },
+    list: function (s) { var d = slideData(s); if (!d) { var c0 = parseInt(s.todayMatchCount, 10); return padTo(s.todayMatches, (c0 >= 1 && c0 <= 10) ? c0 : 2); } var n = parseInt(d.count, 10); n = (n >= 1 && n <= 10) ? n : 3; return padTo(d.matches, n); } });
+  /* Tomorrow's Schedule slides: slide 0 = Tomorrow's Matches, slide n = state.tomorrowSlides[n-1]; auto-advances every "Seconds per page" */
+  var tmrSlide = 0;
+  function tmrData(s) { return tmrSlide > 0 ? ((s.tomorrowSlides || [])[tmrSlide - 1] || {}) : null; }
+  var Tomorrow = makeSchedule({ id: 'tomorrow', global: '__tomorrow', pfx: 'tmr', titleKey: 'tomorrowTitle', highlight: false, auto: false,   /* manual: the Control tab's Next button steps pages / slides (server cursor) */
+    getSlide: function () { return tmrSlide; }, setSlide: function (n) { tmrSlide = n; },
+    slides: function (s) { var n = parseInt(s.tomorrowSlideCount, 10); return (n >= 1 && n <= 5) ? n : 1; },
+    title: function (s) { var d = tmrData(s); return d ? d.title : s.tomorrowTitle; },
+    tz: function (s) { var d = tmrData(s); return d && typeof d.timezone === 'string' ? d.timezone : undefined; },
+    list: function (s) { var d = tmrData(s), arr = d ? d.matches : s.tomorrowMatches, c = parseInt(d ? d.count : s.tomorrowMatchCount, 10); c = (c >= 1 && c <= 10) ? c : 3; return padTo(arr, c); } });
 
   /* ═════════ END CREDITS (Dashboard → Control → Fullscreen → End Credits; SSE 'fullscreen' {name:'credits'}) ═════════
      Text = Dynamic tab → End Credits box (/api/dynamic-content credits_text). Sponsors = the PH set, placed where the text has a {sponsors} line
@@ -1148,7 +1203,7 @@
     if (pvName) return;
     fetch('/overlay/fullscreen-state', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (st) {
       Object.keys(SCENES).forEach(function (k) { if (st && st[k]) { SCENES[k].on(); if (SCENES[k].bg) FsBg.scene(k, true); } });
-      if (st && st.schedule) fetch('/overlay/schedule-highlight', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (h) { Schedule.highlight(h.index); }).catch(function () {});
+      if (st && st.schedule) fetch('/overlay/schedule-highlight', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (h) { Schedule.highlight(h.index, h.slide); }).catch(function () {});
     }).catch(function () {});
   }
   if (/[?&]preview=1/.test(location.search)) {
@@ -1165,15 +1220,15 @@
     var sse = createOverlaySSE();
     sse.addEventListener('fullscreen', function (e) {
       try { var d = JSON.parse(e.data);
-        if (d.name === 'tomorrow') { if (d.action === 'show') Tomorrow.show(); else if (d.action === 'hide') Tomorrow.hide(); }   /* transparent: no FsBg */
+        if (d.name === 'tomorrow') { if (d.action === 'show') Tomorrow.show(); else if (d.action === 'page') Tomorrow.goto(d.slide, d.page); else if (d.action === 'hide') Tomorrow.hide(); }   /* transparent: no FsBg */
         if (d.name === 'waiting' || d.name === 'waitingtvc') { var wm = d.name === 'waitingtvc' ? 'tvc' : 'waiting'; if (d.action === 'show') Waiting.show(wm); else Waiting.hide(wm); }
         if (d.name === 'lobby') { if (d.action === 'show') Lobby.show(); else Lobby.hide(); }
         if (d.name === 'credits') { if (d.action === 'show') Credits.show(); else Credits.hide(); }
-        if (d.name === 'schedule') { if (d.action === 'highlight') Schedule.highlight(d.index); else if (d.action === 'show') Schedule.show(); else Schedule.hide(); }   /* transparent: no FsBg */
+        if (d.name === 'schedule') { if (d.action === 'highlight') Schedule.highlight(d.index, d.slide); else if (d.action === 'show') Schedule.show(); else Schedule.hide(); }   /* transparent: no FsBg */
         if (d.name === 'waiting' || d.name === 'waitingtvc' || d.name === 'lobby' || d.name === 'credits') FsBg.scene(d.name, d.action === 'show'); } catch (err) {}
     });
     fetch('/overlay/fullscreen-state', { cache: 'no-store' }).then(function (r) { return r.json(); })
-      .then(function (st) { if (st && st.waiting) { Waiting.show('waiting'); FsBg.scene('waiting', true); } if (st && st.waitingtvc) { Waiting.show('tvc'); FsBg.scene('waitingtvc', true); } if (st && st.credits) { Credits.show(); FsBg.scene('credits', true); } if (st && st.lobby) { Lobby.show(); FsBg.scene('lobby', true); } if (st && st.tomorrow) Tomorrow.show(); if (st && st.schedule) { Schedule.show(); fetch('/overlay/schedule-highlight', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (h) { Schedule.highlight(h.index); }).catch(function () {}); } }).catch(function () {});
+      .then(function (st) { if (st && st.waiting) { Waiting.show('waiting'); FsBg.scene('waiting', true); } if (st && st.waitingtvc) { Waiting.show('tvc'); FsBg.scene('waitingtvc', true); } if (st && st.credits) { Credits.show(); FsBg.scene('credits', true); } if (st && st.lobby) { Lobby.show(); FsBg.scene('lobby', true); } if (st && st.tomorrow) { Tomorrow.show(); fetch('/overlay/tomorrow-page', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (t) { Tomorrow.goto(t.slide, t.page); }).catch(function () {}); } if (st && st.schedule) { Schedule.show(); fetch('/overlay/schedule-highlight', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (h) { Schedule.highlight(h.index, h.slide); }).catch(function () {}); } }).catch(function () {});
     sse.addEventListener('fsbg', function (e) { try { FsBg.setBg(JSON.parse(e.data).on !== false); } catch (err) {} });
   })();
 })();

@@ -1,75 +1,75 @@
 {
   "home": {
-    "teamId": "ESB",
-    "name": "ESB TITANS",
-    "short": "ESB",
+    "teamId": "EV",
+    "name": "TEAM EVIL",
+    "short": "EV",
     "score": 0,
     "lineup": [
       {
         "role": "EXP LANER",
-        "ign": "Cepp",
-        "id": "local1796614921178350"
+        "ign": "GEAR",
+        "id": "local1796613643129102"
       },
       {
         "role": "JUNGLER",
-        "ign": "Muqri",
-        "id": "local1796614921833674"
+        "ign": "BRAYYY",
+        "id": "local1796613644022240"
       },
       {
         "role": "MID LANER",
-        "ign": "Zenxx",
-        "id": "local1796614922318114"
+        "ign": "Stowm",
+        "id": "local179661364473049"
       },
       {
         "role": "ROAMER",
-        "ign": "Gkapz",
-        "id": "local179661492280093"
+        "ign": "PoWerFuL",
+        "id": "local1796613645311254"
       },
       {
         "role": "GOLD LANER",
-        "ign": "Venerop",
-        "id": "local1796614923308732"
+        "ign": "Vennn",
+        "id": "local1796613645825182"
       }
     ],
-    "coach": "Wizzking"
+    "coach": "Coach Behave"
   },
   "away": {
-    "teamId": "SGP",
-    "name": "SAIGON PHANTOM",
-    "short": "SGP",
+    "teamId": "3V",
+    "name": "VENI VIDI VICI",
+    "short": "3V",
     "score": 0,
     "lineup": [
       {
         "role": "EXP LANER",
-        "ign": "Meow",
-        "id": "local1796613428238233"
+        "ign": "SERAPHIM",
+        "id": "local1796615009242178"
       },
       {
         "role": "JUNGLER",
-        "ign": "Joww",
-        "id": "local1796613429159306"
+        "ign": "Hunter",
+        "id": "local1796615010123502"
       },
       {
         "role": "MID LANER",
-        "ign": "HeHeHeHeHe",
-        "id": "local179661342973341"
+        "ign": "DONG",
+        "id": "local1796615010725188"
       },
       {
         "role": "ROAMER",
-        "ign": "Gnart",
-        "id": "local1796613430361981"
+        "ign": "VannDerDutch",
+        "id": "local1796615011197876"
       },
       {
         "role": "GOLD LANER",
-        "ign": "Daylight",
-        "id": "local1796613430915845"
+        "ign": "JACK",
+        "id": "local1796615011747350"
       }
     ],
-    "coach": "Bear"
+    "coach": "Avriel Gavi Hr"
   },
   "series": "BO1",
   "game": 1,
-  "match": 4,
+  "match": 3,
   "swapped": false,
   "official": true,
   "week": 8,
@@ -91,7 +91,7 @@
     "Naisou",
     "Renmar"
   ],
-  "countdownLabel": "SHOW STARTS IN",
+  "countdownLabel": "SHOW RESUMES IN",
   "goodbyeLabel": "SEE YOU TOMORROW",
   "timer": {
     "running": true,
@@ -146,15 +146,15 @@
       "group": ""
     },
     {
-      "team1Id": "ESB",
-      "team1Name": "ESB TITANS",
-      "team1Short": "ESB",
+      "team1Id": "189",
+      "team1Name": "189 ESPORTS",
+      "team1Short": "189",
       "team2Id": "SGP",
       "team2Name": "SAIGON PHANTOM",
       "team2Short": "SGP",
       "score1": 0,
-      "score2": 0,
-      "vsDisplay": "VS",
+      "score2": 1,
+      "vsDisplay": "0 - 1",
       "time": "5:10 PM",
       "matchLabel": "MATCH 4",
       "series": "BO1",
@@ -167,9 +167,9 @@
       "team2Id": "3V",
       "team2Name": "VENI VIDI VICI",
       "team2Short": "3V",
-      "score1": 0,
+      "score1": 1,
       "score2": 0,
-      "vsDisplay": "VS",
+      "vsDisplay": "1 - 0",
       "time": "6:10 PM",
       "matchLabel": "MATCH 5",
       "series": "BO1",
@@ -246,7 +246,8 @@
       "team2Short": "ESB",
       "vsDisplay": "VS",
       "time": "2:30 PM",
-      "matchLabel": "MATCH 1"
+      "matchLabel": "MATCH 1",
+      "stageLabel": ""
     },
     {
       "team1Id": "SRGA",
@@ -343,8 +344,8 @@
     "Midnight"
   ],
   "stage": "Group Stage",
-  "todayMatchCount": 9,
-  "tomorrowMatchCount": 9,
+  "todayMatchCount": 3,
+  "tomorrowMatchCount": 3,
   "timezone": "GMT+8",
   "predictions": [
     "0-1",
@@ -357,7 +358,62 @@
     "remaining": 0
   },
   "tomorrowSeries": "BO1",
-  "todayTitle": "Group Stage",
-  "tomorrowTitle": "LAST CHANCE QUALIFIER + GROUP STAGE",
-  "comingUpText": "COMING UP"
+  "todayTitle": "Last Chance Qualifier",
+  "tomorrowTitle": "Open League Qualifier Group",
+  "comingUpText": "COMING UP",
+  "todaySlides": [
+    {
+      "count": 3,
+      "timezone": "GMT+8",
+      "title": "Open League Qualifier Group",
+      "matches": [
+        {
+          "team1Id": "3V",
+          "team1Name": "VENI VIDI VICI",
+          "team1Short": "3V",
+          "team2Id": "3V",
+          "team2Name": "VENI VIDI VICI",
+          "team2Short": "3V",
+          "time": "5:00PM",
+          "series": "BO1",
+          "group": "A",
+          "stageLabel": ""
+        },
+        {
+          "team1Id": "",
+          "team1Name": "",
+          "team1Short": "",
+          "team2Id": "",
+          "team2Name": "",
+          "team2Short": "",
+          "time": "6:00PM",
+          "series": "BO1",
+          "group": "A",
+          "stageLabel": ""
+        },
+        {
+          "team1Id": "189",
+          "team1Name": "189 ESPORTS",
+          "team1Short": "189",
+          "team2Id": "189",
+          "team2Name": "189 ESPORTS",
+          "team2Short": "189",
+          "time": "7:00PM",
+          "series": "BO1",
+          "group": "A",
+          "stageLabel": ""
+        }
+      ]
+    }
+  ],
+  "todaySlideCount": 1,
+  "tomorrowSlides": [
+    {
+      "count": 3,
+      "timezone": "GMT+8",
+      "title": "",
+      "matches": []
+    }
+  ],
+  "tomorrowSlideCount": 1
 }

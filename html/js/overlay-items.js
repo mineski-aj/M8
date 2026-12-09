@@ -46,7 +46,7 @@ function buildItemOverlayMct(i) {
   label.appendChild(labelTxt);
   card.appendChild(label);
   const nameBox = document.createElement('div');
-  nameBox.className = 'fip2-mname';
+  nameBox.className = 'fip2-mname ' + (flip ? 'swp2-r' : 'swp2-l');   /* home = left-aligned, away = right-aligned */
   nameBox.style.cssText = `left:${mxBox(FIPM_NAME)}px;top:${FIPM_NAME.y}px;width:${FIPM_NAME.w}px;height:${FIPM_NAME.h}px;`;
   const nameTxt = document.createElement('span');
   nameBox.appendChild(nameTxt);

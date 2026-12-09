@@ -343,7 +343,7 @@
 
     <div class="panel-tab-bar">
       <button class="panel-tab active" id="panel-tab-details">Details</button>
-      <button class="panel-tab"        id="panel-tab-today" style="display:none;">Today's Matches</button>   <!-- REBROADCAST only (shown by the server-mode check) -->
+      <button class="panel-tab"        id="panel-tab-today">Today's Matches</button>   <!-- shown in both MAIN and REBROADCAST -->
       <button class="panel-tab"        id="panel-tab-tomorrow" style="display:none;">Tomorrow's Matches</button>
     </div>
 
@@ -546,11 +546,13 @@
     <!-- Today's Matches tab -->
     <div id="tab-content-today" style="display:none">
       <div class="match-slots" id="today-matches-list"></div>
+      <div id="today-slides-extra"></div>
     </div>
 
     <!-- Tomorrow's Matches tab -->
     <div id="tab-content-tomorrow" style="display:none">
       <div class="match-slots" id="tomorrow-matches-list"></div>
+      <div id="tomorrow-slides-extra"></div>
       <div class="show-label-wrap">
         <span class="show-label-key">Goodbye label</span>
         <select class="show-label-val" id="goodbye-label-val" style="cursor:pointer">
@@ -1796,6 +1798,86 @@
     updateShowLabel();
     updateMatchPicker();
     syncLiveChecks();
+    renderExtraSlides();
+  }
+
+  /* ── Today's Matches: extra SLIDES (Fullscreen Today's Schedule) ──
+     Slide 1 is the normal Today's Matches above (todayMatches / todayMatchCount / timezone / todayTitle). "Number of slides" adds slides 2..5, each with
+     its own match count, timezone, title and matches, stored in state.todaySlides[n-2] = { count, timezone, title, matches:[…] } (+ todaySlideCount).
+     Extra slides are schedule-only (teams, time, Bo, group, label) — no scores / live checkbox. The Fullscreen Today's Schedule "Show" button steps
+     through slide 1's matches, then switches to slide 2 (slide 1 animates out, slide 2 in), …, then back to slide 1. */
+  var MAX_SLIDES = 5, MAX_SLIDE_MATCHES = 9;
+  /* kind = 'today' | 'tomorrow' (Tomorrow's Matches has slides too; the Fullscreen Tomorrow's Schedule steps through them with the Control tab's Next button) */
+  function slideCountOf(kind) { var n = parseInt(localState[(kind || 'today') + 'SlideCount'], 10); return (n >= 1 && n <= MAX_SLIDES) ? n : 1; }
+  function blankSlideMatch() { return { team1Id: '', team1Name: '', team1Short: '', team2Id: '', team2Name: '', team2Short: '', time: '', series: 'BO1', group: 'A', stageLabel: '' }; }
+  function extraSlides(kind) {
+    var a = Array.isArray(localState[(kind || 'today') + 'Slides']) ? localState[(kind || 'today') + 'Slides'].map(function (x) { return Object.assign({}, x); }) : [];
+    while (a.length < slideCountOf(kind) - 1) a.push({ count: 3, timezone: tzValue(), title: '', matches: [] });
+    return a;
+  }
+  function saveExtraSlides(a, kind) { kind = kind || 'today'; localState[kind + 'Slides'] = a; var p = {}; p[kind + 'Slides'] = a; p[kind + 'SlideCount'] = slideCountOf(kind); push(p); }
+  function renderExtraSlides() { renderSlidesFor('today'); renderSlidesFor('tomorrow'); }
+  function renderSlidesFor(kind) {
+    var host = document.getElementById(kind + '-slides-extra'); if (!host) return;
+    var ae = document.activeElement;
+    if (ae && host.contains(ae) && /^(INPUT|TEXTAREA)$/.test(ae.tagName)) return;   // don't clobber typing
+    host.innerHTML = '';
+    var sv = document.getElementById(kind + '-slide-count-val'); if (sv) sv.textContent = slideCountOf(kind);
+    var all = extraSlides(kind);
+    for (var j = 0; j < slideCountOf(kind) - 1; j++) (function (j) {
+      var sl = all[j], n = Math.max(1, Math.min(MAX_SLIDE_MATCHES, parseInt(sl.count, 10) || 3));   /* (kind is the enclosing renderSlidesFor argument) */
+      var panel = document.createElement('div'); panel.style.cssText = 'margin-top:22px;padding-top:14px;border-top:2px solid #2a3a66';
+      var head = document.createElement('div'); head.className = 'meta-label'; head.style.cssText = 'font-weight:700;color:#8fb4ff;letter-spacing:.12em;margin-bottom:10px';
+      head.textContent = 'SLIDE ' + (j + 2); panel.appendChild(head);
+      function upd(patch) { var a = extraSlides(kind); a[j] = Object.assign({}, a[j], patch); saveExtraSlides(a, kind); }
+      var top = document.createElement('div'); top.style.cssText = 'display:flex;align-items:flex-end;gap:28px;margin-bottom:12px;';
+      var cw = document.createElement('div'); cw.className = 'meta-field';
+      cw.innerHTML = '<div class="meta-label">Number of matches ' + kind + '</div><div class="spinner-row"><button class="btn btn-spin">−</button><div class="spinner-val">' + n + '</div><button class="btn btn-spin">+</button></div>';
+      var bs = cw.querySelectorAll('button');
+      bs[0].addEventListener('click', function () { upd({ count: Math.max(1, n - 1) }); renderExtraSlides(); });
+      bs[1].addEventListener('click', function () { upd({ count: Math.min(MAX_SLIDE_MATCHES, n + 1) }); renderExtraSlides(); });
+      var tw = document.createElement('div'); tw.className = 'meta-field'; tw.innerHTML = '<div class="meta-label">Timezone</div><input type="text" class="tz-input" style="width:130px" autocomplete="off" spellcheck="false">';
+      var ti = tw.querySelector('input'); ti.value = (typeof sl.timezone === 'string') ? sl.timezone : tzValue();
+      ti.addEventListener('blur', function () { upd({ timezone: ti.value.trim() }); });
+      ti.addEventListener('keydown', function (e) { if (e.key === 'Enter') ti.blur(); });
+      var tt = document.createElement('div'); tt.className = 'meta-field'; tt.innerHTML = '<div class="meta-label">Title</div><input type="text" class="tz-input" maxlength="60" placeholder="e.g. Swiss Stage Day 1" style="width:260px" autocomplete="off" spellcheck="false">';
+      var tin = tt.querySelector('input'); tin.value = sl.title || '';
+      tin.addEventListener('blur', function () { upd({ title: tin.value.trim() }); });
+      tin.addEventListener('keydown', function (e) { if (e.key === 'Enter') tin.blur(); });
+      top.appendChild(cw); top.appendChild(tw); top.appendChild(tt); panel.appendChild(top);
+      var list = document.createElement('div'); list.className = 'match-slots';
+      for (var i = 0; i < n; i++) (function (i) {
+        var m = Object.assign(blankSlideMatch(), (sl.matches || [])[i] || {});
+        function updM(patch) { var a = extraSlides(kind), ms = (a[j].matches || []).slice(); while (ms.length <= i) ms.push(blankSlideMatch()); ms[i] = Object.assign({}, ms[i], patch); a[j].matches = ms; saveExtraSlides(a, kind); }
+        var card = document.createElement('div'); card.className = 'match-card';
+        var hdr = document.createElement('div'); hdr.className = 'match-card-hdr';
+        var lbl = document.createElement('span'); lbl.className = 'match-num-lbl'; lbl.textContent = 'MATCH ' + (i + 1); hdr.appendChild(lbl);
+        var tinp = document.createElement('input'); tinp.type = 'text'; tinp.className = 'match-time-inp'; tinp.value = m.time || '';
+        tinp.addEventListener('blur', function () { updM({ time: tinp.value }); });
+        tinp.addEventListener('keydown', function (e) { if (e.key === 'Enter') tinp.blur(); });
+        hdr.appendChild(tinp);
+        hdr.appendChild(buildSeriesSpinner(m.series, false, function (v) { updM({ series: v }); }));
+        hdr.appendChild(buildGroupSelect(m.group, false, function (v) { updM({ group: v }); }));
+        var sinp = document.createElement('input'); sinp.type = 'text'; sinp.className = 'match-stage-inp'; sinp.placeholder = 'Match label (e.g. PLAY-INS)'; sinp.value = m.stageLabel || '';
+        sinp.addEventListener('blur', function () { updM({ stageLabel: sinp.value }); });
+        sinp.addEventListener('keydown', function (e) { if (e.key === 'Enter') sinp.blur(); });
+        hdr.appendChild(sinp); card.appendChild(hdr);
+        var body = document.createElement('div'); body.className = 'match-body';
+        function side(num) {
+          var logo = makeTeamLogo(m['team' + num + 'Short']);
+          var sel = buildMatchTeamSel(m['team' + num + 'Id'], function (val) {
+            var team = (roster && roster.teams && roster.teams[val]) || {}, p = {};
+            p['team' + num + 'Id'] = val; p['team' + num + 'Name'] = team.name || ''; p['team' + num + 'Short'] = team.tag || '';
+            updM(p); updateLogoEl(logo, team.tag);
+          });
+          var w = document.createElement('div'); w.className = 'match-team-wrap'; w.appendChild(logo); w.appendChild(sel); return w;
+        }
+        var vs = document.createElement('div'); vs.className = 'match-vs-disp vs'; vs.textContent = 'VS';
+        body.appendChild(side(1)); body.appendChild(vs); body.appendChild(side(2));
+        card.appendChild(body); list.appendChild(card);
+      })(i);
+      panel.appendChild(list); host.appendChild(panel);
+    })(j);
   }
 
   var LOGO_V = Date.now();
@@ -1905,6 +1987,7 @@
     var cv = document.getElementById('tomorrow-count-val'); if (cv) cv.textContent = matchCountOf('tomorrowMatchCount');
     syncTz();
     container.innerHTML = '';
+    renderExtraSlides();
     var today = localState.day || 1;
     // Day 1→tomorrow Day 2 (3 matches), Day 2→Day 3 (2), Day 3→Day 1 next week (2)
     var tomorrowDay = (poTheme || rebroadcastMode) ? today + 1 : (today % 3) + 1;   // playoffs: no weekly wrap
@@ -2172,6 +2255,23 @@
     document.getElementById(c[0] + '-count-minus').addEventListener('click', function () { step(-1); });
     document.getElementById(c[0] + '-count-plus').addEventListener('click', function () { step(1); });
   });
+  /* "Number of slides" spinner at the top of Today's / Tomorrow's Matches (Tomorrow's slides are stepped with the "Next" button in Control → Fullscreen → Tomorrow's Schedule) */
+  ['today', 'tomorrow'].forEach(function (kind) {
+    var tab = document.getElementById('tab-content-' + kind), row = document.createElement('div');
+    row.style.cssText = 'display:flex;align-items:flex-end;gap:28px;margin-bottom:12px;';
+    row.innerHTML = '<div class="meta-field"><div class="meta-label">Number of slides</div><div class="spinner-row"><button class="btn btn-spin" id="' + kind + '-slide-count-minus">\u2212</button><div class="spinner-val" id="' + kind + '-slide-count-val">' + slideCountOf(kind) + '</div><button class="btn btn-spin" id="' + kind + '-slide-count-plus">+</button></div></div>' +
+'';
+    tab.insertBefore(row, tab.firstChild);
+    function step(d) {
+      var n = Math.max(1, Math.min(MAX_SLIDES, slideCountOf(kind) + d));
+      if (n === slideCountOf(kind)) return;
+      localState[kind + 'SlideCount'] = n;
+      saveExtraSlides(extraSlides(kind), kind);
+      renderExtraSlides();
+    }
+    document.getElementById(kind + '-slide-count-minus').addEventListener('click', function () { step(-1); });
+    document.getElementById(kind + '-slide-count-plus').addEventListener('click', function () { step(1); });
+  });
   renderTodayMatches(); renderTomorrowMatches(); updateMatchPicker(); clampMatchToDay();
   /* Stage / Day changes renumber the matches (Swiss Stage: Day 1 = Match 1-8, Day 2 = 9-16 ...). */
   ['stage', 'day-minus', 'day-plus'].forEach(function (id) {
@@ -2203,11 +2303,11 @@
     if (mode === appliedServerMode) return;
     appliedServerMode = mode;
     var rb = mode === 'REBROADCAST';
-    ['caster-row', 'panel-tab-today', 'panel-tab-tomorrow'].forEach(function (id) { var el = document.getElementById(id); if (el) el.style.display = rb ? '' : 'none'; });
+    ['caster-row', 'panel-tab-tomorrow'].forEach(function (id) { var el = document.getElementById(id); if (el) el.style.display = rb ? '' : 'none'; });
     var tw = document.getElementById('countdown-min'); tw = tw && tw.closest('.show-label-wrap'); if (tw) tw.style.display = rb ? '' : 'none';
     (rb ? ['Panel Host', 'Caster 1', 'Caster 2'] : ['Caster 1', 'Caster 2', 'Caster 3']).forEach(function (n, k) { var el = document.getElementById('caster-label-' + k); if (el) el.textContent = n; });
-    /* leaving REBROADCAST while a now-hidden tab is open -> back to Details */
-    if (!rb) { var act = document.querySelector('.panel-tab.active'); if (act && act.id !== 'panel-tab-details') { var d = document.getElementById('panel-tab-details'); if (d) d.click(); } }
+    /* leaving REBROADCAST while the now-hidden Tomorrow tab is open -> back to Details */
+    if (!rb) { var act = document.querySelector('.panel-tab.active'); if (act && act.id === 'panel-tab-tomorrow') { var d = document.getElementById('panel-tab-details'); if (d) d.click(); } }
   }
   function pollServerMode() {
     fetch('/api/server-mode', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { applyServerMode(d && d.mode); }).catch(function () {});

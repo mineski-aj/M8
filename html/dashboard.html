@@ -700,6 +700,14 @@
     #edit-save-status      { font-size: 11px; color: #555; }
     #edit-default-status   { font-size: 11px; color: #555; }
 
+    #edit-el-search { position: relative; padding: 8px 10px 0; flex-shrink: 0; }
+    #edit-el-search-input {
+      width: 100%; height: 30px; box-sizing: border-box; background: #1a1a2a; border: 1px solid #333355; border-radius: 5px;
+      color: #e8e8f0; font-size: 12.5px; padding: 0 26px 0 10px;
+    }
+    #edit-el-search-input:focus { border-color: #4455aa; outline: none; }
+    #edit-el-search-clear { position: absolute; right: 14px; top: 11px; width: 24px; height: 24px; border: 0; border-radius: 4px; background: transparent; color: #8a8aa8; font-size: 16px; line-height: 1; cursor: pointer; }
+    #edit-el-search-clear:hover { color: #fff; background: #2a2a40; }
     #edit-elements {
       flex: 1;
       overflow-y: auto;
@@ -1035,6 +1043,7 @@
           <span id="edit-default-status"></span>
         </div>
       </div>
+      <div id="edit-el-search"><input id="edit-el-search-input" type="text" autocomplete="off" spellcheck="false" placeholder="Search elements (e.g. photo, card 2, name)…"><button id="edit-el-search-clear" type="button" title="Clear" hidden>×</button></div>
       <div id="edit-elements"></div>
       <div id="edit-controls">
         <div class="edit-no-sel">Select an element to edit</div>
@@ -2540,7 +2549,32 @@
   var scheduleUI = null;
   function scheduleReadout(h) {
     if (!scheduleUI) return;
-    scheduleUI.readout.textContent = h.index ? ('Highlighting match ' + h.index + ' of ' + h.count + (h.count < 9 && h.count > 3 ? ' · page ' + Math.ceil(h.index / 3) + ' of ' + Math.ceil(h.count / 3) : '')) : (h.count ? ('No highlight · ' + h.count + ' matches') : 'No matches with teams');
+    var sl = (h.slides > 1) ? 'Slide ' + ((h.slide || 0) + 1) + ' of ' + h.slides + ' · ' : '';
+    scheduleUI.readout.textContent = sl + (h.index ? ('Highlighting match ' + h.index + ' of ' + h.count + (h.count < 9 && h.count > 3 ? ' · page ' + Math.ceil(h.index / 3) + ' of ' + Math.ceil(h.count / 3) : '')) : (h.count ? ('No highlight · ' + h.count + ' matches') : 'No matches with teams'));
+  }
+  /* Tomorrow's Schedule (Match Board slides): "Next" steps page -> page -> next slide -> … -> slide 1 (server cursor, GET /overlay/fullscreen/tomorrow/next) */
+  var tomorrowUI = null;
+  function tomorrowReadout(h) {
+    if (!tomorrowUI) return;
+    var parts = [];
+    if (h.slides > 1) parts.push('Slide ' + ((h.slide || 0) + 1) + ' of ' + h.slides);
+    if (h.pages > 1) parts.push('page ' + ((h.page || 0) + 1) + ' of ' + h.pages);
+    tomorrowUI.readout.textContent = parts.length ? parts.join(' · ') : 'Single page';
+  }
+  function buildTomorrowControls() {
+    var wrap = el('div', 'feature-btns');
+    wrap.style.cssText = 'margin-top:8px;display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;';
+    var btn = el('button', 'btn btn-show', 'Next');
+    btn.title = 'Next page, then the next slide … back to slide 1. Click only fires the request; the readout updates from the SSE echo.';
+    btn.addEventListener('click', function () { fetch('/overlay/fullscreen/tomorrow/next', { cache: 'no-store' }).catch(function () {}); });
+    var cb = document.createElement('button');
+    cb.className = 'btn btn-copy'; cb.title = "Copy Tomorrow's Schedule next-page route"; cb.innerHTML = '<span class="copy-icon">⧉</span>';
+    cb.addEventListener('click', function () { copyRoute('/overlay/fullscreen/tomorrow/next', "Tomorrow's Schedule next-page route", cb); });
+    var readout = el('span', '', ''); readout.style.cssText = 'font-size:12px;color:#889;';
+    wrap.appendChild(btn); wrap.appendChild(cb); wrap.appendChild(readout);
+    tomorrowUI = { readout: readout };
+    fetch('/overlay/tomorrow-page', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(tomorrowReadout).catch(function () {});
+    return wrap;
   }
   function buildScheduleControls() {
     var wrap = el('div', 'feature-btns');
@@ -2586,8 +2620,10 @@
   dashboardSSE.addEventListener('fullscreen', function (e) {
     try {
       var d = JSON.parse(e.data);
-      if (d.action === 'highlight') { scheduleReadout({ index: d.index, count: d.count }); return; }   // Today's Schedule cursor moved — not a show/hide
+      if (d.action === 'highlight') { scheduleReadout(d); return; }
+      if (d.action === 'page') { tomorrowReadout(d); return; }   // Tomorrow's Schedule cursor moved   // Today's Schedule cursor moved — not a show/hide
       setFullscreenScene(d.name, d.action === 'show');
+      if (d.name === 'tomorrow' && d.action === 'show') fetch('/overlay/tomorrow-page', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(tomorrowReadout).catch(function () {});
       if (d.name === 'schedule' && d.action === 'show') fetch('/overlay/schedule-highlight', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(scheduleReadout).catch(function () {});
     } catch (err) {}
   });
@@ -2834,7 +2870,7 @@
         { name: 'End Credits', key: 'fs_credits', show: '/overlay/fullscreen/credits/show', hide: '/overlay/fullscreen/credits/hide', previewButton: true },
         { name: 'Waiting Lobby', key: 'fs_lobby', show: '/overlay/fullscreen/lobby/show', hide: '/overlay/fullscreen/lobby/hide', previewButton: true },
         { name: "Today's Schedule", key: 'fs_schedule', show: '/overlay/fullscreen/schedule/show', hide: '/overlay/fullscreen/schedule/hide', scheduleControls: true, previewButton: true },
-        { name: "Tomorrow's Schedule", key: 'fs_tomorrow', show: '/overlay/fullscreen/tomorrow/show', hide: '/overlay/fullscreen/tomorrow/hide', previewButton: true },
+        { name: "Tomorrow's Schedule", key: 'fs_tomorrow', show: '/overlay/fullscreen/tomorrow/show', hide: '/overlay/fullscreen/tomorrow/hide', tomorrowControls: true, previewButton: true },
       ],
     },
     {
@@ -4354,6 +4390,7 @@
         fr.appendChild(btnGroup);
         if (ct.audienceControls) fr.appendChild(buildAudienceControls());
         if (ct.scheduleControls) fr.appendChild(buildScheduleControls());
+        if (ct.tomorrowControls) fr.appendChild(buildTomorrowControls());
         body.appendChild(fr);
       });
 
@@ -8218,6 +8255,7 @@
   function buildEditList() {
     var container = document.getElementById('edit-elements');
     container.innerHTML = '';
+    var si = document.getElementById('edit-el-search-input'); if (si && si.value) { si.value = ''; var sc = document.getElementById('edit-el-search-clear'); if (sc) sc.hidden = true; }
     editElemBtns  = {};
     groupElemBtns = {};
     var lastGroup = null;
@@ -8244,6 +8282,24 @@
     });
   }
   buildEditList();
+
+  /* Element search above the list: every typed word must match the element's name or its group; group headers with no match hide. */
+  var elSearchInput = document.getElementById('edit-el-search-input'), elSearchClear = document.getElementById('edit-el-search-clear');
+  function filterEditList() {
+    var words = elSearchInput.value.toLowerCase().split(/s+/).filter(Boolean);
+    elSearchClear.hidden = !elSearchInput.value;
+    var groupHit = {};
+    SB_ELEMENTS.forEach(function(elem) {
+      var hay = (elem.name + ' ' + elem.group).toLowerCase();
+      var hit = words.every(function(w) { return hay.indexOf(w) >= 0; });
+      if (editElemBtns[elem.id]) editElemBtns[elem.id].style.display = hit ? '' : 'none';
+      if (hit) groupHit[elem.group] = true;
+    });
+    Object.keys(groupElemBtns).forEach(function(g) { groupElemBtns[g].style.display = groupHit[g] ? '' : 'none'; });
+  }
+  elSearchInput.addEventListener('input', filterEditList);
+  elSearchClear.addEventListener('click', function() { elSearchInput.value = ''; filterEditList(); elSearchInput.focus(); });
+  elSearchInput.addEventListener('keydown', function(e) { e.stopPropagation(); if (e.key === 'Escape') { elSearchInput.value = ''; filterEditList(); } });
 
   /* ── User defaults (localStorage) ──────────────────────────── */
   function loadUserDefaultsFromStorage() {

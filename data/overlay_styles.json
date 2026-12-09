@@ -6287,6 +6287,112 @@
       "width": "145px",
       "height": "26px",
       "fontSize": "15px"
+    },
+    "#scoreboard-gametime": {
+      "left": "959px",
+      "top": "16px",
+      "fontSize": "20px"
+    },
+    "#scoreboard-kills-c1": {
+      "left": "857px",
+      "top": "18px",
+      "fontSize": "40px"
+    },
+    "#scoreboard-kills-c2": {
+      "left": "1060px",
+      "top": "18px",
+      "fontSize": "40px"
+    },
+    "#scoreboard-tricode-c1": {
+      "left": "474px",
+      "top": "102px",
+      "fontSize": "18px"
+    },
+    "#scoreboard-tricode-c2": {
+      "left": "1439px",
+      "top": "102px",
+      "fontSize": "18px"
+    },
+    "#scoreboard-turtle-c1": {
+      "left": "558px",
+      "top": "61px",
+      "fontSize": "19.4px"
+    },
+    "#scoreboard-lord-c1": {
+      "left": "615px",
+      "top": "61px",
+      "fontSize": "19.4px"
+    },
+    "#scoreboard-tower-c1": {
+      "left": "671px",
+      "top": "61px",
+      "fontSize": "19.4px"
+    },
+    "#scoreboard-gold-c1": {
+      "left": "741px",
+      "top": "61px",
+      "fontSize": "19.4px"
+    },
+    "#sb-goldlead-c1": {
+      "left": "595.5px",
+      "top": "102.5px",
+      "fontSize": "16px"
+    },
+    "#scoreboard-turtle-c2": {
+      "left": "1358px",
+      "top": "61px",
+      "fontSize": "19.4px"
+    },
+    "#scoreboard-lord-c2": {
+      "left": "1300px",
+      "top": "61px",
+      "fontSize": "19.4px"
+    },
+    "#scoreboard-tower-c2": {
+      "left": "1245px",
+      "top": "61px",
+      "fontSize": "19.4px"
+    },
+    "#scoreboard-gold-c2": {
+      "left": "1173px",
+      "top": "61px",
+      "fontSize": "19.4px"
+    },
+    "#sb-goldlead-c2": {
+      "left": "1324.5px",
+      "top": "102.5px",
+      "fontSize": "16px"
+    },
+    "#sb-score-c1": {
+      "left": "829px",
+      "top": "70px"
+    },
+    "#sb-score-c2": {
+      "left": "1033px",
+      "top": "70px"
+    },
+    "#sb-sponsor-loop": {
+      "left": "1536px",
+      "top": "0px"
+    },
+    "#sb-map": {
+      "left": "1775px",
+      "top": "90px"
+    },
+    "#sb-logo-c1": {
+      "left": "442px",
+      "top": "8px"
+    },
+    "#sb-logo-c2": {
+      "left": "1406px",
+      "top": "8px"
+    },
+    "#sb-mi-casters": {
+      "left": "1532px",
+      "top": "90px",
+      "width": "243px",
+      "height": "23px",
+      "fontSize": "13px"
     }
   },
   "mplfs::mct": {

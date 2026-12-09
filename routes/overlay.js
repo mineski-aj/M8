@@ -76,17 +76,50 @@ router.get('/overlay/fullscreen-state', (req, res) => {
 // advances it; after the last match it goes back to 0, then loops to 1. Lives on the server so every page + the Control preview agree.
 // N = Match Board today's matches that have teams (same filter + 9 cap as Fullscreen.html's Schedule scene). A fresh show resets it to 0.
 state.scheduleHighlight = 0;
-function scheduleCount() {
+state.scheduleSlide = 0;   // Match Board "Number of slides": which Today's Matches slide the Today's Schedule is showing (0 = slide 1)
+function scheduleSlides() {
   const ms = require('../lib/matchState').get() || {};
-  let n = parseInt(ms.todayMatchCount, 10); n = (n >= 1 && n <= 10) ? n : 2;
-  return Math.min(9, (ms.todayMatches || []).slice(0, n).filter(m => m && (m.team1Short || m.team2Short)).length);
+  const n = parseInt(ms.todaySlideCount, 10); return (n >= 1 && n <= 5) ? n : 1;
 }
+function scheduleCount(slide) {
+  const ms = require('../lib/matchState').get() || {};
+  if (slide === undefined) slide = state.scheduleSlide;
+  let list, n;
+  if (slide <= 0) { n = parseInt(ms.todayMatchCount, 10); n = (n >= 1 && n <= 10) ? n : 2; list = ms.todayMatches || []; }
+  else { const ex = (ms.todaySlides || [])[slide - 1] || {}; n = parseInt(ex.count, 10); n = (n >= 1 && n <= 10) ? n : 3; list = ex.matches || []; }
+  return Math.min(9, n);   // every match up to the count (an unpicked team shows as TBD)
+}
+function scheduleInfo() { return { index: state.scheduleHighlight, count: scheduleCount(), slide: state.scheduleSlide, slides: scheduleSlides() }; }
 function scheduleBroadcast() {
-  const msg = 'event: fullscreen\ndata: ' + JSON.stringify({ name: 'schedule', action: 'highlight', index: state.scheduleHighlight, count: scheduleCount() }) + '\n\n';
+  const msg = 'event: fullscreen\ndata: ' + JSON.stringify(Object.assign({ name: 'schedule', action: 'highlight' }, scheduleInfo())) + '\n\n';
   state.overlayClients.forEach(c => { try { c.write(msg); } catch {} });
 }
 router.get('/overlay/schedule-highlight', (req, res) => {
-  res.set({ 'Cache-Control': 'no-store' }).json({ index: state.scheduleHighlight, count: scheduleCount() });
+  res.set({ 'Cache-Control': 'no-store' }).json(scheduleInfo());
+});
+// Tomorrow's Schedule cursor (Match Board slides): the dashboard's "Next" button steps page -> page -> next slide -> ... -> back to slide 1.
+state.tomorrowPos = { slide: 0, page: 0 };
+function tomorrowInfo() {
+  const ms = require('../lib/matchState').get() || {};
+  let slides = parseInt(ms.tomorrowSlideCount, 10); slides = (slides >= 1 && slides <= 5) ? slides : 1;
+  if (state.tomorrowPos.slide >= slides) state.tomorrowPos = { slide: 0, page: 0 };
+  const sl = state.tomorrowPos.slide;
+  const src = sl <= 0 ? { count: ms.tomorrowMatchCount } : ((ms.tomorrowSlides || [])[sl - 1] || {});
+  let n = parseInt(src.count, 10); n = (n >= 1 && n <= 10) ? n : 3; n = Math.min(9, n);
+  const pages = n < 9 ? Math.ceil(n / 3) : 1;   // fewer than 9 matches = 3 per page
+  return { slide: sl, slides, page: state.tomorrowPos.page, pages };
+}
+function tomorrowBroadcast() {
+  const msg = 'event: fullscreen\ndata: ' + JSON.stringify(Object.assign({ name: 'tomorrow', action: 'page' }, tomorrowInfo())) + '\n\n';
+  state.overlayClients.forEach(c => { try { c.write(msg); } catch {} });
+}
+router.get('/overlay/tomorrow-page', (req, res) => res.set({ 'Cache-Control': 'no-store' }).json(tomorrowInfo()));
+router.get('/overlay/fullscreen/tomorrow/next', (req, res) => {
+  const t = tomorrowInfo();
+  if (t.page + 1 < t.pages) state.tomorrowPos = { slide: t.slide, page: t.page + 1 };
+  else state.tomorrowPos = { slide: (t.slide + 1) % t.slides, page: 0 };
+  tomorrowBroadcast();
+  res.set({ 'Cache-Control': 'no-store' }).json(Object.assign({ ok: true }, tomorrowInfo()));
 });
 // Hide every fullscreen scene that is up — re-broadcasts each scene's own hide event (no new SSE event / client change).
 router.get('/overlay/fullscreen/hide-all', (req, res) => {
@@ -100,9 +133,13 @@ router.get('/overlay/fullscreen/hide-all', (req, res) => {
   res.set({ 'Cache-Control': 'no-store' }).json({ ok: true, hidden });
 });
 router.get('/overlay/fullscreen/schedule/next', (req, res) => {
-  state.scheduleHighlight = (state.scheduleHighlight + 1) % (scheduleCount() + 1);
+  // steps the highlight 1 -> last; after the last match it goes to the NEXT slide (nothing highlighted), after the last slide back to slide 1
+  const slides = scheduleSlides();
+  if (state.scheduleSlide >= slides) { state.scheduleSlide = 0; state.scheduleHighlight = 0; }
+  if (state.scheduleHighlight + 1 > scheduleCount()) { state.scheduleSlide = (state.scheduleSlide + 1) % slides; state.scheduleHighlight = 0; }
+  else state.scheduleHighlight += 1;
   scheduleBroadcast();
-  res.set({ 'Cache-Control': 'no-store' }).json({ ok: true, index: state.scheduleHighlight, count: scheduleCount() });
+  res.set({ 'Cache-Control': 'no-store' }).json(Object.assign({ ok: true }, scheduleInfo()));
 });
 ['show', 'hide'].forEach(action => {
   router.get('/overlay/fullscreen/:name/' + action, (req, res) => {
@@ -112,7 +149,8 @@ router.get('/overlay/fullscreen/schedule/next', (req, res) => {
       if (k !== name && state.fullscreens[k]) { state.fullscreens[k] = false; state.overlayClients.forEach(c => { try { c.write('event: fullscreen\ndata: ' + JSON.stringify({ name: k, action: 'hide' }) + '\n\n'); } catch {} }); }
     });
     state.fullscreens[name] = action === 'show';
-    if (name === 'schedule' && action === 'show') state.scheduleHighlight = 0;   // every fresh show starts with nothing highlighted
+    if (name === 'schedule' && action === 'show') { state.scheduleHighlight = 0; state.scheduleSlide = 0; }
+    if (name === 'tomorrow' && action === 'show') state.tomorrowPos = { slide: 0, page: 0 };   // every fresh show starts with nothing highlighted
     state.overlayClients.forEach(c => { try { c.write('event: fullscreen\ndata: ' + JSON.stringify({ name, action }) + '\n\n'); } catch {} });
     res.set({ 'Cache-Control': 'no-store' }).json({ ok: true, name, action });
   });

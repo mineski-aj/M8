@@ -3500,7 +3500,7 @@ html[data-theme-name="mct"] .pui-gold { --x: 78px; top: 52px; width: 80px; heigh
 html[data-theme-name="mct"] .pui-away .pui-gold { flex-direction: row-reverse; }
 html[data-theme-name="mct"] .pui-gold-icon { width: 16px; height: 18px; flex: none; }
 
-html[data-theme-name="mct"] .pui-name { --x: 9px; width: 96px; height: 18px; font-family: 'Source Han Sans SC', 'Spline Sans', sans-serif; font-weight: 700; font-size: 12px; color: #fff; }
+html[data-theme-name="mct"] .pui-name { --x: 9px; width: 96px; height: 18px; font-family: 'Source Han Sans SC', 'Spline Sans', sans-serif; font-weight: 700; font-size: 12px; color: #fff; text-transform: uppercase; }
 html[data-theme-name="mct"] .pui-kda  { --x: 78px; top: 28px; width: 80px; height: 20px; font-family: 'Source Han Sans SC', 'Spline Sans', sans-serif; font-weight: 700; font-size: 16px; color: #fff; }
 html[data-theme-name="mct"] .pui-home .pui-kda { justify-content: flex-end; }
 html[data-theme-name="mct"] .pui-away .pui-kda { justify-content: flex-start; }
@@ -3555,7 +3555,7 @@ html[data-theme-name="mct"] .lv4-clip, html[data-theme-name="mct"] .lv4-card, ht
 html[data-theme-name="mct"] .lv4-role, html[data-theme-name="mct"] .lv4-sheen { display: none; }
 html[data-theme-name="mct"] .lv4-name { left: 0; top: 0; width: 168px; height: 29px; justify-content: center; }
 html[data-theme-name="mct"] .lv4-name > span { font-family: 'Source Han Sans SC', 'Spline Sans', sans-serif; font-weight: 700; font-size: 19.5px; line-height: 1.25;
-  background: none; -webkit-text-fill-color: #fff; color: #fff; }
+  background: none; text-transform: uppercase; -webkit-text-fill-color: #fff; color: #fff; }
 
 /* ── [FEATURE: first-item-priority] M8 art (377x106). Covers the player card, slides in from the outer screen edge. ── */
 .fip2-clip { position: absolute; width: 377px; height: 106px; overflow: hidden; display: none; pointer-events: none; z-index: 475; }
