@@ -7480,6 +7480,38 @@
     defaults: { '#hmm-hero': { left: 0, top: 0, width: 1920, height: 1080 }, '#hmm-photo': { left: 903, top: 39, width: 1550, height: 1550 } }
   };
 
+  /* Waiting Lobby (Fullscreen.html #lobby): the two IGN text boxes — the Edit preview shows ThePiscesOwl on both sides; the name auto-shrinks to fit its box width */
+  EDIT_CONFIGS.fs_lobby = {
+    label: 'Waiting Lobby · Fullscreen', file: 'Fullscreen.html', styleFile: 'Fullscreen', defaultsKey: 'sb_edit_defaults_fs_lobby',
+    elements: [{ group: 'IGN Left', id: '#lb-name1', name: 'IGN Left' }, { group: 'IGN Right', id: '#lb-name2', name: 'IGN Right' }],
+    defaults: { '#lb-name1': { left: 198, top: 924, width: 380, height: 44 }, '#lb-name2': { left: 1357, top: 924, width: 380, height: 44 } },
+    preFn: '__edLobby', showFn: '__edLobby'
+  };
+
+  /* Ingame Kill Events (MCT, ingame.html): one Edit entry per event that shows a player popup. The video plays to its fully-visible frame and freezes there
+     (previewKe_<event> in overlay-killevents.js) with the preview name ThePisces0wl; the IGN box is placed per event via #ket-root[data-ke="<event>"]. */
+  [['firstblood', 'First Blood'], ['triplekill', 'Triple Kill'], ['maniac', 'Maniac'], ['savage', 'Savage'], ['lordslain', 'Lord Slain'], ['turtleslain', 'Turtle Slain'], ['lordsteal', 'Lord Steal'], ['turtlesteal', 'Turtle Steal']].forEach(function (ev) {
+    var sel = '#ket-root[data-ke="' + ev[0] + '"] #ket-plate-name', defs = {};
+    defs[sel] = { left: 796, top: 1001, width: 160, height: 26, fontSize: 14 };
+    EDIT_CONFIGS['ke_' + ev[0]] = {
+      label: ev[1] + ' · Ingame Kill Events', file: 'ingame.html', styleFile: 'mploverlay_v7', defaultsKey: 'sb_edit_defaults_ke_' + ev[0],
+      elements: [{ group: 'Player IGN', id: sel, name: 'Player IGN' }], defaults: defs, showFn: 'previewKe_' + ev[0]
+    };
+  });
+
+  /* Wipe Out / Perfect Turtle: the centre plate (team logo + tricode, random roster team in the preview) — box, tricode font size, logo size */
+  [['wipedout', 'Wipe Out'], ['perfectturtle', 'Perfect Turtle']].forEach(function (ev) {
+    var p = '#ket-root[data-ke="' + ev[0] + '"] ', defs = {};
+    defs[p + '#ket-wo'] = { left: 868, top: 998, width: 184, height: 29 };
+    defs[p + '#ket-wo-tri'] = { fontSize: 15 };
+    defs[p + '#ket-wo-logo'] = { width: 34, height: 24 };
+    EDIT_CONFIGS['ke_' + ev[0]] = {
+      label: ev[1] + ' · Ingame Kill Events', file: 'ingame.html', styleFile: 'mploverlay_v7', defaultsKey: 'sb_edit_defaults_ke_' + ev[0],
+      elements: [{ group: 'Plate Box', id: p + '#ket-wo', name: 'Plate Box' }, { group: 'Tricode Text', id: p + '#ket-wo-tri', name: 'Team Tricode Text' }, { group: 'Team Logo', id: p + '#ket-wo-logo', name: 'Team Logo' }],
+      defaults: defs, showFn: 'previewKe_' + ev[0]
+    };
+  });
+
   /* End Credits (Fullscreen.html #credits): every element its own selector; the reel box is the scrolling panel (its size also sets the fade mask) */
   EDIT_CONFIGS.fs_credits = {
     label: 'End Credits · Fullscreen', file: 'Fullscreen.html', styleFile: 'Fullscreen', defaultsKey: 'sb_edit_defaults_fs_credits',

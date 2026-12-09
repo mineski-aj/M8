@@ -9069,8 +9069,15 @@
       /* signature photo, else the placeholder (no player photos yet) */
       const ph = document.getElementById(pfx + '-photo');
       ph.style.visibility = '';
-      ph.onerror = () => { ph.onerror = () => { ph.style.visibility = 'hidden'; }; ph.src = '/assets/photo/placeholder.png'; };
-      ph.src = hlPhotoUrl(pl.name) || '/assets/photo/placeholder.png';
+      /* MVP / POTM scene ('mvm') uses the FUN pose; missing FUN -> signature -> placeholder. Heatmap ('hmm') keeps the signature. */
+      const sig = hlPhotoUrl(pl.name) || '/assets/photo/placeholder.png';
+      if (pfx === 'mvm' && pl.name) {
+        ph.onerror = () => { ph.onerror = () => { ph.onerror = () => { ph.style.visibility = 'hidden'; }; ph.src = '/assets/photo/placeholder.png'; }; ph.src = sig; };
+        ph.src = luPoseUrl(pl.name, 'FUN');
+      } else {
+        ph.onerror = () => { ph.onerror = () => { ph.style.visibility = 'hidden'; }; ph.src = '/assets/photo/placeholder.png'; };
+        ph.src = sig;
+      }
       const glyph = await mvmRoleGlyph(pl.role), g = document.getElementById(pfx + '-role-glyph');
       g.style.webkitMaskImage = g.style.maskImage = glyph ? 'url(' + glyph + ')' : 'none';
     }
@@ -13204,13 +13211,15 @@
         s.rune_id = 20001; s.rune_map_1 = 811; s.rune_map_2 = 821; s.rune_map_3 = 731; s.total_damage = 20000 + i * 9000 + k * 4000; s.total_hurt = 50000 - i * 7000 + k * 3000; } });
       return d;
     }
-    async function mcpApplyRow(n, seat, lane) {
+    async function mcpApplyRow(n, seat, lane, pose) {
       const set = (id, url) => { const el = document.getElementById(id); el.onerror = () => el.removeAttribute('src'); if (url) el.src = url; else el.removeAttribute('src'); };
       set('mcp-hero-' + n, seat && seat.heroid ? mctHeroArt('postmatch', seat.heroid) : '');
       set('mcp-spell-' + n, seat ? ftSpellUrl(seat.skillid) : '');
       const ph = document.getElementById('mcp-photo-' + n), name = seat && seat.name;
-      ph.onerror = () => { ph.onerror = () => ph.removeAttribute('src'); ph.src = hlPhotoUrl(name); };
-      if (name) ph.src = luPoseUrl(name, 'FRONT'); else ph.removeAttribute('src');
+      /* losing team = DEFEAT, winning team = FUN (no result yet -> FRONT); a missing pose falls back to FRONT, then the signature */
+      pose = pose || 'FRONT';
+      ph.onerror = () => { ph.onerror = () => { ph.onerror = () => ph.removeAttribute('src'); ph.src = hlPhotoUrl(name); }; ph.src = luPoseUrl(name, 'FRONT'); };
+      if (name) ph.src = luPoseUrl(name, pose); else ph.removeAttribute('src');
       document.getElementById('mcp-lvl-' + n).textContent = seat && seat.level != null ? seat.level : '';
       document.getElementById('mcp-lvl-' + n).style.visibility = seat ? '' : 'hidden';
       document.getElementById('mcp-name-' + n).textContent = (seat && seat.name) || '';
@@ -13234,7 +13243,7 @@
       const camps = [1, 2].map(id => (gd.camp_list || []).find(c => c.campid === id) || null);
       const rows = [];
       camps.forEach((c, k) => { const slots = c ? mctLaneSlots(c) : new Array(5).fill(null);
-        slots.forEach((seat, i) => rows.push(mcpApplyRow(k * 5 + i + 1, seat, MCT_LANE_ROLES[i]))); });
+        slots.forEach((seat, i) => rows.push(mcpApplyRow(k * 5 + i + 1, seat, MCT_LANE_ROLES[i], gd.win_camp ? (gd.win_camp === k + 1 ? 'FUN' : 'DEFEAT') : 'FRONT'))); });
       await Promise.all(rows);
       /* stats bars: share of the highest damage dealt (total_damage) / taken (total_hurt) among all 10 players */
       const all = camps.map(c => c ? mctLaneSlots(c) : new Array(5).fill(null)).flat();

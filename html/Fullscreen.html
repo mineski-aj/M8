@@ -752,9 +752,10 @@
       function put() {
         setImg(photo, p ? '/assets/photo/hires/' + pose + '_web/' + encodeURIComponent(p.ign + '_' + pose) + '.webp' : '');
         setImg(role, p && ROLE_ART[String(p.role || '').toUpperCase()] ? '/assets/overlay/MCT/roles/' + encodeURIComponent(ROLE_ART[String(p.role).toUpperCase()]) + '.webp' : '');
-        name.innerHTML = ''; String((p && p.ign) || '').split('').forEach(function (c) { var x = document.createElement('span'); x.className = 'ch'; x.textContent = c; name.appendChild(x); });
+        name.innerHTML = ''; String(edName ? 'ThePiscesOwl' : ((p && p.ign) || '')).split('').forEach(function (c) { var x = document.createElement('span'); x.className = 'ch'; x.textContent = c; name.appendChild(x); });
         var w = (function () { var cv = document.createElement('canvas').getContext('2d'); cv.font = "800 36.6px 'Monument Extended'"; return cv.measureText(name.textContent).width; })();
-        name.style.fontSize = (w > 360 ? 36.6 * 360 / w : 36.6).toFixed(1) + 'px';
+        var fitW = (parseFloat(getComputedStyle(name).width) || 380) - 20;   /* fits the name box (resizable in the Edit tab) */
+        name.style.fontSize = (w > fitW ? 36.6 * fitW / w : 36.6).toFixed(1) + 'px';
       }
       if (!animate) { put(); return Promise.resolve(); }
       var dx = k ? 60 : -60;   /* each player leaves / enters from its own outer side */
@@ -778,8 +779,9 @@
         return Promise.all(ins.map(function (a) { return a.finished.catch(function () {}); })).then(function () { ins.forEach(function (a) { a.cancel(); }); });
       });
     }
+    var edName = false;   /* Edit tab: both IGNs read ThePiscesOwl (a long name) so the text can be centred, and the 4 s player cycle is held */
     function paintPlayers(animate) { [0, 1].forEach(function (k) { var l = players[k]; paintPlayer(k, l.length ? l[pi % l.length] : null, animate); }); }
-    function startCycle() { clearInterval(cycleT); cycleT = setInterval(function () { if (!visible) return; pi++; paintPlayers(true); }, 4000); }
+    function startCycle() { clearInterval(cycleT); cycleT = setInterval(function () { if (!visible || edName) return; pi++; paintPlayers(true); }, 4000); }
     /* in / out — HUD + side texts like the Waiting Screen, players sweep in from their sides, centre builds top-down */
     function build(show) {
       var P = [], q = function (id) { return $(id); };
@@ -820,9 +822,10 @@
       if (show) { scene.classList.remove('off'); startCycle(); } else clearInterval(cycleT);
       build(show).then(function () { if (my !== seq) return; if (show) cancelAll(); else { scene.classList.add('off'); cancelAll(); } });
     }
-    return { show: function () { go(true); }, hide: function () { go(false); }, apply: applyMatch };
+    return { show: function () { go(true); }, hide: function () { go(false); }, apply: applyMatch, edit: function () { edName = true; paintPlayers(false); go(true); } };
   })();
   window.__lobby = Lobby;
+  window.__edLobby = function () { FsBg.scene('lobby', true); Lobby.edit(); };   /* Edit tab showFn/preFn for the Waiting Lobby */
 
   /* ═════════ TODAY'S + TOMORROW'S SCHEDULE (Dashboard → Control → Fullscreen → Today's Schedule; SSE 'fullscreen' {name:'schedule'}) ═════════
      Data: Match Board today's matches (teams, time + timezone, series, matchLabel) — only matches that have teams, max 9.
@@ -1125,7 +1128,7 @@
      Skipped inside the Edit tab itself (its own live <style id="sb-live-edit"> is the source of truth while dragging). */
   fetch('/api/overlay-styles?file=Fullscreen', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (styles) {
     if (!styles || document.getElementById('sb-live-edit')) return;
-    var css = Object.keys(styles).filter(function (sel) { return /^#(sch|tmr|cr)-/.test(sel) || /^#waiting[: .]/.test(sel); }).map(function (sel) {
+    var css = Object.keys(styles).filter(function (sel) { return /^#(sch|tmr|cr|lb)-/.test(sel) || /^#waiting[: .]/.test(sel); }).map(function (sel) {
       var d = Object.keys(styles[sel]).filter(function (p) { return ['left', 'top', 'width', 'height'].indexOf(p) !== -1; }).map(function (p) { return p + ':' + styles[sel][p] + ' !important'; });
       return sel + '{' + d.join(';') + '}';
     }).join('\n');

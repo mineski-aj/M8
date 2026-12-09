@@ -560,9 +560,14 @@ function ketCropArt(url) {
     im.src = url;
   }));
 }
-function ketFitText(el, maxW, maxPx, minPx) {
-  var px = maxPx; el.style.fontSize = px + 'px';
-  while (el.scrollWidth > (maxW || el.clientWidth) && px > minPx) { px -= 0.5; el.style.fontSize = px + 'px'; }
+/* Player IGN: #ket-plate-name is the text BOX (position / size / font size = the largest the name may be, all from the Edit tab). The name sits in an inner
+   span that shrinks (never below minPx) when it is wider than the box, so a long name always stays inside the box. */
+function ketSetName(el, text, minPx, boxW) {
+  el.textContent = '';
+  var sp = document.createElement('span'); sp.textContent = text; sp.style.cssText = 'display:inline-block;white-space:nowrap';
+  el.appendChild(sp);
+  var base = parseFloat(getComputedStyle(el).fontSize) || 14, w = sp.offsetWidth, box = boxW || el.clientWidth;
+  sp.style.fontSize = (w > box && w > 0) ? Math.max(minPx || 6, base * box / w).toFixed(2) + 'px' : '';
 }
 
 
@@ -622,10 +627,10 @@ function ketShowPlayer(playerName, role, camp, sponsorLogo, extraHoldMs) {
   ketApplyMask(killEventCurrent);
   killShowTimer = setTimeout(function() {
     killShowTimer = null;
+    document.getElementById('ket-root').setAttribute('data-ke', String(killEventCurrent || '').replace(/.webm$/, ''));   /* per-event Edit placement hook (Ingame Kill Events) */
     e.photo.style.visibility = '';
     e.photo.src = 'assets/photo/hires/FRONT_web/' + encodeURIComponent(playerName) + '_FRONT.webp';   /* MCT uses the FRONT pose */
-    e.name.textContent = playerName;
-    e.name.style.display = 'block'; ketFitText(e.name, 0, 14, 8);
+    ketSetName(e.name, playerName, 6);
     ketSetTeamLogo(e.logo, ketTricodeOf(camp));
     ketRoleGlyph(role).then(function(g) { e.roleGlyph.style.backgroundImage = g ? 'url(' + g + ')' : 'none'; });
     var showSponsor = function(src) { if (src) { e.sponsorImg.src = src; e.sponsor.classList.add('ket-in'); } };
@@ -639,6 +644,11 @@ function ketShowPlayer(playerName, role, camp, sponsorLogo, extraHoldMs) {
   }, KILL_POP_DELAY_MS);
   killPopCycleEndsAt = Date.now() + KILL_POP_DELAY_MS + KILL_POP_HOLD_MS + extraHoldMs + KILL_POP_EXIT_MS;
 }
+/* team tricode on the Wipe Out / Perfect Turtle plate: shrinks to the space left beside the logo inside the plate box */
+function ketSetTri(tri) {
+  var e = ketInit();
+  ketSetName(e.woTri, tri, 6, Math.max(10, e.wo.clientWidth - (e.woLogo.offsetWidth || 0) - 8));
+}
 /* Wiped Out: `camp` = the team that did the wiping ('blue'/'red'), tricodeOverride = manual test */
 function ketShowTeam(camp, extraHoldMs, tricodeOverride) {
   var e = ketInit();
@@ -649,9 +659,10 @@ function ketShowTeam(camp, extraHoldMs, tricodeOverride) {
     killShowTimer = null;
     var tri = tricodeOverride ? String(tricodeOverride).toUpperCase() : ketTricodeOf(camp);
     if (!tri) return;
-    e.woTri.textContent = tri;
+    document.getElementById('ket-root').setAttribute('data-ke', String(killEventCurrent || '').replace(/.webm$/, ''));   /* per-event Edit placement hook */
     ketSetTeamLogo(e.woLogo, tri, true);   /* on the light plate the normal (colour) logo reads better than the white one */
     e.wo.classList.add('ket-in');
+    ketSetTri(tri);
     killHoldTimer = setTimeout(function() { killHoldTimer = null; ketAllIn(false); }, KILL_POP_HOLD_MS + extraHoldMs);
   }, KILL_POP_DELAY_MS);
   killPopCycleEndsAt = Date.now() + KILL_POP_DELAY_MS + KILL_POP_HOLD_MS + extraHoldMs + KILL_POP_EXIT_MS;
@@ -830,3 +841,79 @@ function previewKillEventSponsor() {
   killTeamLogoEl.src = killEventTeamLogoSrc('blue') || '';
   killTeamLogoClipEl.classList.add('ke-in');
 }
+
+
+/* ═══ Edit tab — Ingame Kill Events (MCT) ═══
+   One Edit entry per event that shows a player popup. Plays that event's video up to the first frame where everything is fully on screen
+   (KET_FREEZE_S, in the video's own timeline), freezes it there and holds the popup open with the preview name, so the IGN box can be
+   dragged / resized / font-sized. The name is placed per event: the Edit selector is  #ket-root[data-ke="<event>"] #ket-plate-name  (data-ke is
+   set on #ket-root while that event plays, see ketShowPlayer). */
+var KET_PREVIEW_NAMES = { long: 'ThePisces0wl', short: 'AJ' }, ketPreviewMode = 'long';   /* Edit tab: LONG / SHORT preview name (toggle button in the preview) */
+function ketPreviewToggle() {
+  var b = document.getElementById('ket-name-toggle');
+  if (!b) {
+    b = document.createElement('button'); b.id = 'ket-name-toggle';
+    b.style.cssText = 'position:fixed;left:12px;top:12px;z-index:99999;padding:8px 14px;font:700 14px sans-serif;color:#fff;background:#1d4ed8;border:2px solid #93c5fd;border-radius:8px;cursor:pointer;pointer-events:auto';
+    b.onclick = function() { ketPreviewMode = ketPreviewMode === 'long' ? 'short' : 'long'; b.textContent = 'IGN: ' + ketPreviewMode.toUpperCase() + ' (' + KET_PREVIEW_NAMES[ketPreviewMode] + ')'; ketSetName(ketInit().name, KET_PREVIEW_NAMES[ketPreviewMode], 6); };
+    document.body.appendChild(b);
+  }
+  b.textContent = 'IGN: ' + ketPreviewMode.toUpperCase() + ' (' + KET_PREVIEW_NAMES[ketPreviewMode] + ')';
+}
+var KET_FREEZE_S = 2.6;   /* checked frame by frame: title, icons and (Turtle Slain) the dragon are all fully in by ~2.6 s of the 4 s clip */
+function previewKetEvent(video) {
+  var e = ketInit();
+  clearKillTimers(); killEventToken++; killClearPause(); killPauseArmed = false;
+  killEventQueue.length = 0; killEventPlaying = false;
+  killEventCurrent = video;
+  ketSnapHide();
+  killOverlayEl.style.display = 'block';
+  document.getElementById('ket-root').classList.add('ket-edit');   /* Edit tab only: shows the IGN text box outline */
+  document.getElementById('ket-root').setAttribute('data-ke', video.replace(/.webm$/, ''));
+  ketApplyMask(video);
+  ketPreviewToggle();
+  killVideoEl.onended = null;
+  var done = false;
+  function hold() {
+    if (done || killVideoEl.currentTime < KET_FREEZE_S) return;
+    done = true; killVideoEl.pause(); killVideoEl.removeEventListener('timeupdate', hold);
+    e.photo.style.visibility = 'hidden';   /* no real player behind the preview name */
+    ketSetName(e.name, KET_PREVIEW_NAMES[ketPreviewMode], 6);
+    ketSetTeamLogo(e.logo, ketTricodeOf('blue') || 'RORA');
+    ketRoleGlyph(3).then(function(g) { e.roleGlyph.style.backgroundImage = g ? 'url(' + g + ')' : 'none'; });
+    [e.photoClip, e.logo, e.role, e.name].forEach(function(n) { n.classList.add('ket-in'); });
+  }
+  killVideoEl.addEventListener('timeupdate', hold);
+  killVideoEl.src = killEventVideoPath(video);
+  killVideoEl.play().catch(function() {});
+}
+['firstblood', 'triplekill', 'maniac', 'savage', 'lordslain', 'turtleslain', 'lordsteal', 'turtlesteal'].forEach(function(k) {
+  window['previewKe_' + k] = function() { previewKetEvent(k + '.webm'); };
+});
+
+/* Edit tab — Wipe Out / Perfect Turtle: the small centre plate shows a team logo + tricode; the preview uses a random team from the roster. */
+function previewKetTeam(video) {
+  var e = ketInit();
+  clearKillTimers(); killEventToken++; killClearPause(); killPauseArmed = false;
+  killEventQueue.length = 0; killEventPlaying = false;
+  killEventCurrent = video;
+  ketSnapHide();
+  killOverlayEl.style.display = 'block';
+  var root = document.getElementById('ket-root');
+  root.classList.add('ket-edit'); root.setAttribute('data-ke', video.replace(/.webm$/, ''));
+  killVideoEl.onended = null;
+  var done = false;
+  fetch('/api/roster', { cache: 'no-store' }).then(function(r) { return r.json(); }).then(function(d) {
+    var tags = Object.keys((d && d.teams) || {}); return tags.length ? tags[Math.floor(Math.random() * tags.length)] : 'RORA';
+  }).catch(function() { return 'RORA'; }).then(function(tri) {
+    function hold() {
+      if (done || killVideoEl.currentTime < KET_FREEZE_S) return;
+      done = true; killVideoEl.pause(); killVideoEl.removeEventListener('timeupdate', hold);
+      ketSetTeamLogo(e.woLogo, tri, true);
+      e.wo.classList.add('ket-in'); ketSetTri(tri);
+    }
+    killVideoEl.addEventListener('timeupdate', hold);
+    killVideoEl.src = killEventVideoPath(video);
+    killVideoEl.play().catch(function() {});
+  });
+}
+['wipedout', 'perfectturtle'].forEach(function(k) { window['previewKe_' + k] = function() { previewKetTeam(k + '.webm'); }; });

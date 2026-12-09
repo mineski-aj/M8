@@ -3776,10 +3776,13 @@ html[data-theme-name="mct"] #kill-event-video { position: relative; z-index: 2; 
 #ket-plate-logo { left: 727px; top: 1001px; width: 26px; height: 26px; object-fit: contain; }
 #ket-plate-role { left: 757px; top: 1001px; width: 26px; height: 26px; overflow: hidden; }   /* no tile of its own: the plate baked into the webm is the background */
 #ket-plate-role-glyph { position: absolute; left: -7px; top: -6px; width: 40px; height: 38px; background: center / contain no-repeat; }
-#ket-plate-name { left: 796px; top: 1001px; width: 160px; height: 26px; line-height: 26px; white-space: nowrap; overflow: hidden; font: 800 14px/26px 'Monument Ext MCT', sans-serif; color: #050a16; }   /* reference: black, wide heavy face */
+#ket-plate-name { left: 796px; top: 1001px; width: 160px; height: 26px; line-height: 26px; display: flex; align-items: center; justify-content: center; text-align: center; white-space: nowrap; overflow: hidden; font: 800 14px/26px 'Monument Ext MCT', sans-serif; color: #050a16; }   /* reference: black, wide heavy face */
 #ket-sponsor { left: 986px; top: 998px; width: 191px; height: 29px; border-radius: 0 0 9px 9px; background: #050d1c; }   /* hangs from the bar: flat top, rounded bottom corners, no border (measured from the reference) */
 #ket-sponsor-txt { position: absolute; left: 19px; top: 0; line-height: 29px; font: 600 10.5px/29px 'General Sans', sans-serif; color: #fff; white-space: nowrap; letter-spacing: .8px; }
 #ket-sponsor-img { position: absolute; left: 116px; top: 5.5px; width: 54px; height: 18px; object-fit: contain; object-position: left center; }
 #ket-wo { left: 868px; top: 998px; width: 184px; height: 29px; display: flex; align-items: center; justify-content: center; gap: 8px; }
 #ket-wo-logo { height: 24px; max-width: 34px; object-fit: contain; }
 #ket-wo-tri { font: 800 15px/29px 'Monument Ext MCT', sans-serif; color: #050a16; text-transform: uppercase; white-space: nowrap; }
+/* Edit tab only (Ingame Kill Events): outline of the IGN text box = the maximum edge; longer names shrink to stay inside it */
+#ket-root.ket-edit #ket-plate-name { outline: 1px dashed #43fff0; background: rgba(67,255,240,.18); }
+#ket-root.ket-edit #ket-wo { outline: 1px dashed #43fff0; background: rgba(67,255,240,.18); }
