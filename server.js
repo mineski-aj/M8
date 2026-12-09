@@ -141,6 +141,9 @@ app.get('/favicon.ico', function (req, res) {
   res.sendFile(path.join(__dirname, 'assets', 'common', 'favicon.ico'));
 });
 
+// Player photos: a missing pose falls back to the player's FRONT (then any other pose) — see lib/photoFallback.js
+app.use(require('./lib/photoFallback'));
+
 // Static assets — HTML files served fresh, other assets cached for 1 day
 app.use(express.static(path.join(__dirname), {
   maxAge: '1d',

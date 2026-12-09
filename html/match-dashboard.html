@@ -878,7 +878,7 @@
   }
 
   function buildDefaultLineup(teamId) {
-    var players = getTeamPlayers(teamId);
+    var players = getTeamPlayers(teamId).sort(function (a, b) { return (a.main === false) - (b.main === false); });   // Roster "Main" ticked first: subs only fill an empty slot
     var used = {};
     return ROLES.map(function (role) {
       var p = null;

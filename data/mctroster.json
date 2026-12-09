@@ -128,7 +128,8 @@
       "tag": "BAC",
       "teamId": "BAC",
       "role": "MULTIROLE",
-      "secondaryRole": ""
+      "secondaryRole": "",
+      "main": false
     },
     "local1796613308158139": {
       "ign": "Songjinwoo",
@@ -170,7 +171,8 @@
       "tag": "TEN",
       "teamId": "TEN",
       "role": "MULTIROLE",
-      "secondaryRole": ""
+      "secondaryRole": "",
+      "main": false
     },
     "local1796613428238233": {
       "ign": "Meow",
@@ -212,7 +214,8 @@
       "tag": "SGP",
       "teamId": "SGP",
       "role": "MULTIROLE",
-      "secondaryRole": ""
+      "secondaryRole": "",
+      "main": false
     },
     "local1796613518126355": {
       "ign": "NewCold",
@@ -254,7 +257,8 @@
       "tag": "FCON",
       "teamId": "FCON",
       "role": "MULTIROLE",
-      "secondaryRole": ""
+      "secondaryRole": "",
+      "main": false
     },
     "local1796613643129102": {
       "ign": "GEAR",
@@ -292,18 +296,12 @@
       "secondaryRole": ""
     },
     "local1796614264603841": {
-      "ign": "Tzu.",
+      "ign": "Tzu",
       "tag": "EV",
       "teamId": "EV",
       "role": "MULTIROLE",
-      "secondaryRole": ""
-    },
-    "local1796614278151816": {
-      "ign": "JoKer",
-      "tag": "EV",
-      "teamId": "EV",
-      "role": "EXP LANER",
-      "secondaryRole": ""
+      "secondaryRole": "",
+      "main": false
     },
     "local1796614312261908": {
       "ign": "Gojes",
@@ -327,7 +325,7 @@
       "secondaryRole": ""
     },
     "local1796614314176715": {
-      "ign": "AlaVenj",
+      "ign": "ALaVenj",
       "tag": "SRGA",
       "teamId": "SRGA",
       "role": "ROAMER",
@@ -345,7 +343,8 @@
       "tag": "SRGA",
       "teamId": "SRGA",
       "role": "MULTIROLE",
-      "secondaryRole": ""
+      "secondaryRole": "",
+      "main": false
     },
     "local1796614396733199": {
       "ign": "Glenn",
@@ -387,7 +386,8 @@
       "tag": "BTRA",
       "teamId": "BTRA",
       "role": "EXP LANER",
-      "secondaryRole": ""
+      "secondaryRole": "",
+      "main": false
     },
     "local1796614746682244": {
       "ign": "Rhylie",
@@ -429,7 +429,8 @@
       "tag": "FLCA",
       "teamId": "FLCA",
       "role": "MULTIROLE",
-      "secondaryRole": ""
+      "secondaryRole": "",
+      "main": false
     },
     "local1796614855977455": {
       "ign": "AIzhen",
@@ -439,7 +440,7 @@
       "secondaryRole": ""
     },
     "local17966148565008": {
-      "ign": "Haljordan",
+      "ign": "HalJordan",
       "tag": "189",
       "teamId": "189",
       "role": "JUNGLER",
@@ -470,8 +471,9 @@
       "ign": "Lunkee",
       "tag": "189",
       "teamId": "189",
-      "role": "ROAMER",
-      "secondaryRole": ""
+      "role": "MULTIROLE",
+      "secondaryRole": "",
+      "main": false
     },
     "local1796614921178350": {
       "ign": "Cepp",
@@ -513,7 +515,8 @@
       "tag": "ESB",
       "teamId": "ESB",
       "role": "MULTIROLE",
-      "secondaryRole": ""
+      "secondaryRole": "",
+      "main": false
     },
     "local1796615009242178": {
       "ign": "SERAPHIM",
@@ -551,18 +554,20 @@
       "secondaryRole": ""
     },
     "local1796615080727917": {
-      "ign": "Shinraa.",
+      "ign": "Shinraa",
       "tag": "3V",
       "teamId": "3V",
       "role": "MID LANER",
-      "secondaryRole": ""
+      "secondaryRole": "",
+      "main": false
     },
     "local1796615089183725": {
       "ign": "RaizeL",
       "tag": "3V",
       "teamId": "3V",
       "role": "MULTIROLE",
-      "secondaryRole": ""
+      "secondaryRole": "",
+      "main": false
     },
     "local1796615116028398": {
       "ign": "Shadoww",
@@ -585,8 +590,8 @@
       "role": "MID LANER",
       "secondaryRole": ""
     },
-    "local1796615118645105": {
-      "ign": "D7",
+    "local1796615154032733": {
+      "ign": "Boxi",
       "tag": "VGR",
       "teamId": "VGR",
       "role": "ROAMER",
@@ -599,12 +604,13 @@
       "role": "GOLD LANER",
       "secondaryRole": ""
     },
-    "local1796615154032733": {
-      "ign": "Boxi",
+    "local1796615118645105": {
+      "ign": "D7",
       "tag": "VGR",
       "teamId": "VGR",
-      "role": "ROAMER",
-      "secondaryRole": ""
+      "role": "MULTIROLE",
+      "secondaryRole": "",
+      "main": false
     }
   }
 }
