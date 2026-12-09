@@ -474,7 +474,7 @@ router.post('/api/seat-arrangement', (req, res) => {
 // Dynamic content (the Dashboard's Dynamic tab) — GET to read, POST { ph_ticker, en_ticker, ph_headline, en_headline, match_headline, superfan_text, superfan_title } to update.
 // Lower Thirds → Headline reads match_headline (Universal Match Headline). The Dynamic tab only edits ph_ticker, ph_headline, match_headline; the other keys are kept for old saved data.
 const DYNAMIC_FILE = path.join(__dirname, '..', 'data', 'dynamic_content.json');
-const DYNAMIC_DEFAULTS = { ph_ticker: '', en_ticker: '', ph_headline: '', ph_title: '', en_headline: '', match_headline: '', superfan_text: '', superfan_title: '' };
+const DYNAMIC_DEFAULTS = { ph_ticker: '', en_ticker: '', ph_headline: '', ph_title: '', credits_text: "Oji \"Ranger Emas\"\nM.Ryan \"KB\" Batistuta\nFerry “Pak Pulung” Ferdiansyah\nAulia “AWL”\nNevinne\nLim Kocul\nMonica Kho\nClara “Mongstar”\n\n{sponsors}\n\n# ENGLISH TALENT\n“Mirko” HanDy Loho\nRachael “Aeterna” Nalapraya\nAlbert “Gonie” Serafin\nBrydon \"Arashi\" Maslimta\nCahyo \"Cheffihn\" Bimo\nFaiz “Realize” Heriadi\n\n\n\n# MOONTON INDONESIA\n\nBusiness Development\nMartinus Haposan Manurung\nmartinus@moonton.com\n\nPR Communication Manager\nAzwin Nugraha\nazwinnugraha@moonton.com\n\nEsports Sponsorship Manager\nFauzan Alpha Andros\nfauzanandros@moonton.com\n\n# MINESKI GLOBAL INDONESIA", en_headline: '', match_headline: '', superfan_text: '', superfan_title: '' };
 
 router.get('/api/dynamic-content', (req, res) => {
   try {

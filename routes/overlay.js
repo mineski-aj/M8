@@ -68,7 +68,7 @@ router.get('/overlay/draft-state', (req, res) => {
 });
 
 // Fullscreen.html scenes (REBROADCAST): 'waiting' (Waiting Screen), 'lobby' (Waiting Lobby). One on air at a time. SSE event 'fullscreen' {name, action}.
-const FULLSCREENS = ['waiting', 'waitingtvc', 'lobby', 'schedule', 'tomorrow'];   // waitingtvc = Waiting TVC (same page/scene as waiting, TVC layout); schedule = Today's Schedule, tomorrow = Tomorrow's Schedule (both transparent, no background loop)
+const FULLSCREENS = ['waiting', 'waitingtvc', 'lobby', 'schedule', 'tomorrow', 'credits'];   // waitingtvc = Waiting TVC (same page/scene as waiting, TVC layout); schedule = Today's Schedule, tomorrow = Tomorrow's Schedule, credits = End Credits (both transparent, no background loop)
 router.get('/overlay/fullscreen-state', (req, res) => {
   res.set({ 'Cache-Control': 'no-store' }).json(state.fullscreens || {});
 });

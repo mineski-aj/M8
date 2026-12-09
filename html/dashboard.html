@@ -2831,6 +2831,7 @@
       checkToggles: [
         { name: 'Waiting Screen', key: 'fs_waiting', show: '/overlay/fullscreen/waiting/show', hide: '/overlay/fullscreen/waiting/hide', previewButton: true },
         { name: 'Waiting TVC', key: 'fs_waitingtvc', show: '/overlay/fullscreen/waitingtvc/show', hide: '/overlay/fullscreen/waitingtvc/hide', previewButton: true },
+        { name: 'End Credits', key: 'fs_credits', show: '/overlay/fullscreen/credits/show', hide: '/overlay/fullscreen/credits/hide', previewButton: true },
         { name: 'Waiting Lobby', key: 'fs_lobby', show: '/overlay/fullscreen/lobby/show', hide: '/overlay/fullscreen/lobby/hide', previewButton: true },
         { name: "Today's Schedule", key: 'fs_schedule', show: '/overlay/fullscreen/schedule/show', hide: '/overlay/fullscreen/schedule/hide', scheduleControls: true, previewButton: true },
         { name: "Tomorrow's Schedule", key: 'fs_tomorrow', show: '/overlay/fullscreen/tomorrow/show', hide: '/overlay/fullscreen/tomorrow/hide', previewButton: true },
@@ -7473,6 +7474,24 @@
     label: 'Rebroadcast Mode - Heatmap 1 · Heatmap', file: 'heatmap.html', styleFile: 'Heatmap', defaultsKey: 'sb_edit_defaults_rb_heatmap1',
     elements: [{ group: 'Hero', id: '#hmm-hero', name: 'Hero Image' }, { group: 'Player Photo', id: '#hmm-photo', name: 'Player Photo' }],
     defaults: { '#hmm-hero': { left: 0, top: 0, width: 1920, height: 1080 }, '#hmm-photo': { left: 903, top: 39, width: 1550, height: 1550 } }
+  };
+
+  /* End Credits (Fullscreen.html #credits): every element its own selector; the reel box is the scrolling panel (its size also sets the fade mask) */
+  EDIT_CONFIGS.fs_credits = {
+    label: 'End Credits · Fullscreen', file: 'Fullscreen.html', styleFile: 'Fullscreen', defaultsKey: 'sb_edit_defaults_fs_credits',
+    elements: [
+      { group: 'Top line', id: '#cr-sw-l', name: 'Line End Left' }, { group: 'Top line', id: '#cr-line-l', name: 'Line Left' }, { group: 'Top line', id: '#cr-hs-text', name: '2026 SEA Text' },
+      { group: 'Top line', id: '#cr-line-r', name: 'Line Right' }, { group: 'Top line', id: '#cr-sw-r', name: 'Line End Right' },
+      { group: 'Title', id: '#cr-title', name: 'Title (2 lines)' }, { group: 'Location', id: '#cr-loc', name: 'Location + Dates' },
+      { group: 'Logo', id: '#cr-logo', name: 'MCT Logo' }, { group: 'Reel', id: '#cr-viewport', name: 'Credits Panel' }
+    ],
+    defaults: {
+      '#cr-sw-l': { left: 50, top: 31, width: 42, height: 22 }, '#cr-line-l': { left: 92, top: 31, width: 575, height: 22 }, '#cr-hs-text': { left: 665, top: 25, width: 160, height: 36 },
+      '#cr-line-r': { left: 823, top: 31, width: 575, height: 22 }, '#cr-sw-r': { left: 1398, top: 31, width: 42, height: 22 },
+      '#cr-title': { left: 50, top: 886 }, '#cr-loc': { left: 50, top: 1012 },
+      '#cr-logo': { left: 1589, top: 65, width: 156, height: 207 }, '#cr-viewport': { left: 1440, top: 0, width: 454, height: 1080 }
+    },
+    preFn: '__edCredits', showFn: '__edCredits'
   };
 
   var currentConfigKey = 'mploverlay_v7';

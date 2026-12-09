@@ -206,6 +206,36 @@
     .sc-lab, .sc-bo { text-align: center; font-family: 'Monument Extended', sans-serif; font-weight: 400; color: var(--cyan); text-transform: uppercase; white-space: nowrap; display: flex; align-items: center; justify-content: center; }
     .sc-vs, .sc-tri { text-align: center; font-family: 'Monument Extended', sans-serif; font-weight: 800; color: #fff; white-space: nowrap; display: flex; align-items: center; justify-content: center; }
     .sc-time { text-align: center; font-family: 'Source Han Sans', 'General Sans', sans-serif; font-weight: 500; color: #fff; white-space: nowrap; text-transform: uppercase; display: flex; align-items: center; justify-content: center; }
+    /* ───────── END CREDITS (Fullscreen → End Credits; guide: the MPLS18 credit reel, MCT look) ─────────
+       Background = the shared FsBg loop. Top line + "2026 SEA" are crops of the MCT HUD sprite (mvp_hud.png footer pieces) laid out along the top;
+       title / location bottom-left; MCT logo + the scrolling reel in the right-hand panel. Reel: text from the Dynamic tab (End Credits box),
+       sponsors = the PH set (/api/sponsors-config?set=PH, white logo else plain). */
+    #credits { left: 0; top: 0; width: 1920px; height: 1080px; }
+    #credits.off { visibility: hidden; pointer-events: none; }
+    #credits > * { position: absolute; }
+    .cr-hs { background-image: url('/assets/overlay/MCT/postgame/mvp/mvp_hud.png'); background-size: 1826px 1017px; background-repeat: no-repeat; pointer-events: none; }
+    #cr-sw-l   { left: 50px;   top: 31px; width: 42px;  height: 22px; background-position: -1px -996px; }
+    #cr-line-l { left: 92px;   top: 31px; width: 575px; height: 22px; background-position: -236px -996px; transform-origin: 100% 50%; }
+    #cr-hs-text{ left: 665px;  top: 25px; width: 160px; height: 36px; background-position: -833px -990px; }
+    #cr-line-r { left: 823px;  top: 31px; width: 575px; height: 22px; background-position: -1015px -996px; transform-origin: 0% 50%; }
+    #cr-sw-r   { left: 1398px; top: 31px; width: 42px;  height: 22px; background-position: -1785px -996px; }
+    #cr-title { left: 50px; top: 886px; width: 1000px; font: 800 66px/54px 'Monument Extended', sans-serif; color: #fff; white-space: nowrap; }
+    .cr-tl { height: 54px; overflow: hidden; }
+    .cr-tl > span { display: block; }
+    #cr-loc { left: 50px; top: 1012px; width: 800px; height: 26px; font: 800 21px/26px 'Monument Extended', sans-serif; color: #43fff0; white-space: nowrap; }
+    #cr-loc svg { width: 13px; height: 15px; margin-right: 8px; vertical-align: -1px; }
+    #cr-logo { left: 1589px; top: 65px; width: 156px; height: 207px; }
+    #cr-viewport { left: 1440px; top: 0; width: 454px; height: 1080px; overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 285px, #000 345px, #000 990px, transparent 1080px);
+      mask-image: linear-gradient(to bottom, transparent 0, transparent 285px, #000 345px, #000 990px, transparent 1080px); }
+    #cr-scroll { position: absolute; left: 0; top: 0; width: 100%; will-change: transform; display: flex; flex-direction: column; align-items: center;
+      font: 500 15.4px/17.6px 'Source Han Sans', 'General Sans', sans-serif; color: #fff; text-align: center; }
+    #cr-scroll .cr-l { width: 100%; min-height: 17.6px; }
+    #cr-scroll .cr-h { font-weight: 700; text-transform: uppercase; }
+    #cr-scroll .cr-i { font-style: italic; }
+    #cr-scroll .cr-gap { height: 17.6px; flex: none; }
+    #cr-scroll .cr-spl { margin-top: 6px; }
+    #cr-scroll .cr-slogo { display: block; max-width: 200px; max-height: 66px; object-fit: contain; margin: 8px 0 8px; }
   </style>
 </head>
 <body>
@@ -230,6 +260,13 @@
     <img id="lb-nbox1" class="lb-nbox" src="/assets/overlay/MCT/waiting%20lobby/mctlobby_playernamecontainer.png" alt=""><img id="lb-nbox2" class="lb-nbox" src="/assets/overlay/MCT/waiting%20lobby/mctlobby_playernamecontainer.png" alt="">
     <img id="lb-role1" class="lb-role" alt=""><img id="lb-role2" class="lb-role" alt="">
     <div id="lb-name1" class="lb-name"></div><div id="lb-name2" class="lb-name"></div>
+  </div>
+  <div id="credits" class="off">
+    <div id="cr-sw-l" class="cr-hs"></div><div id="cr-line-l" class="cr-hs"></div><div id="cr-hs-text" class="cr-hs"></div><div id="cr-line-r" class="cr-hs"></div><div id="cr-sw-r" class="cr-hs"></div>
+    <div id="cr-title"><div class="cr-tl"><span>2026 MLBB SEA</span></div><div class="cr-tl"><span>CHAMPIONSHIP TOUR</span></div></div>
+    <div id="cr-loc"><svg viewBox="0 0 13 15"><path d="M6.5 1C3.7 1 1.5 3.2 1.5 6c0 3.6 5 8 5 8s5-4.4 5-8c0-2.8-2.2-5-5-5zm0 7a2 2 0 110-4 2 2 0 010 4z" fill="none" stroke="#43fff0" stroke-width="1.6"/></svg>THAILAND BANGKOK 12.09–12.13</div>
+    <img id="cr-logo" src="/assets/overlay/MCT/waiting%20lobby/mctlobby_logo.png" alt="">
+    <div id="cr-viewport"><div id="cr-scroll"></div></div>
   </div>
   <div id="schedule" class="off">
     <img id="sch-title-img" class="sc-title-img" src="/assets/overlay/MCT/Today's Schedule/Today's Sched Title.png" alt=""><div id="sch-title-txt" class="sc-title-txt"></div>
@@ -974,11 +1011,87 @@
   var Schedule = makeSchedule({ id: 'schedule', global: '__schedule', pfx: 'sch', titleKey: 'todayTitle', highlight: true, auto: false, list: function (s) { return teamsOf(s); } });
   var Tomorrow = makeSchedule({ id: 'tomorrow', global: '__tomorrow', pfx: 'tmr', titleKey: 'tomorrowTitle', highlight: false, auto: true, list: function (s) { return listOf(s.tomorrowMatches, s.tomorrowMatchCount, 3); } });
 
+  /* ═════════ END CREDITS (Dashboard → Control → Fullscreen → End Credits; SSE 'fullscreen' {name:'credits'}) ═════════
+     Text = Dynamic tab → End Credits box (/api/dynamic-content credits_text). Sponsors = the PH set, placed where the text has a {sponsors} line
+     (or at the end). The reel starts below the panel and scrolls up at CR_SPEED px/s; every fresh show restarts it. */
+  var Credits = (function () {
+    var scene = $('credits'), vp = $('cr-viewport'), sc = $('cr-scroll'), visible = false, my = 0, live = [];
+    var CR_SPEED = 55, OUT = 'cubic-bezier(.16,.84,.24,1)', EXIT = 'cubic-bezier(.5,0,.75,0)';
+    function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function A(el, frames, o) { if (!el) return null; var a = el.animate(frames, Object.assign({ fill: 'both' }, o)); live.push(a); return a; }
+    function cancelAll() { live.forEach(function (a) { try { a.cancel(); } catch (e) {} }); live = []; }
+    function sponsorHtml(cfg) {
+      var base = (cfg && cfg.base) || '/assets/sponsor/PH/', out = '';
+      ((cfg && cfg.categories) || []).forEach(function (cat) {
+        if (!cat.logos || !cat.logos.length) return;
+        out += '<div class="cr-l cr-spl">' + esc(cat.name) + '</div>';
+        cat.logos.forEach(function (f) {
+          var plain = base + encodeURIComponent(f), white = base + 'white/' + encodeURIComponent(f);
+          out += '<img class="cr-slogo" src="' + white + '" onerror="this.onerror=null;this.src=\'' + plain + '\'" alt="">';
+        });
+      });
+      return out;
+    }
+    function build(text, cfg) {
+      var html = '', hadSp = false, sp = sponsorHtml(cfg);
+      String(text || '').split(/\r?\n/).forEach(function (raw) {
+        var t = raw.trim();
+        if (t === '') { html += '<div class="cr-gap"></div>'; return; }
+        if (t.toLowerCase() === '{sponsors}') { hadSp = true; html += sp; return; }
+        if (t.charAt(0) === '#') { html += '<div class="cr-l cr-h">' + esc(t.slice(1).trim()) + '</div>'; return; }
+        html += '<div class="cr-l' + (/^\S+@\S+$/.test(t) ? ' cr-i' : '') + '">' + esc(t) + '</div>';
+      });
+      if (!hadSp && sp) html += '<div class="cr-gap"></div>' + sp;
+      sc.innerHTML = html;
+    }
+    function scrollOnce() {
+      var vh = vp.clientHeight || 1080;
+      sc.style.transform = 'translateY(' + vh + 'px)';
+      var h = sc.scrollHeight, dur = (vh + h) / CR_SPEED * 1000;
+      A(sc, [{ transform: 'translateY(' + vh + 'px)' }, { transform: 'translateY(' + (-h) + 'px)' }], { duration: dur, easing: 'linear' });
+    }
+    function intro() {
+      var q = function (id) { return $(id); };
+      A(q('cr-line-l'), [{ opacity: 0, transform: 'scaleX(0)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: 250, easing: OUT });
+      A(q('cr-line-r'), [{ opacity: 0, transform: 'scaleX(0)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: 250, easing: OUT });
+      ['cr-sw-l', 'cr-sw-r'].forEach(function (id, i) { A(q(id), [{ opacity: 0, transform: 'translateX(' + (i ? 30 : -30) + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 150, easing: OUT }); });
+      A(q('cr-hs-text'), [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 300, easing: OUT });
+      Array.prototype.forEach.call(scene.querySelectorAll('.cr-tl > span'), function (sp, i) {
+        A(sp, [{ transform: 'translateY(105%)' }, { transform: 'none' }], { duration: 700, delay: 350 + i * 110, easing: OUT });
+      });
+      A(q('cr-loc'), [{ opacity: 0, transform: 'translateX(-30px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 650, easing: OUT });
+      A(q('cr-logo'), [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 400, easing: OUT });
+      A(vp, [{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: 700 });
+    }
+    function go(show) {
+      var seq = ++my;
+      if (!show) {
+        if (!visible) return;
+        visible = false;
+        A(scene, [{ opacity: 1 }, { opacity: 0 }], { duration: 450, easing: EXIT }).finished.then(function () { if (seq === my) { scene.classList.add('off'); cancelAll(); } }).catch(function () {});
+        return;
+      }
+      if (visible) return;
+      visible = true;
+      Promise.all([
+        fetch('/api/dynamic-content', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { return String(d.credits_text || ''); }).catch(function () { return ''; }),
+        fetch('/api/sponsors-config?set=PH', { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return null; })
+      ]).then(function (r) {
+        if (seq !== my) return;
+        cancelAll(); build(r[0], r[1]);
+        scene.classList.remove('off');
+        scrollOnce(); intro();
+      });
+    }
+    var api = { show: function () { go(true); }, hide: function () { go(false); }, rebuild: function () { cancelAll(); go(true); } };
+    window.__credits = api;
+    return api;
+  })();
   /* ── looping background: shown while Waiting Screen or Waiting Lobby is on air and Scene Background is on ── */
   var FsBg = (function () {
-    var bgOn = true, on = { waiting: false, waitingtvc: false, lobby: false }, pauseT = null, img = $('fs-bg'), vid = $('fs-bg-video');
+    var bgOn = true, on = { waiting: false, waitingtvc: false, lobby: false, credits: false }, pauseT = null, img = $('fs-bg'), vid = $('fs-bg-video');
     function sync() {
-      var show = bgOn && (on.waiting || on.waitingtvc || on.lobby);
+      var show = bgOn && (on.waiting || on.waitingtvc || on.lobby || on.credits);
       document.body.classList.toggle('tvc-bg', on.waitingtvc);   /* TVC: punch the video window out of the background so the feed shows through */
       img.classList.toggle('on', show); vid.classList.toggle('on', show);
       clearTimeout(pauseT);
@@ -992,6 +1105,7 @@
         LOCAL ONLY: shows the scene inside this ?preview=1 iframe so it can be checked before going live — no server route, no SSE, nothing
         reaches the browser sources. Showing one replaces whatever else is up in the iframe (same one-at-a-time rule as the real toggles);
         hiding it puts the iframe back on the real on-air state. The iframe otherwise stays a monitor of the real state. */
+  window.__edCredits = function () { FsBg.scene('credits', true); Credits.show(); };   /* Edit tab showFn/preFn for the End Credits scene */
   [['__edWaiting', 'waiting'], ['__edWaitingTvc', 'tvc']].forEach(function (d) {   /* Edit tab showFn/preFn for the Waiting Screen / Waiting TVC (sets the .tvc class synchronously) */
     window[d[0]] = function () { Waiting.show(d[1]); FsBg.scene(d[1] === 'tvc' ? 'waitingtvc' : 'waiting', true); };
   });
@@ -1007,7 +1121,7 @@
      Skipped inside the Edit tab itself (its own live <style id="sb-live-edit"> is the source of truth while dragging). */
   fetch('/api/overlay-styles?file=Fullscreen', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (styles) {
     if (!styles || document.getElementById('sb-live-edit')) return;
-    var css = Object.keys(styles).filter(function (sel) { return /^#(sch|tmr)-/.test(sel) || /^#waiting[: .]/.test(sel); }).map(function (sel) {
+    var css = Object.keys(styles).filter(function (sel) { return /^#(sch|tmr|cr)-/.test(sel) || /^#waiting[: .]/.test(sel); }).map(function (sel) {
       var d = Object.keys(styles[sel]).filter(function (p) { return ['left', 'top', 'width', 'height'].indexOf(p) !== -1; }).map(function (p) { return p + ':' + styles[sel][p] + ' !important'; });
       return sel + '{' + d.join(';') + '}';
     }).join('\n');
@@ -1018,6 +1132,7 @@
     waiting:    { on: function () { Waiting.show('waiting'); },  off: function () { Waiting.hide(); }, bg: true },
     waitingtvc: { on: function () { Waiting.show('tvc'); },      off: function () { Waiting.hide(); }, bg: true },
     lobby:      { on: function () { Lobby.show(); },             off: function () { Lobby.hide(); },   bg: true },
+    credits:    { on: function () { Credits.show(); },           off: function () { Credits.hide(); }, bg: true },
     schedule:   { on: function () { Schedule.show(); },          off: function () { Schedule.hide(); } },
     tomorrow:   { on: function () { Tomorrow.show(); },          off: function () { Tomorrow.hide(); } }
   };
@@ -1046,11 +1161,12 @@
         if (d.name === 'tomorrow') { if (d.action === 'show') Tomorrow.show(); else if (d.action === 'hide') Tomorrow.hide(); }   /* transparent: no FsBg */
         if (d.name === 'waiting' || d.name === 'waitingtvc') { var wm = d.name === 'waitingtvc' ? 'tvc' : 'waiting'; if (d.action === 'show') Waiting.show(wm); else Waiting.hide(wm); }
         if (d.name === 'lobby') { if (d.action === 'show') Lobby.show(); else Lobby.hide(); }
+        if (d.name === 'credits') { if (d.action === 'show') Credits.show(); else Credits.hide(); }
         if (d.name === 'schedule') { if (d.action === 'highlight') Schedule.highlight(d.index); else if (d.action === 'show') Schedule.show(); else Schedule.hide(); }   /* transparent: no FsBg */
-        if (d.name === 'waiting' || d.name === 'waitingtvc' || d.name === 'lobby') FsBg.scene(d.name, d.action === 'show'); } catch (err) {}
+        if (d.name === 'waiting' || d.name === 'waitingtvc' || d.name === 'lobby' || d.name === 'credits') FsBg.scene(d.name, d.action === 'show'); } catch (err) {}
     });
     fetch('/overlay/fullscreen-state', { cache: 'no-store' }).then(function (r) { return r.json(); })
-      .then(function (st) { if (st && st.waiting) { Waiting.show('waiting'); FsBg.scene('waiting', true); } if (st && st.waitingtvc) { Waiting.show('tvc'); FsBg.scene('waitingtvc', true); } if (st && st.lobby) { Lobby.show(); FsBg.scene('lobby', true); } if (st && st.tomorrow) Tomorrow.show(); if (st && st.schedule) { Schedule.show(); fetch('/overlay/schedule-highlight', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (h) { Schedule.highlight(h.index); }).catch(function () {}); } }).catch(function () {});
+      .then(function (st) { if (st && st.waiting) { Waiting.show('waiting'); FsBg.scene('waiting', true); } if (st && st.waitingtvc) { Waiting.show('tvc'); FsBg.scene('waitingtvc', true); } if (st && st.credits) { Credits.show(); FsBg.scene('credits', true); } if (st && st.lobby) { Lobby.show(); FsBg.scene('lobby', true); } if (st && st.tomorrow) Tomorrow.show(); if (st && st.schedule) { Schedule.show(); fetch('/overlay/schedule-highlight', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (h) { Schedule.highlight(h.index); }).catch(function () {}); } }).catch(function () {});
     sse.addEventListener('fsbg', function (e) { try { FsBg.setBg(JSON.parse(e.data).on !== false); } catch (err) {} });
   })();
 })();

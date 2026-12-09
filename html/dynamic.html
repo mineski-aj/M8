@@ -230,6 +230,23 @@
   </div>
 </div>
 
+<!-- End Credits (Fullscreen → End Credits scene, REBROADCAST) -->
+<div class="section-divider">End Credits</div>
+<div class="universal-row">
+  <div class="panel">
+    <div class="panel-header">
+      <span class="panel-badge badge-universal">Credits</span>
+      <button id="cr-save-btn" class="panel-save-btn" onclick="savePanel('cr')">Save</button>
+      <span id="cr-status" class="panel-save-status">—</span>
+      <span class="panel-label-sub">Fullscreen → End Credits (scrolls up the right panel)</span>
+    </div>
+    <div class="field">
+      <label class="field-label" for="credits-text">Credits text — one line per credit · <b># HEADING</b> = bold heading · blank line = gap · <b>{sponsors}</b> = the PH sponsor logos go here · lines with @ are shown in italics</label>
+      <textarea id="credits-text" name="credits_text" rows="18" spellcheck="false" placeholder="Credits…" style="font-family:Consolas,monospace;font-size:12px;line-height:1.45"></textarea>
+    </div>
+  </div>
+</div>
+
 <script>
   /* Live-reflect the Universal Match Headline (typed, even unsaved) in the dashboard's Lower Thirds preview. */
   document.addEventListener('DOMContentLoaded', function () {
@@ -243,16 +260,18 @@
     function post() { try { window.parent.postMessage({ type: 'dynamic-draft-ph', ph_ticker: val('ph-ticker'), ph_headline: val('ph-headline'), ph_title: val('ph-title') }, location.origin); } catch (e) {} }
     ['ph-ticker', 'ph-headline', 'ph-title'].forEach(function (i) { var e = document.getElementById(i); if (e) e.addEventListener('input', post); });
   });
-  const FIELDS = ['ph_ticker', 'ph_headline', 'ph_title', 'match_headline'];
+  const FIELDS = ['ph_ticker', 'ph_headline', 'ph_title', 'match_headline', 'credits_text'];
   const ID_MAP  = {
     ph_ticker:      'ph-ticker',
     ph_headline:    'ph-headline',
     ph_title:       'ph-title',
     match_headline: 'match-headline',
+    credits_text:   'credits-text',
   };
   const PANELS = {
     ph:  { fields: ['ph_ticker', 'ph_headline', 'ph_title'], statusId: 'ph-status',  btnId: 'ph-save-btn' },
     uni: { fields: ['match_headline'],           statusId: 'uni-status', btnId: 'uni-save-btn' },
+    cr:  { fields: ['credits_text'],             statusId: 'cr-status',  btnId: 'cr-save-btn' },
   };
 
   // Last-known-saved value per field. A panel's own save only ever overwrites
