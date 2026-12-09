@@ -700,6 +700,7 @@
           var team = [theme, main].map(function (ro) { return ro && ro.teams && Object.keys(ro.teams).map(function (i) { return ro.teams[i]; }).filter(function (t) { return String(t.tag || '').toUpperCase() === tri; })[0]; }).filter(Boolean)[0];
           setImg($('lb-flag' + n), team && team.name ? '/assets/flags/' + encodeURIComponent(team.name + '_FLAG') + '.webp' : '');
           var src = [theme, main].filter(function (ro) { return ro && ro.players; }).map(function (ro) { return Object.keys(ro.players).map(function (i) { return ro.players[i]; }).filter(function (p) { return String(p.tag || '').toUpperCase() === tri; }); }).filter(function (l) { return l.length; })[0] || [];
+          src = src.filter(function (p) { return p.main !== false; });   /* roster "Main" checkbox: subs are not featured */
           players[k] = ROLE_ORDER.map(function (r) { return src.filter(function (p) { return String(p.role || '').toUpperCase() === r; })[0]; }).filter(Boolean);
         });
         pi = 0; paintPlayers(false);
