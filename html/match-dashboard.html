@@ -352,16 +352,10 @@
     <div class="meta-row">
       <div class="meta-field grow">
         <div class="meta-label">Stage</div>
-        <select id="stage">
-          <option value="Wild Card">Wild Card</option>
-          <option value="Swiss Stage">Swiss Stage</option>
-          <option value="Knockouts">Knockouts</option>
-          <option value="Grand Finals">Grand Finals</option>
-        </select>
-        <button type="button" id="stage-edit-btn" title="Edit the Stage list" style="margin-top:4px;background:none;border:0;color:#8fb4ff;font-size:11px;cursor:pointer;padding:0">\u270E Edit list</button>
-        <div id="stage-edit-box" style="display:none;margin-top:6px">
-          <textarea id="stage-edit-text" rows="5" spellcheck="false" style="width:100%;box-sizing:border-box;background:#161a27;color:#e6e8f0;border:1px solid #262b3d;border-radius:6px;padding:6px 8px;font:inherit;font-size:12px"></textarea>
-          <div style="display:flex;gap:8px;margin-top:4px;align-items:center"><button type="button" class="btn" id="stage-edit-save">Save</button><button type="button" class="btn" id="stage-edit-reset">Reset to default</button><span style="font-size:11px;color:#889">One stage per line (this theme's list)</span></div>
+        <input type="text" id="stage" placeholder="e.g. Group Stage" autocomplete="off" spellcheck="false">
+        <div style="display:flex;gap:6px;margin-top:6px;align-items:center">
+          <button type="button" class="btn btn-sm" id="stage-apply-btn" title="Apply this stage text to every scene and controller" disabled>Save</button>
+          <span id="stage-pending-note" style="display:none;font-size:11px;color:#e8b64c">Not saved</span>
         </div>
       </div>
       <div class="meta-field grow">
@@ -799,7 +793,6 @@
     document.getElementById('series').value = s.series || 'BO5';
     document.getElementById('series-tomorrow').value = s.tomorrowSeries || 'BO7';
     syncComingUp();
-    document.getElementById('stage').value = s.stage || 'Wild Card';
     applyStageOptions();
     document.getElementById('game-display').textContent = 'Game ' + computeGame();
     document.getElementById('home-score-val').textContent = s.home.score || 0;
@@ -1155,9 +1148,25 @@
   });
 
   /* ── STAGE ── */
-  document.getElementById('stage').addEventListener('change', function () {
-    localState.stage = this.value;
-    push({ stage: this.value });
+  /* Picking a stage is only a local draft (pendingStage): incoming state from other controllers never overwrites it.
+     Save pushes it, which applies it to every open controller / overlay. */
+  var pendingStage = null;
+  function updateStagePending() {
+    var b = document.getElementById('stage-apply-btn'), n = document.getElementById('stage-pending-note');
+    var dirty = pendingStage != null && pendingStage !== localState.stage;
+    if (pendingStage != null && !dirty) pendingStage = null;
+    if (b) b.disabled = !dirty;
+    if (n) n.style.display = dirty ? '' : 'none';
+  }
+  document.getElementById('stage').addEventListener('input', function () {
+    pendingStage = this.value;
+    updateStagePending();
+  });
+  document.getElementById('stage-apply-btn').addEventListener('click', function () {
+    if (pendingStage == null) return;
+    localState.stage = pendingStage; push({ stage: pendingStage });
+    pendingStage = null; updateStagePending();
+    setTimeout(function () { renderTodayMatches(); renderTomorrowMatches(); }, 0);
   });
 
   /* ── FORMAT ── */
@@ -1457,42 +1466,14 @@
       updateShowLabel();
     }
   }
-  /* MCT theme runs only Group Stage + Knockouts; other themes keep the original four. */
   var mctTheme = false;
-  var STAGES_DEFAULT = ['Wild Card', 'Swiss Stage', 'Knockouts', 'Grand Finals'], STAGES_MCT = ['Group Stage', 'Knockouts'];
-  /* Stage list = Match Board Stage dropdown. Editable ("Edit list" under the dropdown): saved per theme in match state stageOptions { mct:[…], default:[…] }; empty = the built-in list. */
-  function stageKey() { return mctTheme ? 'mct' : 'default'; }
-  function stageListFor() {
-    var o = localState.stageOptions && localState.stageOptions[stageKey()];
-    return (Array.isArray(o) && o.length) ? o : (mctTheme ? STAGES_MCT : STAGES_DEFAULT);
-  }
-  function saveStageList(list) {
-    var o = Object.assign({}, localState.stageOptions || {}); o[stageKey()] = (list && list.length) ? list : [];   // [] = built-in list (server merge can't delete a key)
-    localState.stageOptions = o; push({ stageOptions: o }); applyStageOptions();
-  }
-  (function () {
-    var btn = document.getElementById('stage-edit-btn'), box = document.getElementById('stage-edit-box'), ta = document.getElementById('stage-edit-text');
-    btn.addEventListener('click', function () { var open = box.style.display === 'none'; box.style.display = open ? '' : 'none'; if (open) ta.value = stageListFor().join('\n'); });
-    document.getElementById('stage-edit-save').addEventListener('click', function () {
-      var seen = {}, list = ta.value.split(/\r?\n/).map(function (x) { return x.trim(); }).filter(function (x) { if (!x || seen[x]) return false; seen[x] = 1; return true; });
-      if (!list.length) return;
-      saveStageList(list); box.style.display = 'none';
-    });
-    document.getElementById('stage-edit-reset').addEventListener('click', function () { saveStageList(null); ta.value = stageListFor().join('\n'); });
-  })();
+  /* Stage is a free-text box: the text is applied (and shown on every scene) only when Save is pressed. */
   function applyStageOptions() {
-    var sel = document.getElementById('stage'); if (!sel) return;
-    var list = stageListFor();
-    if (Array.prototype.map.call(sel.options, function (o) { return o.value; }).join('|') !== list.join('|')) {
-      sel.innerHTML = '';
-      list.forEach(function (v) { var o = document.createElement('option'); o.value = v; o.textContent = v; sel.appendChild(o); });
-    }
-    var want = localState.stage;
-    if (list.indexOf(want) === -1) {
-      want = list[0];
-      if (Array.isArray(localState.todayMatches)) { localState.stage = want; push({ stage: want }); }   // only once the server state has loaded
-    }
-    sel.value = want;
+    var inp = document.getElementById('stage'); if (!inp) return;
+    updateStagePending();
+    if (pendingStage != null || document.activeElement === inp) return;   // unsaved typing stays
+    var want = (typeof localState.stage === 'string') ? localState.stage : '';
+    if (inp.value !== want) inp.value = want;
   }
   function applyThemeLayout(theme) {
     var po = theme === 'playoffs' || theme === 'mct', mct = theme === 'mct';
