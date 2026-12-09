@@ -70,7 +70,7 @@
   "series": "BO1",
   "game": 1,
   "match": 1,
-  "swapped": true,
+  "swapped": false,
   "official": true,
   "week": 8,
   "day": 1,
@@ -82,9 +82,9 @@
     "Thea"
   ],
   "casters": [
-    "Uomi",
-    "Burrito",
-    "Wolf"
+    "None",
+    "Athena",
+    "Santie"
   ],
   "enCasters": [
     "Leo",
@@ -95,8 +95,8 @@
   "goodbyeLabel": "SEE YOU TOMORROW",
   "timer": {
     "running": true,
-    "endAt": 1795238327243,
-    "remaining": 5400
+    "endAt": 1796796000349,
+    "remaining": 12900
   },
   "todayMatches": [
     {
@@ -359,5 +359,5 @@
   "tomorrowSeries": "BO1",
   "todayTitle": "Group Stage",
   "tomorrowTitle": "LAST CHANCE QUALIFIER + GROUP STAGE",
-  "comingUpText": "Casper was here"
+  "comingUpText": "COMING UP"
 }

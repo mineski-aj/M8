@@ -51,7 +51,8 @@
           "w": 224,
           "h": 42
         }
-      }
+      },
+      "eventsEnabled": false
     },
     "ID": {
       "categories": [],
@@ -69,7 +70,8 @@
         "lordspawn": "",
         "golddiff": ""
       },
-      "placement": {}
+      "placement": {},
+      "eventsEnabled": false
     },
     "MY": {
       "categories": [
@@ -96,22 +98,15 @@
         "lordspawn": "",
         "golddiff": ""
       },
-      "placement": {}
+      "placement": {},
+      "eventsEnabled": false
     },
     "PH": {
       "categories": [
         {
-          "id": "cat_mxcyb7bd689",
-          "name": "Powered By",
-          "duration": 3,
-          "logos": [
-            "Moonton.png"
-          ]
-        },
-        {
           "id": "cat_mxcyb7zh434",
           "name": "Premium Partner",
-          "duration": 3,
+          "duration": 30,
           "logos": [
             "Toshiba.png"
           ]
@@ -119,7 +114,7 @@
         {
           "id": "cat_mxcyb8nk268",
           "name": "Supported by",
-          "duration": 3,
+          "duration": 5,
           "logos": [
             "SAT-White.png",
             "TEST-White.png"
@@ -140,7 +135,8 @@
         "lordspawn": "",
         "golddiff": ""
       },
-      "placement": {}
+      "placement": {},
+      "eventsEnabled": false
     },
     "TH": {
       "categories": [
@@ -194,7 +190,8 @@
         "lordspawn": "",
         "golddiff": ""
       },
-      "placement": {}
+      "placement": {},
+      "eventsEnabled": false
     }
   }
 }
