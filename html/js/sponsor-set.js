@@ -11,6 +11,8 @@
   var q = '';
   try { q = (new URLSearchParams(location.search).get('set') || '').toUpperCase(); } catch (e) {}
   var name = SETS.indexOf(q) !== -1 ? q : '';
+  /* Rebroadcast-only pages (Fullscreen, Lower Thirds, Heatmap 1/2, Live Comments) ALWAYS use PH — whatever the server mode or ?set says. */
+  if (/\/(Fullscreen|LowerThirds|heatmap2?|livecomments)\.html$/i.test(location.pathname)) name = 'PH';
   if (!name) {
     name = 'MAIN';
     try {

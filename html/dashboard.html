@@ -7463,11 +7463,15 @@
       var id = pre + ' ' + e[0];
       els.push({ group: e[1], id: id, name: e[1] }); defs[id] = { left: e[2][0], top: e[2][1] };
     });
+    [['#sp-cat', 'Sponsor Title (category)', d.sc], ['#sp-logo', 'Sponsor Logo', d.sl]].forEach(function (e) {   /* sponsor loop: position + size (the logo is fitted inside its box) */
+      var id = pre + ' ' + e[0];
+      els.push({ group: e[1], id: id, name: e[1] }); defs[id] = { left: e[2][0], top: e[2][1], width: e[2][2], height: e[2][3] };
+    });
     return { label: label + ' · Fullscreen', file: 'Fullscreen.html', styleFile: 'Fullscreen', defaultsKey: 'sb_edit_defaults_' + key,
              elements: els, defaults: defs, preFn: showFn, showFn: showFn };
   }
-  EDIT_CONFIGS.fs_waiting    = fsWaitConfig('fs_waiting',    'Waiting Screen', '#waiting:not(.tvc)', '__edWaiting',    { cu: [72, 798],  st: [72, 962] });
-  EDIT_CONFIGS.fs_waitingtvc = fsWaitConfig('fs_waitingtvc', 'Waiting TVC',    '#waiting.tvc',       '__edWaitingTvc', { cu: [664, 783], st: [664, 942] });
+  EDIT_CONFIGS.fs_waiting    = fsWaitConfig('fs_waiting',    'Waiting Screen', '#waiting:not(.tvc)', '__edWaiting',    { cu: [72, 798],  st: [72, 962], sc: [1696, 26, 174, 34], sl: [1696, 66, 174, 58] });
+  EDIT_CONFIGS.fs_waitingtvc = fsWaitConfig('fs_waitingtvc', 'Waiting TVC',    '#waiting.tvc',       '__edWaitingTvc', { cu: [664, 783], st: [664, 942], sc: [1574, 822, 174, 34], sl: [1574, 860, 174, 58] });
 
   /* ── Rebroadcast Mode - Heatmap 1 (heatmap.html; its own style bucket 'Heatmap', separate from the Postgame MCT heatmap) ── */
   EDIT_CONFIGS.rb_heatmap1 = {

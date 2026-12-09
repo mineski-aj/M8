@@ -322,14 +322,14 @@
   /* ── timer: fixed-width cells ── */
   var timerEl = document.getElementById('wt-timer');
   var cells = [];
-  '00:00:00'.split('').forEach(function (ch) {
+  '00:00'.split('').forEach(function (ch) {
     var s = document.createElement('span');
     s.className = ch === ':' ? 'c' : 'd'; s.textContent = ch; timerEl.appendChild(s); cells.push(s);
   });
   function fmt(sec) {
-    var h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
+    var m = Math.floor(sec / 60), s = sec % 60;
     var p = function (n) { return (n < 10 ? '0' : '') + n; };
-    return p(Math.min(h, 99)) + ':' + p(m) + ':' + p(s);
+    return p(m) + ':' + p(s);   /* minutes grow past 2 digits (160:30) */
   }
   function remaining() {
     if (timer.running && timer.endAt) return Math.max(0, Math.round((timer.endAt - (Date.now() + clockOffset)) / 1000));
@@ -340,7 +340,9 @@
     var txt = fmt(remaining());
     if (txt === lastTxt) return;
     lastTxt = txt;
-    for (var i = 0; i < 8; i++) cells[i].textContent = txt.charAt(i);
+    while (cells.length < txt.length) { var nd = document.createElement('span'); nd.className = 'd'; timerEl.insertBefore(nd, timerEl.firstChild); cells.unshift(nd); }
+    while (cells.length > txt.length) { cells.shift().remove(); }
+    for (var i = 0; i < cells.length; i++) cells[i].textContent = txt.charAt(i);
   }
   /* widest digit advance in the loaded font -> every digit cell is that wide */
   function measureDigits() {
@@ -695,8 +697,10 @@
     }
     if (document.fonts && document.fonts.load) { document.fonts.load('800 146px "Monument Extended"').then(measure, measure); document.fonts.load('italic 500 19px "Source Code Pro"'); document.fonts.load('400 17px "Monument Extended"'); }
     setInterval(function () {
-      var r = remaining(), m = Math.min(99, Math.floor(r / 60)), s = r % 60, txt = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
-      for (var i = 0; i < 5; i++) if (tcells[i].textContent !== txt.charAt(i)) tcells[i].textContent = txt.charAt(i);
+      var r = remaining(), m = Math.floor(r / 60), s = r % 60, txt = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+      while (tcells.length < txt.length) { var nd = document.createElement('span'); nd.className = 'd'; $('lb-timer').insertBefore(nd, $('lb-timer').firstChild); tcells.unshift(nd); }
+      while (tcells.length > txt.length) { tcells.shift().remove(); }
+      for (var i = 0; i < tcells.length; i++) if (tcells[i].textContent !== txt.charAt(i)) tcells[i].textContent = txt.charAt(i);
     }, 100);
     /* sponsor: entitlement (category) + white logo, cross-fade, resumes via SponsorCursor */
     (function () {
@@ -1075,7 +1079,7 @@
       visible = true;
       Promise.all([
         fetch('/api/dynamic-content', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { var v = parseFloat(d.credits_speed); CR_SPEED = (v >= 10 && v <= 400) ? v : 55; var z = parseFloat(d.credits_size); sc.style.fontSize = ((z >= 8 && z <= 60) ? z : 15.4) + 'px'; return String(d.credits_text || ''); }).catch(function () { return ''; }),
-        fetch('/api/sponsors-config?set=PH', { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return null; })
+        fetch('/api/sponsors-config' + SponsorSet.qs(), { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return null; })
       ]).then(function (r) {
         if (seq !== my) return;
         cancelAll(); build(r[0], r[1]);

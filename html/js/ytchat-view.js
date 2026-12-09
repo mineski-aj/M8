@@ -103,6 +103,11 @@
       }
       node._m = m;
       if (forPin) return node;
+      if (opts.pinnable && m.id) {   /* Live Comments tab only: X on the far right removes the comment from every feed */
+        var rm = el('button', 'yc-rm', '✕'); rm.title = 'Remove this comment from the feed';
+        rm.onclick = function (e) { e.stopPropagation(); fetch('/ytchat/hide', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: m.id }) }).catch(function () {}); removeById(m.id); };
+        node.appendChild(rm);
+      }
       node.dataset.t = (m.author + ' ' + (m.text || '')).toLowerCase();
       if (hasEmoji(m)) node.dataset.e = '1';
       applyFilter(node);
@@ -114,6 +119,10 @@
       if (isPinned(m)) node.classList.add('is-pinned');
       feed.appendChild(node);
       while (feed.children.length > MAX_DOM) feed.removeChild(feed.firstChild);
+    }
+    function removeById(id) {
+      Array.prototype.forEach.call(feed.querySelectorAll('[data-t]'), function (n) { if (n._m && n._m.id === id) n.remove(); });
+      queue = queue.filter(function (m) { return m.id !== id; });
     }
     function show(m) {
       var key = m.id || (m.author + m.text + m.time);
@@ -216,6 +225,7 @@
       if (d.t === 'msg') queue.push(d.m);
       else if (d.t === 'reset') reset(placeholderHtml);
       else if (d.t === 'pin') setPinned(d.pins);
+      else if (d.t === 'hide') removeById(d.id);
       else if (d.t === 'prefs') applyPrefs(d.prefs);
       else if (d.t === 'status') { if (opts.onStatus) opts.onStatus(d); }
       else if (d.t === 'info') { if (opts.onInfo) opts.onInfo(d.title); }

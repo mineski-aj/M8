@@ -9990,6 +9990,46 @@
     "#tmr-n9": {
       "left": "1617px",
       "top": "786px"
+    },
+    "#waiting:not(.tvc) #wt-comingup": {
+      "left": "72px",
+      "top": "798px"
+    },
+    "#waiting:not(.tvc) #wt-stage": {
+      "left": "72px",
+      "top": "962px"
+    },
+    "#waiting:not(.tvc) #sp-cat": {
+      "left": "1696px",
+      "top": "26px",
+      "width": "174px",
+      "height": "34px"
+    },
+    "#waiting:not(.tvc) #sp-logo": {
+      "left": "1685px",
+      "top": "63px",
+      "width": "200px",
+      "height": "66.7px"
+    },
+    "#waiting.tvc #wt-comingup": {
+      "left": "664px",
+      "top": "783px"
+    },
+    "#waiting.tvc #wt-stage": {
+      "left": "664px",
+      "top": "942px"
+    },
+    "#waiting.tvc #sp-cat": {
+      "left": "1574px",
+      "top": "822px",
+      "width": "174px",
+      "height": "34px"
+    },
+    "#waiting.tvc #sp-logo": {
+      "left": "1563px",
+      "top": "858px",
+      "width": "200px",
+      "height": "66.7px"
     }
   },
   "Heatmap::mct": {
