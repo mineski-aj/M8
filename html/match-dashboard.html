@@ -1876,7 +1876,11 @@
         function updM(patch) { var a = extraSlides(kind), ms = (a[j].matches || []).slice(); while (ms.length <= i) ms.push(blankSlideMatch()); ms[i] = Object.assign({}, ms[i], patch); a[j].matches = ms; saveExtraSlides(a, kind); }
         var card = document.createElement('div'); card.className = 'match-card';
         var hdr = document.createElement('div'); hdr.className = 'match-card-hdr';
-        var lbl = document.createElement('span'); lbl.className = 'match-num-lbl'; lbl.textContent = 'MATCH ' + (i + 1); hdr.appendChild(lbl);
+        /* editable match label (blank = "MATCH n"), same as the Today's Matches cards */
+        var lbl = document.createElement('input'); lbl.type = 'text'; lbl.className = 'match-label-inp'; lbl.placeholder = 'MATCH ' + (i + 1); lbl.value = m.matchLabel || '';
+        lbl.addEventListener('blur', function () { updM({ matchLabel: lbl.value }); });
+        lbl.addEventListener('keydown', function (e) { if (e.key === 'Enter') lbl.blur(); });
+        hdr.appendChild(lbl);
         var tinp = document.createElement('input'); tinp.type = 'text'; tinp.className = 'match-time-inp'; tinp.value = m.time || '';
         tinp.addEventListener('blur', function () { updM({ time: tinp.value }); });
         tinp.addEventListener('keydown', function (e) { if (e.key === 'Enter') tinp.blur(); });

@@ -343,7 +343,7 @@
     "Brigida",
     "Midnight"
   ],
-  "stage": "Group Stage",
+  "stage": "Open League Qualifier Group",
   "todayMatchCount": 3,
   "tomorrowMatchCount": 3,
   "timezone": "GMT+8",
@@ -377,7 +377,8 @@
           "time": "5:10PM",
           "series": "BO3",
           "group": "A",
-          "stageLabel": ""
+          "stageLabel": "",
+          "matchLabel": "MATCH 4"
         },
         {
           "team1Id": "FLCA",
@@ -389,7 +390,8 @@
           "time": "7:40PM",
           "series": "BO3",
           "group": "A",
-          "stageLabel": ""
+          "stageLabel": "",
+          "matchLabel": "MATCH 5"
         },
         {
           "team1Id": "BTRA",
@@ -401,7 +403,54 @@
           "time": "9:10PM",
           "series": "BO3",
           "group": "A",
-          "stageLabel": ""
+          "stageLabel": "",
+          "matchLabel": "TEST 6"
+        }
+      ]
+    },
+    {
+      "count": 3,
+      "timezone": "GMT+8",
+      "title": "",
+      "matches": [
+        {
+          "team1Id": "",
+          "team1Name": "",
+          "team1Short": "",
+          "team2Id": "",
+          "team2Name": "",
+          "team2Short": "",
+          "time": "",
+          "series": "BO1",
+          "group": "A",
+          "stageLabel": "",
+          "matchLabel": "TEST 7"
+        },
+        {
+          "team1Id": "",
+          "team1Name": "",
+          "team1Short": "",
+          "team2Id": "",
+          "team2Name": "",
+          "team2Short": "",
+          "time": "",
+          "series": "BO1",
+          "group": "A",
+          "stageLabel": "",
+          "matchLabel": "MATCH 8"
+        },
+        {
+          "team1Id": "",
+          "team1Name": "",
+          "team1Short": "",
+          "team2Id": "",
+          "team2Name": "",
+          "team2Short": "",
+          "time": "",
+          "series": "BO1",
+          "group": "A",
+          "stageLabel": "",
+          "matchLabel": "TEST 9"
         }
       ]
     }
@@ -412,7 +461,47 @@
       "count": 3,
       "timezone": "GMT+8",
       "title": "",
-      "matches": []
+      "matches": [
+        {
+          "team1Id": "",
+          "team1Name": "",
+          "team1Short": "",
+          "team2Id": "",
+          "team2Name": "",
+          "team2Short": "",
+          "time": "",
+          "series": "BO1",
+          "group": "A",
+          "stageLabel": "",
+          "matchLabel": "MATCH 4"
+        },
+        {
+          "team1Id": "",
+          "team1Name": "",
+          "team1Short": "",
+          "team2Id": "",
+          "team2Name": "",
+          "team2Short": "",
+          "time": "",
+          "series": "BO1",
+          "group": "A",
+          "stageLabel": "",
+          "matchLabel": "MATCH 5"
+        },
+        {
+          "team1Id": "",
+          "team1Name": "",
+          "team1Short": "",
+          "team2Id": "",
+          "team2Name": "",
+          "team2Short": "",
+          "time": "",
+          "series": "BO1",
+          "group": "A",
+          "stageLabel": "",
+          "matchLabel": "TEST 6"
+        }
+      ]
     }
   ],
   "tomorrowSlideCount": 1,

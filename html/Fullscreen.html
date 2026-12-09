@@ -360,7 +360,14 @@
   /* ── matches ── */
   function teamsOf(s) {
     var n = parseInt(s.todayMatchCount, 10); n = (n >= 1 && n <= 10) ? n : 2;   /* Match Board allows up to 10 (M8) / 9 (MCT) */
-    return (s.todayMatches || []).slice(0, n);
+    var out = padTo(s.todayMatches, n);
+    /* Match Board "Number of slides": the matches of the extra Today's slides join the Waiting Screen / TVC rotation (each keeps its own timezone + MATCH n within its slide) */
+    var sc = parseInt(s.todaySlideCount, 10); sc = (sc >= 2 && sc <= 5) ? sc : 1;
+    for (var k = 0; k < sc - 1; k++) {
+      var sl = (s.todaySlides || [])[k] || {}, c = parseInt(sl.count, 10); c = (c >= 1 && c <= 10) ? c : 3;
+      padTo(sl.matches, c).forEach(function (m, j) { out.push(Object.assign({}, m, { _tz: (typeof sl.timezone === 'string' ? sl.timezone : undefined), _n: j + 1 })); });
+    }
+    return out;
   }
   function padTo(arr, n) { var a = (arr || []).slice(0, n); while (a.length < n) a.push({}); return a; }   /* a match not filled in yet = TBD vs TBD */
   function hasTeams(m) { return !!(m && (m.team1Short || m.team2Short)); }
@@ -372,7 +379,7 @@
     var tz = (typeof tzOverride === 'string') ? tzOverride.trim() : (typeof state.timezone === 'string') ? state.timezone.trim() : 'GMT+8';
     return (tz && !/GMT|UTC/i.test(t)) ? t + ' ' + tz : t;
   }
-  /* a side with no team yet (Match Board "TBD") shows the MCT logo + "TBD" (a match with NO teams at all is still skipped, hasTeams) */
+  /* a side with no team yet (Match Board "TBD") shows the MCT logo + "TBD" (empty matches show TBD vs TBD everywhere) */
   var TBD_LOGO = '/assets/overlay/MCT/postgame/mct_m_logo.png';
   function logo(img, tag) {
     var src = tag ? '/assets/team/logos/' + encodeURIComponent(tag) + '.png' : TBD_LOGO, key = tag || '__tbd';
@@ -399,7 +406,7 @@
   function paintCurrent(i, list, s) {
     var m = list[i] || {};
     logo($('wm-c-il'), m.team1Short); logo($('wm-c-ir'), m.team2Short); paintFlags('wm-c-', m);
-    $('wm-c-label').textContent = ((m.matchLabel || '').trim() || ('MATCH ' + (i + 1)));
+    $('wm-c-label').textContent = ((m.matchLabel || '').trim() || ('MATCH ' + (m._n || (i + 1))));
     var a = m.score1 || 0, b = m.score2 || 0, cs = $('wm-c-score');
     var need = Math.ceil((parseInt(String((m && m.series) || s.series || 'BO3').replace(/\D/g, ''), 10) || 3) / 2);   // wins that decide the series
     var lost1 = b >= need && b > a, lost2 = a >= need && a > b;                                                         // defeated team = the other side reached the winning score
@@ -407,7 +414,7 @@
     if (a + b > 0) cs.innerHTML = '<span class="' + cls(lost1) + '">' + a + '</span><span class="wm-dash"></span><span class="' + cls(lost2) + '">' + b + '</span>';
     else cs.textContent = 'VS';
     $('wm-c-nl').className = 'wm-tri ' + cls(lost1); $('wm-c-nr').className = 'wm-tri ' + cls(lost2);
-    $('wm-c-time').textContent = timeText(m);
+    $('wm-c-time').textContent = timeText(m, m._tz);
     $('wm-c-bo').textContent = boText(m, s);
     $('wm-c-nl').textContent = m.team1Short || 'TBD'; $('wm-c-nr').textContent = m.team2Short || 'TBD';
   }
@@ -427,13 +434,13 @@
   }
   function nextIndex() {
     var list = teamsOf(state), n = list.length;
-    for (var k = 1; k <= n; k++) { var j = (cur + k) % n; if (hasTeams(list[j])) return j; }
+    for (var k = 1; k <= n; k++) { var j = (cur + k) % n; return j; }
     return cur;
   }
   function paintNext() {
     var list = teamsOf(state), m = list[Math.max(0, (parseInt(state.match, 10) || 1) - 1)];   // the Match Board's live (checked) match — state.match is 1-based (Match 1 = 1)
     var el = $('wm-next');
-    if (!hasTeams(m)) { el.classList.add('empty'); return; }
+    if (!m) { el.classList.add('empty'); return; }   /* a match with no teams yet shows TBD vs TBD */
     el.classList.remove('empty');
     logo($('wm-n-il'), m.team1Short); logo($('wm-n-ir'), m.team2Short); paintFlags('wm-n-', m);
     $('wm-n-bo').textContent = boText(m, state);
@@ -446,7 +453,7 @@
   var edSampleN = 0, ED_TEAMS = ['ESB', '189', 'TEN', 'EV', 'FCON', 'BAC', 'SGP', '3V', 'VGR', 'FLCA'];
   function edSample(s) {
     var arr = []; for (var i = 0; i < edSampleN; i++) arr.push({ team1Short: ED_TEAMS[i % 10], team2Short: ED_TEAMS[(i + 3) % 10], time: (2 + i) + ':30 PM', series: 'BO3', matchLabel: 'MATCH ' + (i + 1) });
-    return Object.assign({}, s, { todayMatches: arr, tomorrowMatches: arr, todayMatchCount: edSampleN, tomorrowMatchCount: edSampleN, todayTitle: s.todayTitle || 'SAMPLE TITLE', tomorrowTitle: s.tomorrowTitle || 'SAMPLE TITLE' });
+    return Object.assign({}, s, { todayMatches: arr, tomorrowMatches: arr, todayMatchCount: edSampleN, todaySlideCount: 1, tomorrowMatchCount: edSampleN, todayTitle: s.todayTitle || 'SAMPLE TITLE', tomorrowTitle: s.tomorrowTitle || 'SAMPLE TITLE' });
   }
   function apply(s) {
     if (edSampleN) s = edSample(s);
@@ -460,7 +467,7 @@
     $('wt-comingup').textContent = (typeof s.comingUpText === 'string') ? s.comingUpText : 'Coming up';   /* Match Board "Coming Up Text" */
     $('wt-stage').textContent = (s.stage || '') + (s.day ? ' - Day ' + s.day : '');
     var list = teamsOf(s);
-    if (cur === -1 || cur >= list.length) { cur = -1; showCurrent(Math.max(0, list.findIndex(hasTeams))); }
+    if (cur === -1 || cur >= list.length) { cur = -1; showCurrent(0); }
     else if (!busy) paintCurrent(cur, list, s);   // live edits (score, teams) show on the match currently displayed
     paintNext();
   }
@@ -468,7 +475,7 @@
     fetch('/match/state', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(apply).catch(function () {});
   }
   poll(); setInterval(poll, 1000);
-  setInterval(function () { if (state && !busy && teamsOf(state).filter(hasTeams).length > 1) showCurrent(nextIndex()); }, CYCLE_MS);
+  setInterval(function () { if (state && !busy && teamsOf(state).length > 1) showCurrent(nextIndex()); }, CYCLE_MS);
 
   /* ── sponsors (top right): the Sponsors-tab list for this page's ?set=, white logos, category above, cross-fade ── */
   (function () {
