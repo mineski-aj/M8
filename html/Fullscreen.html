@@ -229,11 +229,11 @@
       -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 285px, #000 345px, #000 990px, transparent 1080px);
       mask-image: linear-gradient(to bottom, transparent 0, transparent 285px, #000 345px, #000 990px, transparent 1080px); }
     #cr-scroll { position: absolute; left: 0; top: 0; width: 100%; will-change: transform; display: flex; flex-direction: column; align-items: center;
-      font: 500 15.4px/17.6px 'Source Han Sans', 'General Sans', sans-serif; color: #fff; text-align: center; }
-    #cr-scroll .cr-l { width: 100%; min-height: 17.6px; }
+      font: 500 15.4px/1.143 'Source Han Sans', 'General Sans', sans-serif; color: #fff; text-align: center; }
+    #cr-scroll .cr-l { width: 100%; min-height: 1.143em; }
     #cr-scroll .cr-h { font-weight: 700; text-transform: uppercase; }
     #cr-scroll .cr-i { font-style: italic; }
-    #cr-scroll .cr-gap { height: 17.6px; flex: none; }
+    #cr-scroll .cr-gap { height: 1.143em; flex: none; }
     #cr-scroll .cr-spl { margin-top: 6px; }
     #cr-scroll .cr-slogo { display: block; max-width: 200px; max-height: 66px; object-fit: contain; margin: 8px 0 8px; }
   </style>
@@ -1074,7 +1074,7 @@
       if (visible) return;
       visible = true;
       Promise.all([
-        fetch('/api/dynamic-content', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { return String(d.credits_text || ''); }).catch(function () { return ''; }),
+        fetch('/api/dynamic-content', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { var v = parseFloat(d.credits_speed); CR_SPEED = (v >= 10 && v <= 400) ? v : 55; var z = parseFloat(d.credits_size); sc.style.fontSize = ((z >= 8 && z <= 60) ? z : 15.4) + 'px'; return String(d.credits_text || ''); }).catch(function () { return ''; }),
         fetch('/api/sponsors-config?set=PH', { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return null; })
       ]).then(function (r) {
         if (seq !== my) return;

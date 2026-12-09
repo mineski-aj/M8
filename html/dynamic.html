@@ -241,6 +241,14 @@
       <span class="panel-label-sub">Fullscreen → End Credits (scrolls up the right panel)</span>
     </div>
     <div class="field">
+      <label class="field-label" for="credits-speed">Scroll speed (pixels per second — default 55, higher = faster)</label>
+      <input id="credits-speed" name="credits_speed" type="number" min="10" max="400" step="5" placeholder="55" style="width:120px;padding:8px 10px;background:#161a27;color:#e6e8f0;border:1px solid #262b3d;border-radius:6px;font:inherit">
+    </div>
+    <div class="field">
+      <label class="field-label" for="credits-size">Font size (pixels — default 15.4)</label>
+      <input id="credits-size" name="credits_size" type="number" min="8" max="60" step="0.5" placeholder="15.4" style="width:120px;padding:8px 10px;background:#161a27;color:#e6e8f0;border:1px solid #262b3d;border-radius:6px;font:inherit">
+    </div>
+    <div class="field">
       <label class="field-label" for="credits-text">Credits text — one line per credit · <b># HEADING</b> = bold heading · blank line = gap · <b>{sponsors}</b> = the PH sponsor logos go here · lines with @ are shown in italics</label>
       <textarea id="credits-text" name="credits_text" rows="18" spellcheck="false" placeholder="Credits…" style="font-family:Consolas,monospace;font-size:12px;line-height:1.45"></textarea>
     </div>
@@ -260,18 +268,20 @@
     function post() { try { window.parent.postMessage({ type: 'dynamic-draft-ph', ph_ticker: val('ph-ticker'), ph_headline: val('ph-headline'), ph_title: val('ph-title') }, location.origin); } catch (e) {} }
     ['ph-ticker', 'ph-headline', 'ph-title'].forEach(function (i) { var e = document.getElementById(i); if (e) e.addEventListener('input', post); });
   });
-  const FIELDS = ['ph_ticker', 'ph_headline', 'ph_title', 'match_headline', 'credits_text'];
+  const FIELDS = ['ph_ticker', 'ph_headline', 'ph_title', 'match_headline', 'credits_speed', 'credits_size', 'credits_text'];
   const ID_MAP  = {
     ph_ticker:      'ph-ticker',
     ph_headline:    'ph-headline',
     ph_title:       'ph-title',
     match_headline: 'match-headline',
+    credits_speed:  'credits-speed',
+    credits_size:   'credits-size',
     credits_text:   'credits-text',
   };
   const PANELS = {
     ph:  { fields: ['ph_ticker', 'ph_headline', 'ph_title'], statusId: 'ph-status',  btnId: 'ph-save-btn' },
     uni: { fields: ['match_headline'],           statusId: 'uni-status', btnId: 'uni-save-btn' },
-    cr:  { fields: ['credits_text'],             statusId: 'cr-status',  btnId: 'cr-save-btn' },
+    cr:  { fields: ['credits_speed', 'credits_size', 'credits_text'],             statusId: 'cr-status',  btnId: 'cr-save-btn' },
   };
 
   // Last-known-saved value per field. A panel's own save only ever overwrites
