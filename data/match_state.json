@@ -343,7 +343,7 @@
     "Brigida",
     "Midnight"
   ],
-  "stage": "Group Stage",
+  "stage": "Test",
   "todayMatchCount": 3,
   "tomorrowMatchCount": 3,
   "timezone": "GMT+8",
@@ -415,5 +415,12 @@
       "matches": []
     }
   ],
-  "tomorrowSlideCount": 1
+  "tomorrowSlideCount": 1,
+  "stageOptions": {
+    "mct": [
+      "Group Stage",
+      "Knockouts",
+      "Test"
+    ]
+  }
 }

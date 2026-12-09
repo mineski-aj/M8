@@ -358,6 +358,11 @@
           <option value="Knockouts">Knockouts</option>
           <option value="Grand Finals">Grand Finals</option>
         </select>
+        <button type="button" id="stage-edit-btn" title="Edit the Stage list" style="margin-top:4px;background:none;border:0;color:#8fb4ff;font-size:11px;cursor:pointer;padding:0">\u270E Edit list</button>
+        <div id="stage-edit-box" style="display:none;margin-top:6px">
+          <textarea id="stage-edit-text" rows="5" spellcheck="false" style="width:100%;box-sizing:border-box;background:#161a27;color:#e6e8f0;border:1px solid #262b3d;border-radius:6px;padding:6px 8px;font:inherit;font-size:12px"></textarea>
+          <div style="display:flex;gap:8px;margin-top:4px;align-items:center"><button type="button" class="btn" id="stage-edit-save">Save</button><button type="button" class="btn" id="stage-edit-reset">Reset to default</button><span style="font-size:11px;color:#889">One stage per line (this theme's list)</span></div>
+        </div>
       </div>
       <div class="meta-field grow">
         <div class="meta-label">Format</div>
@@ -1455,9 +1460,29 @@
   /* MCT theme runs only Group Stage + Knockouts; other themes keep the original four. */
   var mctTheme = false;
   var STAGES_DEFAULT = ['Wild Card', 'Swiss Stage', 'Knockouts', 'Grand Finals'], STAGES_MCT = ['Group Stage', 'Knockouts'];
+  /* Stage list = Match Board Stage dropdown. Editable ("Edit list" under the dropdown): saved per theme in match state stageOptions { mct:[…], default:[…] }; empty = the built-in list. */
+  function stageKey() { return mctTheme ? 'mct' : 'default'; }
+  function stageListFor() {
+    var o = localState.stageOptions && localState.stageOptions[stageKey()];
+    return (Array.isArray(o) && o.length) ? o : (mctTheme ? STAGES_MCT : STAGES_DEFAULT);
+  }
+  function saveStageList(list) {
+    var o = Object.assign({}, localState.stageOptions || {}); o[stageKey()] = (list && list.length) ? list : [];   // [] = built-in list (server merge can't delete a key)
+    localState.stageOptions = o; push({ stageOptions: o }); applyStageOptions();
+  }
+  (function () {
+    var btn = document.getElementById('stage-edit-btn'), box = document.getElementById('stage-edit-box'), ta = document.getElementById('stage-edit-text');
+    btn.addEventListener('click', function () { var open = box.style.display === 'none'; box.style.display = open ? '' : 'none'; if (open) ta.value = stageListFor().join('\n'); });
+    document.getElementById('stage-edit-save').addEventListener('click', function () {
+      var seen = {}, list = ta.value.split(/\r?\n/).map(function (x) { return x.trim(); }).filter(function (x) { if (!x || seen[x]) return false; seen[x] = 1; return true; });
+      if (!list.length) return;
+      saveStageList(list); box.style.display = 'none';
+    });
+    document.getElementById('stage-edit-reset').addEventListener('click', function () { saveStageList(null); ta.value = stageListFor().join('\n'); });
+  })();
   function applyStageOptions() {
     var sel = document.getElementById('stage'); if (!sel) return;
-    var list = mctTheme ? STAGES_MCT : STAGES_DEFAULT;
+    var list = stageListFor();
     if (Array.prototype.map.call(sel.options, function (o) { return o.value; }).join('|') !== list.join('|')) {
       sel.innerHTML = '';
       list.forEach(function (v) { var o = document.createElement('option'); o.value = v; o.textContent = v; sel.appendChild(o); });
