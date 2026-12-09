@@ -607,7 +607,7 @@
       [0, 1, 2].forEach(function (k) {
         [['A', d.home], ['B', d.away]].forEach(function (r) {
           var tri = r[1], logo = $('tp-logo' + r[0] + k), flag = $('tp-flag' + r[0] + k);
-          setImg(logo, tri ? '/assets/team/logos/' + encodeURIComponent(tri) + '_3.png' : '', tri ? '/assets/team/logos/' + encodeURIComponent(tri) + '.png' : '');
+          setImg(logo, tri ? '/assets/team/logos/' + encodeURIComponent(tri) + '.png' : '', tri ? '/assets/team/logos/' + encodeURIComponent(tri) + '.png' : '');
           if (tri) flagFor(tri).then(function (u) { setImg(flag, u); }); else flag.removeAttribute('src');
         });
       });
@@ -726,7 +726,7 @@
     function fillArt(d) {
       [[1, d.home], [2, d.away]].forEach(function (r) {
         var tri = r[1];
-        setImg($('cb-logo' + r[0]), tri ? '/assets/team/logos/' + encodeURIComponent(tri) + '_3.png' : '', tri ? '/assets/team/logos/' + encodeURIComponent(tri) + '.png' : '');
+        setImg($('cb-logo' + r[0]), tri ? '/assets/team/logos/' + encodeURIComponent(tri) + '.png' : '', tri ? '/assets/team/logos/' + encodeURIComponent(tri) + '.png' : '');
         flag($('cb-flag' + r[0]), tri);
       });
       $('cb-match').textContent = d.match; $('cb-bo').textContent = d.bo;

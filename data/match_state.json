@@ -1,75 +1,75 @@
 {
   "home": {
-    "teamId": "TEN",
-    "name": "TENACITY",
-    "short": "TEN",
+    "teamId": "ESB",
+    "name": "ESB TITANS",
+    "short": "ESB",
     "score": 0,
     "lineup": [
       {
         "role": "EXP LANER",
-        "ign": "Songjinwoo",
-        "id": "local1796613308158139"
+        "ign": "Cepp",
+        "id": "local1796614921178350"
       },
       {
         "role": "JUNGLER",
-        "ign": "Water",
-        "id": "local179661331506599"
+        "ign": "Muqri",
+        "id": "local1796614921833674"
       },
       {
         "role": "MID LANER",
-        "ign": "LordGuyz",
-        "id": "local1796613366348697"
+        "ign": "Zenxx",
+        "id": "local1796614922318114"
       },
       {
         "role": "ROAMER",
-        "ign": "J4zBin",
-        "id": "local1796613367533307"
+        "ign": "Gkapz",
+        "id": "local179661492280093"
       },
       {
         "role": "GOLD LANER",
-        "ign": "Gunnz",
-        "id": "local1796613368647913"
+        "ign": "Venerop",
+        "id": "local1796614923308732"
       }
     ],
-    "coach": "Disdai"
+    "coach": "Wizzking"
   },
   "away": {
-    "teamId": "EV",
-    "name": "TEAM EVIL",
-    "short": "EV",
+    "teamId": "SGP",
+    "name": "SAIGON PHANTOM",
+    "short": "SGP",
     "score": 0,
     "lineup": [
       {
         "role": "EXP LANER",
-        "ign": "GEAR",
-        "id": "local1796613643129102"
+        "ign": "Meow",
+        "id": "local1796613428238233"
       },
       {
         "role": "JUNGLER",
-        "ign": "BRAYYY",
-        "id": "local1796613644022240"
+        "ign": "Joww",
+        "id": "local1796613429159306"
       },
       {
         "role": "MID LANER",
-        "ign": "Stowm",
-        "id": "local179661364473049"
+        "ign": "HeHeHeHeHe",
+        "id": "local179661342973341"
       },
       {
         "role": "ROAMER",
-        "ign": "PoWerFuL",
-        "id": "local1796613645311254"
+        "ign": "Gnart",
+        "id": "local1796613430361981"
       },
       {
         "role": "GOLD LANER",
-        "ign": "Vennn",
-        "id": "local1796613645825182"
+        "ign": "Daylight",
+        "id": "local1796613430915845"
       }
     ],
-    "coach": "Coach Behave"
+    "coach": "Bear"
   },
   "series": "BO1",
   "game": 1,
-  "match": 2,
+  "match": 4,
   "swapped": false,
   "official": true,
   "week": 8,
@@ -91,7 +91,7 @@
     "Naisou",
     "Renmar"
   ],
-  "countdownLabel": "SHOW RESUMES IN",
+  "countdownLabel": "SHOW STARTS IN",
   "goodbyeLabel": "SEE YOU TOMORROW",
   "timer": {
     "running": true,

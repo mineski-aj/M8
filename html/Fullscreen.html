@@ -737,7 +737,7 @@
         tris.forEach(function (tri, k) {
           var n = k + 1, tag = encodeURIComponent(tri);
           $('lb-tri' + n).textContent = tri;
-          setImg($('lb-logo' + n), tri ? '/assets/team/logos/' + tag + '_3.png' : '', tri ? '/assets/team/logos/' + tag + '.png' : '');
+          setImg($('lb-logo' + n), tri ? '/assets/team/logos/' + tag + '.png' : '', tri ? '/assets/team/logos/' + tag + '.png' : '');
           var team = [theme, main].map(function (ro) { return ro && ro.teams && Object.keys(ro.teams).map(function (i) { return ro.teams[i]; }).filter(function (t) { return String(t.tag || '').toUpperCase() === tri; })[0]; }).filter(Boolean)[0];
           setImg($('lb-flag' + n), team && team.name ? '/assets/flags/' + encodeURIComponent(team.name + '_FLAG') + '.webp' : '');
           var src = [theme, main].filter(function (ro) { return ro && ro.players; }).map(function (ro) { return Object.keys(ro.players).map(function (i) { return ro.players[i]; }).filter(function (p) { return String(p.tag || '').toUpperCase() === tri; }); }).filter(function (l) { return l.length; })[0] || [];

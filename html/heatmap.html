@@ -813,7 +813,7 @@
       { const tl = document.getElementById(pfx + '-teamlogo'), tag = pl.team_simple_name ? encodeURIComponent(String(pl.team_simple_name).toUpperCase()) : '';
         tl.style.visibility = tag ? '' : 'hidden';
         tl.onerror = () => { tl.onerror = () => { tl.style.visibility = 'hidden'; }; tl.src = '/assets/team/logos/' + tag + '.png'; };
-        if (tag) tl.src = '/assets/team/logos/' + tag + '_3.png'; else tl.removeAttribute('src'); }
+        if (tag) tl.src = '/assets/team/logos/' + tag + '.png'; else tl.removeAttribute('src'); }
       /* signature photo, else the placeholder (no player photos yet) */
       const ph = document.getElementById(pfx + '-photo');
       ph.style.visibility = '';

@@ -498,7 +498,7 @@ function ketSetTeamLogo(img, tricode, normal) {
   var t = encodeURIComponent(String(tricode).toUpperCase());
   img.style.visibility = '';
   img.onerror = function() { img.onerror = function() { img.style.visibility = 'hidden'; }; img.src = '/assets/team/logos/' + t + '.png'; };
-  img.src = '/assets/team/logos/' + t + (normal ? '.png' : '_3.png');
+  img.src = '/assets/team/logos/' + t + '.png';
 }
 function ketTricodeOf(camp) {
   if (!lastData || !lastData.camp_list) return '';
