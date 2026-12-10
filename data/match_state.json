@@ -95,8 +95,8 @@
   "goodbyeLabel": "SEE YOU TOMORROW",
   "timer": {
     "running": true,
-    "endAt": 1796882400262,
-    "remaining": 9720
+    "endAt": 1796882101874,
+    "remaining": 1200
   },
   "todayMatches": [
     {
@@ -110,7 +110,7 @@
       "score2": 0,
       "vsDisplay": "VS",
       "time": "2:10 PM",
-      "matchLabel": "Group d - match 1",
+      "matchLabel": "lcq - match 1",
       "series": "BO1",
       "group": "",
       "stageLabel": "",
@@ -127,7 +127,7 @@
       "score2": 0,
       "vsDisplay": "VS",
       "time": "3:10 PM",
-      "matchLabel": "Group d - match 2",
+      "matchLabel": "lcq - match 2",
       "series": "BO1",
       "group": "",
       "groupOn": false
@@ -143,7 +143,7 @@
       "score2": 0,
       "vsDisplay": "VS",
       "time": "4:10 PM",
-      "matchLabel": "Group d - match 3",
+      "matchLabel": "lcq - match 3",
       "series": "BO1",
       "group": ""
     },
@@ -380,7 +380,7 @@
           "series": "BO3",
           "group": "",
           "stageLabel": "",
-          "matchLabel": "MATCH 4",
+          "matchLabel": "group d - match 1",
           "groupOn": false
         },
         {
@@ -394,7 +394,7 @@
           "series": "BO3",
           "group": "",
           "stageLabel": "",
-          "matchLabel": "MATCH 5",
+          "matchLabel": "group d - match 2",
           "groupOn": false
         },
         {
@@ -408,7 +408,7 @@
           "series": "BO3",
           "group": "",
           "stageLabel": "",
-          "matchLabel": "TEST 6",
+          "matchLabel": "group d - match 3",
           "groupOn": false
         }
       ]
