@@ -94,9 +94,9 @@
   "countdownLabel": "SHOW STARTS IN",
   "goodbyeLabel": "SEE YOU TOMORROW",
   "timer": {
-    "running": false,
-    "endAt": null,
-    "remaining": 0
+    "running": true,
+    "endAt": 1796882400262,
+    "remaining": 9720
   },
   "todayMatches": [
     {
