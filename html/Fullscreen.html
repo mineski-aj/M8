@@ -101,6 +101,22 @@
        Same DOM / data / animation as the Waiting Screen, re-laid out under #waiting.tvc: matches stacked top-left, video window
        (transparent hole, x663-1749 y113-724) at the right, timer + sponsor along the bottom. HUD = mtct_waiting_tvc.png. */
     #waiting:not(.tvc) .tvc-only { display: none; }
+    /* TVC match list (reference: 3 stacked matches, GROUP - MATCH label, VS, BO, tricodes + time, rules between): replaces the current/upcoming pair under .tvc */
+    /* TVC v2 (match list) vs v1 (original current + upcoming pair): .v2 on #waiting, picked in Control -> Waiting TVC */
+    #waiting.tvc.v2 #wm-current, #waiting.tvc.v2 #wm-next, #waiting.tvc.v2 .tvc-only { display: none; }
+    #waiting:not(.tvc.v2) #tvc-list { display: none; }
+    #tvc-list { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transition: opacity 450ms, transform 450ms; }
+    #tvc-list.out { opacity: 0; transform: translateY(-14px); }
+    #tvc-list.pre { opacity: 0; transform: translateY(14px); transition: none; }
+    #tvc-list .tvc-row { position: absolute; left: 0; width: 1920px; height: 170px; }
+    #tvc-list .tvc-row > * { position: absolute; }
+    #tvc-list .wm-tile { background-image: url('/assets/overlay/MCT/Waiting Screen/mct_waiting_matchcontainer.png'); top: 0; }
+    #tvc-list .t-l { left: 171px; } #tvc-list .t-r { left: 449px; }
+    #waiting.tvc #tvc-list .wm-label { left: 246px; width: 240px; top: 1px; font-size: 10px; }
+    #tvc-list .wm-score { left: 286px; top: 29px; } #tvc-list .wm-bo { left: 286px; top: 97px; }
+    #tvc-list .wm-tri { top: 131px; } #tvc-list .wm-time { left: 286px; top: 135px; }
+    #tvc-list .tvc-ln { position: absolute; height: 2px; background: #43feef; }
+    #tvc-list .tvc-ln.blue { background: #2f4bc6; }
     #waiting.tvc #wm-divider { display: none; }
     #waiting.tvc #wf-hud { clip-path: none; }
     #waiting.tvc #gl-left  { translate: 7.9px 83.4px;  scale: .907; }
@@ -302,6 +318,7 @@
       <div id="wm-n-time" class="wm-time"></div>
       <img id="wm-n-fl" class="wm-flag tvc-only" alt=""><img id="wm-n-fr" class="wm-flag tvc-only" alt="">
     </div>
+    <div id="tvc-list"></div>
     <div id="wt-line-top" class="tvc-only"></div><div id="wt-line-mid" class="tvc-only"></div><div id="wt-line-bot" class="tvc-only"></div>
 
     <img id="wf-hud" src="/assets/overlay/MCT/Waiting Screen/mtct_waiting_hud.png" alt="">
@@ -379,6 +396,12 @@
     var tz = (typeof tzOverride === 'string') ? tzOverride.trim() : (typeof state.timezone === 'string') ? state.timezone.trim() : 'GMT+8';
     return (tz && !/GMT|UTC/i.test(t)) ? t + ' ' + tz : t;
   }
+  /* on-air match label: "GROUP A - MATCH 1" (Match Board Group dropdown + the match's own label / number); Group left empty = just the match text */
+  function matchLabelText(m, n) {
+    var base = ((m && m.matchLabel) || '').trim() || ('MATCH ' + (((m && m._n) || n)));
+    var g = String((m && m.group) || '').trim();   /* Match Board title box (LB, UP, GROUP A …); empty = match text only */
+    return (g ? g + ' - ' + base : base).toUpperCase();   /* always ALL CAPS, whatever was typed in the Match Board */
+  }
   /* a side with no team yet (Match Board "TBD") shows the MCT logo + "TBD" (empty matches show TBD vs TBD everywhere) */
   var TBD_LOGO = '/assets/overlay/MCT/postgame/mct_m_logo.png';
   function logo(img, tag) {
@@ -402,11 +425,14 @@
   }
   function paintFlags(pre, m) { flag($(pre + 'fl'), m && m.team1Short); flag($(pre + 'fr'), m && m.team2Short); }
 
+  var wlCv = document.createElement('canvas').getContext('2d'), WL_BOX = 124;
   var cur = -1, curEl = $('wm-current'), busy = false;
   function paintCurrent(i, list, s) {
     var m = list[i] || {};
     logo($('wm-c-il'), m.team1Short); logo($('wm-c-ir'), m.team2Short); paintFlags('wm-c-', m);
-    $('wm-c-label').textContent = ((m.matchLabel || '').trim() || ('MATCH ' + (m._n || (i + 1))));
+    var wl = $('wm-c-label'), wlt = matchLabelText(m, i + 1); wl.textContent = wlt;
+    wlCv.font = '400 12px "Monument Extended", sans-serif'; var wlw = wlCv.measureText(wlt).width || 1;   /* shrink to the gap between the two tiles (never into the art) */
+    wl.style.fontSize = (wlw > WL_BOX ? Math.max(6, 12 * WL_BOX / wlw) : 12) + 'px';
     var a = m.score1 || 0, b = m.score2 || 0, cs = $('wm-c-score');
     var need = Math.ceil((parseInt(String((m && m.series) || s.series || 'BO3').replace(/\D/g, ''), 10) || 3) / 2);   // wins that decide the series
     var lost1 = b >= need && b > a, lost2 = a >= need && a > b;                                                         // defeated team = the other side reached the winning score
@@ -448,6 +474,74 @@
     $('wm-n-time').textContent = timeText(m);
   }
 
+  /* ── Waiting TVC match list: every Today match (all slides), 3 per page, flips page every CYCLE_MS when there are more than 3 ── */
+  var TvcList = (function () {
+    var box = $('tvc-list'), TOPS = [150, 361, 572], rows = [], lines = [], page = 0, built = false, flipping = false, sig = '';
+    var cv = document.createElement('canvas').getContext('2d');
+    function el(tag, cls, parent) { var e = document.createElement(tag); if (cls) e.className = cls; parent.appendChild(e); return e; }
+    function build() {
+      built = true;
+      for (var k = 0; k < 4; k++) lines.push(el('div', 'tvc-ln' + (k === 0 || k === 3 ? ' blue' : ''), box));
+      TOPS.forEach(function (T) {
+        var r = el('div', 'tvc-row', box); r.style.top = T + 'px';
+        var o = { r: r };
+        var tl = el('div', 'wm-tile t-l', r); o.il = el('img', '', tl);
+        var tr = el('div', 'wm-tile t-r', r); o.ir = el('img', '', tr);
+        o.lab = el('div', 'wm-label', r); o.sc = el('div', 'wm-score', r); o.bo = el('div', 'wm-bo', r);
+        o.nl = el('div', 'wm-tri t-l', r); o.nr = el('div', 'wm-tri t-r', r); o.tm = el('div', 'wm-time', r);
+        rows.push(o);
+      });
+    }
+    function pages() { return Math.max(1, Math.ceil(teamsOf(state).length / 3)); }
+    function paint() {
+      if (!built) build();
+      var list = teamsOf(state), n = pages(); if (page >= n) page = 0;
+      var slice = list.slice(page * 3, page * 3 + 3);
+      rows.forEach(function (o, k) {
+        var m = slice[k], i = page * 3 + k;
+        o.r.style.display = m ? '' : 'none'; if (!m) return;
+        logo(o.il, m.team1Short); logo(o.ir, m.team2Short);
+        var lt = matchLabelText(m, i + 1), px = 10;
+        cv.font = '400 10px "Monument Extended", sans-serif'; var w = cv.measureText(lt).width; if (w > 166) px = Math.max(7, 10 * 166 / w);
+        o.lab.textContent = lt; o.lab.style.fontSize = px + 'px';
+        var a = m.score1 || 0, b = m.score2 || 0, need = Math.ceil((parseInt(String((m && m.series) || state.series || 'BO3').replace(/\D/g, ''), 10) || 3) / 2);
+        var cls = function (lost) { return lost ? 'wm-lost' : 'wm-win'; };
+        if (a + b > 0) o.sc.innerHTML = '<span class="' + cls(b >= need && b > a) + '">' + a + '</span><span class="wm-dash"></span><span class="' + cls(a >= need && a > b) + '">' + b + '</span>'; else o.sc.textContent = 'VS';
+        o.bo.textContent = String((m && m.series) || state.series || 'BO3').toUpperCase().replace(/\s+/g, '');
+        o.nl.textContent = m.team1Short || 'TBD'; o.nr.textContent = m.team2Short || 'TBD';
+        o.tm.textContent = timeText(m, m._tz);
+      });
+      /* rules: blue above the first, cyan between rows, blue under the last */
+      var cnt = slice.length;
+      lines.forEach(function (ln, k) {
+        var y, x, w;
+        if (k === 0) { y = 102; x = 282; w = 167; }
+        else if (k === 3) { y = TOPS[cnt - 1] + 168; x = 282; w = 167; }
+        else { y = TOPS[k - 1] + 184; x = 213; w = 306; if (k > cnt - 1) { ln.style.display = 'none'; return; } }
+        ln.style.display = ''; ln.style.left = x + 'px'; ln.style.top = y + 'px'; ln.style.width = w + 'px';
+      });
+    }
+    function apply() {
+      if (!state || flipping) return;
+      var s = JSON.stringify(teamsOf(state).map(function (m) { return [m.team1Short, m.team2Short, m.time, m.series, m.score1, m.score2, m.matchLabel, m.group, m._tz, m._n]; })) + '|' + state.timezone + '|' + state.series;
+      if (s === sig && built) return; sig = s; paint();
+    }
+    function flip() {
+      if (!state || flipping || !$('waiting').classList.contains('v2') || !$('waiting').classList.contains('tvc') || pages() < 2) return;
+      flipping = true; box.classList.add('out');
+      setTimeout(function () { page = (page + 1) % pages(); paint(); box.classList.add('pre'); box.classList.remove('out'); void box.offsetWidth; box.classList.remove('pre'); setTimeout(function () { flipping = false; sig = ''; }, 460); }, 460);
+    }
+    return { apply: apply, flip: flip };
+  })();
+
+  /* Waiting TVC design (1 = original, 2 = match list); set from the Control card, polled */
+  function pollTvcVersion() {
+    fetch('/overlay/tvc-version', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+      var v2 = !d || d.version !== 1, w = $('waiting');
+      if (w.classList.contains('v2') !== v2) { w.classList.toggle('v2', v2); if (v2) TvcList.apply(); }
+    }).catch(function () {});
+  }
+  $('waiting').classList.add('v2'); pollTvcVersion(); setInterval(pollTvcVersion, 1500);
   /* ── state poll ── */
   /* Edit tab (dashboard → Edit → Fullscreen schedules): showFn sets __edSampleN so the layout being edited is filled with sample matches regardless of the Match Board */
   var edSampleN = 0, ED_TEAMS = ['ESB', '189', 'TEN', 'EV', 'FCON', 'BAC', 'SGP', '3V', 'VGR', 'FLCA'];
@@ -463,6 +557,7 @@
     if (window.__lobby) window.__lobby.apply(s);   /* Waiting Lobby: live match + stage */
     if (window.__schedule) window.__schedule.refresh();   /* Today's Schedule: matches from the Match Board */
     if (window.__tomorrow) window.__tomorrow.refresh();   /* Tomorrow's Schedule */
+    TvcList.apply();
     renderTimer();
     $('wt-comingup').textContent = (typeof s.comingUpText === 'string') ? s.comingUpText : 'Coming up';   /* Match Board "Coming Up Text" */
     $('wt-stage').textContent = (s.stage || '') + (s.day ? ' - Day ' + s.day : '');
@@ -475,7 +570,7 @@
     fetch('/match/state', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(apply).catch(function () {});
   }
   poll(); setInterval(poll, 1000);
-  setInterval(function () { if (state && !busy && teamsOf(state).length > 1) showCurrent(nextIndex()); }, CYCLE_MS);
+  setInterval(function () { if (state && !busy && teamsOf(state).length > 1) showCurrent(nextIndex()); TvcList.flip(); }, CYCLE_MS);
 
   /* ── sponsors (top right): the Sponsors-tab list for this page's ?set=, white logos, category above, cross-fade ── */
   (function () {
@@ -604,12 +699,17 @@
         P.push(A($('wm-c-tr'), [{ opacity: 0, transform: 'translateX(-46px) scale(.82)' }, { opacity: 1, transform: 'translateX(0) scale(1)' }], { duration: 560, delay: 420, easing: IN_BACK }));
         ['wm-c-label', 'wm-c-score', 'wm-c-bo'].forEach(function (id, i) { P.push(A($(id), fadeUp(1, 16), { duration: 480, delay: 560 + i * 70, easing: OUT })); });
         ['wm-c-nl', 'wm-c-nr', 'wm-c-time'].forEach(function (id, i) { P.push(A($(id), fadeUp(1, 14), { duration: 460, delay: 680 + i * 60, easing: OUT })); });
+        /* TVC match list: rules + rows fade up one after another */
+        q('#tvc-list .tvc-ln').forEach(function (e, i) { P.push(A(e, [{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: 420 + i * 60, easing: OUT })); });
+        q('#tvc-list .tvc-row').forEach(function (e, i) { P.push(A(e, fadeUp(1, 22), { duration: 560, delay: 520 + i * 110, easing: OUT })); });
         /* upcoming match sweeps in from the right */
         P.push(A($('wm-n-tl'), [{ opacity: 0, transform: 'translateX(90px)' }, { opacity: 1, transform: 'translateX(0)' }], { duration: 600, delay: 560, easing: OUT }));
         P.push(A($('wm-n-tr'), [{ opacity: 0, transform: 'translateX(90px)' }, { opacity: 1, transform: 'translateX(0)' }], { duration: 600, delay: 620, easing: OUT }));
         ['wm-n-label', 'wm-n-vs', 'wm-n-bo'].forEach(function (id, i) { P.push(A($(id), [{ opacity: 0, transform: 'translateX(60px)' }, { opacity: 1, transform: 'translateX(0)' }], { duration: 520, delay: 680 + i * 70, easing: OUT })); });
         ['wm-n-nl', 'wm-n-nr', 'wm-n-time'].forEach(function (id, i) { P.push(A($(id), [{ opacity: 0, transform: 'translateX(60px)' }, { opacity: 1, transform: 'translateX(0)' }], { duration: 480, delay: 760 + i * 60, easing: OUT })); });
       } else {
+        q('#tvc-list .tvc-row').forEach(function (e, i) { P.push(A(e, [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-14px)' }], { duration: 300, delay: i * 50, easing: EXIT })); });
+        q('#tvc-list .tvc-ln').forEach(function (e) { P.push(A(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 300, delay: 120, easing: EXIT })); });
         ['wm-n-time', 'wm-n-nr', 'wm-n-nl', 'wm-n-bo', 'wm-n-vs', 'wm-n-label'].forEach(function (id, i) { P.push(A($(id), [{ opacity: 1, transform: 'translateX(0)' }, { opacity: 0, transform: 'translateX(46px)' }], { duration: 300, delay: i * 25, easing: EXIT })); });
         P.push(A($('wm-n-tr'), [{ opacity: 1, transform: 'translateX(0)' }, { opacity: 0, transform: 'translateX(70px)' }], { duration: 340, delay: 60, easing: EXIT }));
         P.push(A($('wm-n-tl'), [{ opacity: 1, transform: 'translateX(0)' }, { opacity: 0, transform: 'translateX(70px)' }], { duration: 340, delay: 90, easing: EXIT }));
@@ -731,12 +831,28 @@
       return rosterP;
     }
     function setImg(img, src, fb) { if (!src) { img.removeAttribute('src'); return; } img.onerror = function () { img.onerror = function () { img.removeAttribute('src'); }; if (fb) img.src = fb; else img.removeAttribute('src'); }; img.src = src; }
+    /* match label inside its box (width + font size are Edit-tab values): the font size is the MAXIMUM; one line if it fits (or shrinks to >= 74 %), else two lines —
+       first part (e.g. LCQ) above, the rest below. Shrinking is a transform scale, so it still works when the Edit tab pins the font size with !important. */
+    var lbCv = document.createElement('canvas').getContext('2d');
+    function lbW(t, px) { lbCv.font = '500 ' + px + 'px \"Source Han Sans\", sans-serif'; return lbCv.measureText(t).width || 1; }
+    function lbSetMatch(t) {
+      var el = $('lb-match'), parts = String(t || '').split(' - ');
+      el.style.fontSize = ''; el.style.lineHeight = ''; el.style.translate = ''; el.style.transform = '';
+      var cs = getComputedStyle(el), BOX = parseFloat(cs.width) || 300, MAX = parseFloat(cs.fontSize) || 27, lh = parseFloat(cs.height) || 34;
+      var k1 = Math.min(1, BOX / lbW(t, MAX));
+      if (parts.length < 2 || k1 >= 0.74) { el.textContent = t; el.style.transformOrigin = '50% 50%'; el.style.transform = k1 < 1 ? 'scale(' + k1.toFixed(3) + ')' : ''; return; }
+      var l1 = parts[0], l2 = parts.slice(1).join(' - '), px = MAX * 0.89, line = px * 1.2;
+      var k2 = Math.min(1, BOX / Math.max(lbW(l1, px), lbW(l2, px)));
+      el.textContent = l1 + '\n' + l2; el.style.fontSize = px + 'px'; el.style.lineHeight = line.toFixed(1) + 'px';
+      el.style.translate = '0 ' + (-(line - lh / 2)).toFixed(1) + 'px';   /* keep the two lines centred on the single line's centre */
+      el.style.transformOrigin = '50% ' + line.toFixed(1) + 'px'; el.style.transform = k2 < 1 ? 'scale(' + k2.toFixed(3) + ')' : '';
+    }
     function applyMatch(s) {
       lastState = s;
       var h = s.home || {}, a = s.away || {};
       var tris = LOBBY_DEBUG ? DEBUG_TEAMS : [String(h.short || '').toUpperCase(), String(a.short || '').toUpperCase()];
       $('lb-stage').textContent = String(s.stage || '').toUpperCase() + (s.day ? ' — DAY ' + s.day : '');
-      $('lb-match').textContent = 'MATCH ' + (parseInt(s.match, 10) || 1);
+      var lmN = parseInt(s.match, 10) || 1; lbSetMatch(edName ? 'LCQ - GROUP D - MATCH 1' : matchLabelText(teamsOf(s)[lmN - 1], lmN));   /* Edit tab previews a long label */   /* "GROUP D - MATCH 1" for the live match */
       $('lb-bo').textContent = 'BEST OF ' + String(s.series || 'BO3').replace(/\D/g, '');
       if (tris.join('|') === teams.join('|')) return;
       teams = tris;
@@ -830,7 +946,7 @@
       if (show) { scene.classList.remove('off'); startCycle(); } else clearInterval(cycleT);
       build(show).then(function () { if (my !== seq) return; if (show) cancelAll(); else { scene.classList.add('off'); cancelAll(); } });
     }
-    return { show: function () { go(true); }, hide: function () { go(false); }, apply: applyMatch, edit: function () { edName = true; paintPlayers(false); go(true); } };
+    return { show: function () { go(true); }, hide: function () { go(false); }, apply: applyMatch, edit: function () { edName = true; paintPlayers(false); if (lastState) applyMatch(lastState); go(true); } };
   })();
   window.__lobby = Lobby;
   window.__edLobby = function () { FsBg.scene('lobby', true); Lobby.edit(); };   /* Edit tab showFn/preFn for the Waiting Lobby */
@@ -923,7 +1039,7 @@
       it.forEach(function (x, k) {
         var o = M[k], m = x.m;
         logo(o.il, m.team1Short); logo(o.ir, m.team2Short);
-        o.lab.textContent = ((m.matchLabel || '').trim() || ('MATCH ' + (x.i + 1)));
+        o.lab.textContent = matchLabelText(m, x.i + 1);
         o.bo.textContent = LAY[lay].boPre + String((m && m.series) || state.series || 'BO3').toUpperCase().replace(/\D/g, '');
         o.nl.textContent = m.team1Short || 'TBD'; o.nr.textContent = m.team2Short || 'TBD';
         o.time.textContent = timeText(m, cfg.tz ? cfg.tz(state) : undefined);

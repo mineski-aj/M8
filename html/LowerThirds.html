@@ -606,7 +606,7 @@
       return [0, 1, 2].map(function (k) { return list[k] || { name: '', a: '-', b: '-' }; });
     }
     function fillStatic(d) {                                // teams / flags / logos / match line (no animation)
-      $('tp-match').textContent = d.matchLine;
+      $('tp-match').textContent = d.matchLine; fitText($('tp-match'), d.matchLine, 14.4, 200, 500, "'Source Han Sans', sans-serif");
       [0, 1, 2].forEach(function (k) {
         [['A', d.home], ['B', d.away]].forEach(function (r) {
           var tri = r[1], logo = $('tp-logo' + r[0] + k), flag = $('tp-flag' + r[0] + k);
@@ -747,7 +747,7 @@
         setImg($('cb-logo' + r[0]), tri ? '/assets/team/logos/' + encodeURIComponent(tri) + '.png' : '', tri ? '/assets/team/logos/' + encodeURIComponent(tri) + '.png' : '');
         flag($('cb-flag' + r[0]), tri);
       });
-      $('cb-match').textContent = d.match; $('cb-bo').textContent = d.bo;
+      $('cb-match').textContent = d.match; fitText($('cb-match'), d.match, 11, 100, 700, "'Source Han Sans', sans-serif"); $('cb-bo').textContent = d.bo;
     }
     /* timer block on/off (0:00 hides the timer, its strip and the marquee) */
     function timerBlock(on, instant) {
@@ -818,9 +818,29 @@
   })();
   function bugData(st) {
     var h = st.home || {}, a = st.away || {}, bo = String(st.series || 'BO3').toUpperCase().replace(/^BO\s*/, 'BO ');
-    return { stage: String(st.stage || '').toUpperCase(), match: 'MATCH ' + (parseInt(st.match, 10) || 1), bo: bo,
+    return { stage: String(st.stage || '').toUpperCase(), match: liveMatchLabel(st), bo: bo,
       home: String(h.short || '').toUpperCase(), away: String(a.short || '').toUpperCase(), s1: String(Number(h.score) || 0), s2: String(Number(a.score) || 0),
       timer: st.bugTimer || { running: false, remaining: 0 }, offset: typeof st.serverNow === 'number' ? st.serverNow - Date.now() : 0 };
+  }
+  /* on-air match label for the live match (Match Board picker over today's matches + extra slides): "GROUP D - MATCH 1"; empty Group = just the match text */
+  function liveMatchLabel(st) {
+    var n = parseInt(st.match, 10) || 1, list = [], c = parseInt(st.todayMatchCount, 10); c = (c >= 1 && c <= 10) ? c : 2;
+    for (var i = 0; i < c; i++) list.push(Object.assign({}, (st.todayMatches || [])[i] || {}, { _n: i + 1 }));
+    var sc = parseInt(st.todaySlideCount, 10); sc = (sc >= 2 && sc <= 5) ? sc : 1;
+    for (var k = 0; k < sc - 1; k++) {
+      var sl = (st.todaySlides || [])[k] || {}, cc = parseInt(sl.count, 10); cc = (cc >= 1 && cc <= 10) ? cc : 3;
+      for (var j = 0; j < cc; j++) list.push(Object.assign({}, (sl.matches || [])[j] || {}, { _n: j + 1 }));
+    }
+    var m = list[n - 1] || {};
+    var base = String(m.matchLabel || '').trim() || ('MATCH ' + (m._n || n));
+    var g = String(m.group || '').trim();   // Match Board title box (LB, UP, GROUP A …); empty = match text only
+    return ((g ? g + ' - ' : '') + base).toUpperCase();   // always ALL CAPS, whatever was typed in the Match Board
+  }
+  /* shrink a one-line label to its box (canvas-measured, never on a hidden element) */
+  var fitCv = document.createElement('canvas').getContext('2d');
+  function fitText(el, text, maxPx, boxW, weight, family) {
+    fitCv.font = weight + ' ' + maxPx + 'px ' + family; var w = fitCv.measureText(text).width || 1;
+    el.style.fontSize = (w > boxW ? Math.max(maxPx * .6, maxPx * boxW / w) : maxPx) + 'px';
   }
   window.__lt = { TalentPredict: TalentPredict, CountdownBug: CountdownBug };   /* test hook (headless checks drive it directly) */
   function talentData(st, c) {
@@ -829,7 +849,7 @@
     var preds = Array.isArray(st.predictions) ? st.predictions : [];
     return { names: names, preds: [0, 1, 2].map(function (i) { return String(preds[i] || ''); }),
       home: String(h.short || '').toUpperCase(), away: String(a.short || '').toUpperCase(),
-      matchLine: 'MATCH ' + (parseInt(st.match, 10) || 1) + ' - GAME ' + (sc + 1) };
+      matchLine: liveMatchLabel(st) + ' - GAME ' + (sc + 1) };
   }
   /* Edit tab (dashboard → Edit → Lower Thirds): the lower third being edited is shown with sample data (edLT), whatever the Match Board holds */
   var edLT = false;

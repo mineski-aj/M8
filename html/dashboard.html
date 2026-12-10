@@ -2576,6 +2576,22 @@
     fetch('/overlay/tomorrow-page', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(tomorrowReadout).catch(function () {});
     return wrap;
   }
+  /* Waiting TVC design switch: one small "V2" button — green = V2 (match list) is on, red = V1 (original). Click toggles. Server-stored (GET /overlay/tvc-version[/1|2]). */
+  function buildTvcVersionControls() {
+    var wrap = el('div', 'feature-btns');
+    wrap.style.cssText = 'margin-top:8px;display:flex;gap:8px;align-items:center;';
+    var b = el('button', 'btn', 'V2'), cur = 2;
+    b.style.cssText = 'padding:4px 14px;font-size:12px;font-weight:700;';
+    function paint(v) {
+      cur = v;
+      b.style.background = v === 2 ? '#1f5a30' : '#5a2020'; b.style.borderColor = v === 2 ? '#3fcf6a' : '#e05252'; b.style.color = v === 2 ? '#7dffa6' : '#ff9a9a';
+      b.title = v === 2 ? 'V2 (match list) is on — click for V1 (original design)' : 'V1 (original design) is on — click for V2 (match list)';
+    }
+    b.addEventListener('click', function () { fetch('/overlay/tvc-version/' + (cur === 2 ? 1 : 2), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { paint(d.version); }).catch(function () {}); });
+    wrap.appendChild(b); paint(2);
+    fetch('/overlay/tvc-version', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { paint(d.version); }).catch(function () {});
+    return wrap;
+  }
   function buildScheduleControls() {
     var wrap = el('div', 'feature-btns');
     wrap.style.cssText = 'margin-top:8px;display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;';
@@ -2866,7 +2882,7 @@
       /* one card per Fullscreen scene (state key fs_<name>, synced from the 'fullscreen' SSE event); the Control preview follows the real on-air state */
       checkToggles: [
         { name: 'Waiting Screen', key: 'fs_waiting', show: '/overlay/fullscreen/waiting/show', hide: '/overlay/fullscreen/waiting/hide', previewButton: true },
-        { name: 'Waiting TVC', key: 'fs_waitingtvc', show: '/overlay/fullscreen/waitingtvc/show', hide: '/overlay/fullscreen/waitingtvc/hide', previewButton: true },
+        { name: 'Waiting TVC', key: 'fs_waitingtvc', show: '/overlay/fullscreen/waitingtvc/show', hide: '/overlay/fullscreen/waitingtvc/hide', tvcVersionControls: true, previewButton: true },
         { name: 'End Credits', key: 'fs_credits', show: '/overlay/fullscreen/credits/show', hide: '/overlay/fullscreen/credits/hide', previewButton: true },
         { name: 'Waiting Lobby', key: 'fs_lobby', show: '/overlay/fullscreen/lobby/show', hide: '/overlay/fullscreen/lobby/hide', previewButton: true },
         { name: "Today's Schedule", key: 'fs_schedule', show: '/overlay/fullscreen/schedule/show', hide: '/overlay/fullscreen/schedule/hide', scheduleControls: true, previewButton: true },
@@ -4391,6 +4407,7 @@
         if (ct.audienceControls) fr.appendChild(buildAudienceControls());
         if (ct.scheduleControls) fr.appendChild(buildScheduleControls());
         if (ct.tomorrowControls) fr.appendChild(buildTomorrowControls());
+        if (ct.tvcVersionControls) fr.appendChild(buildTvcVersionControls());
         body.appendChild(fr);
       });
 
@@ -7520,8 +7537,8 @@
   /* Waiting Lobby (Fullscreen.html #lobby): the two IGN text boxes — the Edit preview shows ThePiscesOwl on both sides; the name auto-shrinks to fit its box width */
   EDIT_CONFIGS.fs_lobby = {
     label: 'Waiting Lobby · Fullscreen', file: 'Fullscreen.html', styleFile: 'Fullscreen', defaultsKey: 'sb_edit_defaults_fs_lobby',
-    elements: [{ group: 'IGN Left', id: '#lb-name1', name: 'IGN Left' }, { group: 'IGN Right', id: '#lb-name2', name: 'IGN Right' }],
-    defaults: { '#lb-name1': { left: 198, top: 924, width: 380, height: 44 }, '#lb-name2': { left: 1357, top: 924, width: 380, height: 44 } },
+    elements: [{ group: 'IGN Left', id: '#lb-name1', name: 'IGN Left' }, { group: 'IGN Right', id: '#lb-name2', name: 'IGN Right' }, { group: 'Match Text', id: '#lb-match', name: 'Match Text (Title - Match)' }],
+    defaults: { '#lb-name1': { left: 198, top: 924, width: 380, height: 44 }, '#lb-name2': { left: 1357, top: 924, width: 380, height: 44 }, '#lb-match': { left: 810, top: 621, width: 300, height: 34, fontSize: 27 } },
     preFn: '__edLobby', showFn: '__edLobby'
   };
 

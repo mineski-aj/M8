@@ -216,7 +216,7 @@
     .match-card-hdr .match-time-inp { width: 76px; flex: 0 0 auto; font-size: 12px; text-align: center; }
     .match-type-sel, .match-oh-row { display: none !important; }   /* removed: match-type dropdown + Show/Pre-show/time row */
     .match-card-hdr .match-bo-sel { width: 92px; flex: 0 0 auto; font-size: 12px; text-align: center; }
-    .match-card-hdr .match-bo-sel.match-group-sel { width: 132px; padding-left: 12px; }
+    .match-card-hdr .match-group-inp { width: 170px; flex: 0 0 auto; text-align: center; text-transform: uppercase; }
     .match-live-chk { width: 18px; height: 18px; flex: 0 0 auto; cursor: pointer; accent-color: #4caf50; }
     .match-oh-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
     .match-oh-row .match-oh-inp { flex: 1 1 auto; font-size: 12px; }
@@ -282,6 +282,7 @@
       z-index: 999;
     }
     #saved-toast.show { opacity: 1; transform: translateY(0); }
+      #match-picker, #match-picker option { text-transform: uppercase; }
   </style>
 </head>
 <body>
@@ -1094,7 +1095,7 @@
       var o = document.querySelector('#match-picker option[value="' + n + '"]');
       if (!o) return;
       var l = poTheme && tmList[n] && (tmList[n].matchLabel || '').trim();
-      o.textContent = l || ('Match ' + (n + 1));
+      o.textContent = (l || ('Match ' + (n + 1))).toUpperCase();
     });
     if (rebroadcastMode) {   // REBROADCAST: one option per match, up to the Today's Matches count (max MAX_MATCHES)
       var mp = document.getElementById('match-picker'), ll = liveMatchList(), keep = mp.value;
@@ -1102,7 +1103,7 @@
       ll.forEach(function (x, n) {
         var o = document.createElement('option'); o.value = String(n);
         var l = (x.m.matchLabel || '').trim();
-        o.textContent = (l || ('Match ' + (x.j + 1))) + (x.slide ? '  (Slide ' + (x.slide + 1) + ')' : '');
+        o.textContent = ((l || ('Match ' + (x.j + 1))) + (x.slide ? '  (Slide ' + (x.slide + 1) + ')' : '')).toUpperCase();
         mp.appendChild(o);
       });
       mp.value = String(Math.max(0, Math.min(ll.length - 1, (localState.match || 1) - 1)));
@@ -1561,16 +1562,16 @@
     return sel;
   }
   /* Group dropdown (GROUP A - D) for one match card. */
-  function buildGroupSelect(cur, disabled, onChange) {
-    var sel = document.createElement('select');
-    sel.className = 'match-bo-sel match-group-sel'; sel.title = 'Group'; sel.disabled = !!disabled;
-    ['A', 'B', 'C', 'D'].forEach(function (g) {
-      var o = document.createElement('option'); o.value = g; o.textContent = 'GROUP ' + g;
-      if (g === String(cur || 'A').toUpperCase()) o.selected = true;
-      sel.appendChild(o);
-    });
-    sel.addEventListener('change', function () { onChange(sel.value); });
-    return sel;
+  /* Title box (e.g. "GROUP A", LB, UP) + its Save button: shown before the match text on every overlay as "<TEXT> - MATCH 1"; empty = just the match text. Nothing is applied until Save (or Enter). onChange receives {group}. */
+  function buildGroupSelect(m, disabled, onChange) {
+    var wrap = document.createElement('div'); wrap.style.cssText = 'display:flex;align-items:center;gap:6px;flex:0 0 auto';
+    var inp = document.createElement('input'); inp.type = 'text'; inp.className = 'match-stage-inp match-group-inp'; inp.placeholder = 'Titlebox - MatchBox'; inp.maxLength = 24; inp.value = m.group || ''; inp.disabled = !!disabled;
+    var saved = inp.value, btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn'; btn.textContent = 'Save'; btn.disabled = !!disabled; btn.style.cssText = 'padding:4px 10px;font-size:12px;flex:0 0 auto';
+    function dirty() { var d = inp.value !== saved; btn.style.opacity = d ? '1' : '.5'; btn.style.outline = d ? '1px solid #f2b84b' : ''; }
+    function save() { saved = inp.value; dirty(); onChange({ group: inp.value }); }
+    inp.addEventListener('input', dirty); btn.addEventListener('click', save);
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') save(); });
+    dirty(); wrap.appendChild(inp); wrap.appendChild(btn); return wrap;
   }
   /* Today: the live match's format drives the global Format (score caps). */
   function applyLiveSeries() {
@@ -1686,9 +1687,9 @@
         saveMatches(tm);
         if ((localState.match || 1) === i + 1) applyLiveSeries();
       }));
-      hdr.appendChild(buildGroupSelect(m.group, disabled, function (v) {
+      hdr.appendChild(buildGroupSelect(m, disabled, function (v) {
         var tm = getMatches().slice();
-        tm[i] = Object.assign({}, tm[i], { group: v });
+        tm[i] = Object.assign({}, tm[i], v);
         saveMatches(tm);
       }));
       hdr.appendChild(stageInp);
@@ -1827,7 +1828,7 @@
   var MAX_SLIDES = 5, MAX_SLIDE_MATCHES = 9;
   /* kind = 'today' | 'tomorrow' (Tomorrow's Matches has slides too; the Fullscreen Tomorrow's Schedule steps through them with the Control tab's Next button) */
   function slideCountOf(kind) { var n = parseInt(localState[(kind || 'today') + 'SlideCount'], 10); return (n >= 1 && n <= MAX_SLIDES) ? n : 1; }
-  function blankSlideMatch() { return { team1Id: '', team1Name: '', team1Short: '', team2Id: '', team2Name: '', team2Short: '', time: '', series: 'BO1', group: 'A', stageLabel: '' }; }
+  function blankSlideMatch() { return { team1Id: '', team1Name: '', team1Short: '', team2Id: '', team2Name: '', team2Short: '', time: '', series: 'BO1', group: '', stageLabel: '' }; }
   function extraSlides(kind) {
     var a = Array.isArray(localState[(kind || 'today') + 'Slides']) ? localState[(kind || 'today') + 'Slides'].map(function (x) { return Object.assign({}, x); }) : [];
     while (a.length < slideCountOf(kind) - 1) a.push({ count: 3, timezone: tzValue(), title: '', matches: [] });
@@ -1879,7 +1880,7 @@
         tinp.addEventListener('keydown', function (e) { if (e.key === 'Enter') tinp.blur(); });
         hdr.appendChild(tinp);
         hdr.appendChild(buildSeriesSpinner(m.series, false, function (v) { updM({ series: v }); }));
-        hdr.appendChild(buildGroupSelect(m.group, false, function (v) { updM({ group: v }); }));
+        hdr.appendChild(buildGroupSelect(m, false, function (v) { updM(v); }));
         var sinp = document.createElement('input'); sinp.type = 'text'; sinp.className = 'match-stage-inp'; sinp.placeholder = 'Match label (e.g. PLAY-INS)'; sinp.value = m.stageLabel || '';
         sinp.addEventListener('blur', function () { updM({ stageLabel: sinp.value }); });
         sinp.addEventListener('keydown', function (e) { if (e.key === 'Enter') sinp.blur(); });
@@ -2075,9 +2076,9 @@
         tm[i] = Object.assign({}, tm[i], { series: v });
         saveTomorrowMatches(tm);
       }));
-      hdr.appendChild(buildGroupSelect(m.group, disabled, function (v) {
+      hdr.appendChild(buildGroupSelect(m, disabled, function (v) {
         var tm = getTomorrowMatches().slice();
-        tm[i] = Object.assign({}, tm[i], { group: v });
+        tm[i] = Object.assign({}, tm[i], v);
         saveTomorrowMatches(tm);
       }));
       hdr.appendChild(stageInp);

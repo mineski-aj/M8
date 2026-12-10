@@ -69,6 +69,18 @@ router.get('/overlay/draft-state', (req, res) => {
 
 // Fullscreen.html scenes (REBROADCAST): 'waiting' (Waiting Screen), 'lobby' (Waiting Lobby). One on air at a time. SSE event 'fullscreen' {name, action}.
 const FULLSCREENS = ['waiting', 'waitingtvc', 'lobby', 'schedule', 'tomorrow', 'credits'];   // waitingtvc = Waiting TVC (same page/scene as waiting, TVC layout); schedule = Today's Schedule, tomorrow = Tomorrow's Schedule, credits = End Credits (both transparent, no background loop)
+// Waiting TVC design: 1 = original (current + upcoming pair), 2 = match list (3 stacked). Persisted; Fullscreen.html polls GET, the Control card sets it.
+const TVC_VERSION_FILE = require('path').join(__dirname, '..', 'data', 'tvc_version.json');
+let tvcVersion = 2;
+try { const v = parseInt(JSON.parse(fs.readFileSync(TVC_VERSION_FILE, 'utf8')).version, 10); if (v === 1 || v === 2) tvcVersion = v; } catch {}
+router.get('/overlay/tvc-version', (req, res) => res.set({ 'Cache-Control': 'no-store' }).json({ version: tvcVersion }));
+router.get('/overlay/tvc-version/:v', (req, res) => {
+  const v = parseInt(req.params.v, 10);
+  if (v !== 1 && v !== 2) return res.status(400).json({ error: 'version must be 1 or 2' });
+  tvcVersion = v;
+  try { fs.writeFileSync(TVC_VERSION_FILE, JSON.stringify({ version: v })); } catch (e) { console.warn('[tvc version] save failed:', e.message); }
+  res.set({ 'Cache-Control': 'no-store' }).json({ ok: true, version: v });
+});
 router.get('/overlay/fullscreen-state', (req, res) => {
   res.set({ 'Cache-Control': 'no-store' }).json(state.fullscreens || {});
 });

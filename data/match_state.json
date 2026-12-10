@@ -74,7 +74,7 @@
   "official": true,
   "week": 8,
   "day": 2,
-  "patch": "Starward Decade 1014",
+  "patch": "Starward Decade 1202",
   "map": "Revealing Wisps",
   "hosts": [
     "Odin",
@@ -110,10 +110,11 @@
       "score2": 0,
       "vsDisplay": "VS",
       "time": "2:10 PM",
-      "matchLabel": "MATCH 1",
+      "matchLabel": "Group d - match 1",
       "series": "BO1",
       "group": "",
-      "stageLabel": ""
+      "stageLabel": "",
+      "groupOn": false
     },
     {
       "team1Id": "ESB",
@@ -126,9 +127,10 @@
       "score2": 0,
       "vsDisplay": "VS",
       "time": "3:10 PM",
-      "matchLabel": "MATCH 2",
+      "matchLabel": "Group d - match 2",
       "series": "BO1",
-      "group": ""
+      "group": "",
+      "groupOn": false
     },
     {
       "team1Id": "3V",
@@ -141,7 +143,7 @@
       "score2": 0,
       "vsDisplay": "VS",
       "time": "4:10 PM",
-      "matchLabel": "MATCH 3",
+      "matchLabel": "Group d - match 3",
       "series": "BO1",
       "group": ""
     },
@@ -376,9 +378,10 @@
           "team2Short": "BTRA",
           "time": "5:10PM",
           "series": "BO3",
-          "group": "A",
+          "group": "",
           "stageLabel": "",
-          "matchLabel": "MATCH 4"
+          "matchLabel": "MATCH 4",
+          "groupOn": false
         },
         {
           "team1Id": "FLCA",
@@ -389,9 +392,10 @@
           "team2Short": "SRGA",
           "time": "7:40PM",
           "series": "BO3",
-          "group": "A",
+          "group": "",
           "stageLabel": "",
-          "matchLabel": "MATCH 5"
+          "matchLabel": "MATCH 5",
+          "groupOn": false
         },
         {
           "team1Id": "BTRA",
@@ -402,9 +406,10 @@
           "team2Short": "SRGA",
           "time": "9:10PM",
           "series": "BO3",
-          "group": "A",
+          "group": "",
           "stageLabel": "",
-          "matchLabel": "TEST 6"
+          "matchLabel": "TEST 6",
+          "groupOn": false
         }
       ]
     },
