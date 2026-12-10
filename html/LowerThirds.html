@@ -74,7 +74,7 @@
        Match Board "Bug Timer"). At 0:00 the timer, its navy strip and the DRAFT PICK marquee hide. Every element its own absolute child. */
     #cb-sea { left: 50px; top: 49px; width: 113px; height: 32px; opacity: 0; will-change: transform, opacity; }
     #cb-grouper { left: 168px; top: 57px; width: 288px; height: 26px; opacity: 0; will-change: transform, opacity; }
-    #cb-stage { left: 250px; top: 57px; width: 197px; height: 26px; overflow: hidden; text-align: right; white-space: pre; font-family: 'Monument Extended', sans-serif;
+    #cb-stage { left: 172px; top: 57px; width: 275px; height: 26px; overflow: hidden; text-align: right; white-space: pre; font-family: 'Monument Extended', sans-serif;
       font-weight: 800; font-size: 16.6px; line-height: 26px; color: #f4eded; }
     #cb-main { left: 50px; top: 83px; width: 406px; height: 92px; opacity: 0; will-change: transform, opacity; }
     .cb-plate { top: 175px; width: 99px; height: 27px; opacity: 0; will-change: transform, opacity; }
@@ -84,6 +84,9 @@
     #cb-marq { left: 149px; top: 175px; width: 208px; height: 27px; overflow: hidden; opacity: 0; will-change: opacity; }
     #cb-marq-strip { position: absolute; left: 0; top: 0; height: 27px; white-space: pre; font-family: 'Built Titling', sans-serif; font-weight: 600; font-size: 29.7px;
       line-height: 30px; color: #2b3f8a; animation: cbMarq 9s linear infinite; }
+    /* long stage text (e.g. LAST CHANCE QUALIFIER) scrolls as a ticker inside the stage box instead of being cut off */
+    .cb-tick { display: inline-block; white-space: pre; animation: cbTick var(--tick-s, 8s) linear infinite; }
+    @keyframes cbTick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
     @keyframes cbMarq { from { transform: translateX(0); } to { transform: translateX(-50%); } }   /* strip = the phrase twice -> seamless loop */
     #cb-timer { left: 149px; top: 175px; width: 208px; height: 27px; overflow: hidden; text-align: center; white-space: pre; font-family: 'Monument Extended', sans-serif;
       font-weight: 800; font-size: 24px; line-height: 28px; color: #fff; }
@@ -706,6 +709,21 @@
     function fade(el, d, from, to, ms) { return anim(el, [Object.assign({ opacity: 0 }, from || {}), Object.assign({ opacity: 1, transform: (to || 'none') }, {})], { duration: ms || 420, delay: d, easing: EASE }); }
     function gone(el, d) { return anim(el, [{ opacity: 1 }, { opacity: 0, transform: 'translateY(-8px)' }], { duration: 200, delay: d, easing: EASE_IN }); }
     function chars(el, text) { el.innerHTML = ''; return String(text).split('').map(function (ch) { var x = document.createElement('span'); x.className = 'ch'; x.textContent = ch; el.appendChild(x); return x; }); }
+    /* stage text: fits -> normal letters; wider than the box -> ONE .ch holding a seamless ticker (the phrase twice, scrolling left; measured on a detached canvas, never on a hidden element) */
+    var tickCv = document.createElement('canvas').getContext('2d');
+    function stageChars(el, text) {
+      text = String(text || '');
+      tickCv.font = '800 16.6px "Monument Extended", sans-serif';
+      var w = tickCv.measureText(text).width, box = 275;
+      if (w <= box) return chars(el, text);
+      el.innerHTML = '';
+      var x = document.createElement('span'); x.className = 'ch'; x.style.cssText = 'display:inline-block;text-align:left';
+      var t = document.createElement('span'); t.className = 'cb-tick';
+      var unit = text + '   •   ';
+      t.textContent = unit + unit;
+      t.style.setProperty('--tick-s', Math.max(4, (tickCv.measureText(unit).width) / 45) + 's');   // ~45 px/s
+      x.appendChild(t); el.appendChild(x); return [x];
+    }
     function rise(sp, d, step) { return Promise.all(sp.map(function (x, i) { return anim(x, [{ transform: 'translateY(115%)' }, { transform: 'translateY(0)' }], { duration: 360, delay: d + i * (step || 16), easing: EASE }); })); }
     function sink(sp, d) { return Promise.all(sp.map(function (x, i) { return anim(x, [{ transform: 'translateY(0)' }, { transform: 'translateY(-115%)' }], { duration: 170, delay: d + i * 5, easing: EASE_IN }); })); }
     function kids(el) { return Array.prototype.slice.call(el.children); }
@@ -760,7 +778,7 @@
         fade($('cb-logo1'), 300, { transform: 'scale(.85)' }), fade($('cb-logo2'), 330, { transform: 'scale(.85)' }),
         anim($('cb-vs'), [{ opacity: 0, transform: 'scale(.5)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 420, easing: BACK }),
         fade($('cb-match'), 440, { transform: 'translateY(6px)' }), fade($('cb-bo'), 470, { transform: 'translateY(-6px)' }),
-        rise(chars($('cb-stage'), d.stage), 220, 14),
+        rise(stageChars($('cb-stage'), d.stage), 220, 14),
         rise(chars($('cb-score1'), d.s1), 380), rise(chars($('cb-score2'), d.s2), 420),
         rise(chars($('cb-tri1'), d.home || ''), 360), rise(chars($('cb-tri2'), d.away || ''), 400)];
       timerOn = r > 0;
@@ -783,7 +801,7 @@
       [['cb-score1', 's1'], ['cb-score2', 's2'], ['cb-tri1', 'home'], ['cb-tri2', 'away'], ['cb-stage', 'stage']].forEach(function (f) {
         if (o[f[1]] === d[f[1]]) return;
         var el = $(f[0]);
-        ps.push(sink(kids(el), 0).then(function () { return rise(chars(el, d[f[1]] || ''), 0); }));
+        ps.push(sink(kids(el), 0).then(function () { return rise((f[0] === 'cb-stage' ? stageChars : chars)(el, d[f[1]] || ''), 0); }));
       });
       return Promise.all(ps);
     }

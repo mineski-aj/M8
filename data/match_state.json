@@ -414,12 +414,12 @@
       "title": "",
       "matches": [
         {
-          "team1Id": "",
-          "team1Name": "",
-          "team1Short": "",
-          "team2Id": "",
-          "team2Name": "",
-          "team2Short": "",
+          "team1Id": "TEN",
+          "team1Name": "TENACITY",
+          "team1Short": "TEN",
+          "team2Id": "3V",
+          "team2Name": "VENI VIDI VICI",
+          "team2Short": "3V",
           "time": "",
           "series": "BO1",
           "group": "A",
