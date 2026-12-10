@@ -1896,7 +1896,23 @@
           var w = document.createElement('div'); w.className = 'match-team-wrap'; w.appendChild(logo); w.appendChild(sel); return w;
         }
         var vs = document.createElement('div'); vs.className = 'match-vs-disp vs'; vs.textContent = 'VS';
-        body.appendChild(side(1)); body.appendChild(vs); body.appendChild(side(2));
+        /* score controllers (same as the main cards): − n + VS + n −, saved per slide match as score1 / score2 */
+        var sc1 = m.score1 || 0, sc2 = m.score2 || 0;
+        function vsTxt() { return (sc1 || sc2) ? sc1 + ' - ' + sc2 : 'VS'; }
+        vs.textContent = vsTxt();
+        function scoreCtrl(side2) {
+          var ctrl = document.createElement('div'); ctrl.className = 'match-score-ctrl';
+          var minus = makeSmBtn('\u2212', 'btn-minus'), plus = makeSmBtn('+', 'btn-plus'), num = makeScoreNum(side2 ? m.score2 : m.score1);
+          function bump(d) {
+            if (side2) sc2 = Math.max(0, sc2 + d); else sc1 = Math.max(0, sc1 + d);
+            num.textContent = side2 ? sc2 : sc1; vs.textContent = vsTxt();
+            var p = {}; p.score1 = sc1; p.score2 = sc2; updM(p);
+          }
+          minus.addEventListener('click', function () { bump(-1); }); plus.addEventListener('click', function () { bump(1); });
+          if (side2) { ctrl.appendChild(plus); ctrl.appendChild(num); ctrl.appendChild(minus); } else { ctrl.appendChild(minus); ctrl.appendChild(num); ctrl.appendChild(plus); }
+          return ctrl;
+        }
+        body.appendChild(side(1)); body.appendChild(scoreCtrl(false)); body.appendChild(vs); body.appendChild(scoreCtrl(true)); body.appendChild(side(2));
         card.appendChild(body); list.appendChild(card);
       })(i);
       panel.appendChild(list); host.appendChild(panel);

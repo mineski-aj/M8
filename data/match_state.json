@@ -381,7 +381,9 @@
           "group": "",
           "stageLabel": "",
           "matchLabel": "group d - match 1",
-          "groupOn": false
+          "groupOn": false,
+          "score1": 1,
+          "score2": 0
         },
         {
           "team1Id": "FLCA",
@@ -395,7 +397,9 @@
           "group": "",
           "stageLabel": "",
           "matchLabel": "group d - match 2",
-          "groupOn": false
+          "groupOn": false,
+          "score1": 0,
+          "score2": 1
         },
         {
           "team1Id": "BTRA",
@@ -409,7 +413,9 @@
           "group": "",
           "stageLabel": "",
           "matchLabel": "group d - match 3",
-          "groupOn": false
+          "groupOn": false,
+          "score1": 1,
+          "score2": 0
         }
       ]
     },
@@ -429,7 +435,9 @@
           "series": "BO1",
           "group": "A",
           "stageLabel": "",
-          "matchLabel": "TEST 7"
+          "matchLabel": "TEST 7",
+          "score1": 0,
+          "score2": 1
         },
         {
           "team1Id": "",
@@ -442,7 +450,9 @@
           "series": "BO1",
           "group": "A",
           "stageLabel": "",
-          "matchLabel": "MATCH 8"
+          "matchLabel": "MATCH 8",
+          "score1": 1,
+          "score2": 0
         },
         {
           "team1Id": "",
@@ -455,7 +465,9 @@
           "series": "BO1",
           "group": "A",
           "stageLabel": "",
-          "matchLabel": "TEST 9"
+          "matchLabel": "TEST 9",
+          "score1": 0,
+          "score2": 1
         }
       ]
     }
