@@ -382,7 +382,7 @@
           "stageLabel": "",
           "matchLabel": "group d - match 1",
           "groupOn": false,
-          "score1": 1,
+          "score1": 0,
           "score2": 0
         },
         {
@@ -399,7 +399,7 @@
           "matchLabel": "group d - match 2",
           "groupOn": false,
           "score1": 0,
-          "score2": 1
+          "score2": 0
         },
         {
           "team1Id": "BTRA",
@@ -414,7 +414,7 @@
           "stageLabel": "",
           "matchLabel": "group d - match 3",
           "groupOn": false,
-          "score1": 1,
+          "score1": 0,
           "score2": 0
         }
       ]
