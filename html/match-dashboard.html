@@ -1119,23 +1119,36 @@
   document.getElementById('match-picker').addEventListener('change', function () {
     var idx = parseInt(this.value);
     var tmIdx = idx;
-    var matchNum = idx + 1;
+    var matchNum = idx + 1, newMatch = matchNum !== (localState.match || 1);
     localState.match = matchNum;
     push({ match: matchNum });
     updateShowLabel();
     syncLiveChecks();
     applyLiveSeries();
     var tm = rebroadcastMode ? liveMatchAt(matchNum) : (localState.todayMatches || [])[tmIdx];
-    if (!tm || (!tm.team1Id && !tm.team2Id)) return;
-    var homeSel = document.getElementById('home-sel');
-    var awaySel = document.getElementById('away-sel');
-    if (tm.team1Id) { homeSel.value = tm.team1Id; onTeamSelect('home'); }
-    if (tm.team2Id) { awaySel.value = tm.team2Id; onTeamSelect('away'); }
+    if (tm && (tm.team1Id || tm.team2Id)) {
+      var homeSel = document.getElementById('home-sel');
+      var awaySel = document.getElementById('away-sel');
+      if (tm.team1Id) { homeSel.value = tm.team1Id; onTeamSelect('home'); }
+      if (tm.team2Id) { awaySel.value = tm.team2Id; onTeamSelect('away'); }
+    }
+    if (newMatch) { var lp = resetLineupsToDefault(); if (lp.home || lp.away) push(lp); }   // new match = default roster players
   });
 
   /* ── SCORE BUTTONS ── */
   function maxScore(series) { return Math.ceil(parseInt((series || 'BO5').replace('BO', '')) / 2) || 1; }
 
+  /* A new MATCH (picked in the Match dropdown / live checkbox) puts both teams back to their default roster players, to be safe; the line-up can still be changed any time afterwards (drag to swap / sub). */
+  function resetLineupsToDefault() {
+    var patch = {};
+    ['home', 'away'].forEach(function (side) {
+      var st = localState[side]; if (!st || !st.teamId) return;
+      var lu = buildDefaultLineup(st.teamId);
+      st.lineup = lu; patch[side] = { lineup: lu };
+      saveTeamLineup(st.teamId, lu); renderRoster(side);
+    });
+    return patch;
+  }
   function changeScore(side, delta) {
     var cur   = localState[side].score || 0;
     var next  = Math.max(0, Math.min(cur + delta, maxScore(localState.series)));
@@ -1542,7 +1555,7 @@
   }
   function syncLiveChecks() {
     var cur = localState.match || 1;
-    Array.prototype.forEach.call(document.querySelectorAll('#today-matches-list .match-live-chk'), function (c) {
+    Array.prototype.forEach.call(document.querySelectorAll('#today-matches-list .match-live-chk, #today-slides-extra .match-live-chk'), function (c) {
       c.checked = (parseInt(c.dataset.idx, 10) + 1) === cur;
       var card = c.closest('.match-card'); if (card) card.classList.toggle('live', c.checked);
     });
@@ -1870,6 +1883,16 @@
         function updM(patch) { var a = extraSlides(kind), ms = (a[j].matches || []).slice(); while (ms.length <= i) ms.push(blankSlideMatch()); ms[i] = Object.assign({}, ms[i], patch); a[j].matches = ms; saveExtraSlides(a, kind); updateMatchPicker(); }
         var card = document.createElement('div'); card.className = 'match-card';
         var hdr = document.createElement('div'); hdr.className = 'match-card-hdr';
+        /* live-match checkbox (Today's slides only): picks this match as the current one — same as the main cards / the Match picker (global index across slides) */
+        if (kind === 'today') {
+          var gIdx = liveMatchList().findIndex(function (x) { return x.slide === j + 1 && x.j === i; });
+          var lchk = document.createElement('input'); lchk.type = 'checkbox'; lchk.className = 'match-live-chk'; lchk.dataset.idx = String(gIdx); lchk.title = 'Live match';
+          lchk.addEventListener('change', function () {
+            if (lchk.checked && gIdx >= 0) { var mp = document.getElementById('match-picker'); mp.value = String(gIdx); mp.dispatchEvent(new Event('change')); }
+            syncLiveChecks();
+          });
+          hdr.appendChild(lchk);
+        }
         /* editable match label (blank = "MATCH n"), same as the Today's Matches cards */
         var lbl = document.createElement('input'); lbl.type = 'text'; lbl.className = 'match-label-inp'; lbl.placeholder = 'MATCH ' + (i + 1); lbl.value = m.matchLabel || '';
         lbl.addEventListener('blur', function () { updM({ matchLabel: lbl.value }); });
@@ -1917,6 +1940,7 @@
       })(i);
       panel.appendChild(list); host.appendChild(panel);
     })(j);
+    if (kind === 'today') syncLiveChecks();
   }
 
   var LOGO_V = Date.now();

@@ -1,75 +1,75 @@
 {
   "home": {
-    "teamId": "ESB",
-    "name": "ESB TITANS",
-    "short": "ESB",
+    "teamId": "FLCA",
+    "name": "TEAM FALCONS ACADEMY",
+    "short": "FLCA",
     "score": 0,
     "lineup": [
       {
         "role": "EXP LANER",
-        "ign": "Cepp",
-        "id": "local1796614921178350"
+        "ign": "Rhylie",
+        "id": "local1796614746682244"
       },
       {
         "role": "JUNGLER",
-        "ign": "Muqri",
-        "id": "local1796614921833674"
+        "ign": "Veyn",
+        "id": "local1796614747780680"
       },
       {
         "role": "MID LANER",
-        "ign": "Zenxx",
-        "id": "local1796614922318114"
+        "ign": "Stella",
+        "id": "local1796614748385754"
       },
       {
         "role": "ROAMER",
-        "ign": "Gkapz",
-        "id": "local179661492280093"
+        "ign": "Lawrencio",
+        "id": "local17966147488975"
       },
       {
         "role": "GOLD LANER",
-        "ign": "Venerop",
-        "id": "local1796614923308732"
+        "ign": "ARISZE",
+        "id": "local1796614749412709"
       }
     ],
-    "coach": "Wizzking"
+    "coach": "EdsDro"
   },
   "away": {
-    "teamId": "3V",
-    "name": "VENI VIDI VICI",
-    "short": "3V",
+    "teamId": "BTRA",
+    "name": "BIGETRON ACADEMY",
+    "short": "BTRA",
     "score": 0,
     "lineup": [
       {
         "role": "EXP LANER",
-        "ign": "SERAPHIM",
-        "id": "local1796615009242178"
+        "ign": "Glenn",
+        "id": "local1796614396733199"
       },
       {
         "role": "JUNGLER",
-        "ign": "Hunter",
-        "id": "local1796615010123502"
+        "ign": "Sanera",
+        "id": "local1796614397381510"
       },
       {
         "role": "MID LANER",
-        "ign": "DONG",
-        "id": "local1796615010725188"
+        "ign": "Ebioway",
+        "id": "local1796614397971886"
       },
       {
         "role": "ROAMER",
-        "ign": "VannDerDutch",
-        "id": "local1796615011197876"
+        "ign": "Vanz",
+        "id": "local1796614398441983"
       },
       {
         "role": "GOLD LANER",
-        "ign": "JACK",
-        "id": "local1796615011747350"
+        "ign": "DigimonDigi",
+        "id": "local1796614399084378"
       }
     ],
-    "coach": "Avriel Gavi Hr"
+    "coach": "Speechless"
   },
-  "series": "BO1",
+  "series": "BO3",
   "game": 1,
-  "match": 1,
+  "match": 5,
   "swapped": false,
   "official": true,
   "week": 8,
@@ -91,7 +91,7 @@
     "Naisou",
     "Renmar"
   ],
-  "countdownLabel": "SHOW STARTS IN",
+  "countdownLabel": "SHOW RESUMES IN",
   "goodbyeLabel": "SEE YOU TOMORROW",
   "timer": {
     "running": true,
@@ -133,12 +133,12 @@
       "groupOn": false
     },
     {
-      "team1Id": "3V",
-      "team1Name": "VENI VIDI VICI",
-      "team1Short": "3V",
-      "team2Id": "BAC",
-      "team2Name": "BACON TIME",
-      "team2Short": "BAC",
+      "team1Id": "FLCA",
+      "team1Name": "TEAM FALCONS ACADEMY",
+      "team1Short": "FLCA",
+      "team2Id": "SRGA",
+      "team2Name": "SELANGOR RED GIANTS ACADEMY",
+      "team2Short": "SRGA",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
@@ -346,8 +346,8 @@
     "Midnight"
   ],
   "stage": "Last Chance Qualifier",
-  "todayMatchCount": 3,
-  "tomorrowMatchCount": 3,
+  "todayMatchCount": 4,
+  "tomorrowMatchCount": 4,
   "timezone": "GMT+8",
   "predictions": [
     "",
@@ -521,7 +521,7 @@
       ]
     }
   ],
-  "tomorrowSlideCount": 1,
+  "tomorrowSlideCount": 2,
   "stageOptions": {
     "mct": [
       "Group Stage",

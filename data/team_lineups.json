@@ -106,5 +106,140 @@
       "ign": "Shizou",
       "id": "1373808356"
     }
+  ],
+  "FLCA": [
+    {
+      "role": "EXP LANER",
+      "ign": "Rhylie",
+      "id": "local1796614746682244"
+    },
+    {
+      "role": "JUNGLER",
+      "ign": "Veyn",
+      "id": "local1796614747780680"
+    },
+    {
+      "role": "MID LANER",
+      "ign": "Stella",
+      "id": "local1796614748385754"
+    },
+    {
+      "role": "ROAMER",
+      "ign": "Lawrencio",
+      "id": "local17966147488975"
+    },
+    {
+      "role": "GOLD LANER",
+      "ign": "ARISZE",
+      "id": "local1796614749412709"
+    }
+  ],
+  "SRGA": [
+    {
+      "role": "EXP LANER",
+      "ign": "Gojes",
+      "id": "local1796614312261908"
+    },
+    {
+      "role": "JUNGLER",
+      "ign": "Zyydannn",
+      "id": "local1796614312908177"
+    },
+    {
+      "role": "MID LANER",
+      "ign": "DIFF",
+      "id": "local1796614313543502"
+    },
+    {
+      "role": "ROAMER",
+      "ign": "ALaVenj",
+      "id": "local1796614314176715"
+    },
+    {
+      "role": "GOLD LANER",
+      "ign": "Melqt",
+      "id": "local1796614314707357"
+    }
+  ],
+  "ESB": [
+    {
+      "role": "EXP LANER",
+      "ign": "Cepp",
+      "id": "local1796614921178350"
+    },
+    {
+      "role": "JUNGLER",
+      "ign": "Muqri",
+      "id": "local1796614921833674"
+    },
+    {
+      "role": "MID LANER",
+      "ign": "Zenxx",
+      "id": "local1796614922318114"
+    },
+    {
+      "role": "ROAMER",
+      "ign": "Gkapz",
+      "id": "local179661492280093"
+    },
+    {
+      "role": "GOLD LANER",
+      "ign": "Venerop",
+      "id": "local1796614923308732"
+    }
+  ],
+  "3V": [
+    {
+      "role": "EXP LANER",
+      "ign": "SERAPHIM",
+      "id": "local1796615009242178"
+    },
+    {
+      "role": "JUNGLER",
+      "ign": "Hunter",
+      "id": "local1796615010123502"
+    },
+    {
+      "role": "MID LANER",
+      "ign": "Shinraa",
+      "id": "local1796615080727917"
+    },
+    {
+      "role": "ROAMER",
+      "ign": "VannDerDutch",
+      "id": "local1796615011197876"
+    },
+    {
+      "role": "GOLD LANER",
+      "ign": "JACK",
+      "id": "local1796615011747350"
+    }
+  ],
+  "BTRA": [
+    {
+      "role": "EXP LANER",
+      "ign": "Glenn",
+      "id": "local1796614396733199"
+    },
+    {
+      "role": "JUNGLER",
+      "ign": "Sanera",
+      "id": "local1796614397381510"
+    },
+    {
+      "role": "MID LANER",
+      "ign": "Ebioway",
+      "id": "local1796614397971886"
+    },
+    {
+      "role": "ROAMER",
+      "ign": "Vanz",
+      "id": "local1796614398441983"
+    },
+    {
+      "role": "GOLD LANER",
+      "ign": "DigimonDigi",
+      "id": "local1796614399084378"
+    }
   ]
 }

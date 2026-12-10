@@ -773,7 +773,7 @@
     var ROLE_ORDER = ['EXP LANER', 'JUNGLER', 'MID LANER', 'ROAMER', 'GOLD LANER'];
     var ROLE_ART = { 'EXP LANER': 'EXP LANE', 'JUNGLER': 'JUNGLER', 'MID LANER': 'MID LANE', 'ROAMER': 'ROAMER', 'GOLD LANER': 'GOLD LANE' };
     var OUT = 'cubic-bezier(.16,.84,.24,1)', BACK = 'cubic-bezier(.34,1.4,.64,1)', EXIT = 'cubic-bezier(.5,0,.75,0)';
-    var scene = $('lobby'), visible = false, live = [], seq = 0, players = [[], []], pi = 0, cycleT = null, rosterP = null, teams = ['', ''];
+    var scene = $('lobby'), visible = false, live = [], seq = 0, players = [[], []], pi = 0, cycleT = null, rosterP = null, teams = ['', ''], lastLineKey = '';
     function A(el, frames, o) { var a = el.animate(frames, Object.assign({ fill: 'both' }, o)); live.push(a); return a.finished.catch(function () {}); }
     function cancelAll() { live.forEach(function (a) { try { a.cancel(); } catch (e) {} }); live = []; }
     /* top HUD texts, one span per letter (tracking sweep below, same motion as the Waiting Screen's side texts) */
@@ -854,8 +854,11 @@
       $('lb-stage').textContent = String(s.stage || '').toUpperCase() + (s.day ? ' — DAY ' + s.day : '');
       var lmN = parseInt(s.match, 10) || 1; lbSetMatch(edName ? 'LCQ - GROUP D - MATCH 1' : matchLabelText(teamsOf(s)[lmN - 1], lmN));   /* Edit tab previews a long label */   /* "GROUP D - MATCH 1" for the live match */
       $('lb-bo').textContent = 'BEST OF ' + String(s.series || 'BO3').replace(/\D/g, '');
-      if (tris.join('|') === teams.join('|')) return;
-      teams = tris;
+      /* the Match Board's line-up (Teams & Series Score: the 5 role slots, drag to swap) wins over the roster's default players; a change re-paints even when the teams are the same */
+      function lineupOf(side) { return (!LOBBY_DEBUG && side && Array.isArray(side.lineup)) ? side.lineup.filter(function (p) { return p && p.ign; }).map(function (p) { return { ign: p.ign, role: p.role }; }) : []; }
+      var lus = [lineupOf(h), lineupOf(a)], luKey = JSON.stringify(lus);
+      if (tris.join('|') === teams.join('|') && luKey === lastLineKey) return;
+      teams = tris; lastLineKey = luKey;
       rosterData().then(function (rs) {
         var theme = rs[0], main = rs[1];
         tris.forEach(function (tri, k) {
@@ -866,7 +869,7 @@
           setImg($('lb-flag' + n), team && team.name ? '/assets/flags/' + encodeURIComponent(team.name + '_FLAG') + '.webp' : '');
           var src = [theme, main].filter(function (ro) { return ro && ro.players; }).map(function (ro) { return Object.keys(ro.players).map(function (i) { return ro.players[i]; }).filter(function (p) { return String(p.tag || '').toUpperCase() === tri; }); }).filter(function (l) { return l.length; })[0] || [];
           src = src.filter(function (p) { return p.main !== false; });   /* roster "Main" checkbox: subs are not featured */
-          players[k] = ROLE_ORDER.map(function (r) { return src.filter(function (p) { return String(p.role || '').toUpperCase() === r; })[0]; }).filter(Boolean);
+          players[k] = lus[k].length ? lus[k] : ROLE_ORDER.map(function (r) { return src.filter(function (p) { return String(p.role || '').toUpperCase() === r; })[0]; }).filter(Boolean);
         });
         pi = 0; paintPlayers(false);
       });
@@ -953,7 +956,7 @@
 
   /* ═════════ TODAY'S + TOMORROW'S SCHEDULE (Dashboard → Control → Fullscreen → Today's Schedule; SSE 'fullscreen' {name:'schedule'}) ═════════
      Data: Match Board today's matches (teams, time + timezone, series, matchLabel) — only matches that have teams, max 9.
-     Layout: 1-3 matches = the 3-match guide (one per row, big tiles); 4-9 = the 9-match guide (3 columns x 3 rows, row-major).
+     Layout: 1-3 matches = the 3-match guide (one per row, big tiles); exactly 4 = the 4-match guide (2 columns x 2 rows); 5-9 = the 9-match guide (3 columns x 3 rows, row-major).
      Highlight (Today's only): SSE action 'highlight' {index}; 0 = none, n = the n-th shown match (others dim, the chosen one lifts + lights its container).
      Fewer than 9 matches = the 3-match layout paged 3 at a time. Today's pages follow the highlight cursor; Tomorrow's (no highlight, no Show button — SSE name 'tomorrow')
      auto-flips every 5 s and loops back to page 1. Tomorrow reads tomorrowMatches / tomorrowMatchCount. */
@@ -965,6 +968,7 @@
     function autoMs() { var v = cfg.ms ? parseFloat(cfg.ms(state || {})) : 5; return (v >= 2 && v <= 120 ? v : 5) * 1000; }   /* Tomorrow's: Match Board "Seconds per page" */
     /* positions measured from the two guides (tile boxes + text rows); *Y values are offsets from the tile's top, centres of the text rows */
     var LAY = {
+      four:  { tw: 144, th: 142, y0: 469, pitch: 283, cols: [{ l: 982, r: 1246 }, { l: 1470, r: 1734 }], lab: 13, labY: 8, bo: 13, boY: 102, vs: 54, vsY: 71, tri: 25, triY: 183, time: 15, timeY: 183, boPre: 'BO ' },   /* exactly 4 matches: the 4-match guide, 2 columns x 2 rows, row-major */
       three: { tw: 134, th: 132, y0: 391, pitch: 226, cols: [{ l: 1144, r: 1582 }], lab: 16, labY: 9, bo: 16, boY: 122, vs: 72, vsY: 66, tri: 31.5, triY: 171, time: 20, timeY: 171, boPre: 'BO ' },
       nine:  { tw: 100, th: 98,  y0: 400, pitch: 193, cols: [{ l: 967, r: 1148 }, { l: 1292, r: 1473 }, { l: 1617, r: 1798 }], lab: 12, labY: 5, bo: 12, boY: 72, vs: 36, vsY: 39, tri: 23.46, triY: 128, time: 12, timeY: 128, boPre: 'BO ' }
     };
@@ -976,13 +980,13 @@
       return cfg.list(state).map(function (m, i) { return { m: m || {}, i: i }; }).slice(0, 9);   /* every match up to the count — an unpicked team shows the MCT logo + TBD */
     }
     /* exactly 9 matches = the 9-match guide on one page; fewer = the 3-match guide, paged 3 at a time (page 1 = matches 1-3, page 2 = 4-6, page 3 = 7-8…) */
-    function isPaged(total) { return total < 9; }
+    function isPaged(total) { return total < 9 && total !== 4; }   // 4 matches = the 4-match guide on one page
     function pageOf(i, total) { return (isPaged(total) && i > 0) ? Math.floor((i - 1) / 3) : 0; }   // which page the highlight cursor i (1-based, 0 = none) lives on
     function items() {
       var all = allItems();
       return isPaged(all.length) ? all.slice(page * 3, page * 3 + 3) : all;
     }
-    function layoutName(total) { return total === 9 ? 'nine' : 'three'; }
+    function layoutName(total) { return total === 9 ? 'nine' : total === 4 ? 'four' : 'three'; }
     /* (re)build the match DOM for n matches */
     function build(n) {
       cancelAll();
@@ -995,7 +999,7 @@
         var sw = col.r + L.tw - col.l, sh = L.triY + Math.ceil(L.tri * 1.4 / 2);   // slot box: from the left tile's left edge to the right tile's right edge, down to the tricode row
         /* the wrapper IS the slot (id <pfx>-n<k> for the 9-layout, <pfx>-t<k> for the 3-layout): children are positioned relative to it so the Edit tab can move a whole match */
         var w = mk('sc-m', scene, 'left:' + col.l + 'px;top:' + ty + 'px;width:' + sw + 'px;height:' + sh + 'px;transform-origin:' + (mid - col.l) + 'px ' + (L.th / 2) + 'px;');
-        w.id = cfg.pfx + '-' + (lname === 'nine' ? 'n' : 't') + (k + 1);
+        w.id = cfg.pfx + '-' + (lname === 'nine' ? 'n' : lname === 'four' ? 'q' : 't') + (k + 1);
         var o = { w: w };
         function tile(left) {
           var t = mk('sc-tile', w, 'left:' + (left - col.l) + 'px;top:0px;width:' + L.tw + 'px;height:' + L.th + 'px;');
@@ -1294,7 +1298,7 @@
   [['__edWaiting', 'waiting'], ['__edWaitingTvc', 'tvc']].forEach(function (d) {   /* Edit tab showFn/preFn for the Waiting Screen / Waiting TVC (sets the .tvc class synchronously) */
     window[d[0]] = function () { Waiting.show(d[1]); FsBg.scene(d[1] === 'tvc' ? 'waitingtvc' : 'waiting', true); };
   });
-  [['__edSchedule9', 9, 'schedule'], ['__edSchedule3', 3, 'schedule'], ['__edTomorrow9', 9, 'tomorrow'], ['__edTomorrow3', 3, 'tomorrow']].forEach(function (d) {
+  [['__edSchedule9', 9, 'schedule'], ['__edSchedule4', 4, 'schedule'], ['__edSchedule3', 3, 'schedule'], ['__edTomorrow9', 9, 'tomorrow'], ['__edTomorrow4', 4, 'tomorrow'], ['__edTomorrow3', 3, 'tomorrow']].forEach(function (d) {
     window[d[0]] = function () {   /* Edit tab showFn: sample matches + the scene up (and the other scene down) */
       edSampleN = d[1];
       (d[2] === 'schedule' ? Tomorrow : Schedule).hide();

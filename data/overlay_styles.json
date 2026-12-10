@@ -10211,6 +10211,106 @@
       "width": "300px",
       "height": "34px",
       "fontSize": "26px"
+    },
+    "#sch-title-img": {
+      "left": "1184px",
+      "top": "305px",
+      "width": "494px",
+      "height": "44px"
+    },
+    "#sch-title-txt": {
+      "left": "1184px",
+      "top": "305px",
+      "width": "494px",
+      "height": "44px"
+    },
+    "#sch-q1": {
+      "left": "982px",
+      "top": "469px"
+    },
+    "#sch-q1 .sc-lab": {
+      "left": "105px",
+      "top": "-15px",
+      "width": "200px",
+      "height": "19px",
+      "fontSize": "13px"
+    },
+    "#sch-q2": {
+      "left": "1470px",
+      "top": "469px"
+    },
+    "#sch-q2 .sc-lab": {
+      "left": "105px",
+      "top": "-15px",
+      "width": "200px",
+      "height": "19px",
+      "fontSize": "13px"
+    },
+    "#sch-q3": {
+      "left": "982px",
+      "top": "752px"
+    },
+    "#sch-q3 .sc-lab": {
+      "left": "105px",
+      "top": "-15px",
+      "width": "200px",
+      "height": "19px",
+      "fontSize": "13px"
+    },
+    "#sch-q4": {
+      "left": "1470px",
+      "top": "752px"
+    },
+    "#sch-q4 .sc-lab": {
+      "left": "105px",
+      "top": "-15px",
+      "width": "200px",
+      "height": "19px",
+      "fontSize": "13px"
+    },
+    "#tmr-q1": {
+      "left": "982px",
+      "top": "469px"
+    },
+    "#tmr-q1 .sc-lab": {
+      "left": "105px",
+      "top": "-15px",
+      "width": "200px",
+      "height": "19px",
+      "fontSize": "13px"
+    },
+    "#tmr-q2": {
+      "left": "1470px",
+      "top": "469px"
+    },
+    "#tmr-q2 .sc-lab": {
+      "left": "105px",
+      "top": "-15px",
+      "width": "200px",
+      "height": "19px",
+      "fontSize": "13px"
+    },
+    "#tmr-q3": {
+      "left": "982px",
+      "top": "752px"
+    },
+    "#tmr-q3 .sc-lab": {
+      "left": "105px",
+      "top": "-15px",
+      "width": "200px",
+      "height": "19px",
+      "fontSize": "13px"
+    },
+    "#tmr-q4": {
+      "left": "1470px",
+      "top": "752px"
+    },
+    "#tmr-q4 .sc-lab": {
+      "left": "105px",
+      "top": "-14px",
+      "width": "200px",
+      "height": "19px",
+      "fontSize": "13px"
     }
   },
   "Heatmap::mct": {

@@ -7435,8 +7435,9 @@
      Every match slot is its own element (#sch-n1..9 / #sch-t1..3, #tmr-n1..9 / #tmr-t1..3); its tiles + texts are positioned relative to it, so
      dragging a slot moves the whole match. Title plate + title text are their own elements. Position-only (left/top); styleFile 'Fullscreen'. */
   var FS_SCHED_LAY = {
-    nine:  { tag: 'n', y0: 400, pitch: 193, cols: [967, 1292, 1617], n: 9 },
-    three: { tag: 't', y0: 391, pitch: 226, cols: [1144],            n: 3 }
+    nine:  { tag: 'n', y0: 400, pitch: 193, cols: [967, 1292, 1617], n: 9, tw: 100, gap: 81,  lab: 12, labY: 5 },
+    four:  { tag: 'q', y0: 469, pitch: 283, cols: [982, 1470],       n: 4, tw: 144, gap: 120, lab: 13, labY: 8 },
+    three: { tag: 't', y0: 391, pitch: 226, cols: [1144],            n: 3, tw: 134, gap: 304, lab: 16, labY: 9 }
   };
   function fsSchedConfig(pfx, scene, lay, key, showFn) {
     var L = FS_SCHED_LAY[lay], els = [], defs = {};
@@ -7449,13 +7450,18 @@
       var id = '#' + pfx + '-' + L.tag + (k + 1), per = L.cols.length;
       els.push({ group: 'Match ' + (k + 1), id: id, name: 'Match ' + (k + 1) + ' Slot' });
       defs[id] = { left: L.cols[k % per], top: L.y0 + Math.floor(k / per) * L.pitch };
+      var lid = id + ' .sc-lab', lw = L.gap + 80, lh = Math.ceil(L.lab * 1.4);   /* the match label ("LCQ - MATCH 1"): position + size, relative to the slot */
+      els.push({ group: 'Match ' + (k + 1) + ' Label', id: lid, name: 'Match ' + (k + 1) + ' Label Text' });
+      defs[lid] = { left: Math.round((L.gap + 2 * L.tw) / 2 - lw / 2), top: Math.round(L.labY - lh / 2), width: lw, height: lh, fontSize: L.lab };
     }
     return { label: scene + ' — ' + L.n + ' Matches · Fullscreen', file: 'Fullscreen.html', styleFile: 'Fullscreen',
              defaultsKey: 'sb_edit_defaults_' + key, elements: els, defaults: defs, preFn: showFn, showFn: showFn };
   }
   EDIT_CONFIGS.fs_sched9 = fsSchedConfig('sch', "Today's Schedule",    'nine',  'fs_sched9', '__edSchedule9');
+  EDIT_CONFIGS.fs_sched4 = fsSchedConfig('sch', "Today's Schedule",    'four',  'fs_sched4', '__edSchedule4');
   EDIT_CONFIGS.fs_sched3 = fsSchedConfig('sch', "Today's Schedule",    'three', 'fs_sched3', '__edSchedule3');
   EDIT_CONFIGS.fs_tmr9   = fsSchedConfig('tmr', "Tomorrow's Schedule", 'nine',  'fs_tmr9',   '__edTomorrow9');
+  EDIT_CONFIGS.fs_tmr4   = fsSchedConfig('tmr', "Tomorrow's Schedule", 'four',  'fs_tmr4',   '__edTomorrow4');
   EDIT_CONFIGS.fs_tmr3   = fsSchedConfig('tmr', "Tomorrow's Schedule", 'three', 'fs_tmr3',   '__edTomorrow3');
 
   /* ── Rebroadcast: Lower Thirds (LowerThirds.html, styleFile 'LowerThirds'; REBROADCAST mode only) ──
