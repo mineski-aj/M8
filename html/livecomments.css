@@ -37,8 +37,10 @@
 .yc-feed.no-photo .paid { grid-template-columns: 1fr auto; }
 .yc-feed.no-photo :is(.msg, .paid) > :is(img, .avatar) { display: none; }
 .yc-feed .filtered { display: none !important; }
-/* pinned comment cards (max 5) above the feed — bigger than normal comments (ytchat-view.js sets --fs/--av on .yc-pins) */
+/* pinned comment cards (max 30, newest on top) above the feed — bigger than normal comments (ytchat-view.js sets --fs/--av on .yc-pins) */
 .yc-pins { --fs: 18px; --av: 42px; flex: none; max-height: 60%; overflow: hidden; display: flex; flex-direction: column; gap: 8px; padding: 8px 12px 4px; font: 600 var(--fs)/1.35 var(--yc-font); color: var(--yc-text); }
+.yc-pins:not(.scroll) { max-height: none; overflow: visible; }   /* output page: 5 whole cards, never a cut one */
+.yc-pins.scroll { overflow-y: auto; }   /* operator tab: all pins scroll; the output page just shows what fits */
 .yc-pins *, .yc-pins *::before { box-sizing: border-box; }
 .yc-pin { position: relative; flex: none; padding: 6px 0 6px; border-radius: 12px; background: linear-gradient(135deg, rgba(255,201,74,.24), rgba(255,201,74,.08)); border: 2px solid var(--yc-owner); box-shadow: 0 4px 18px rgba(0,0,0,.35); }
 .yc-pin .yc-pin-label { font: 700 12px var(--yc-font); letter-spacing: .08em; text-transform: uppercase; color: var(--yc-owner); padding: 0 16px; }

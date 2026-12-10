@@ -138,17 +138,18 @@
     }
 
     /* Pinned comment: one highlighted card above the feed (server state, SSE {t:'pin'}). Click a comment in the feed (opts.pinnable) to pin it; click it again / the X to unpin. */
-    var MAX_PINS = 5, pinEl = el('div', 'yc-pins'), pins = [];
-    pinEl.style.display = 'none';
+    var MAX_PINS = 30, SHOW_PINS = 5, pinEl = el('div', 'yc-pins'), pins = [];
+    pinEl.style.display = 'none'; if (opts.pinnable) pinEl.classList.add('scroll');
     feed.parentNode.insertBefore(pinEl, feed);
     function postPins(list) { fetch('/ytchat/pin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pins: list }) }).catch(function () {}); }
     function pinKey(m) { return m ? (m.id || (m.author + m.text + m.time)) : ''; }
     function isPinned(m) { var k = pinKey(m); return pins.some(function (p) { return pinKey(p) === k; }); }
     function setPinned(list) {
-      pins = Array.isArray(list) ? list.slice(-MAX_PINS) : [];
+      pins = Array.isArray(list) ? list.slice(0, MAX_PINS) : [];   // newest first
       pinEl.replaceChildren();
-      pinEl.style.display = pins.length ? '' : 'none';
-      pins.forEach(function (m) {
+      var shown = opts.pinnable ? pins : pins.slice(0, SHOW_PINS);   // output page: only the newest 5 are on screen (no cut-off card); the rest wait until one is unpinned
+      pinEl.style.display = shown.length ? '' : 'none';
+      shown.forEach(function (m) {
         var card = el('div', 'yc-pin');
         card.appendChild(el('div', 'yc-pin-label', '\uD83D\uDCCC Pinned'));
         card.appendChild(render(m, true));
@@ -163,8 +164,8 @@
       feed.addEventListener('click', function (e) {
         var n = e.target.closest('[data-t]'); if (!n || !n._m) return;
         var k = pinKey(n._m);
-        /* click a pinned comment again = unpin; pinning a 6th drops the oldest pin */
-        postPins(isPinned(n._m) ? pins.filter(function (p) { return pinKey(p) !== k; }) : pins.concat([n._m]).slice(-MAX_PINS));
+        /* click a pinned comment again = unpin; a new pin goes on top; the 31st drops the oldest */
+        postPins(isPinned(n._m) ? pins.filter(function (p) { return pinKey(p) !== k; }) : [n._m].concat(pins).slice(0, MAX_PINS));
       });
     }
 
@@ -194,7 +195,7 @@
     }
     function reset(placeholder) {
       queue.length = 0; credit = 0; seen = {}; seenN = 0;
-      feed.replaceChildren(); setPinned(null);
+      feed.replaceChildren();   // pins stay (server-saved)
       emptyEl = null;
       if (placeholder) { emptyEl = el('div', 'empty'); emptyEl.innerHTML = placeholder; feed.appendChild(emptyEl); }
       stick = true; if (jump) jump.classList.remove('show');

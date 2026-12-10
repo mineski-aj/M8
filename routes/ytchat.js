@@ -19,7 +19,7 @@ router.post('/ytchat/connect', async (req, res) => {
 router.post('/ytchat/demo', (req, res) => { yt.startDemo(); res.json({ ok: true }); });
 router.post('/ytchat/disconnect', (req, res) => { yt.disconnect(); res.json({ ok: true }); });
 router.post('/ytchat/hide', (req, res) => res.json({ ok: yt.hideMsg((req.body || {}).id) }));   // {id} — remove one comment from every feed
-router.post('/ytchat/pin', (req, res) => res.json({ ok: true, pinned: yt.setPins((req.body || {}).pins) }));   // {pins:[message,…]} (max 5); [] clears
+router.post('/ytchat/pin', (req, res) => res.json({ ok: true, pinned: yt.setPins((req.body || {}).pins) }));   // {pins:[message,…]} (max 30, newest first); [] clears
 router.get('/ytchat/words', (req, res) => res.set('Cache-Control', 'no-store').json(yt.getWords()));
 router.post('/ytchat/prefs', (req, res) => res.json({ ok: true, prefs: yt.setPrefs(req.body || {}) }));
 

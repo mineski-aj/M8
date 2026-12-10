@@ -75,7 +75,7 @@
   "week": 8,
   "day": 2,
   "patch": "Starward Decade 1202",
-  "map": "Revealing Wisps",
+  "map": "Golden Turret",
   "hosts": [
     "Odin",
     "Denisse",
@@ -91,7 +91,7 @@
     "Naisou",
     "Renmar"
   ],
-  "countdownLabel": "SHOW RESUMES IN",
+  "countdownLabel": "SHOW STARTS IN",
   "goodbyeLabel": "SEE YOU TOMORROW",
   "timer": {
     "running": true,
