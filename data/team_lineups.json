@@ -295,5 +295,113 @@
       "ign": "Daylight",
       "id": "local1796613430915845"
     }
+  ],
+  "EV": [
+    {
+      "role": "EXP LANER",
+      "ign": "GEAR",
+      "id": "local1796613643129102"
+    },
+    {
+      "role": "JUNGLER",
+      "ign": "BRAYYY",
+      "id": "local1796613644022240"
+    },
+    {
+      "role": "MID LANER",
+      "ign": "Stowm",
+      "id": "local179661364473049"
+    },
+    {
+      "role": "ROAMER",
+      "ign": "PoWerFuL",
+      "id": "local1796613645311254"
+    },
+    {
+      "role": "GOLD LANER",
+      "ign": "Vennn",
+      "id": "local1796613645825182"
+    }
+  ],
+  "VGR": [
+    {
+      "role": "EXP LANER",
+      "ign": "Shadoww",
+      "id": "local1796615116028398"
+    },
+    {
+      "role": "JUNGLER",
+      "ign": "Detective",
+      "id": "local1796615116702962"
+    },
+    {
+      "role": "MID LANER",
+      "ign": "RAA",
+      "id": "local1796615117758659"
+    },
+    {
+      "role": "ROAMER",
+      "ign": "Boxi",
+      "id": "local1796615154032733"
+    },
+    {
+      "role": "GOLD LANER",
+      "ign": "Vincen",
+      "id": "local1796615119322711"
+    }
+  ],
+  "TEN": [
+    {
+      "role": "EXP LANER",
+      "ign": "Songjinwoo",
+      "id": "local1796613308158139"
+    },
+    {
+      "role": "JUNGLER",
+      "ign": "Water",
+      "id": "local179661331506599"
+    },
+    {
+      "role": "MID LANER",
+      "ign": "LordGuyz",
+      "id": "local1796613366348697"
+    },
+    {
+      "role": "ROAMER",
+      "ign": "J4zBin",
+      "id": "local1796613367533307"
+    },
+    {
+      "role": "GOLD LANER",
+      "ign": "Gunnz",
+      "id": "local1796613368647913"
+    }
+  ],
+  "FCON": [
+    {
+      "role": "EXP LANER",
+      "ign": "NewCold",
+      "id": "local1796613518126355"
+    },
+    {
+      "role": "JUNGLER",
+      "ign": "Lucky",
+      "id": "local1796613518693467"
+    },
+    {
+      "role": "MID LANER",
+      "ign": "PS",
+      "id": "local1796613519164602"
+    },
+    {
+      "role": "ROAMER",
+      "ign": "KidX",
+      "id": "local1796613519624696"
+    },
+    {
+      "role": "GOLD LANER",
+      "ign": "OP",
+      "id": "local1796613520123947"
+    }
   ]
 }
