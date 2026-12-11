@@ -34,46 +34,46 @@
     "coach": "EdsDro"
   },
   "away": {
-    "teamId": "BTRA",
-    "name": "BIGETRON ACADEMY",
-    "short": "BTRA",
+    "teamId": "189",
+    "name": "189 ESPORTS",
+    "short": "189",
     "score": 0,
     "lineup": [
       {
         "role": "EXP LANER",
-        "ign": "Glenn",
-        "id": "local1796614396733199"
+        "ign": "AIzhen",
+        "id": "local1796614855977455"
       },
       {
         "role": "JUNGLER",
-        "ign": "Sanera",
-        "id": "local1796614397381510"
+        "ign": "HalJordan",
+        "id": "local17966148565008"
       },
       {
         "role": "MID LANER",
-        "ign": "Ebioway",
-        "id": "local1796614397971886"
+        "ign": "SuperJ1nzhi",
+        "id": "local1796614856950655"
       },
       {
         "role": "ROAMER",
-        "ign": "Vanz",
-        "id": "local1796614398441983"
+        "ign": "BisTom",
+        "id": "local1796614857413654"
       },
       {
         "role": "GOLD LANER",
-        "ign": "DigimonDigi",
-        "id": "local1796614399084378"
+        "ign": "Fakeplayz",
+        "id": "local1796614857923927"
       }
     ],
-    "coach": "Speechless"
+    "coach": "TOTOYA SUB"
   },
   "series": "BO3",
   "game": 1,
-  "match": 5,
+  "match": 1,
   "swapped": false,
   "official": true,
   "week": 8,
-  "day": 2,
+  "day": 1,
   "patch": "Starward Decade 1202",
   "map": "Golden Turret",
   "hosts": [
@@ -83,7 +83,7 @@
   ],
   "casters": [
     "None",
-    "Wolf",
+    "Athena",
     "Hans"
   ],
   "enCasters": [
@@ -95,71 +95,71 @@
   "goodbyeLabel": "SEE YOU TOMORROW",
   "timer": {
     "running": true,
-    "endAt": 1796882101874,
-    "remaining": 1200
+    "endAt": 1796968503989,
+    "remaining": 6670
   },
   "todayMatches": [
     {
-      "team1Id": "ESB",
-      "team1Name": "ESB TITANS",
-      "team1Short": "ESB",
+      "team1Id": "FLCA",
+      "team1Name": "TEAM FALCONS ACADEMY",
+      "team1Short": "FLCA",
+      "team2Id": "189",
+      "team2Name": "189 ESPORTS",
+      "team2Short": "189",
+      "score1": 0,
+      "score2": 0,
+      "vsDisplay": "VS",
+      "time": "2:10 PM",
+      "matchLabel": "MATCH 1",
+      "series": "BO3",
+      "group": "",
+      "stageLabel": "",
+      "groupOn": false
+    },
+    {
+      "team1Id": "SGP",
+      "team1Name": "SAIGON PHANTOM",
+      "team1Short": "SGP",
       "team2Id": "3V",
       "team2Name": "VENI VIDI VICI",
       "team2Short": "3V",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
-      "time": "2:10 PM",
-      "matchLabel": "lcq - match 1",
-      "series": "BO1",
-      "group": "",
-      "stageLabel": "",
-      "groupOn": false
-    },
-    {
-      "team1Id": "ESB",
-      "team1Name": "ESB TITANS",
-      "team1Short": "ESB",
-      "team2Id": "BAC",
-      "team2Name": "BACON TIME",
-      "team2Short": "BAC",
-      "score1": 0,
-      "score2": 0,
-      "vsDisplay": "VS",
-      "time": "3:10 PM",
-      "matchLabel": "lcq - match 2",
-      "series": "BO1",
+      "time": "4:40 PM",
+      "matchLabel": "MATCH 2",
+      "series": "BO3",
       "group": "",
       "groupOn": false
     },
     {
-      "team1Id": "FLCA",
-      "team1Name": "TEAM FALCONS ACADEMY",
-      "team1Short": "FLCA",
-      "team2Id": "SRGA",
-      "team2Name": "SELANGOR RED GIANTS ACADEMY",
-      "team2Short": "SRGA",
+      "team1Id": "EV",
+      "team1Name": "TEAM EVIL",
+      "team1Short": "EV",
+      "team2Id": "VGR",
+      "team2Name": "VIGOR APEX",
+      "team2Short": "VGR",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
-      "time": "4:10 PM",
-      "matchLabel": "lcq - match 3",
-      "series": "BO1",
+      "time": "7:10 PM",
+      "matchLabel": "MATCH 3",
+      "series": "BO3",
       "group": ""
     },
     {
-      "team1Id": "189",
-      "team1Name": "189 ESPORTS",
-      "team1Short": "189",
-      "team2Id": "SGP",
-      "team2Name": "SAIGON PHANTOM",
-      "team2Short": "SGP",
+      "team1Id": "FCON",
+      "team1Name": "FALCON ESPORTS",
+      "team1Short": "FCON",
+      "team2Id": "TEN",
+      "team2Name": "TENACITY",
+      "team2Short": "TEN",
       "score1": 0,
-      "score2": 1,
-      "vsDisplay": "0 - 1",
-      "time": "5:10 PM",
+      "score2": 0,
+      "vsDisplay": "VS",
+      "time": "9:40 PM",
       "matchLabel": "MATCH 4",
-      "series": "BO1",
+      "series": "BO3",
       "group": ""
     },
     {
@@ -345,7 +345,7 @@
     "Brigida",
     "Midnight"
   ],
-  "stage": "Last Chance Qualifier",
+  "stage": "KNOCKOUT STAGE",
   "todayMatchCount": 4,
   "tomorrowMatchCount": 4,
   "timezone": "GMT+8",
@@ -360,7 +360,7 @@
     "remaining": 0
   },
   "tomorrowSeries": "BO1",
-  "todayTitle": "Last Chance Qualifier",
+  "todayTitle": "KNOCKOUT STAGE",
   "tomorrowTitle": "Open League Qualifier Group",
   "comingUpText": "COMING UP",
   "todaySlides": [
@@ -472,7 +472,7 @@
       ]
     }
   ],
-  "todaySlideCount": 2,
+  "todaySlideCount": 1,
   "tomorrowSlides": [
     {
       "count": 3,
