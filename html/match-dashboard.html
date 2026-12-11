@@ -1547,7 +1547,7 @@
     var changed = false;
     var out = list.map(function (m, i) {
       var cur = (m.matchLabel || '').trim(), want = 'MATCH ' + matchNumberFor(i, day);
-      if ((cur === '' || /^MATCH \d+$/i.test(cur)) && cur !== want) { changed = true; return Object.assign({}, m, { matchLabel: want }); }
+      if (!m.labelManual && (cur === '' || /^MATCH \d+$/i.test(cur)) && cur !== want) { changed = true; return Object.assign({}, m, { matchLabel: want }); }
       return m;
     });
     if (changed && loaded) saveFn(out);   // never save before the server's state has loaded (defaults would overwrite real data)
@@ -1659,7 +1659,7 @@
         lbl.disabled = disabled;
         lbl.addEventListener('blur', (function (idx, inp) { return function () {
           var tm = getMatches().slice();
-          tm[idx] = Object.assign({}, tm[idx], { matchLabel: inp.value });
+          tm[idx] = Object.assign({}, tm[idx], { matchLabel: inp.value, labelManual: inp.value.trim() !== '' });
           saveMatches(tm);
           updateMatchPicker();
         }; })(i, lbl));
@@ -2076,7 +2076,7 @@
         numLbl.value = m.matchLabel || '';
         numLbl.addEventListener('blur', (function (idx, inp) { return function () {
           var tm = getTomorrowMatches().slice();
-          tm[idx] = Object.assign({}, tm[idx], { matchLabel: inp.value });
+          tm[idx] = Object.assign({}, tm[idx], { matchLabel: inp.value, labelManual: inp.value.trim() !== '' });
           saveTomorrowMatches(tm);
         }; })(i, numLbl));
         numLbl.addEventListener('keydown', function (e) { if (e.key === 'Enter') numLbl.blur(); });
