@@ -73,7 +73,7 @@
   "swapped": false,
   "official": true,
   "week": 8,
-  "day": 1,
+  "day": 2,
   "patch": "Starward Decade 1202",
   "map": "Golden Turret",
   "hosts": [
@@ -83,8 +83,8 @@
   ],
   "casters": [
     "None",
-    "Athena",
-    "Hans"
+    "Wolf",
+    "Joshycakes"
   ],
   "enCasters": [
     "Leo",
@@ -94,9 +94,9 @@
   "countdownLabel": "SHOW STARTS IN",
   "goodbyeLabel": "SEE YOU TOMORROW",
   "timer": {
-    "running": false,
-    "endAt": null,
-    "remaining": 0
+    "running": true,
+    "endAt": 1797054905271,
+    "remaining": 10860
   },
   "todayMatches": [
     {
@@ -199,7 +199,7 @@
     "Brigida",
     "Midnight"
   ],
-  "stage": "UPPER BRACKET ROUND 1",
+  "stage": "KNOCKOUT STAGE",
   "todayMatchCount": 2,
   "tomorrowMatchCount": 1,
   "timezone": "GMT+8",
