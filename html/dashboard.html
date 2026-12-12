@@ -1152,9 +1152,17 @@
           <option value="mct">MCT</option>
         </select>
       </div>
+      <div class="settings-row" id="m8-roster-row" style="display:none;">
+        <label>M8 Roster</label>
+        <select id="m8-roster-select">
+          <option value="main">M8 Roster (m8roster.json)</option>
+          <option value="wildcard">M8 Wildcard Roster (m8wildcardroster.json)</option>
+        </select>
+        <span class="settings-status" id="m8-roster-status"></span>
+      </div>
       <div class="settings-row">
         <label></label>
-        <span class="settings-status">Applies live to every open overlay page — asks for confirmation before switching.</span>
+        <span class="settings-status">Applies live to every open overlay page — asks for confirmation before switching. MCT always uses mctroster.json; M8 uses the roster chosen above.</span>
       </div>
     </div>
   </div>
@@ -1178,6 +1186,7 @@
         <button id="dire-debug-btn" class="settings-btn" title="GET /dire/api/debug — find a match that is in its DRAFT right now (fresh draft, few bans/picks filled)">Find Draft</button>
         <button id="dire-debug-ingame-btn" class="settings-btn" title="GET /dire/api/debug?stage=ingame — find a match whose draft is finished and the game has just started (first ~45s)">Find In-Game Start</button>
         <button id="dire-refresh-btn" class="settings-btn" title="GET /dire/api/refresh — fetch the judge's current battle and restart polling">Refresh</button>
+        <button id="dire-refresh-copy" class="settings-btn" type="button" title="Copy the Refresh URL (/dire/api/refresh) — open it from anywhere to refresh the judge's current battle" style="padding:0 10px"><span class="copy-icon">⧉</span></button>
         <span id="dire-action-status" class="settings-status"></span>
       </div>
       <div class="settings-row" id="game-proxy-row">
@@ -1774,9 +1783,22 @@
     window.__dashTheme = theme;   /* read by the Edit tab (per-theme defaults / element lists) */
     window.renderDashTitle();
     themeSelect.value = theme;
+    var m8r = document.getElementById('m8-roster-row'); if (m8r) m8r.style.display = theme === 'playoffs' ? '' : 'none';   /* the roster choice only exists for the M8 theme */
     if (changed && window.__rebuildControlForTheme) window.__rebuildControlForTheme();
     if (window.editThemeChanged) window.editThemeChanged();   /* Edit tab: reload a theme-aware scene with this theme's defaults */
   }
+
+  /* M8 roster choice (M8 theme only): m8roster.json / m8wildcardroster.json — the Match Board + Roster tab pick the change up within a few seconds */
+  var m8RosterSel = document.getElementById('m8-roster-select'), m8RosterCur = 'main';
+  fetch('/api/m8-roster', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(d){ m8RosterCur = d.which === 'wildcard' ? 'wildcard' : 'main'; m8RosterSel.value = m8RosterCur; }).catch(function(){});
+  m8RosterSel.addEventListener('change', function () {
+    var w = m8RosterSel.value;
+    if (w === m8RosterCur) return;
+    if (!window.confirm('Switch the M8 player roster to ' + (w === 'wildcard' ? 'M8 Wildcard Roster (m8wildcardroster.json)' : 'M8 Roster (m8roster.json)') + '?\n\nThe Match Board and Roster tab reload their teams and players.')) { m8RosterSel.value = m8RosterCur; return; }
+    fetch('/api/m8-roster', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ which: w }) })
+      .then(function(r){ return r.json(); }).then(function(d){ m8RosterCur = d.which; m8RosterSel.value = d.which; var st = document.getElementById('m8-roster-status'); st.textContent = 'Saved ✓'; setTimeout(function(){ st.textContent = ''; }, 2000); })
+      .catch(function(){ m8RosterSel.value = m8RosterCur; });
+  });
 
   fetch('/api/theme').then(function(r){ return r.json(); }).then(function(d){
     applyThemeSelect(THEME_VALUES.indexOf(d.theme) !== -1 ? d.theme : 'playoffs');
@@ -2777,8 +2799,7 @@
   var ytCanvasSize = [480, 900];
   var OVERLAYS = [
     {
-      id: 'draft',
-      mainOnly: true,   /* hidden from the Control sidebar in REBROADCAST mode */
+      id: 'draft',   /* listed in BOTH server modes (MAIN and REBROADCAST) */
       name: 'Draft Overlay',
       file: 'Draft.html',
       show: '/overlay/draft/show',
@@ -3026,6 +3047,7 @@
 
   /* ── DOM helpers ──────────────────────────────────────────── */
   var _copyTipTimer = null;
+  (function () { var b = document.getElementById('dire-refresh-copy'); if (b) b.addEventListener('click', function () { copyRoute('/dire/api/refresh', 'Refresh URL', b); }); })();
   function copyRoute(path, label, triggerEl) {
     var url = window.location.origin + path;
     function showTip() {
@@ -8685,14 +8707,14 @@
     var clearBtn = document.getElementById('edit-combo-clear');
     /* Scenes are split by server mode: Draft / Ingame / Postgame pages belong to MAIN, the Rebroadcast-only pages (Fullscreen, Lower Thirds,
        Heatmap, Heatmap 2, Live Comments) to REBROADCAST. The picker lists only the current mode's scenes. */
-    function modeOf(k) { if (!EDIT_CONFIGS[k]) return ''; return /^(Fullscreen|LowerThirds|heatmap2?|livecomments)\.html$/i.test(EDIT_CONFIGS[k].file || '') ? 'REBROADCAST' : 'MAIN'; }
+    function modeOf(k) { if (!EDIT_CONFIGS[k]) return ''; var fl = EDIT_CONFIGS[k].file || ''; if (/^Draft\.html$/i.test(fl)) return 'BOTH'; return /^(Fullscreen|LowerThirds|heatmap2?|livecomments)\.html$/i.test(fl) ? 'REBROADCAST' : 'MAIN'; }
     function curMode() { return window.__dashMode === 'REBROADCAST' ? 'REBROADCAST' : 'MAIN'; }
     var allItems = keys.map(function(k) {
       var label = EDIT_CONFIGS[k].label, i = label.lastIndexOf(' · ');
       return { key: k, label: label, name: i < 0 ? label : label.slice(0, i), group: i < 0 ? 'Other' : label.slice(i + 3) };
     });
     var items = allItems;   /* the current mode's subset — rebuilt by refreshItems() */
-    function refreshItems() { items = allItems.filter(function(it) { return modeOf(it.key) === curMode(); }); }
+    function refreshItems() { items = allItems.filter(function(it) { var m = modeOf(it.key); return m === 'BOTH' || m === curMode(); }); }
     refreshItems();
     var shown = [], hi = 0;
     function esc(t) { return t.replace(/[&<>]/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
@@ -8761,7 +8783,7 @@
     window.editModeChanged = function() {
       refreshItems();
       if (!list.hidden) render(input.dataset.typed === '1' ? input.value : '');
-      if (modeOf(currentConfigKey) === curMode()) return;
+      var cm = modeOf(currentConfigKey); if (cm === 'BOTH' || cm === curMode()) return;
       var first = items.slice().sort(function(a, b) { return a.group.localeCompare(b.group) || a.name.localeCompare(b.name); })[0];
       var editActive = document.querySelector('.tab-btn[data-page="edit"]').classList.contains('active');
       if (first) { if (editActive) loadConfig(first.key); else { currentConfigKey = first.key; sel.value = first.key; input.value = currentLabel(); } return; }

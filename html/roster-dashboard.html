@@ -443,7 +443,7 @@
     var last = null;
     function chk() {
       fetch('/api/theme', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (t) {
-        var th = t && t.theme === 'mct' ? 'mct' : 'm8';
+        var th = (t && t.theme === 'mct' ? 'mct' : 'm8') + ':' + (t && t.m8roster || '');   /* theme + which M8 roster file */
         if (last !== null && th !== last && typeof loadRoster === 'function') loadRoster();
         last = th;
       }).catch(function () {});

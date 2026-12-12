@@ -36,8 +36,12 @@ router.post('/api/api-mode', (req, res) => {
 // Actual read/write lives in lib/theme.js — routes/overlayStyles.js's
 // Edit-tab theme-scoping needs the same accessor.
 router.get('/api/theme', (req, res) => {
-  res.set('Cache-Control', 'no-store').json({ theme: getTheme() });
+  res.set('Cache-Control', 'no-store').json({ theme: getTheme(), m8roster: require('../lib/theme').getM8Roster() });
 });
+
+/* M8 theme: which player roster file is in use — 'main' (data/m8roster.json) or 'wildcard' (data/m8wildcardroster.json). Settings → M8 Roster. */
+router.get('/api/m8-roster', (req, res) => { res.set('Cache-Control', 'no-store').json({ which: require('../lib/theme').getM8Roster() }); });
+router.post('/api/m8-roster', (req, res) => { res.json({ ok: true, which: require('../lib/theme').setM8Roster((req.body || {}).which) }); });
 
 router.post('/api/theme', (req, res) => {
   const theme = setTheme((req.body || {}).theme);

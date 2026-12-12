@@ -82,10 +82,10 @@ app.get('/mapselection/state', function (req, res) {
   res.json(mapSelectionState.get());
 });
 
-// Team roster — one database per theme: M8 (theme 'playoffs') = data/mainroster.json, MCT = data/mctroster.json.
+// Team roster — one database per theme: MCT = data/mctroster.json; M8 (theme 'playoffs') = data/m8roster.json or data/m8wildcardroster.json (Settings → M8 Roster, lib/theme.js).
 // GET /api/roster returns the current theme's file; POST writes to it (same dashboard password as match/standings state).
 function rosterFile() {
-  return path.join(__dirname, 'data', require('./lib/theme').getTheme() === 'mct' ? 'mctroster.json' : 'mainroster.json');
+  return path.join(__dirname, 'data', require('./lib/theme').rosterFileName());
 }
 // Talents (casters / panel hosts) live in their own file, data/talentroster.json: { talents: [ { name, handle } ] } (order = dropdown order,
 // handle = @socials without the @). /api/roster adds them as `talents` (names) + `talentHandles` ({UPPERCASE NAME: handle}) so the pages are unchanged.
@@ -161,7 +161,7 @@ app.use(express.static(path.join(__dirname), {
   index: false,
   setHeaders: function(res, filePath) {
     const p = filePath.split(path.sep).join('/'); // normalize Windows backslashes for the checks below
-    if (p.endsWith('.html') || p.endsWith('.css') || p.includes('/html/js/') || p.endsWith('mainroster.json') || p.includes('/assets/team/logos/') || p.includes('/assets/overlay/ingame/') || p.includes('/anniversary/')) {
+    if (p.endsWith('.html') || p.endsWith('.css') || p.includes('/html/js/') || /roster\.json$/.test(p) || p.includes('/assets/team/logos/') || p.includes('/assets/overlay/ingame/') || p.includes('/anniversary/')) {
       res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
     }
   }
