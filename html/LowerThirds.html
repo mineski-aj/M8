@@ -360,7 +360,7 @@
       3: { bg: { src: A + 'mct_triplebg.png', left: 69, w: 1782 }, icon: null,
            slots: [{ box: 223.5, w: 480, align: 'center' }, { box: 719.5, w: 480, align: 'center' }, { box: 1216.5, w: 480, align: 'center' }] }
     };
-    var stage = $('stage'), tags = {}, current = 0, busy = Promise.resolve(), casters = ['', '', ''];
+    var stage = $('stage'), tags = {}, current = 0, busy = Promise.resolve(), casters = ['', '', ''], handles = ['', '', ''];
 
     function mk(tag, cls, id, css) { var e = document.createElement(tag); e.className = cls; e.id = id; Object.keys(css || {}).forEach(function (k) { e.style[k] = css[k]; }); stage.appendChild(e); return e; }
     Object.keys(VARIANTS).forEach(function (n) {
@@ -394,15 +394,17 @@
     function subIn(sl, delay) { return anim(sl.sub, [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 240, delay: delay, easing: EASE_SNAP }); }
     function subOut(sl, delay) { return anim(sl.sub, [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-8px)' }], { duration: 150, delay: delay, easing: EASE_FAST_IN }); }
 
+    function slotIdxToCaster(si, n) { return (n === 1 ? [0] : n === 2 ? [1, 2] : [0, 1, 2])[si]; }
     function roleLine(slotIdx, tagN, name) {
       var role = (tagN === 1 || (tagN === 3 && slotIdx === 0)) ? 'PANEL HOST' : 'CASTER';
-      return name ? role + ' - @' + name : '';
+      var h = (handles[slotIdxToCaster(slotIdx, tagN)] || '').trim().replace(/^@+/, '');
+      return name ? role + ' - @' + (h || name) : '';
     }
     function namesFor(n) {                          // [{name, sub}] per slot — host = casters[0], caster 1 = [1], caster 2 = [2]
       var idx = n === 1 ? [0] : n === 2 ? [1, 2] : [0, 1, 2];
       var SAMPLE = ['Ranger Emas', 'Pak Pulung', 'Ranger Emas'];
       return idx.map(function (ci, si) {
-        var nm = casters[ci] || (isPreview ? SAMPLE[ci] : '');
+        var nm = casters[ci] || (isPreview && edLT ? SAMPLE[ci] : '');
         return { name: nm.toUpperCase(), sub: roleLine(si, n, nm) };
       });
     }
@@ -435,7 +437,10 @@
     function swapNames(n) {                         // a caster name changed while the tag is on air
       var t = tags[n], data = namesFor(n), ps = [];
       t.slots.forEach(function (sl, i) {
-        if (sl.text === data[i].name) return;
+        if (sl.text === data[i].name) {   // same name — only the @socials line may have changed
+          if (sl.sub.textContent !== data[i].sub) ps.push(subOut(sl, 0).then(function () { sl.sub.textContent = data[i].sub; return subIn(sl, 0); }));
+          return;
+        }
         ps.push(charsOut(Array.prototype.slice.call(sl.name.children), 0).then(function () {
           sl.sub.textContent = data[i].sub;
           return Promise.all([charsIn(build(sl, data[i].name), 20), subIn(sl, 60)]);
@@ -454,7 +459,7 @@
         });
       },
       hide: function (n) { queue(function () { if (current !== n) return null; current = 0; return playOut(n); }); },
-      setCasters: function (c) { casters = c; if (current) queue(function () { return current ? swapNames(current) : null; }); },
+      setCasters: function (c, h) { casters = c; handles = h || ['', '', '']; if (current) queue(function () { return current ? swapNames(current) : null; }); },
       current: function () { return current; }
     };
   })();
@@ -860,9 +865,11 @@
       var c = parseCasters(st);
       TalentPredict.setData(edLT ? TP_SAMPLE : talentData(st, c));
       CountdownBug.setData(edLT ? BUG_SAMPLE : bugData(st));
-      if (c.join('\u0001') === pollMatch.last) return;
-      pollMatch.last = c.join('\u0001');
-      NameTag.setCasters(c);
+      var hs = [0, 1, 2].map(function (i) { return String(((st && st.casterHandles) || [])[i] || '').trim(); });
+      var ck = c.join('\u0001') + '\u0002' + hs.join('\u0001');
+      if (ck === pollMatch.last) return;
+      pollMatch.last = ck;
+      NameTag.setCasters(c, hs);
     }).catch(function () {});
   }
   pollMatch(); setInterval(pollMatch, 1000);

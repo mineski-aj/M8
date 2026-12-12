@@ -977,6 +977,9 @@
 
 <!-- Page: Live Comments (YouTube chat feed controller; the live output is html/livecomments.html, listed in Control) -->
 <div id="page-livecomments" class="page">
+  <div style="display:flex;align-items:center;justify-content:flex-end;gap:8px;padding-bottom:10px;flex-shrink:0;">
+    <a href="/html/livecomments-dashboard.html" target="_blank" class="btn btn-open" style="font-size:12px;padding:5px 14px;text-decoration:none;" title="Open the Live Comments controller in its own tab (for the operator)">Open ↗</a>
+  </div>
   <iframe id="livecomments-iframe" src="/html/livecomments-dashboard.html" allow="autoplay"
     style="width:100%;flex:1;border:none;min-height:0;"></iframe>
 </div>
@@ -7526,6 +7529,7 @@
     [['#sp-cat', 'Sponsor Title (category)', d.sc], ['#sp-logo', 'Sponsor Logo', d.sl]].forEach(function (e) {   /* sponsor loop: position + size (the logo is fitted inside its box) */
       var id = pre + ' ' + e[0];
       els.push({ group: e[1], id: id, name: e[1] }); defs[id] = { left: e[2][0], top: e[2][1], width: e[2][2], height: e[2][3] };
+      if (e[0] === '#sp-cat') defs[id].fontSize = 12;   /* category text size (one line if it fits the width, else two) */
     });
     return { label: label + ' · Fullscreen', file: 'Fullscreen.html', styleFile: 'Fullscreen', defaultsKey: 'sb_edit_defaults_' + key,
              elements: els, defaults: defs, preFn: showFn, showFn: showFn };

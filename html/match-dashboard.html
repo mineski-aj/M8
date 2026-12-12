@@ -453,18 +453,24 @@
       <div class="meta-field grow">
         <div class="meta-label" id="caster-label-0">Caster 1</div>
         <input type="text" id="caster-0" list="talent-list" autocomplete="off" value="None">
+        <div class="meta-label pred-label">@Socials</div>
+        <input type="text" id="handle-0" autocomplete="off" placeholder="@socials (blank = use the name)" maxlength="40">
         <div class="meta-label pred-label">Prediction</div>
         <select id="pred-0" class="pred-sel"></select>
       </div>
       <div class="meta-field grow">
         <div class="meta-label" id="caster-label-1">Caster 2</div>
         <input type="text" id="caster-1" list="talent-list" autocomplete="off" value="None">
+        <div class="meta-label pred-label">@Socials</div>
+        <input type="text" id="handle-1" autocomplete="off" placeholder="@socials (blank = use the name)" maxlength="40">
         <div class="meta-label pred-label">Prediction</div>
         <select id="pred-1" class="pred-sel"></select>
       </div>
       <div class="meta-field grow">
         <div class="meta-label" id="caster-label-2">Caster 3</div>
         <input type="text" id="caster-2" list="talent-list" autocomplete="off" value="None">
+        <div class="meta-label pred-label">@Socials</div>
+        <input type="text" id="handle-2" autocomplete="off" placeholder="@socials (blank = use the name)" maxlength="40">
         <div class="meta-label pred-label">Prediction</div>
         <select id="pred-2" class="pred-sel"></select>
       </div>
@@ -737,6 +743,7 @@
     [0,1,2].forEach(function (i) {
       var hs = document.getElementById('host-'      + i); if (hs) hs.value = hosts[i]     || 'None';
       var cs = document.getElementById('caster-'    + i); if (cs) cs.value = casters[i]   || 'None';
+      var hd = document.getElementById('handle-'    + i); if (hd && document.activeElement !== hd) hd.value = (localState.casterHandles || [])[i] || '';
       var ec = document.getElementById('en-caster-' + i); if (ec) ec.value = enCasters[i] || 'None';
       var pn = document.getElementById('panel-'     + i); if (pn) pn.value = panel[i]     || 'None';
     });
@@ -818,6 +825,7 @@
     [0,1,2].forEach(function (i) {
       var hs = document.getElementById('host-'      + i); if (hs) hs.value = hosts[i]     || 'None';
       var cs = document.getElementById('caster-'    + i); if (cs) cs.value = casters[i]   || 'None';
+      var hd = document.getElementById('handle-'    + i); if (hd && document.activeElement !== hd) hd.value = ((s.casterHandles || [])[i]) || '';
       var ec = document.getElementById('en-caster-' + i); if (ec) ec.value = enCasters[i] || 'None';
       var pn = document.getElementById('panel-'     + i); if (pn) pn.value = panel[i]     || 'None';
     });
@@ -2242,11 +2250,26 @@
       push({ hosts: hosts });
     });
     bindTalentInput(document.getElementById('caster-' + i), function (val) {
+      /* the list match is NOT case-sensitive ("wolf" = "Wolf"); a listed name fills its @socials box automatically, "None" clears it */
+      var tl = (roster && roster.talents) || [], hit = null;
+      for (var q = 0; q < tl.length; q++) if (String(tl[q]).toLowerCase() === String(val).trim().toLowerCase()) { hit = tl[q]; break; }
+      if (hit) { val = hit; document.getElementById('caster-' + i).value = hit; }
+      var hbox = document.getElementById('handle-' + i), th = (roster && roster.talentHandles) || {}, hv = null;
+      if (hit) hv = th[String(hit).toUpperCase()] || '';
+      else if (/^none$|^$/i.test(String(val).trim())) hv = '';
+      if (hv !== null && hbox) {
+        hbox.value = hv;
+        var hh = (localState.casterHandles || ['', '', '']).slice(); hh[i] = hv; localState.casterHandles = hh; push({ casterHandles: hh });
+      }
       var casters = (localState.casters || ['None','None','None']).slice();
       casters[i] = val;
       localState.casters = casters;
       push({ casters: casters });
     });
+    (function (hi) {   /* @socials box: saved on blur / Enter (blank = the Name Tag uses the caster's name) */
+      function save() { var h = (localState.casterHandles || ['', '', '']).slice(); var v = hi.value.trim().replace(/^@+/, ''); if (h[i] === v) return; h[i] = v; localState.casterHandles = h; push({ casterHandles: h }); }
+      hi.addEventListener('blur', save); hi.addEventListener('keydown', function (e) { if (e.key === 'Enter') hi.blur(); });
+    })(document.getElementById('handle-' + i));
     bindTalentInput(document.getElementById('en-caster-' + i), function (val) {
       var enCasters = (localState.enCasters || ['None','None','None']).slice();
       enCasters[i] = val;

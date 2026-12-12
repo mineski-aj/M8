@@ -86,7 +86,7 @@
 
     /* sponsors — top right, beside the HUD's top line */
     #sp-cat { left: 1696px; top: 26px; width: 174px; height: 34px; display: flex; align-items: flex-end; justify-content: center; text-align: center;
-      font-family: 'Monument Extended', sans-serif; font-weight: 400; font-size: 12px; line-height: 15px; color: #fff;
+      font-family: 'Monument Extended', sans-serif; font-weight: 400; font-size: 12px; line-height: 1.25; color: #fff;
       text-transform: uppercase; white-space: nowrap; opacity: 0; transition: opacity 400ms; }
     #sp-logo { left: 1696px; top: 66px; width: 174px; height: 58px; object-fit: contain; object-position: center center; opacity: 0; transition: opacity 400ms; }
     #sp-cat.on, #sp-logo.on { opacity: 1; }
@@ -586,12 +586,23 @@
       }
       return w.slice(0, best).join(' ') + '<br>' + w.slice(best).join(' ');
     }
+    /* one line when the whole category fits the box width (Edit tab: width + font size), otherwise two balanced lines (one above, one below) */
+    var curCat = '', fitKey = '', mc = document.createElement('canvas').getContext('2d');
+    function paintCat() {
+      var cs = getComputedStyle(cat), w = cat.clientWidth, t = curCat.toUpperCase();
+      var key = [curCat, w, cs.fontSize, cs.fontFamily].join('|'); if (key === fitKey) return; fitKey = key;
+      mc.font = '400 ' + cs.fontSize + ' ' + cs.fontFamily;
+      var one = mc.measureText(t).width <= w;
+      cat.innerHTML = one ? curCat.replace(/&/g, '&amp;').replace(/</g, '&lt;') : twoLines(curCat);
+    }
+    setInterval(function () { if (curCat) paintCat(); }, 300);   // follows live width / font-size edits
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitKey = ''; paintCat(); });
     function whiteUrl(src) { return src.replace(/\/([^\/]+)$/, '/white/$1'); }
     function show(i) {
       var it = list[i]; if (!it) return;
       cat.classList.remove('on'); logo.classList.remove('on');
       setTimeout(function () {
-        cat.innerHTML = twoLines(it.category || '');
+        curCat = String(it.category || ''); fitKey = ''; paintCat();
         logo.onerror = function () { logo.onerror = null; logo.src = it.src; };
         logo.src = whiteUrl(it.src);
         cat.classList.add('on'); logo.classList.add('on');
@@ -1311,7 +1322,8 @@
   fetch('/api/overlay-styles?file=Fullscreen', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (styles) {
     if (!styles || document.getElementById('sb-live-edit')) return;
     var css = Object.keys(styles).filter(function (sel) { return /^#(sch|tmr|cr|lb)-/.test(sel) || /^#waiting[: .]/.test(sel); }).map(function (sel) {
-      var d = Object.keys(styles[sel]).filter(function (p) { return ['left', 'top', 'width', 'height'].indexOf(p) !== -1; }).map(function (p) { return p + ':' + styles[sel][p] + ' !important'; });
+      var okp = ['left', 'top', 'width', 'height'].concat(/#sp-cat$/.test(sel) ? ['fontSize'] : []);   /* the sponsor title also takes a font size */
+      var d = Object.keys(styles[sel]).filter(function (p) { return okp.indexOf(p) !== -1; }).map(function (p) { return (p === 'fontSize' ? 'font-size' : p) + ':' + styles[sel][p] + (p === 'fontSize' && !/px$/.test(String(styles[sel][p])) ? 'px' : '') + ' !important'; });
       return sel + '{' + d.join(';') + '}';
     }).join('\n');
     if (!css) return;

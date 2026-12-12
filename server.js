@@ -87,9 +87,19 @@ app.get('/mapselection/state', function (req, res) {
 function rosterFile() {
   return path.join(__dirname, 'data', require('./lib/theme').getTheme() === 'mct' ? 'mctroster.json' : 'mainroster.json');
 }
+// Talents (casters / panel hosts) live in their own file, data/talentroster.json: { talents: [ { name, handle } ] } (order = dropdown order,
+// handle = @socials without the @). /api/roster adds them as `talents` (names) + `talentHandles` ({UPPERCASE NAME: handle}) so the pages are unchanged.
+function readTalents() {
+  try {
+    var t = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'talentroster.json'), 'utf8')).talents || [], handles = {};
+    t = t.filter(function (x) { return x && x.name; });
+    t.forEach(function (x) { handles[String(x.name).toUpperCase()] = String(x.handle || '').replace(/^@+/, ''); });
+    return { talents: t.map(function (x) { return String(x.name); }), talentHandles: handles };
+  } catch (e) { return { talents: [], talentHandles: {} }; }
+}
 app.get('/api/roster', function (req, res) {
   try {
-    res.set('Cache-Control', 'no-store').json(JSON.parse(fs.readFileSync(rosterFile(), 'utf8')));
+    res.set('Cache-Control', 'no-store').json(Object.assign(JSON.parse(fs.readFileSync(rosterFile(), 'utf8')), readTalents()));
   } catch (e) {
     res.status(500).json({ error: 'Could not read roster' });
   }
@@ -103,6 +113,7 @@ app.post('/api/roster', function (req, res) {
     return res.status(400).json({ error: 'Payload must include teams and players' });
   }
   try {
+    delete data.talents; delete data.talentHandles;   // talents are kept in data/talentroster.json, never in the team roster files
     fs.writeFileSync(rosterFile(), JSON.stringify(data, null, 2));
     res.json({ ok: true });
   } catch (e) {

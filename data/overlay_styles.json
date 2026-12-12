@@ -10182,16 +10182,17 @@
       "top": "942px"
     },
     "#waiting.tvc #sp-cat": {
-      "left": "1574px",
-      "top": "822px",
-      "width": "174px",
-      "height": "34px"
+      "left": "1545px",
+      "top": "839px",
+      "width": "220px",
+      "height": "36px",
+      "fontSize": "16px"
     },
     "#waiting.tvc #sp-logo": {
-      "left": "1563px",
+      "left": "1480px",
       "top": "858px",
-      "width": "200px",
-      "height": "66.7px"
+      "width": "350px",
+      "height": "116.7px"
     },
     "#lb-name1": {
       "left": "205px",
@@ -10319,6 +10320,36 @@
     },
     "#hmm-photo": {
       "left": "823px"
+    }
+  },
+  "LowerThirds::mct": {
+    "#nt2-bg": {
+      "left": "298px",
+      "top": "896px",
+      "width": "1324px",
+      "height": "99px"
+    },
+    "#nt2-icon": {
+      "left": "910px",
+      "top": "922px",
+      "width": "64px",
+      "height": "48px"
+    },
+    "#nt2-name0": {
+      "left": "342px",
+      "top": "905px"
+    },
+    "#nt2-sub0": {
+      "left": "342px",
+      "top": "953px"
+    },
+    "#nt2-name1": {
+      "left": "1039px",
+      "top": "905px"
+    },
+    "#nt2-sub1": {
+      "left": "1039px",
+      "top": "953px"
     }
   }
 }

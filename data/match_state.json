@@ -82,7 +82,7 @@
     "Thea"
   ],
   "casters": [
-    "None",
+    "Wolf",
     "Wolf",
     "Joshycakes"
   ],
@@ -234,7 +234,7 @@
           "series": "BO3",
           "group": "",
           "stageLabel": "",
-          "matchLabel": "match 7",
+          "matchLabel": "match 7 - LB",
           "groupOn": false,
           "score1": 0,
           "score2": 0
@@ -289,7 +289,7 @@
           "series": "BO3",
           "group": "",
           "stageLabel": "",
-          "matchLabel": "match 8",
+          "matchLabel": "match 8 - UB Final",
           "score1": 0,
           "score2": 0
         },
@@ -389,5 +389,10 @@
       "Last Chance Qualifier",
       "Open League Qualifier Group"
     ]
-  }
+  },
+  "casterHandles": [
+    "Test",
+    "wolfcasts",
+    "jcakesofficial"
+  ]
 }
