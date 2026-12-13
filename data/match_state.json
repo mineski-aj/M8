@@ -1,37 +1,37 @@
 {
   "home": {
-    "teamId": "FLCA",
-    "name": "TEAM FALCONS ACADEMY",
-    "short": "FLCA",
+    "teamId": "FCON",
+    "name": "FALCON ESPORTS",
+    "short": "FCON",
     "score": 0,
     "lineup": [
       {
         "role": "EXP LANER",
-        "ign": "Rhylie",
-        "id": "local1796614746682244"
+        "ign": "NewCold",
+        "id": "local1796613518126355"
       },
       {
         "role": "JUNGLER",
-        "ign": "Veyn",
-        "id": "local1796614747780680"
+        "ign": "Lucky",
+        "id": "local1796613518693467"
       },
       {
         "role": "MID LANER",
-        "ign": "Stella",
-        "id": "local1796614748385754"
+        "ign": "PS",
+        "id": "local1796613519164602"
       },
       {
         "role": "ROAMER",
-        "ign": "Lawrencio",
-        "id": "local17966147488975"
+        "ign": "KidX",
+        "id": "local1796613519624696"
       },
       {
         "role": "GOLD LANER",
-        "ign": "ARISZE",
-        "id": "local1796614749412709"
+        "ign": "OP",
+        "id": "local1796613520123947"
       }
     ],
-    "coach": "EdsDro"
+    "coach": "Jina"
   },
   "away": {
     "teamId": "VGR",
@@ -67,13 +67,13 @@
     ],
     "coach": "Naga"
   },
-  "series": "BO5",
+  "series": "BO7",
   "game": 1,
-  "match": 1,
+  "match": 2,
   "swapped": false,
   "official": true,
   "week": 8,
-  "day": 3,
+  "day": 5,
   "patch": "Starward Decade 1202",
   "map": "Golden Turret",
   "hosts": [
@@ -91,7 +91,7 @@
     "Naisou",
     "Renmar"
   ],
-  "countdownLabel": "SHOW STARTS IN",
+  "countdownLabel": "SHOW RESUMES IN",
   "goodbyeLabel": "SEE YOU TOMORROW",
   "timer": {
     "running": false,
@@ -199,7 +199,7 @@
     "Brigida",
     "Midnight"
   ],
-  "stage": "KNOCKOUT FINAL",
+  "stage": "GRAND FINALS",
   "todayMatchCount": 1,
   "tomorrowMatchCount": 1,
   "timezone": "GMT+8",
