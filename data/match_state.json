@@ -34,46 +34,46 @@
     "coach": "EdsDro"
   },
   "away": {
-    "teamId": "SGP",
-    "name": "SAIGON PHANTOM",
-    "short": "SGP",
+    "teamId": "VGR",
+    "name": "VIGOR APEX",
+    "short": "VGR",
     "score": 0,
     "lineup": [
       {
         "role": "EXP LANER",
-        "ign": "Meow",
-        "id": "local1796613428238233"
+        "ign": "Shadoww",
+        "id": "local1796615116028398"
       },
       {
         "role": "JUNGLER",
-        "ign": "Joww",
-        "id": "local1796613429159306"
+        "ign": "Detective",
+        "id": "local1796615116702962"
       },
       {
         "role": "MID LANER",
-        "ign": "HeHeHeHeHe",
-        "id": "local179661342973341"
+        "ign": "RAA",
+        "id": "local1796615117758659"
       },
       {
         "role": "ROAMER",
-        "ign": "Gnart",
-        "id": "local1796613430361981"
+        "ign": "Boxi",
+        "id": "local1796615154032733"
       },
       {
         "role": "GOLD LANER",
-        "ign": "Daylight",
-        "id": "local1796613430915845"
+        "ign": "Vincen",
+        "id": "local1796615119322711"
       }
     ],
-    "coach": "Bear"
+    "coach": "Naga"
   },
-  "series": "BO3",
+  "series": "BO5",
   "game": 1,
   "match": 1,
   "swapped": false,
   "official": true,
   "week": 8,
-  "day": 2,
+  "day": 3,
   "patch": "Starward Decade 1202",
   "map": "Golden Turret",
   "hosts": [
@@ -83,8 +83,8 @@
   ],
   "casters": [
     "Wolf",
-    "Wolf",
-    "Joshycakes"
+    "Uomi",
+    "Burrito"
   ],
   "enCasters": [
     "Leo",
@@ -94,42 +94,42 @@
   "countdownLabel": "SHOW STARTS IN",
   "goodbyeLabel": "SEE YOU TOMORROW",
   "timer": {
-    "running": true,
-    "endAt": 1797054905271,
-    "remaining": 10860
+    "running": false,
+    "endAt": null,
+    "remaining": 0
   },
   "todayMatches": [
     {
       "team1Id": "FLCA",
       "team1Name": "TEAM FALCONS ACADEMY",
       "team1Short": "FLCA",
-      "team2Id": "SGP",
-      "team2Name": "SAIGON PHANTOM",
-      "team2Short": "SGP",
+      "team2Id": "VGR",
+      "team2Name": "VIGOR APEX",
+      "team2Short": "VGR",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
       "time": "2:10 PM",
-      "matchLabel": "match 5",
-      "series": "BO3",
+      "matchLabel": "MATCH 9",
+      "series": "BO5",
       "group": "",
       "stageLabel": "",
       "groupOn": false,
       "labelManual": true
     },
     {
-      "team1Id": "VGR",
-      "team1Name": "VIGOR APEX",
-      "team1Short": "VGR",
-      "team2Id": "FCON",
-      "team2Name": "FALCON ESPORTS",
-      "team2Short": "FCON",
+      "team1Id": "FCON",
+      "team1Name": "FALCON ESPORTS",
+      "team1Short": "FCON",
+      "team2Id": "",
+      "team2Name": "",
+      "team2Short": "",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
       "time": "4:40 PM",
-      "matchLabel": "match 6",
-      "series": "BO3",
+      "matchLabel": "match 2",
+      "series": "BO7",
       "group": "",
       "groupOn": false,
       "labelManual": true
@@ -199,8 +199,8 @@
     "Brigida",
     "Midnight"
   ],
-  "stage": "KNOCKOUT STAGE",
-  "todayMatchCount": 2,
+  "stage": "KNOCKOUT FINAL",
+  "todayMatchCount": 1,
   "tomorrowMatchCount": 1,
   "timezone": "GMT+8",
   "predictions": [
@@ -214,27 +214,27 @@
     "remaining": 0
   },
   "tomorrowSeries": "BO1",
-  "todayTitle": "UPPER BRACKET ROUND 1",
+  "todayTitle": "LOWER BRACKET FINAL",
   "tomorrowTitle": "LOWER BRACKET FINALS",
   "comingUpText": "COMING UP",
   "todaySlides": [
     {
       "count": 1,
       "timezone": "GMT+8",
-      "title": "LOWER BRACKET",
+      "title": "GRAND FINAL",
       "matches": [
         {
-          "team1Id": "",
-          "team1Name": "",
-          "team1Short": "",
+          "team1Id": "FCON",
+          "team1Name": "FALCON ESPORTS",
+          "team1Short": "FCON",
           "team2Id": "",
           "team2Name": "",
           "team2Short": "",
-          "time": "7:10PM",
-          "series": "BO3",
+          "time": "6:20PM",
+          "series": "BO7",
           "group": "",
           "stageLabel": "",
-          "matchLabel": "match 7 - LB",
+          "matchLabel": "MATCH 10",
           "groupOn": false,
           "score1": 0,
           "score2": 0
@@ -326,7 +326,7 @@
       ]
     }
   ],
-  "todaySlideCount": 3,
+  "todaySlideCount": 2,
   "tomorrowSlides": [
     {
       "count": 1,
@@ -392,7 +392,7 @@
   },
   "casterHandles": [
     "Test",
-    "wolfcasts",
-    "jcakesofficial"
+    "uomiph",
+    "burritocastph"
   ]
 }
