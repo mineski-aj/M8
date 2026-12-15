@@ -3,25 +3,49 @@
     "MAIN": {
       "categories": [
         {
-          "id": "cat_main",
-          "name": "Powered by",
-          "duration": 4,
+          "id": "cat_mxob58e4357",
+          "name": "Official Gaming Phone",
+          "duration": 30,
           "logos": [
-            "Moonton.png"
+            "REALME.png"
           ]
         },
         {
-          "id": "cat_msofvnao999",
-          "name": "Premium Partner",
-          "duration": 2,
+          "id": "cat_mxob5nlr966",
+          "name": "Official Payment Partner",
+          "duration": 30,
           "logos": [
-            "Toshiba.png"
+            "VISA.png"
           ]
         },
         {
-          "id": "cat_mxcvg97p760",
-          "name": "Supported By",
-          "duration": 3,
+          "id": "cat_mxob5z9i664",
+          "name": "Official Trading Card Partner",
+          "duration": 15,
+          "logos": [
+            "1PLAY.png"
+          ]
+        },
+        {
+          "id": "cat_mxob6b9c434",
+          "name": "Official Chair Partner",
+          "duration": 15,
+          "logos": [
+            "TODAK-WHITE.png"
+          ]
+        },
+        {
+          "id": "cat_mxob6m3l743",
+          "name": "Official Accomodations Partner",
+          "duration": 5,
+          "logos": [
+            "RESERVATIONAI.png"
+          ]
+        },
+        {
+          "id": "cat_mxob763h953",
+          "name": "Supported by",
+          "duration": 5,
           "logos": [
             "SAT-White.png",
             "TEST-White.png"
@@ -55,7 +79,48 @@
       "eventsEnabled": false
     },
     "ID": {
-      "categories": [],
+      "categories": [
+        {
+          "id": "cat_mxoblwh8271",
+          "name": "Official Gaming Phone",
+          "duration": 30,
+          "logos": [
+            "REALME.png"
+          ]
+        },
+        {
+          "id": "cat_mxobm2du65",
+          "name": "Official Payment Partner",
+          "duration": 30,
+          "logos": [
+            "VISA.png"
+          ]
+        },
+        {
+          "id": "cat_mxobm4r6276",
+          "name": "Official Trading Card Partner",
+          "duration": 15,
+          "logos": [
+            "1PLAY.png"
+          ]
+        },
+        {
+          "id": "cat_mxobme9i459",
+          "name": "Official Chair Partner",
+          "duration": 15,
+          "logos": [
+            "TODAK-WHITE.png"
+          ]
+        },
+        {
+          "id": "cat_mxobmjh0100",
+          "name": "Official Accomodations Partner",
+          "duration": 5,
+          "logos": [
+            "RESERVATIONAI.png"
+          ]
+        }
+      ],
       "hiddenInIngame": [],
       "hiddenInSponsorsPage": [],
       "events": {
@@ -76,11 +141,43 @@
     "MY": {
       "categories": [
         {
-          "id": "cat_mx4qpa3w715",
-          "name": "test",
-          "duration": 3,
+          "id": "cat_mxobogl2745",
+          "name": "Official Gaming Phone",
+          "duration": 30,
           "logos": [
-            "DOMODOMO.png"
+            "REALME.png"
+          ]
+        },
+        {
+          "id": "cat_mxobohz7381",
+          "name": "Official Payment Partner",
+          "duration": 30,
+          "logos": [
+            "VISA.png"
+          ]
+        },
+        {
+          "id": "cat_mxobom4q167",
+          "name": "Official Trading Card Partner",
+          "duration": 15,
+          "logos": [
+            "1PLAY.png"
+          ]
+        },
+        {
+          "id": "cat_mxoboqhm589",
+          "name": "Official Chair Partner",
+          "duration": 15,
+          "logos": [
+            "TODAK-WHITE.png"
+          ]
+        },
+        {
+          "id": "cat_mxobovja803",
+          "name": "Official Accomodations Partner",
+          "duration": 5,
+          "logos": [
+            "RESERVATIONAI.png"
           ]
         }
       ],
@@ -104,20 +201,43 @@
     "PH": {
       "categories": [
         {
-          "id": "cat_mxcyb7zh434",
-          "name": "Premium Partner",
+          "id": "cat_mxoc08gp269",
+          "name": "Official Gaming Phone",
           "duration": 30,
           "logos": [
-            "Toshiba.png"
+            "REALME.png"
           ]
         },
         {
-          "id": "cat_mxcyb8nk268",
-          "name": "Supported by",
+          "id": "cat_mxoc09xs149",
+          "name": "Official Payment Partner",
+          "duration": 30,
+          "logos": [
+            "VISA.png"
+          ]
+        },
+        {
+          "id": "cat_mxoc0efo2",
+          "name": "Official Trading Card Partner",
+          "duration": 15,
+          "logos": [
+            "1PLAY.png"
+          ]
+        },
+        {
+          "id": "cat_mxoc0hsi717",
+          "name": "Official Chair Partner",
+          "duration": 15,
+          "logos": [
+            "TODAK-WHITE.png"
+          ]
+        },
+        {
+          "id": "cat_mxoc0nm26",
+          "name": "Official Accomodations Partner",
           "duration": 5,
           "logos": [
-            "SAT-White.png",
-            "TEST-White.png"
+            "RESERVATIONAI.png"
           ]
         }
       ],
@@ -141,35 +261,57 @@
     "TH": {
       "categories": [
         {
-          "id": "cat_mxcvgwl3360",
-          "name": "Powered By",
-          "duration": 3,
+          "id": "cat_mxoc299u85",
+          "name": "Official Gaming Phone",
+          "duration": 30,
           "logos": [
-            "Moonton.png"
+            "REALME.png"
           ]
         },
         {
-          "id": "cat_mxcvh5s8878",
-          "name": "Premium Partner",
-          "duration": 3,
+          "id": "cat_mxoc2d8q434",
+          "name": "Official Payment Partner",
+          "duration": 30,
           "logos": [
-            "Toshiba.png"
+            "VISA.png"
           ]
         },
         {
-          "id": "cat_mxcvhccc256",
-          "name": "Supplier",
-          "duration": 3,
+          "id": "cat_mxoc2eug547",
+          "name": "Official Trading Card Partner",
+          "duration": 15,
           "logos": [
-            "TODAK-WHITE.png",
-            "TRUE5G.png",
-            "RICHMANSHOP.png"
+            "1PLAY.png"
           ]
         },
         {
-          "id": "cat_mxcvhr48213",
-          "name": "Supported By",
-          "duration": 3,
+          "id": "cat_mxoc2hlm486",
+          "name": "Official Chair Partner",
+          "duration": 15,
+          "logos": [
+            "TODAK-WHITE.png"
+          ]
+        },
+        {
+          "id": "cat_mxoc2la4595",
+          "name": "Official Home Appliances Partner",
+          "duration": 15,
+          "logos": [
+            "TOSHIBA.png"
+          ]
+        },
+        {
+          "id": "cat_mxoc2p92631",
+          "name": "Official Accomodations Partner",
+          "duration": 5,
+          "logos": [
+            "RESERVATIONAI.png"
+          ]
+        },
+        {
+          "id": "cat_mxoc2xt3267",
+          "name": "Supported by",
+          "duration": 5,
           "logos": [
             "SAT-White.png",
             "TEST-White.png"

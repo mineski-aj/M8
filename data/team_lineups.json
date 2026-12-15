@@ -326,28 +326,28 @@
   "VGR": [
     {
       "role": "EXP LANER",
-      "ign": "Shadoww",
-      "id": "local1796615116028398"
+      "ign": "",
+      "id": ""
     },
     {
       "role": "JUNGLER",
-      "ign": "Detective",
-      "id": "local1796615116702962"
+      "ign": "",
+      "id": ""
     },
     {
       "role": "MID LANER",
-      "ign": "RAA",
-      "id": "local1796615117758659"
+      "ign": "",
+      "id": ""
     },
     {
       "role": "ROAMER",
-      "ign": "Boxi",
-      "id": "local1796615154032733"
+      "ign": "",
+      "id": ""
     },
     {
       "role": "GOLD LANER",
-      "ign": "Vincen",
-      "id": "local1796615119322711"
+      "ign": "",
+      "id": ""
     }
   ],
   "TEN": [
@@ -380,28 +380,28 @@
   "FCON": [
     {
       "role": "EXP LANER",
-      "ign": "NewCold",
-      "id": "local1796613518126355"
+      "ign": "",
+      "id": ""
     },
     {
       "role": "JUNGLER",
-      "ign": "Lucky",
-      "id": "local1796613518693467"
+      "ign": "",
+      "id": ""
     },
     {
       "role": "MID LANER",
-      "ign": "PS",
-      "id": "local1796613519164602"
+      "ign": "",
+      "id": ""
     },
     {
       "role": "ROAMER",
-      "ign": "KidX",
-      "id": "local1796613519624696"
+      "ign": "",
+      "id": ""
     },
     {
       "role": "GOLD LANER",
-      "ign": "OP",
-      "id": "local1796613520123947"
+      "ign": "",
+      "id": ""
     }
   ]
 }

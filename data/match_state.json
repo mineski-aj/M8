@@ -7,28 +7,28 @@
     "lineup": [
       {
         "role": "EXP LANER",
-        "ign": "NewCold",
-        "id": "local1796613518126355"
+        "ign": "",
+        "id": ""
       },
       {
         "role": "JUNGLER",
-        "ign": "Lucky",
-        "id": "local1796613518693467"
+        "ign": "",
+        "id": ""
       },
       {
         "role": "MID LANER",
-        "ign": "PS",
-        "id": "local1796613519164602"
+        "ign": "",
+        "id": ""
       },
       {
         "role": "ROAMER",
-        "ign": "KidX",
-        "id": "local1796613519624696"
+        "ign": "",
+        "id": ""
       },
       {
         "role": "GOLD LANER",
-        "ign": "OP",
-        "id": "local1796613520123947"
+        "ign": "",
+        "id": ""
       }
     ],
     "coach": "Jina"
@@ -41,35 +41,35 @@
     "lineup": [
       {
         "role": "EXP LANER",
-        "ign": "Shadoww",
-        "id": "local1796615116028398"
+        "ign": "",
+        "id": ""
       },
       {
         "role": "JUNGLER",
-        "ign": "Detective",
-        "id": "local1796615116702962"
+        "ign": "",
+        "id": ""
       },
       {
         "role": "MID LANER",
-        "ign": "RAA",
-        "id": "local1796615117758659"
+        "ign": "",
+        "id": ""
       },
       {
         "role": "ROAMER",
-        "ign": "Boxi",
-        "id": "local1796615154032733"
+        "ign": "",
+        "id": ""
       },
       {
         "role": "GOLD LANER",
-        "ign": "Vincen",
-        "id": "local1796615119322711"
+        "ign": "",
+        "id": ""
       }
     ],
     "coach": "Naga"
   },
-  "series": "BO7",
+  "series": "BO5",
   "game": 1,
-  "match": 2,
+  "match": 1,
   "swapped": false,
   "official": true,
   "week": 8,
@@ -91,7 +91,7 @@
     "Naisou",
     "Renmar"
   ],
-  "countdownLabel": "SHOW RESUMES IN",
+  "countdownLabel": "SHOW STARTS IN",
   "goodbyeLabel": "SEE YOU TOMORROW",
   "timer": {
     "running": false,
@@ -100,12 +100,12 @@
   },
   "todayMatches": [
     {
-      "team1Id": "FLCA",
-      "team1Name": "TEAM FALCONS ACADEMY",
-      "team1Short": "FLCA",
-      "team2Id": "VGR",
-      "team2Name": "VIGOR APEX",
-      "team2Short": "VGR",
+      "team1Id": "",
+      "team1Name": "",
+      "team1Short": "",
+      "team2Id": "",
+      "team2Name": "",
+      "team2Short": "",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
@@ -224,9 +224,9 @@
       "title": "GRAND FINAL",
       "matches": [
         {
-          "team1Id": "FCON",
-          "team1Name": "FALCON ESPORTS",
-          "team1Short": "FCON",
+          "team1Id": "",
+          "team1Name": "",
+          "team1Short": "",
           "team2Id": "",
           "team2Name": "",
           "team2Short": "",

@@ -998,7 +998,7 @@
       <div id="control-panel-hdr">
         <span id="control-panel-title"></span>
         <div id="ingame-set-btns" style="display:none">
-          <button type="button" class="set-btn" data-set="MAIN">Main</button>
+          <button type="button" class="set-btn" data-set="MAIN">Global</button>
           <button type="button" class="set-btn" data-set="ID">ID</button>
           <button type="button" class="set-btn" data-set="MY">MY</button>
           <button type="button" class="set-btn" data-set="PH">PH</button>
@@ -3279,7 +3279,7 @@
     previewIframe.style.top  = Math.round((wrap.clientHeight - scaledH) / 2) + 'px';
   }
 
-  /* Ingame country set (Main / ID / MY / PH): the preview + Open link load ingame.html?set=<SET>, so sponsors etc. match that feed */
+  /* Ingame country set (Global (key MAIN) / ID / MY / PH): the preview + Open link load ingame.html?set=<SET>, so sponsors etc. match that feed */
   var ingameSetBtns = document.getElementById('ingame-set-btns');
   var ingameSet = 'MAIN';
   try { var _s = (localStorage.getItem('ingameSet') || '').toUpperCase(); if (['MAIN','ID','MY','PH','TH'].indexOf(_s) !== -1) ingameSet = _s; } catch (e) {}
