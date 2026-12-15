@@ -10713,5 +10713,231 @@
       "width": "225px",
       "height": "82.9px"
     }
+  },
+  "LowerThirds::playoffs": {
+    "#m8p-title": {
+      "left": "0px",
+      "top": "0px",
+      "width": "1920px",
+      "height": "1080px"
+    },
+    "#m8p-stage": {
+      "left": "57px",
+      "top": "1029px",
+      "width": "150px",
+      "height": "14px"
+    },
+    "#m8p-match": {
+      "left": "221px",
+      "top": "1029px",
+      "width": "190px",
+      "height": "14px"
+    },
+    "#m8p-card0": {
+      "left": "364px",
+      "top": "896px",
+      "width": "416px",
+      "height": "159px"
+    },
+    "#m8p-photo0": {
+      "left": "655px",
+      "top": "868px",
+      "width": "120px",
+      "height": "135px"
+    },
+    "#m8p-pimg0": {
+      "left": "-70px",
+      "top": "0px",
+      "width": "250px",
+      "height": "250px"
+    },
+    "#m8p-name0": {
+      "left": "634px",
+      "top": "1001px",
+      "width": "130px",
+      "height": "24px"
+    },
+    "#m8p-logoA0": {
+      "left": "441px",
+      "top": "941px",
+      "width": "60px",
+      "height": "60px"
+    },
+    "#m8p-logoB0": {
+      "left": "586px",
+      "top": "944px",
+      "width": "60px",
+      "height": "60px"
+    },
+    "#m8p-scA0": {
+      "left": "493.5px",
+      "top": "947px",
+      "width": "50px",
+      "height": "36px"
+    },
+    "#m8p-scB0": {
+      "left": "542px",
+      "top": "947px",
+      "width": "50px",
+      "height": "36px"
+    },
+    "#m8p-triA0": {
+      "left": "489px",
+      "top": "985px",
+      "width": "60px",
+      "height": "14px"
+    },
+    "#m8p-triB0": {
+      "left": "535px",
+      "top": "985px",
+      "width": "60px",
+      "height": "14px"
+    },
+    "#m8p-red0": {
+      "left": "538px",
+      "top": "960px",
+      "width": "12px",
+      "height": "12px"
+    },
+    "#m8p-card1": {
+      "left": "727px",
+      "top": "896px",
+      "width": "416px",
+      "height": "159px"
+    },
+    "#m8p-photo1": {
+      "left": "1017px",
+      "top": "868px",
+      "width": "120px",
+      "height": "135px"
+    },
+    "#m8p-pimg1": {
+      "left": "-70px",
+      "top": "0px",
+      "width": "250px",
+      "height": "250px"
+    },
+    "#m8p-name1": {
+      "left": "997px",
+      "top": "1001px",
+      "width": "130px",
+      "height": "24px"
+    },
+    "#m8p-logoA1": {
+      "left": "804px",
+      "top": "941px",
+      "width": "60px",
+      "height": "60px"
+    },
+    "#m8p-logoB1": {
+      "left": "949px",
+      "top": "944px",
+      "width": "60px",
+      "height": "60px"
+    },
+    "#m8p-scA1": {
+      "left": "856.5px",
+      "top": "947px",
+      "width": "50px",
+      "height": "36px"
+    },
+    "#m8p-scB1": {
+      "left": "905px",
+      "top": "947px",
+      "width": "50px",
+      "height": "36px"
+    },
+    "#m8p-triA1": {
+      "left": "852px",
+      "top": "985px",
+      "width": "60px",
+      "height": "14px"
+    },
+    "#m8p-triB1": {
+      "left": "898px",
+      "top": "985px",
+      "width": "60px",
+      "height": "14px"
+    },
+    "#m8p-red1": {
+      "left": "901px",
+      "top": "960px",
+      "width": "12px",
+      "height": "12px"
+    },
+    "#m8p-card2": {
+      "left": "1091px",
+      "top": "896px",
+      "width": "416px",
+      "height": "159px"
+    },
+    "#m8p-photo2": {
+      "left": "1380px",
+      "top": "868px",
+      "width": "120px",
+      "height": "135px"
+    },
+    "#m8p-pimg2": {
+      "left": "-70px",
+      "top": "0px",
+      "width": "250px",
+      "height": "250px"
+    },
+    "#m8p-name2": {
+      "left": "1361px",
+      "top": "1001px",
+      "width": "130px",
+      "height": "24px"
+    },
+    "#m8p-logoA2": {
+      "left": "1168px",
+      "top": "941px",
+      "width": "60px",
+      "height": "60px"
+    },
+    "#m8p-logoB2": {
+      "left": "1313px",
+      "top": "944px",
+      "width": "60px",
+      "height": "60px"
+    },
+    "#m8p-scA2": {
+      "left": "1220.5px",
+      "top": "947px",
+      "width": "50px",
+      "height": "36px"
+    },
+    "#m8p-scB2": {
+      "left": "1269px",
+      "top": "947px",
+      "width": "50px",
+      "height": "36px"
+    },
+    "#m8p-triA2": {
+      "left": "1216px",
+      "top": "985px",
+      "width": "60px",
+      "height": "14px"
+    },
+    "#m8p-triB2": {
+      "left": "1262px",
+      "top": "985px",
+      "width": "60px",
+      "height": "14px"
+    },
+    "#m8p-red2": {
+      "left": "1265px",
+      "top": "960px",
+      "width": "12px",
+      "height": "12px"
+    }
+  },
+  "Heatmap::playoffs": {
+    "#hmm-hero": {
+      "left": "0px"
+    },
+    "#hmm-photo": {
+      "left": "903px"
+    }
   }
 }

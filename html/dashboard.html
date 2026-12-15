@@ -2650,8 +2650,32 @@
   }
 
   /* Lower Thirds (REBROADCAST): one SSE event 'lowerthird' {name, action}; toggle state keys are lt_<name>. Name tags are mutually exclusive. */
+  /* M8 Countdown Bug card: "Show Timer" button = the timer box that slides down from the bug (its own lower third 'countdowntimer'); label follows the SSE echo */
+  var timerBoxBtn = null;
+  function paintTimerBox() {
+    if (!timerBoxBtn) return;
+    var on = !!checkOverlayStates['lt_countdowntimer'];
+    timerBoxBtn.textContent = on ? '▲ Hide Timer' : '▼ Show Timer';
+    timerBoxBtn.className = 'btn btn-toggle ' + (on ? 'btn-toggle-on' : 'btn-toggle-off');
+  }
+  function buildTimerBoxControls() {
+    var wrap = el('div', 'feature-btns');
+    wrap.style.cssText = 'margin-top:8px;display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;';
+    var b = el('button', 'btn btn-toggle btn-toggle-off', '▼ Show Timer'); timerBoxBtn = b;
+    b.title = 'Slides the timer box (HH:MM:SS + COMING UP ticker) down from the Countdown Bug. Click only fires the request; the label follows the SSE echo.';
+    b.addEventListener('click', function () { fetch('/overlay/lowerthird/countdowntimer/' + (checkOverlayStates['lt_countdowntimer'] ? 'hide' : 'show'), { cache: 'no-store' }).catch(function () {}); });
+    wrap.appendChild(b);
+    [['show', 'Show'], ['hide', 'Hide']].forEach(function (p) {
+      var cb = document.createElement('button'); cb.className = 'btn btn-copy'; cb.title = 'Copy Timer Box ' + p[1] + ' route'; cb.innerHTML = '<span class="copy-icon">⧉</span>';
+      cb.addEventListener('click', function () { copyRoute('/overlay/lowerthird/countdowntimer/' + p[0], 'Timer Box ' + p[1] + ' route', cb); });
+      wrap.appendChild(cb);
+    });
+    paintTimerBox();
+    return wrap;
+  }
   function setLowerThird(name, shown) {
     checkOverlayStates['lt_' + name] = shown;
+    if (name === 'countdowntimer') paintTimerBox();
     applyCheckToggleBtn('lt_' + name, shown);
     if (shown && /^nametag/.test(name)) ['nametag1', 'nametag2', 'nametag3'].forEach(function (k) {
       if (k !== name) { checkOverlayStates['lt_' + k] = false; applyCheckToggleBtn('lt_' + k, false); }
@@ -2949,7 +2973,7 @@
       heatmapStyleControls: true,
       checkLabel: 'Heatmap',
       checkToggles: [
-        { name: 'Heatmap', key: 'heatmappage', show: '/overlay/heatmappage/show', hide: '/overlay/heatmappage/hide', previewButton: true },
+        { name: 'Heatmap', key: 'heatmappage', show: '/overlay/heatmappage/show', hide: '/overlay/heatmappage/hide', previewButton: true, heatmapNudge: true },
       ],
     },
     {
@@ -2981,7 +3005,7 @@
         { name: 'Name Tag 2 · Casters 1 + 2', key: 'lt_nametag2', show: '/overlay/lowerthird/nametag2/show', hide: '/overlay/lowerthird/nametag2/hide', previewButton: true },
         { name: 'Name Tag 3 · Host + Casters', key: 'lt_nametag3', show: '/overlay/lowerthird/nametag3/show', hide: '/overlay/lowerthird/nametag3/hide', previewButton: true },
         /* Audience Comment: rolls through the Community Responses sheet; card also carries "Start from line" + "Seconds per comment" */
-        { name: 'Countdown Bug', key: 'lt_countdownbug', show: '/overlay/lowerthird/countdownbug/show', hide: '/overlay/lowerthird/countdownbug/hide', previewButton: true },
+        { name: 'Countdown Bug', key: 'lt_countdownbug', show: '/overlay/lowerthird/countdownbug/show', hide: '/overlay/lowerthird/countdownbug/hide', previewButton: true, timerBoxControls: true },
         { name: 'Talent Predict', key: 'lt_talentpredict', show: '/overlay/lowerthird/talentpredict/show', hide: '/overlay/lowerthird/talentpredict/hide', previewButton: true },
         { name: 'Audience Comment', key: 'lt_audiencecomment', show: '/overlay/lowerthird/audiencecomment/show', hide: '/overlay/lowerthird/audiencecomment/hide', audienceControls: true, previewButton: true },
       ],
@@ -4165,7 +4189,7 @@
   }
 
   /* MCT theme: Ingame only lists the overlays/effects that have an MCT look (kill events stay). Mirrors MCT_OFF_FEATURES + the hidden panels in the page. */
-  var MCT_HIDDEN_CHECKS   = ['teamfightcheck', 'golddiffcheck', 'livewinrate', 'sideexpcheck', 'sidetakencheck', 'sidegolddistricheck', 'sidekdadistricheck', 'bpmmeter', 'stolengold'];
+  var MCT_HIDDEN_CHECKS   = ['lt_countdowntimer', 'teamfightcheck', 'golddiffcheck', 'livewinrate', 'sideexpcheck', 'sidetakencheck', 'sidegolddistricheck', 'sidekdadistricheck', 'bpmmeter', 'stolengold'];
   var MCT_HIDDEN_FEATURES = ['skypiercer', 'lordadv', 'conceal', 'fights', 'stolengold'];
   function mctFilter(ov, list, keyName, hidden) {
     if (currentTheme === 'playoffs' && ov.id === 'fullscreen') return list.filter(function (x) { return x[keyName] !== 'fs_waiting'; });   /* M8 doesn't use the Waiting Screen (for now) */
@@ -4449,6 +4473,13 @@
         if (ct.audienceControls) fr.appendChild(buildAudienceControls());
         if (ct.scheduleControls) fr.appendChild(buildScheduleControls());
         if (ct.tomorrowControls) fr.appendChild(buildTomorrowControls());
+        if (ct.timerBoxControls && currentTheme === 'playoffs') fr.appendChild(buildTimerBoxControls());
+        if (ct.heatmapNudge) {   /* heatmap.html: nudge the hero art and the player photo (◀ ▶ ▲ ▼) — moves #hmm-hero / #hmm-photo in the theme's Heatmap style bucket, live */
+          var nd = el('div', 'features-label', 'Heatmap Hero / Photo Nudge'); nd.style.marginTop = '8px'; fr.appendChild(nd);
+          [{ label: 'Hero', selector: '#hmm-hero', fallback: 0, topFallback: 0, file: 'Heatmap' }, { label: 'Photo', selector: '#hmm-photo', fallback: 903, topFallback: 39, file: 'Heatmap' }].forEach(function (n) {
+            var r = el('div', 'pdebug-row'); r.appendChild(buildNudgeControl(n)); fr.appendChild(r);
+          });
+        }
         if (ct.tvcVersionControls && currentTheme !== 'playoffs') fr.appendChild(buildTvcVersionControls());
         body.appendChild(fr);
       });
@@ -7561,11 +7592,21 @@
     return { label: label + ' · Lower Thirds', file: 'LowerThirds.html', styleFile: 'LowerThirds', defaultsKey: 'sb_edit_defaults_' + key,
              elements: els, defaults: defs, showFn: showFn };
   }
+  EDIT_CONFIGS.lt_headline_m8 = ltConfig('lt_headline_m8', 'Headline (M8)', '__edLT_headline', [
+    ['m8hl-backer', 'Container', 'Art', 129, 858, 1663, 170], ['m8hl-logo', 'M8 Logo', 'Art', 213, 877, 100, 106], ['m8hl-glow', 'Logo Gleam (follows the logo)', 'Art', 213, 877, 100, 106],
+    ['m8hl-text', 'Headline Text Box (auto-shrinks to this width)', 'Text', 408, 906, 1340, 70]]);
+  EDIT_CONFIGS.lt_headline_m8.themeOnly = 'playoffs';
   EDIT_CONFIGS.lt_headline = ltConfig('lt_headline', 'Headline', '__edLT_headline', [
     ['hl-backer', 'Backer', 'Art', 298, 896, 1324, 99], ['hl-logo', 'Logo', 'Art', 433, 910, 209, 67], ['hl-text', 'Headline Text', 'Text', 681, 911]]);
+  EDIT_CONFIGS.lt_headline.themeOnly = 'mct';
+  EDIT_CONFIGS.lt_headlineticker_m8 = ltConfig('lt_headlineticker_m8', 'Headline Ticker (M8)', '__edLT_headlineticker', [
+    ['m8h-bar', 'Container', 'Art', 129, 858, 1663, 170], ['m8h-logo', 'M8 Logo', 'Art', 213, 877, 100, 106], ['m8h-glow', 'Logo Gleam (follows the logo)', 'Art', 213, 877, 100, 106],
+    ['m8h-head', 'Headline Text', 'Text', 408, 882, 1215, 80], ['m8h-title', 'Title Text Box (stage — auto-shrinks to this width)', 'Text', 168, 985, 194, 30], ['m8h-ticker', 'Ticker Text', 'Text', 403, 972, 1330, 36]]);
+  EDIT_CONFIGS.lt_headlineticker_m8.themeOnly = 'playoffs';
   EDIT_CONFIGS.lt_headlineticker = ltConfig('lt_headlineticker', 'Headline Ticker', '__edLT_headlineticker', [
     ['ht-bar', 'Container', 'Art', 131, 873, 1667, 136], ['ht-head', 'Headline Text', 'Text', 396, 883, 1215, 80],
     ['ht-title', 'Title Text', 'Text', 136, 972, 245, 33], ['ht-ticker', 'Ticker Text', 'Text', 396, 975, 1325, 27]]);
+  EDIT_CONFIGS.lt_headlineticker.themeOnly = 'mct';
   [[1, 636, 648, 656, 923, [756]], [2, 298, 1324, 928, 922, [350, 1047]], [3, 69, 1782, null, 0, [223.5, 719.5, 1216.5]]].forEach(function (v) {
     var n = v[0], list = [['nt' + n + '-bg', 'Background', 'Art', v[1], 896, v[2], 99]];
     if (v[3] !== null) list.push(['nt' + n + '-icon', 'Tag Icon', 'Art', v[3], v[4], 64, 48]);
@@ -7583,9 +7624,20 @@
     EDIT_CONFIGS['lt_nametag' + n + '_m8'] = ltConfig('lt_nametag' + n + '_m8', 'Name Tag ' + n + ' (M8)', '__edLT_nametag' + n, list);
     EDIT_CONFIGS['lt_nametag' + n + '_m8'].themeOnly = 'playoffs';
   });
+  EDIT_CONFIGS.lt_audience_m8 = ltConfig('lt_audience_m8', 'Audience Comment (M8)', '__edLT_audiencecomment', [
+    ['m8ac-bg', 'Container', 'Art', 129, 858, 1663, 170], ['m8ac-logo', 'M8 Logo', 'Art', 213, 877, 100, 106], ['m8ac-glow', 'Logo Gleam (follows the logo)', 'Art', 213, 877, 100, 106],
+    ['m8ac-title', 'Title (AUDIENCE COMMENTS)', 'Text', 395, 908, 300, 72], ['m8ac-name', '@Name (red)', 'Text', 770, 903, 960, 20], ['m8ac-text', 'Comment Text', 'Text', 770, 926, 960, 60]]);
+  EDIT_CONFIGS.lt_audience_m8.themeOnly = 'playoffs';
   EDIT_CONFIGS.lt_audience = ltConfig('lt_audience', 'Audience Comment', '__edLT_audiencecomment', [
     ['ac-bg', 'Background', 'Art', 298, 896, 1324, 99], ['ac-icon', 'Tag Icon', 'Art', 448, 922, 64, 48],
     ['ac-title', 'Title', 'Text', 549, 914, 230, 59], ['ac-name', 'Commenter Name', 'Text', 799, 903], ['ac-text', 'Comment Text', 'Text', 803, 926]]);
+  EDIT_CONFIGS.lt_audience.themeOnly = 'mct';
+  EDIT_CONFIGS.lt_countdownbug_m8 = ltConfig('lt_countdownbug_m8', 'Countdown Bug (M8)', '__edLT_countdownbug', [
+    ['m8b-tbox', 'Timer Box', 'Art', 45, 120, 386, 157], ['m8b-marq', 'Coming Up Ticker', 'Art', 58, 196, 372, 40], ['m8b-timer', 'Timer Text', 'Text', 90, 191, 301, 46],
+    ['m8b-main', 'Main Box', 'Art', 45, 42, 385, 159], ['m8b-logo1', 'Team Logo Left', 'Art', 62, 66, 100, 100], ['m8b-logo2', 'Team Logo Right', 'Art', 310, 70, 100, 100],
+    ['m8b-match', 'Match + BO Text', 'Text', 146, 74, 180, 18], ['m8b-s1', 'Score Left', 'Text', 163.5, 99], ['m8b-s2', 'Score Right', 'Text', 239.5, 99], ['m8b-red', 'Red M Mark', 'Art', 229, 113, 17, 17],
+    ['m8b-tri1', 'Tricode Left', 'Text', 163, 151], ['m8b-tri2', 'Tricode Right', 'Text', 239.5, 151]]);
+  EDIT_CONFIGS.lt_countdownbug_m8.themeOnly = 'playoffs';
   EDIT_CONFIGS.lt_countdownbug = ltConfig('lt_countdownbug', 'Countdown Bug', '__edLT_countdownbug', [
     ['cb-main', 'Main Plate', 'Art', 50, 83, 406, 92], ['cb-grouper', 'Stage Strip', 'Art', 168, 57, 288, 26], ['cb-sea', 'SEA Logo', 'Art', 50, 49, 113, 32],
     ['cb-plate1', 'Name Plate Left', 'Art', 50, 175, 99, 27], ['cb-plate2', 'Name Plate Right', 'Art', 357, 175, 99, 27],
@@ -7606,7 +7658,21 @@
         ['tp-flagB' + k, 'Flag Bottom' + n, g, 942 + x, 970, 24, 24], ['tp-logoB' + k, 'Logo Bottom' + n, g, 972 + x, 965, 46, 34], ['tp-scB' + k, 'Score Bottom' + n, g, 1021 + x, 962],
         ['tp-name' + k, 'Talent Name' + n, g, 839 + x, 1009]);
     });
-    EDIT_CONFIGS.lt_talentpredict = ltConfig('lt_talentpredict', 'Talent Predict', '__edLT_talentpredict', list);
+    EDIT_CONFIGS.lt_countdownbug.themeOnly = 'mct';
+  EDIT_CONFIGS.lt_talentpredict_m8 = ltConfig('lt_talentpredict_m8', 'Talent Predict (M8)', '__edLT_talentpredict', [
+    ['m8p-title', 'Title Art (shadow + title)', 'Art', 0, 0, 1920, 1080], ['m8p-stage', 'Stage Text (red)', 'Text', 57, 1029, 150, 14], ['m8p-match', 'Match Text (red)', 'Text', 221, 1029, 190, 14],
+    ['m8p-card0', 'Card 1 Box', 'Art', 364, 896, 416, 159], ['m8p-photo0', 'Card 1 Photo Window (clip)', 'Art', 651, 920, 124, 84], ['m8p-pimg0', 'Card 1 Caster Photo (inside window)', 'Art', 0, 0, 124, 124], ['m8p-name0', 'Card 1 Caster Name', 'Text', 634, 1001, 130, 24],
+    ['m8p-logoA0', 'Card 1 Logo Left', 'Art', 441, 941, 60, 60], ['m8p-logoB0', 'Card 1 Logo Right', 'Art', 586, 944, 60, 60], ['m8p-scA0', 'Card 1 Score Left', 'Text', 493.5, 947, 50, 36], ['m8p-scB0', 'Card 1 Score Right', 'Text', 542, 947, 50, 36],
+    ['m8p-triA0', 'Card 1 Tricode Left', 'Text', 489, 985, 60, 14], ['m8p-triB0', 'Card 1 Tricode Right', 'Text', 535, 985, 60, 14], ['m8p-red0', 'Card 1 Red M', 'Art', 538, 960, 12, 12],
+    ['m8p-card1', 'Card 2 Box', 'Art', 727, 896, 416, 159], ['m8p-photo1', 'Card 2 Photo Window (clip)', 'Art', 1014, 920, 124, 84], ['m8p-pimg1', 'Card 2 Caster Photo (inside window)', 'Art', 0, 0, 124, 124], ['m8p-name1', 'Card 2 Caster Name', 'Text', 997, 1001, 130, 24],
+    ['m8p-logoA1', 'Card 2 Logo Left', 'Art', 804, 941, 60, 60], ['m8p-logoB1', 'Card 2 Logo Right', 'Art', 949, 944, 60, 60], ['m8p-scA1', 'Card 2 Score Left', 'Text', 856.5, 947, 50, 36], ['m8p-scB1', 'Card 2 Score Right', 'Text', 905, 947, 50, 36],
+    ['m8p-triA1', 'Card 2 Tricode Left', 'Text', 852, 985, 60, 14], ['m8p-triB1', 'Card 2 Tricode Right', 'Text', 898, 985, 60, 14], ['m8p-red1', 'Card 2 Red M', 'Art', 901, 960, 12, 12],
+    ['m8p-card2', 'Card 3 Box', 'Art', 1091, 896, 416, 159], ['m8p-photo2', 'Card 3 Photo Window (clip)', 'Art', 1378, 920, 124, 84], ['m8p-pimg2', 'Card 3 Caster Photo (inside window)', 'Art', 0, 0, 124, 124], ['m8p-name2', 'Card 3 Caster Name', 'Text', 1361, 1001, 130, 24],
+    ['m8p-logoA2', 'Card 3 Logo Left', 'Art', 1168, 941, 60, 60], ['m8p-logoB2', 'Card 3 Logo Right', 'Art', 1313, 944, 60, 60], ['m8p-scA2', 'Card 3 Score Left', 'Text', 1220.5, 947, 50, 36], ['m8p-scB2', 'Card 3 Score Right', 'Text', 1269, 947, 50, 36],
+    ['m8p-triA2', 'Card 3 Tricode Left', 'Text', 1216, 985, 60, 14], ['m8p-triB2', 'Card 3 Tricode Right', 'Text', 1262, 985, 60, 14], ['m8p-red2', 'Card 3 Red M', 'Art', 1265, 960, 12, 12]]);
+  EDIT_CONFIGS.lt_talentpredict_m8.themeOnly = 'playoffs';
+  EDIT_CONFIGS.lt_talentpredict = ltConfig('lt_talentpredict', 'Talent Predict', '__edLT_talentpredict', list);
+  EDIT_CONFIGS.lt_talentpredict.themeOnly = 'mct';
   })();
 
   /* Waiting Screen / Waiting TVC text placement (Fullscreen.html; selectors are mode-scoped because the TVC re-lays the same elements out) */
@@ -7633,6 +7699,19 @@
     elements: [{ group: 'Hero', id: '#hmm-hero', name: 'Hero Image' }, { group: 'Player Photo', id: '#hmm-photo', name: 'Player Photo' }],
     defaults: { '#hmm-hero': { left: 0, top: 0, width: 1920, height: 1080 }, '#hmm-photo': { left: 903, top: 39, width: 1550, height: 1550 } }
   };
+
+  EDIT_CONFIGS.rb_heatmap1.themeOnly = 'mct';
+  /* M8 Heatmap (heatmap.html under theme M8; same #hmm-* ids, its own 'Heatmap::playoffs' bucket) */
+  (function () {
+    var rows = [['#hmm-hero', 'Hero Image', 0, 0, 1920, 1080], ['#hmm-photo', 'Player Photo', 903, 39, 1550, 1550], ['#hmm-title', 'HEAT MAP Title (logo + text; gleam follows)', 53, 47, 117, 976],
+      ['#m8hm-line', 'Lines (full-frame art)', 0, 0, 1920, 1080],
+      ['#hmm-dur-label', 'Game Duration Label', 221, 814, 400, 16], ['#hmm-dur', 'Game Duration', 221, 836, 470, 60], ['#hmm-stat-label', 'Role Stat Label', 736, 814, 220, 16], ['#hmm-stat', 'Role Stat Value', 736, 836, 200, 60],
+      ['#hmm-kp-label', 'KP% Label', 970, 814, 120, 16], ['#hmm-kp', 'KP% Value', 970, 836, 160, 60],
+      ['#hmm-teamlogo', 'Team Logo', 306, 925, 80, 78], ['#hmm-role', 'Role Container + Icon', 421, 936, 58, 57], ['#hmm-name', 'Player Name (auto-shrinks to this width)', 512, 930, 570, 70]];
+    var els = [], defs = {};
+    rows.forEach(function (r) { els.push({ group: r[1], id: r[0], name: r[1] }); defs[r[0]] = { left: r[2], top: r[3], width: r[4], height: r[5] }; });
+    EDIT_CONFIGS.rb_heatmap1_m8 = { label: 'Rebroadcast Mode - Heatmap 1 (M8) · Heatmap', themeOnly: 'playoffs', file: 'heatmap.html', styleFile: 'Heatmap', defaultsKey: 'sb_edit_defaults_rb_heatmap1_m8', elements: els, defaults: defs };
+  })();
 
   /* Waiting Lobby (Fullscreen.html #lobby): the two IGN text boxes — the Edit preview shows ThePiscesOwl on both sides; the name auto-shrinks to fit its box width */
   EDIT_CONFIGS.fs_waiting.themeOnly = 'mct';   /* M8 has no Waiting Screen */

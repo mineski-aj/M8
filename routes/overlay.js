@@ -194,7 +194,7 @@ router.get('/overlay/fullscreen/schedule/next', (req, res) => {
 
 // Lower Thirds — one named lower third at a time per key (currently just 'headline'). SSE event 'lowerthird' {name, action}.
 const audienceComment = require('../lib/audienceComment');   // Audience Comment lower third: rolls through the Community Responses sheet
-const LOWER_THIRDS = ['headline', 'nametag1', 'nametag2', 'nametag3', 'audiencecomment', 'talentpredict', 'countdownbug', 'headlineticker'];   // nametag1 = panel host, 2 = casters 1+2, 3 = host + casters 1+2; talentpredict = casters' series picks; countdownbug = top-left countdown bug
+const LOWER_THIRDS = ['headline', 'nametag1', 'nametag2', 'nametag3', 'audiencecomment', 'talentpredict', 'countdownbug', 'headlineticker', 'countdowntimer'];   // countdowntimer = the M8 Countdown Bug's timer box (own toggle, no quadrant); nametag1 = panel host, 2 = casters 1+2, 3 = host + casters 1+2; talentpredict = casters' series picks; countdownbug = top-left countdown bug
 // Quadrant rule (same idea as the Ingame quadrants below): lower thirds that share a screen quadrant never overlap — showing one first plays
 // the quadrant's current one OUT (its own hide event, so every page + the dashboard toggle follow), then sends the new show after the exit.
 const LT_QUADRANTS = { top: ['countdownbug'], bottom: ['headline', 'headlineticker', 'nametag1', 'nametag2', 'nametag3', 'audiencecomment', 'talentpredict'] };
@@ -210,7 +210,8 @@ router.get('/overlay/lowerthird/hide-all', (req, res) => {
     if (!state.lowerThirds[k]) return;
     state.lowerThirds[k] = false;
     hidden.push(k);
-    ltBroadcast(k, 'hide');
+    if (k === 'countdownbug' && state.lowerThirds.countdowntimer) { state.lowerThirds.countdowntimer = false; ltBroadcast('countdowntimer', 'hide'); hidden.push('countdowntimer'); setTimeout(() => ltBroadcast(k, 'hide'), 700); }   // timer box first
+    else ltBroadcast(k, 'hide');
     if (k === 'audiencecomment') audienceComment.stop();
   });
   res.set({ 'Cache-Control': 'no-store' }).json({ ok: true, hidden });
@@ -229,6 +230,11 @@ router.get('/overlay/lowerthird/hide-all', (req, res) => {
         if (k === 'audiencecomment') audienceComment.stop();
         delay = LT_EXIT_MS;
       });
+    }
+    if (action === 'hide' && name === 'countdownbug' && state.lowerThirds.countdowntimer) {   // the timer box leaves first, then the bug
+      state.lowerThirds.countdowntimer = false;
+      ltBroadcast('countdowntimer', 'hide');
+      delay = 700;
     }
     state.lowerThirds[name] = action === 'show';
     const send = () => {

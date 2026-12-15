@@ -302,6 +302,10 @@
     #cr-frame { left: 32px; top: 73px; width: 1378px; height: 763px; }
     #cr-ols { left: 49px; top: 875px; width: 995px; height: 110px; }
     #cr-m8logo { left: 1535px; top: 50px; width: 215px; height: 268px; }
+    /* gleam stripes (masked to their art; boxes mirrored from the art by a 300 ms interval so Edit-tab moves are followed) — logo first, then "One Last Stand" */
+    #cr-m8logo-glow, #cr-ols-glow { pointer-events: none; background: linear-gradient(105deg, rgba(255,255,255,0) 40%, rgba(255,255,255,.95) 50%, rgba(255,255,255,0) 60%) 100% 0 / 300% 100% no-repeat; }
+    #cr-m8logo-glow { left: 1535px; top: 50px; width: 215px; height: 268px; -webkit-mask: url('/assets/overlay/M8/Role/M8_LOGO_GOLD_WHITETEXT.webp') center / 100% 100% no-repeat; mask: url('/assets/overlay/M8/Role/M8_LOGO_GOLD_WHITETEXT.webp') center / 100% 100% no-repeat; }
+    #cr-ols-glow { left: 49px; top: 875px; width: 995px; height: 110px; -webkit-mask: url('/assets/overlay/M8/End%20Credit/One%20Last%20Stand.png') center / 100% 100% no-repeat; mask: url('/assets/overlay/M8/End%20Credit/One%20Last%20Stand.png') center / 100% 100% no-repeat; }
     [data-theme-name="playoffs"] #cr-viewport { left: 1440px; width: 400px; }
     [data-theme-name="playoffs"] #cr-scroll .cr-spl { margin-top: 14px; font-weight: 400; }
     [data-theme-name="playoffs"] #cr-scroll .cr-slogo { width: 190px; height: 70px; max-width: none; max-height: none; margin: 6px 0 10px; }   /* one rule for every sponsor logo: the Edit tab row sets width/height for all */
@@ -425,7 +429,7 @@
     <div id="cr-title"><div class="cr-tl"><span>2026 MLBB SEA</span></div><div class="cr-tl"><span>CHAMPIONSHIP TOUR</span></div></div>
     <div id="cr-loc"><svg viewBox="0 0 13 15"><path d="M6.5 1C3.7 1 1.5 3.2 1.5 6c0 3.6 5 8 5 8s5-4.4 5-8c0-2.8-2.2-5-5-5zm0 7a2 2 0 110-4 2 2 0 010 4z" fill="none" stroke="#43fff0" stroke-width="1.6"/></svg>THAILAND BANGKOK 12.09–12.13</div>
     <img id="cr-logo" src="/assets/overlay/MCT/waiting%20lobby/mctlobby_logo.png" alt="">
-    <img id="cr-frame" class="m8cr" src="/assets/overlay/M8/End%20Credit/M8_TVC_Frame.png" alt=""><img id="cr-ols" class="m8cr" src="/assets/overlay/M8/End%20Credit/One%20Last%20Stand.png" alt=""><img id="cr-m8logo" class="m8cr" src="/assets/overlay/M8/Role/M8_LOGO_GOLD_WHITETEXT.webp" alt="">
+    <img id="cr-frame" class="m8cr" src="/assets/overlay/M8/End%20Credit/M8_TVC_Frame.png" alt=""><img id="cr-ols" class="m8cr" src="/assets/overlay/M8/End%20Credit/One%20Last%20Stand.png" alt=""><img id="cr-m8logo" class="m8cr" src="/assets/overlay/M8/Role/M8_LOGO_GOLD_WHITETEXT.webp" alt=""><div id="cr-m8logo-glow" class="m8cr"></div><div id="cr-ols-glow" class="m8cr"></div>
     <div id="cr-viewport"><div id="cr-scroll"></div></div>
   </div>
   <div id="schedule" class="off">
@@ -1664,7 +1668,23 @@
       var h = sc.scrollHeight, dur = (vh + h) / CR_SPEED * 1000;
       A(sc, [{ transform: 'translateY(' + vh + 'px)' }, { transform: 'translateY(' + (-h) + 'px)' }], { duration: dur, easing: 'linear' });
     }
+    /* M8: gleam the logo, then "One Last Stand", repeat while the credits are up */
+    var gleamT = null;
+    if (IS_M8) setInterval(function () {
+      [['cr-m8logo', 'cr-m8logo-glow'], ['cr-ols', 'cr-ols-glow']].forEach(function (p) {
+        var a = $(p[0]), g = $(p[1]); if (!a || !g) return; var cs = getComputedStyle(a);
+        ['left', 'top', 'width', 'height'].forEach(function (k) { if (g.style[k] !== cs[k]) g.style[k] = cs[k]; });
+      });
+    }, 300);
+    function gleamSeq() {
+      clearTimeout(gleamT);
+      if (!IS_M8 || !visible) return;
+      var sweep = function (el) { return el.animate([{ backgroundPosition: '100% 0' }, { backgroundPosition: '0% 0' }], { duration: 1300, easing: 'ease-in-out' }).finished; };
+      sweep($('cr-m8logo-glow')).then(function () { if (!visible) return; return sweep($('cr-ols-glow')); })
+        .then(function () { gleamT = setTimeout(gleamSeq, 5000); }).catch(function () { gleamT = setTimeout(gleamSeq, 5000); });
+    }
     function intro() {
+      if (IS_M8) { clearTimeout(gleamT); gleamT = setTimeout(gleamSeq, 2200); }
       var q = function (id) { return $(id); };
       A(q('cr-line-l'), [{ opacity: 0, transform: 'scaleX(0)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: 250, easing: OUT });
       A(q('cr-line-r'), [{ opacity: 0, transform: 'scaleX(0)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: 250, easing: OUT });
@@ -1685,7 +1705,7 @@
       var seq = ++my;
       if (!show) {
         if (!visible) return;
-        visible = false;
+        visible = false; clearTimeout(gleamT);
         A(scene, [{ opacity: 1 }, { opacity: 0 }], { duration: 450, easing: EXIT }).finished.then(function () { if (seq === my) { scene.classList.add('off'); cancelAll(); } }).catch(function () {});
         return;
       }

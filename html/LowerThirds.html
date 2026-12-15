@@ -26,6 +26,8 @@
 
     @font-face { font-family: 'Panchang'; font-weight: 500; font-display: block; src: url('/assets/fonts/Panchang/Panchang-Medium.otf') format('opentype'); }
     @font-face { font-family: 'Kalnia'; font-weight: 700; font-display: block; src: url('/assets/fonts/Kalnia/Kalnia-Bold.ttf') format('truetype'); }
+    @font-face { font-family: 'Panchang'; font-weight: 700; font-display: block; src: url('/assets/fonts/Panchang/Panchang-Bold.otf') format('opentype'); }
+    @font-face { font-family: 'Panchang'; font-weight: 800; font-display: block; src: url('/assets/fonts/Panchang/Panchang-Extrabold.otf') format('opentype'); }
     @font-face { font-family: 'Built Titling'; font-weight: 600; font-display: block;
       src: url('/assets/fonts/MCT/BuiltTitling/built-titling-sb-5.ttf') format('truetype'); }
     html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
@@ -113,6 +115,97 @@
       line-height: 14px; color: #7ff3e9; text-transform: uppercase; opacity: 0; will-change: transform, opacity; }
     #cb-match { left: 203px; top: 89px; } #cb-bo { left: 203px; top: 155px; }
     #cb-timer .ch, #cb-stage .ch, .cb-tri .ch, .cb-score .ch { display: inline-block; will-change: transform; transform: translateY(115%); }
+    /* ───────── M8 COUNTDOWN BUG (theme M8; guide assets/overlay/M8/Lower Thirds/M8_TIMERBUG_L3_GUIDE.png) ─────────
+       Main plate (logos, match + BO, scores with the red M between, tricodes) + a SEPARATE timer box (own toggle) that slides down from behind it:
+       HH:MM:SS in gold Kalnia over a dim "COMING UP" ticker. The MCT cb-* elements are hidden under M8. */
+    .m8b-only { display: none; }
+    [data-theme-name="playoffs"] .m8b-only { display: block; }
+    [data-theme-name="playoffs"] [id^="cb-"] { display: none !important; }
+    #m8b-tbox { left: 45px; top: 120px; width: 386px; height: 157px; opacity: 0; will-change: transform, opacity; }
+    #m8b-main { left: 45px; top: 42px; width: 385px; height: 159px; opacity: 0; will-change: transform, opacity; }
+    .m8b-logo { width: 100px; height: 100px; object-fit: contain; opacity: 0; will-change: transform, opacity; }
+    #m8b-logo1 { left: 62px; top: 66px; } #m8b-logo2 { left: 310px; top: 70px; }
+    .m8b-logo:not([src]) { visibility: hidden; }
+    #m8b-match { left: 146px; top: 74px; width: 180px; height: 18px; text-align: center; white-space: pre; font-family: 'Panchang', sans-serif; font-weight: 500; font-size: 14px; line-height: 18px; color: #e8e2d4; opacity: 0; will-change: transform, opacity; }
+    .m8b-score { top: 99px; width: 70px; height: 46px; overflow: hidden; text-align: center; white-space: pre; font-family: 'Panchang', sans-serif; font-weight: 700; font-size: 41px; line-height: 46px; color: #fff; }
+    #m8b-s1 { left: 163.5px; } #m8b-s2 { left: 239.5px; }
+    #m8b-red { left: 229px; top: 113px; width: 17px; height: 17px; opacity: 0; will-change: transform, opacity; }
+    .m8b-tri { top: 151px; width: 70px; height: 18px; overflow: hidden; text-align: center; white-space: pre; font-family: 'Panchang', sans-serif; font-weight: 500; font-size: 13px; line-height: 18px; color: #fff; }
+    #m8b-tri1 { left: 163px; } #m8b-tri2 { left: 239.5px; }
+    .m8b-score .ch, .m8b-tri .ch { display: inline-block; will-change: transform; transform: translateY(115%); }
+    #m8b-marq { left: 58px; top: 196px; width: 372px; height: 40px; overflow: hidden; opacity: 0; will-change: opacity; }
+    #m8b-marq-strip { position: absolute; left: 0; top: 0; height: 40px; white-space: pre; font-family: 'Panchang', sans-serif; font-weight: 700; font-size: 30px; line-height: 40px; color: rgba(255,255,255,.17); animation: cbMarq 14s linear infinite; }
+    #m8b-timer { left: 90px; top: 191px; width: 301px; height: 46px; overflow: hidden; text-align: center; white-space: pre; font-family: 'Kalnia', serif; font-weight: 700; font-size: 35px; line-height: 46px; }
+    #m8b-timer .ch { display: inline-block; will-change: transform; transform: translateY(115%); background: linear-gradient(180deg, #f8e6b4 0%, #d9b169 55%, #b98a45 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+    /* ───────── M8 TALENT PREDICT (theme M8; guide assets/overlay/M8/Lower Thirds/M8_TALENT_PREDICTION_GUIDELINE.png) ─────────
+       M8_TALENT_PREDICTION_TITLE.png = full-frame shadow + title; red stage / match texts; up to 3 cards (416x159 box art, photo + name + both teams). MCT tp-* hidden under M8. */
+    [data-theme-name="playoffs"] [id^="tp-"] { display: none !important; }
+    .m8p-only { display: none; }
+    [data-theme-name="playoffs"] .m8p-only { display: block; }
+    #m8p-title { left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0; will-change: transform, opacity; pointer-events: none; }
+    #m8p-stage, #m8p-match { top: 1029px; height: 14px; white-space: pre; font-family: 'Panchang', sans-serif; font-weight: 700; font-size: 10.5px; line-height: 14px; color: #e3001b; text-transform: uppercase; opacity: 0; will-change: transform, opacity; }
+    #m8p-stage { left: 57px; width: 150px; text-align: left; } #m8p-match { left: 221px; width: 190px; text-align: right; }
+    .m8p-card { top: 896px; width: 416px; height: 159px; opacity: 0; will-change: transform, opacity; }
+    /* photo = a clip WINDOW (stays inside the container's dark panel) holding the picture; enlarge / move the picture inside via its own Edit row */
+    .m8p-photo { top: 920px; width: 124px; height: 84px; overflow: hidden; }
+    .m8p-pimg { position: absolute; left: 0; top: 0; width: 124px; height: 124px; object-fit: cover; object-position: 50% 0; opacity: 0; will-change: transform, opacity; }   /* cover: a taller box ENLARGES the picture (crops the sides) instead of letterboxing it */
+    .m8p-pimg:not([src]) { visibility: hidden; }
+    .m8p-name { top: 1001px; width: 130px; height: 24px; overflow: hidden; text-align: center; white-space: pre; font-family: 'Panchang', sans-serif; font-weight: 700; font-size: 16px; line-height: 24px; color: #1a1408; }
+    .m8p-logo { top: 941px; width: 60px; height: 60px; object-fit: contain; opacity: 0; will-change: transform, opacity; } .m8p-logo.b { top: 944px; }
+    .m8p-logo:not([src]) { visibility: hidden; }
+    .m8p-sc { top: 947px; width: 50px; height: 36px; overflow: hidden; text-align: center; white-space: pre; font-family: 'Panchang', sans-serif; font-weight: 700; font-size: 30px; line-height: 36px; color: #fff; }
+    .m8p-tri { top: 985px; width: 60px; height: 14px; text-align: center; white-space: pre; font-family: 'Panchang', sans-serif; font-weight: 500; font-size: 11px; line-height: 14px; color: #fff; opacity: 0; will-change: transform, opacity; }
+    .m8p-red { top: 960px; width: 12px; height: 12px; opacity: 0; will-change: transform, opacity; }
+    .m8p-sc .ch, .m8p-name .ch { display: inline-block; will-change: transform; transform: translateY(115%); }
+    #m8p-card0 { left: 364px; } #m8p-photo0 { left: 651px; } #m8p-name0 { left: 634px; } #m8p-logoA0 { left: 441px; } #m8p-logoB0 { left: 586px; }
+    #m8p-scA0 { left: 493.5px; } #m8p-scB0 { left: 542px; } #m8p-triA0 { left: 489px; } #m8p-triB0 { left: 535px; } #m8p-red0 { left: 538px; }
+    #m8p-card1 { left: 727px; } #m8p-photo1 { left: 1014px; } #m8p-name1 { left: 997px; } #m8p-logoA1 { left: 804px; } #m8p-logoB1 { left: 949px; }
+    #m8p-scA1 { left: 856.5px; } #m8p-scB1 { left: 905px; } #m8p-triA1 { left: 852px; } #m8p-triB1 { left: 898px; } #m8p-red1 { left: 901px; }
+    #m8p-card2 { left: 1091px; } #m8p-photo2 { left: 1378px; } #m8p-name2 { left: 1361px; } #m8p-logoA2 { left: 1168px; } #m8p-logoB2 { left: 1313px; }
+    #m8p-scA2 { left: 1220.5px; } #m8p-scB2 { left: 1269px; } #m8p-triA2 { left: 1216px; } #m8p-triB2 { left: 1262px; } #m8p-red2 { left: 1265px; }
+    /* ───────── M8 AUDIENCE COMMENT (theme M8; guide assets/overlay/M8/Lower Thirds/M8_COMMENT_Guide.png) ─────────
+       Same container + gold logo as the Headline; "AUDIENCE COMMENTS" in the gold gleam text (gleams after the logo); name @x red, comment white Panchang Medium.
+       The rolling cursor / routes are the existing Audience Comment ones. MCT ac-* hidden under M8. */
+    [data-theme-name="playoffs"] [id^="ac-"] { display: none !important; }
+    #m8ac-bg { left: 129px; top: 858px; width: 1663px; height: 170px; opacity: 0; will-change: transform, opacity; }
+    #m8ac-logo { left: 213px; top: 877px; width: 100px; height: 106px; opacity: 0; will-change: transform, opacity; }
+    #m8ac-glow { left: 213px; top: 877px; width: 100px; height: 106px; pointer-events: none; -webkit-mask: url('/assets/overlay/M8/Role/M8_LOGO_GOLD.webp') center / 100% 100% no-repeat; mask: url('/assets/overlay/M8/Role/M8_LOGO_GOLD.webp') center / 100% 100% no-repeat;
+      background: linear-gradient(105deg, rgba(255,255,255,0) 40%, rgba(255,255,255,.95) 50%, rgba(255,255,255,0) 60%) 100% 0 / 300% 100% no-repeat; }
+    #m8ac-title { left: 395px; top: 908px; width: 300px; height: 72px; font-family: 'Panchang', sans-serif; font-weight: 800; font-size: 29px; line-height: 36px; text-align: center; color: #e6c27a; }
+    #m8ac-title .ac-line { position: relative; height: 36px; overflow: hidden; white-space: pre; text-align: center; }
+    #m8ac-name { left: 770px; top: 903px; width: 960px; height: 20px; white-space: nowrap; overflow: hidden; font-family: 'Panchang', sans-serif; font-weight: 700; font-size: 15px; line-height: 20px; color: #ff2d3d; opacity: 0; will-change: transform, opacity; }
+    #m8ac-text { left: 770px; top: 926px; width: 960px; height: 60px; overflow: hidden; font-family: 'Panchang', sans-serif; font-weight: 500; font-size: 17px; line-height: 20px; color: #fff; overflow-wrap: anywhere; opacity: 0; will-change: transform, opacity; }
+    /* ───────── M8 HEADLINE (theme M8; guide assets/overlay/M8/Lower Thirds/M8_HEADLINE_GUIDE.png) ─────────
+       Container M8_HEADLINE_L3_CONTAINER.png (same 1663x170 box as the ticker, 129,858), the same gold logo + gleam, text = the Dynamic tab's Match Headline,
+       gold per-letter gradient + the same --gl gleam sequence (logo first, then the text). MCT hl-* hidden under M8. */
+    [data-theme-name="playoffs"] [id^="hl-"] { display: none !important; }
+    #m8hl-backer { left: 129px; top: 858px; width: 1663px; height: 170px; opacity: 0; will-change: transform, opacity; }
+    #m8hl-logo { left: 213px; top: 877px; width: 100px; height: 106px; opacity: 0; will-change: transform, opacity; }
+    #m8hl-glow { left: 213px; top: 877px; width: 100px; height: 106px; pointer-events: none; -webkit-mask: url('/assets/overlay/M8/Role/M8_LOGO_GOLD.webp') center / 100% 100% no-repeat; mask: url('/assets/overlay/M8/Role/M8_LOGO_GOLD.webp') center / 100% 100% no-repeat;
+      background: linear-gradient(105deg, rgba(255,255,255,0) 40%, rgba(255,255,255,.95) 50%, rgba(255,255,255,0) 60%) 100% 0 / 300% 100% no-repeat; }
+    #m8hl-text { left: 408px; top: 906px; width: 1340px; height: 70px; overflow: hidden; white-space: pre; font-family: 'Panchang', sans-serif; font-weight: 800; line-height: 70px; color: #e6c27a; }
+    /* ───────── M8 HEADLINE TICKER (theme M8; guide assets/overlay/M8/Lower Thirds/M8_HEADLINE_TICKER_GUIDE.png) ─────────
+       Container M8_L3TICKER.png (1663x170 at 129,858), M8 gold logo, gold headline (per-letter slice of ONE gold gradient + a white gleam stripe driven by --gl),
+       white stage title under the logo, black ticker on the gold strip. Gleam sequence while on air: the logo first, then the headline text. MCT ht-* hidden under M8. */
+    @property --gl { syntax: '<number>'; inherits: true; initial-value: 0; }
+    [data-theme-name="playoffs"] [id^="ht-"] { display: none !important; }
+    .m8h-only { display: none; }
+    [data-theme-name="playoffs"] .m8h-only { display: block; }
+    #m8h-bar { left: 129px; top: 858px; width: 1663px; height: 170px; opacity: 0; will-change: transform, opacity; }
+    #m8h-logo { left: 213px; top: 877px; width: 100px; height: 106px; opacity: 0; will-change: transform, opacity; }
+    #m8h-glow { left: 213px; top: 877px; width: 100px; height: 106px; pointer-events: none; -webkit-mask: url('/assets/overlay/M8/Role/M8_LOGO_GOLD.webp') center / 100% 100% no-repeat; mask: url('/assets/overlay/M8/Role/M8_LOGO_GOLD.webp') center / 100% 100% no-repeat;
+      background: linear-gradient(105deg, rgba(255,255,255,0) 40%, rgba(255,255,255,.95) 50%, rgba(255,255,255,0) 60%) 100% 0 / 300% 100% no-repeat; }
+    #m8h-head { left: 408px; top: 882px; width: 1215px; height: 80px; overflow: hidden; white-space: pre; font-family: 'Panchang', sans-serif; font-weight: 800; line-height: 80px; color: #e6c27a; }
+    #m8h-head .ch, #m8hl-text .ch, #m8ac-title .ch { display: inline-block; will-change: transform; transform: translateY(115%);
+      background-image: linear-gradient(105deg, rgba(255,255,255,0) 32%, rgba(255,255,255,.95) 50%, rgba(255,255,255,0) 68%), linear-gradient(90deg, #ffe9b0 0%, #a06c35 22%, #e2c079 45%, #fbe7b3 62%, #c9a15f 80%, #f5dca0 100%);
+      background-size: 380px 100%, var(--tw, 900px) 100%; background-repeat: no-repeat;
+      background-position: calc(var(--gl) * (var(--tw, 900px) + 380px) - 380px - var(--o, 0px)) 0, calc(0px - var(--o, 0px)) 0;
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+    #m8h-title { left: 168px; top: 985px; width: 194px; height: 30px; overflow: hidden; white-space: pre; text-align: center; font-family: 'Panchang', sans-serif; font-weight: 700; line-height: 30px; color: #fff; }
+    #m8h-title .ch { display: inline-block; will-change: transform; transform: translateY(115%); }
+    #m8h-ticker { left: 403px; top: 972px; width: 1330px; height: 36px; overflow: hidden; opacity: 0; will-change: opacity; }
+    #m8h-strip { position: absolute; left: 0; top: 0; height: 36px; white-space: pre; font-family: 'Panchang', sans-serif; font-weight: 700; font-size: 19px; line-height: 36px; color: #1c1409; will-change: transform; }
+    #m8h-strip span { display: inline-block; padding-right: 140px; }
     /* ───────── TALENT PREDICT (casters' series-score picks — Match Board talents + Prediction dropdowns) ─────────
        Reference: assets/overlay/MCT/L3/predict/mct_talentpredict_guide.png. Every element is its own absolute child. Cards k = 0..2 at x 839 + k*257. */
     #tp-wave { left: 257px; top: 895px; width: 256px; height: 142px; opacity: 0; will-change: transform, opacity; }
@@ -147,13 +240,18 @@
 </head>
 <body>
 <div id="stage" lang="en">
+  <img id="m8hl-backer" class="m8h-only" src="/assets/overlay/M8/Lower%20Thirds/M8_HEADLINE_L3_CONTAINER.png" alt=""><img id="m8hl-logo" class="m8h-only" src="/assets/overlay/M8/Role/M8_LOGO_GOLD.webp" alt=""><div id="m8hl-glow" class="m8h-only"></div><div id="m8hl-text" class="m8h-only"></div>
   <img id="hl-backer" src="/assets/overlay/MCT/L3/mct-headline-backer.png" alt="">
   <img id="hl-logo" src="/assets/overlay/MCT/L3/mct-headlinelogo.png" alt="">
   <div id="hl-text"></div>
+  <img id="m8h-bar" class="m8h-only" src="/assets/overlay/M8/Lower%20Thirds/M8_L3TICKER.png" alt=""><img id="m8h-logo" class="m8h-only" src="/assets/overlay/M8/Role/M8_LOGO_GOLD.webp" alt=""><div id="m8h-glow" class="m8h-only"></div>
+  <div id="m8h-head" class="m8h-only"></div><div id="m8h-title" class="m8h-only"></div><div id="m8h-ticker" class="m8h-only"><div id="m8h-strip"></div></div>
   <img id="ht-bar" src="/assets/overlay/MCT/L3/Headline-Ticker.png" alt="">
   <div id="ht-head"></div>
   <div id="ht-title"></div>
   <div id="ht-ticker"><div id="ht-strip"></div></div>
+  <img id="m8ac-bg" class="m8h-only" src="/assets/overlay/M8/Lower%20Thirds/M8_HEADLINE_L3_CONTAINER.png" alt=""><img id="m8ac-logo" class="m8h-only" src="/assets/overlay/M8/Role/M8_LOGO_GOLD.webp" alt=""><div id="m8ac-glow" class="m8h-only"></div>
+  <div id="m8ac-title" class="m8h-only"></div><div id="m8ac-name" class="m8h-only"></div><div id="m8ac-text" class="m8h-only"></div>
   <img id="ac-bg" src="/assets/overlay/MCT/L3/mct_doublebg.png" alt="">
   <img id="ac-icon" src="/assets/overlay/MCT/L3/mct_tagicon.png" alt="">
   <div id="ac-title"></div>
@@ -169,6 +267,21 @@
   <img id="cb-logo1" class="cb-logo" alt=""><img id="cb-logo2" class="cb-logo" alt="">
   <div id="cb-score1" class="cb-score"></div><div id="cb-vs">VS</div><div id="cb-score2" class="cb-score"></div>
   <div id="cb-match" class="cb-small"></div><div id="cb-bo" class="cb-small"></div>
+  <img id="m8b-tbox" class="m8b-only" src="/assets/overlay/M8/Lower%20Thirds/M8_TIMER_BOX.png" alt=""><div id="m8b-marq" class="m8b-only"><div id="m8b-marq-strip"></div></div><div id="m8b-timer" class="m8b-only"></div>
+  <img id="m8b-main" class="m8b-only" src="/assets/overlay/M8/Lower%20Thirds/M8_TIMERBUG_BOX.png" alt="">
+  <img id="m8b-logo1" class="m8b-only m8b-logo" alt=""><img id="m8b-logo2" class="m8b-only m8b-logo" alt="">
+  <div id="m8b-match" class="m8b-only"></div><div id="m8b-s1" class="m8b-only m8b-score"></div><img id="m8b-red" class="m8b-only" src="/assets/overlay/M8/Lower%20Thirds/m8_bug_redmark.png" alt=""><div id="m8b-s2" class="m8b-only m8b-score"></div>
+  <div id="m8b-tri1" class="m8b-only m8b-tri"></div><div id="m8b-tri2" class="m8b-only m8b-tri"></div>
+  <img id="m8p-title" class="m8p-only" src="/assets/overlay/M8/Lower%20Thirds/M8_TALENT_PREDICTION_TITLE.png" alt=""><div id="m8p-stage" class="m8p-only"></div><div id="m8p-match" class="m8p-only"></div>
+  <img id="m8p-card0" class="m8p-only m8p-card" src="/assets/overlay/M8/Lower%20Thirds/M8_TALENT_PREDICTION_BOX.png" alt=""><div id="m8p-photo0" class="m8p-only m8p-photo"><img id="m8p-pimg0" class="m8p-pimg" alt=""></div>
+  <img id="m8p-logoA0" class="m8p-only m8p-logo" alt=""><div id="m8p-scA0" class="m8p-only m8p-sc"></div><div id="m8p-triA0" class="m8p-only m8p-tri"></div><img id="m8p-red0" class="m8p-only m8p-red" src="/assets/overlay/M8/Lower%20Thirds/m8_bug_redmark.png" alt="">
+  <img id="m8p-logoB0" class="m8p-only m8p-logo b" alt=""><div id="m8p-scB0" class="m8p-only m8p-sc"></div><div id="m8p-triB0" class="m8p-only m8p-tri"></div><div id="m8p-name0" class="m8p-only m8p-name"></div>
+  <img id="m8p-card1" class="m8p-only m8p-card" src="/assets/overlay/M8/Lower%20Thirds/M8_TALENT_PREDICTION_BOX.png" alt=""><div id="m8p-photo1" class="m8p-only m8p-photo"><img id="m8p-pimg1" class="m8p-pimg" alt=""></div>
+  <img id="m8p-logoA1" class="m8p-only m8p-logo" alt=""><div id="m8p-scA1" class="m8p-only m8p-sc"></div><div id="m8p-triA1" class="m8p-only m8p-tri"></div><img id="m8p-red1" class="m8p-only m8p-red" src="/assets/overlay/M8/Lower%20Thirds/m8_bug_redmark.png" alt="">
+  <img id="m8p-logoB1" class="m8p-only m8p-logo b" alt=""><div id="m8p-scB1" class="m8p-only m8p-sc"></div><div id="m8p-triB1" class="m8p-only m8p-tri"></div><div id="m8p-name1" class="m8p-only m8p-name"></div>
+  <img id="m8p-card2" class="m8p-only m8p-card" src="/assets/overlay/M8/Lower%20Thirds/M8_TALENT_PREDICTION_BOX.png" alt=""><div id="m8p-photo2" class="m8p-only m8p-photo"><img id="m8p-pimg2" class="m8p-pimg" alt=""></div>
+  <img id="m8p-logoA2" class="m8p-only m8p-logo" alt=""><div id="m8p-scA2" class="m8p-only m8p-sc"></div><div id="m8p-triA2" class="m8p-only m8p-tri"></div><img id="m8p-red2" class="m8p-only m8p-red" src="/assets/overlay/M8/Lower%20Thirds/m8_bug_redmark.png" alt="">
+  <img id="m8p-logoB2" class="m8p-only m8p-logo b" alt=""><div id="m8p-scB2" class="m8p-only m8p-sc"></div><div id="m8p-triB2" class="m8p-only m8p-tri"></div><div id="m8p-name2" class="m8p-only m8p-name"></div>
   <img id="tp-main" src="/assets/overlay/MCT/L3/predict/mct_maincontpredict.png" alt="">
   <img id="tp-wave" src="/assets/overlay/MCT/L3/predict/mct_predictdesign.png" alt="">   <!-- the wave curls over the container's left end -->
   <div id="tp-t1" class="tp-title"></div><div id="tp-t2" class="tp-title"></div>
@@ -198,17 +311,54 @@
 
   /* ═════════ HEADLINE ═════════ */
   var Headline = (function () {
-    var backer = $('hl-backer'), logo = $('hl-logo'), box = $('hl-text');
-    var visible = false, shownText = '', busy = Promise.resolve(), MAX_W = 800, MAX_PX = 65, MIN_PX = 10;
+    var HM8 = document.documentElement.getAttribute('data-theme-name') === 'playoffs', HP = HM8 ? 'm8hl' : 'hl';
+    var backer = $(HP + '-backer'), logo = $(HP + '-logo'), box = $(HP + '-text'), glow = $('m8hl-glow'), gleamT = null;
+    var visible = false, shownText = '', busy = Promise.resolve(), MAX_W = HM8 ? 1340 : 800, MAX_PX = HM8 ? 34 : 65, MIN_PX = HM8 ? 6 : 10;
+    var fontsP = HM8 && document.fonts && document.fonts.load ? document.fonts.load('800 40px "Panchang"').catch(function () {}) : Promise.resolve();
 
     function anim(el, frames, opts) { return el.animate(frames, Object.assign({ fill: 'both' }, opts)).finished.catch(function () {}); }
     function fitSize(text) {
       var c = document.createElement('canvas').getContext('2d');
-      c.font = '700 100px "Tandelle"';
+      c.font = HM8 ? '800 100px "Panchang"' : '700 100px "Tandelle"';
       var w = c.measureText(text).width || 1;
       return Math.max(MIN_PX, Math.min(MAX_PX, 100 * MAX_W / w * 0.985));
     }
+    /* M8: a headline that would have to shrink below TWO_LINE_BELOW px on one line is set on TWO lines instead (split at the word break that balances them) */
+    var TWO_LINE_BELOW = 24;
+    function m8Lines(text) {
+      var c = document.createElement('canvas').getContext('2d'); c.font = '800 100px "Panchang"';
+      var wd = function (t) { return c.measureText(t).width || 1; };
+      if (100 * MAX_W / wd(text) * 0.985 >= TWO_LINE_BELOW) return [text];
+      var words = text.split(' '); if (words.length < 2) return [text];
+      var best = null;
+      for (var i = 1; i < words.length; i++) {
+        var a = words.slice(0, i).join(' '), b = words.slice(i).join(' '), m = Math.max(wd(a), wd(b));
+        if (!best || m < best.m) best = { m: m, a: a, b: b };
+      }
+      return [best.a, best.b];
+    }
+    function buildM8(text) {
+      MAX_W = box.clientWidth || MAX_W; box.innerHTML = '';
+      var lines = m8Lines(text), cm = document.createElement('canvas').getContext('2d'); cm.font = '800 100px "Panchang"';
+      var widest = Math.max.apply(null, lines.map(function (t) { return cm.measureText(t).width || 1; }));
+      var px = Math.max(MIN_PX, Math.min(MAX_PX, 100 * MAX_W / widest * 0.985));
+      box.style.fontSize = px + 'px'; box.style.lineHeight = (lines.length > 1 ? 35 : 70) + 'px';
+      var rows = lines.map(function (t) {
+        var ln = document.createElement('div'); ln.className = 'ln'; ln.style.cssText = 'display:block;white-space:pre;height:' + (lines.length > 1 ? 35 : 70) + 'px';
+        var sp = t.split('').map(function (ch) { var s = document.createElement('span'); s.className = 'ch'; s.textContent = ch; ln.appendChild(s); return s; });
+        box.appendChild(ln); return sp;
+      });
+      var all = [].concat.apply([], rows), w = function (sp) { return sp.length ? sp[sp.length - 1].offsetLeft + sp[sp.length - 1].offsetWidth - sp[0].offsetLeft : 0; };
+      for (var m = 0; m < 6; m++) {
+        var cw = Math.max.apply(null, rows.map(w)); if (cw <= MAX_W) break;
+        box.style.fontSize = Math.max(MIN_PX, parseFloat(box.style.fontSize) * MAX_W / cw * 0.98) + 'px';
+      }
+      box.style.setProperty('--tw', Math.max(1, Math.max.apply(null, rows.map(w))) + 'px');
+      rows.forEach(function (sp) { sp.forEach(function (s) { s.style.setProperty('--o', (s.offsetLeft - sp[0].offsetLeft) + 'px'); }); });
+      return all;
+    }
     function build(text) {                                  // one span per character (so they can stagger)
+      if (HM8) return buildM8(text);   // M8: fit to the box's CURRENT width (Edit tab); one or two lines
       box.innerHTML = '';
       box.style.fontSize = fitSize(text) + 'px';
       var chars = [];
@@ -216,7 +366,16 @@
         var s = document.createElement('span'); s.className = 'ch'; s.textContent = ch; box.appendChild(s); chars.push(s);
       });
       /* safety: the real laid-out width can differ a hair from the canvas estimate — shrink until nothing is clipped */
-      for (var k = 0; k < 4 && box.scrollWidth > MAX_W; k++) box.style.fontSize = (parseFloat(box.style.fontSize) * MAX_W / box.scrollWidth * 0.99) + 'px';
+      if (HM8) {   // measure the letters themselves; gold gradient slices + gleam offsets
+        for (var m = 0; m < 6 && chars.length; m++) {
+          var cw = chars[chars.length - 1].offsetLeft + chars[chars.length - 1].offsetWidth - chars[0].offsetLeft;
+          if (cw <= MAX_W) break;
+          box.style.fontSize = Math.max(MIN_PX, parseFloat(box.style.fontSize) * MAX_W / cw * 0.98) + 'px';
+        }
+        var tw = chars.length ? (chars[chars.length - 1].offsetLeft + chars[chars.length - 1].offsetWidth - chars[0].offsetLeft) : 0;
+        box.style.setProperty('--tw', Math.max(1, tw) + 'px');
+        chars.forEach(function (s) { s.style.setProperty('--o', (s.offsetLeft - chars[0].offsetLeft) + 'px'); });
+      } else for (var k = 0; k < 4 && box.scrollWidth > MAX_W; k++) box.style.fontSize = (parseFloat(box.style.fontSize) * MAX_W / box.scrollWidth * 0.99) + 'px';
       return chars;
     }
     function charsIn(chars, base) {
@@ -229,10 +388,19 @@
         return anim(s, [{ transform: 'translateY(0)' }, { transform: 'translateY(-115%)' }], { duration: 340, delay: base + i * 9, easing: EASE_IN });
       }));
     }
-    function curChars() { return Array.prototype.slice.call(box.children); }
+    function curChars() { return Array.prototype.slice.call(box.querySelectorAll('.ch')); }
 
+    /* M8: the logo gleams first, then the headline text; repeats while on air (same sequence as the Headline Ticker) */
+    function gleamSeq() {
+      clearTimeout(gleamT);
+      if (!HM8 || !visible) return;
+      glow.animate([{ backgroundPosition: '100% 0' }, { backgroundPosition: '0% 0' }], { duration: 1200, easing: 'ease-in-out' }).finished
+        .then(function () { if (!visible) return; return box.animate([{ '--gl': 0 }, { '--gl': 1 }], { duration: 1700, easing: 'ease-in-out' }).finished; })
+        .then(function () { gleamT = setTimeout(gleamSeq, 5500); }).catch(function () { gleamT = setTimeout(gleamSeq, 5500); });
+    }
     function playIn(text) {
       shownText = text;
+      if (HM8) { clearTimeout(gleamT); gleamT = setTimeout(gleamSeq, 1700); }
       var chars = build(text);
       backer.getAnimations().forEach(function (a) { a.cancel(); }); logo.getAnimations().forEach(function (a) { a.cancel(); });
       var p = [
@@ -249,6 +417,7 @@
       return Promise.all(p);
     }
     function playOut() {
+      clearTimeout(gleamT);
       var chars = curChars();
       return Promise.all([
         charsOut(chars, 0),
@@ -269,9 +438,9 @@
 
     function queue(fn) { busy = busy.then(fn, fn); return busy; }
     return {
-      show: function (text) { if (visible) return; visible = true; queue(function () { return playIn(text); }); },
+      show: function (text) { if (visible) return; visible = true; queue(function () { return fontsP.then(function () { return playIn(text); }); }); },
       hide: function () { if (!visible) return; visible = false; queue(playOut); },
-      setText: function (text) { if (!visible) return; queue(function () { return visible ? swapText(text) : null; }); },
+      setText: function (text) { if (!visible) return; queue(function () { return visible ? fontsP.then(function () { return swapText(text); }) : null; }); },
       isVisible: function () { return visible; }
     };
   })();
@@ -279,8 +448,10 @@
 
   /* ═════════ HEADLINE TICKER ═════════ */
   var HeadlineTicker = (function () {
-    var bar = $('ht-bar'), head = $('ht-head'), title = $('ht-title'), tick = $('ht-ticker'), strip = $('ht-strip');
-    var HEAD_W = 1215, HEAD_MAX = 55.7, HEAD_MIN = 18, TITLE_W = 245, TITLE_MAX = 25.8, TITLE_MIN = 10, TICK_W = 1325, SPEED = 110;   // SPEED = ticker px per second
+    var M8H = document.documentElement.getAttribute('data-theme-name') === 'playoffs', PF = M8H ? 'm8h' : 'ht';   // M8 uses its own m8h-* elements
+    var bar = $(PF + '-bar'), head = $(PF + '-head'), title = $(PF + '-title'), tick = $(PF + '-ticker'), strip = $(PF + '-strip'), logo = $('m8h-logo'), glow = $('m8h-glow'), gleamT = null;
+    var HEAD_W = M8H ? 1215 : 1215, HEAD_MAX = M8H ? 49 : 55.7, HEAD_MIN = 18, TITLE_W = M8H ? 194 : 245, TITLE_MAX = M8H ? 19 : 25.8, TITLE_MIN = 10, TICK_W = M8H ? 1330 : 1325, SPEED = 110;   // SPEED = ticker px per second
+    var FONT = M8H ? 'Panchang' : 'Monument Extended';
     var visible = false, busy = Promise.resolve(), cur = { head: '', title: '', ticker: '' }, loop = null;
     function anim(el, frames, opts) { return el.animate(frames, Object.assign({ fill: 'both' }, opts)).finished.catch(function () {}); }
     function fitPx(text, weight, family, maxW, maxPx, minPx) {
@@ -288,10 +459,23 @@
       var w = c.measureText(text).width || 1;
       return Math.max(minPx, Math.min(maxPx, 100 * maxW / w * 0.985));
     }
+    var fontsP = M8H && document.fonts && document.fonts.load ? Promise.all([document.fonts.load('800 40px "Panchang"'), document.fonts.load('700 40px "Panchang"')]).catch(function () {}) : Promise.resolve();   // measure with the real font, never a fallback
     function build(box, text, maxW, maxPx, minPx) {
-      box.innerHTML = ''; box.style.fontSize = fitPx(text, 800, 'Monument Extended', maxW, maxPx, minPx) + 'px';
+      if (M8H) { maxW = box.clientWidth || maxW; minPx = 6; }   // M8: the fit width is the box's CURRENT width (Edit tab), and it may shrink as far as needed
+      box.innerHTML = ''; box.style.fontSize = fitPx(text, box === title && M8H ? 700 : 800, FONT, maxW, maxPx, minPx) + 'px';
       var chars = text.split('').map(function (ch) { var s = document.createElement('span'); s.className = 'ch'; s.textContent = ch; box.appendChild(s); return s; });
-      for (var k = 0; k < 4 && box.scrollWidth > maxW; k++) box.style.fontSize = (parseFloat(box.style.fontSize) * maxW / box.scrollWidth * 0.99) + 'px';
+      if (M8H) {   // measure the letters themselves (the box clips, scrollWidth under-reports centred text)
+        for (var m = 0; m < 6 && chars.length; m++) {
+          var cw = chars[chars.length - 1].offsetLeft + chars[chars.length - 1].offsetWidth - chars[0].offsetLeft;
+          if (cw <= maxW) break;
+          box.style.fontSize = Math.max(minPx, parseFloat(box.style.fontSize) * maxW / cw * 0.98) + 'px';
+        }
+      } else for (var k = 0; k < 4 && box.scrollWidth > maxW; k++) box.style.fontSize = (parseFloat(box.style.fontSize) * maxW / box.scrollWidth * 0.99) + 'px';
+      if (M8H && box === head) {   // every letter paints its slice of one gold gradient (+ the gleam stripe): width + x offset as custom properties
+        var tw = chars.length ? (chars[chars.length - 1].offsetLeft + chars[chars.length - 1].offsetWidth - chars[0].offsetLeft) : 0;
+        box.style.setProperty('--tw', Math.max(1, tw) + 'px');
+        chars.forEach(function (s) { s.style.setProperty('--o', (s.offsetLeft - chars[0].offsetLeft) + 'px'); });
+      }
       return chars;
     }
     function charsIn(chars, base) { return Promise.all(chars.map(function (s, i) { return anim(s, [{ transform: 'translateY(115%)' }, { transform: 'translateY(0)' }], { duration: 480, delay: base + i * 14, easing: EASE_OUT }); })); }
@@ -317,8 +501,17 @@
     }
     function stopTicker() { if (loop) { loop.forEach(function (a) { a.cancel(); }); loop = null; } strip.getAnimations().forEach(function (a) { a.cancel(); }); strip.innerHTML = ''; }
 
+    /* M8: the logo gleams first, then the headline text; repeats while on air */
+    function gleamSeq() {
+      clearTimeout(gleamT);
+      if (!M8H || !visible) return;
+      var lg = glow.animate([{ backgroundPosition: '100% 0' }, { backgroundPosition: '0% 0' }], { duration: 1200, easing: 'ease-in-out' });
+      lg.finished.then(function () { if (!visible) return; return head.animate([{ '--gl': 0 }, { '--gl': 1 }], { duration: 1700, easing: 'ease-in-out' }).finished; })
+        .then(function () { gleamT = setTimeout(gleamSeq, 5500); }).catch(function () { gleamT = setTimeout(gleamSeq, 5500); });
+    }
     function playIn(d) {
       cur = { head: d.head, title: d.title, ticker: d.ticker };
+      if (M8H) { logo.getAnimations().forEach(function (a) { a.cancel(); }); anim(logo, [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 640, delay: 260, easing: 'cubic-bezier(.34,1.45,.64,1)' }); clearTimeout(gleamT); gleamT = setTimeout(gleamSeq, 1700); }
       bar.getAnimations().forEach(function (a) { a.cancel(); }); tick.getAnimations().forEach(function (a) { a.cancel(); });
       var ps = [
         anim(bar, [{ opacity: 0, transform: 'translateY(28px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 720, easing: EASE_OUT }),
@@ -330,6 +523,8 @@
       return Promise.all(ps);
     }
     function playOut() {
+      clearTimeout(gleamT);
+      if (M8H) anim(logo, [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(.8)' }], { duration: 300, easing: EASE_IN });
       return Promise.all([
         charsOut(kids(head), 0), charsOut(kids(title), 40),
         anim(tick, [{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: EASE_IN }),
@@ -345,9 +540,9 @@
     }
     function queue(fn) { busy = busy.then(fn, fn); return busy; }
     return {
-      show: function (d) { if (visible) return; visible = true; queue(function () { return playIn(d); }); },
+      show: function (d) { if (visible) return; visible = true; queue(function () { return fontsP.then(function () { return playIn(d); }); }); },
       hide: function () { if (!visible) return; visible = false; queue(playOut); },
-      setData: function (d) { if (!visible) return; queue(function () { return visible ? update(d) : null; }); },
+      setData: function (d) { if (!visible) return; queue(function () { return visible ? fontsP.then(function () { return update(d); }) : null; }); },
       isVisible: function () { return visible; }
     };
   })();
@@ -489,7 +684,9 @@
 
   /* ═════════ AUDIENCE COMMENT ═════════ */
   var AudienceComment = (function () {
-    var bg = $('ac-bg'), icon = $('ac-icon'), title = $('ac-title'), nameEl = $('ac-name'), textEl = $('ac-text');
+    var AM8 = document.documentElement.getAttribute('data-theme-name') === 'playoffs', AP = AM8 ? 'm8ac' : 'ac';
+    var bg = $(AP + '-bg'), icon = $(AM8 ? 'm8ac-logo' : 'ac-icon'), title = $(AP + '-title'), nameEl = $(AP + '-name'), textEl = $(AP + '-text'), glow = $('m8ac-glow'), gleamT = null;
+    var fontsP = AM8 && document.fonts && document.fonts.load ? Promise.all([document.fonts.load('800 30px "Panchang"'), document.fonts.load('700 20px "Panchang"'), document.fonts.load('500 20px "Panchang"')]).catch(function () {}) : Promise.resolve();
     var EASE_OUT = 'cubic-bezier(.16,.84,.24,1)', EASE_IN = 'cubic-bezier(.5,0,.75,0)', EASE_POP = 'cubic-bezier(.34,1.56,.64,1)';
     var visible = false, row = null, shown = '', busy = Promise.resolve(), sampleOk = false, sampleTimer = null;
     var SAMPLE = { name: 'SocialMediaNameHere', message: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis.' };
@@ -498,11 +695,18 @@
     var TITLE_GRAD = 'linear-gradient(115deg, #43fff0 0%, #3ff7ee 58%, #35b4ee 86%, #2f9cf0 100%)';
     function buildTitle() {
       title.innerHTML = '';
-      var chars = [], lines = ['AUDIENCE', 'COMMENT'], rows = [];
+      var chars = [], lines = AM8 ? ['AUDIENCE', 'COMMENTS'] : ['AUDIENCE', 'COMMENT'], rows = [];
+      if (AM8) { var cv = document.createElement('canvas').getContext('2d'); cv.font = '800 100px "Panchang"'; title.style.fontSize = Math.min(34, 100 * 282 / (cv.measureText('COMMENTS').width || 1)) + 'px'; }
       lines.forEach(function (txt) {
         var row = document.createElement('div'); row.className = 'ac-line'; title.appendChild(row); rows.push(row);
         txt.split('').forEach(function (ch) { var sp = document.createElement('span'); sp.className = 'ch'; sp.textContent = ch; row.appendChild(sp); chars.push(sp); });
       });
+      if (AM8) {   // gold gradient + gleam stripe: every letter gets its x offset inside the whole title (CSS: #m8ac-title .ch)
+        var tw = Math.max.apply(null, rows.map(function (r) { return r.scrollWidth; }));
+        title.style.setProperty('--tw', tw + 'px');
+        chars.forEach(function (sp) { sp.style.setProperty('--o', (sp.offsetLeft + sp.parentNode.offsetLeft) + 'px'); });
+        return chars;
+      }
       /* one gradient across the whole title: every letter paints the same box, shifted to where the letter sits in it */
       var W = Math.max.apply(null, rows.map(function (r) { return r.scrollWidth; })), H = title.offsetHeight || 59;
       chars.forEach(function (sp) {
@@ -521,7 +725,7 @@
     }
     /* Short comments get BIGGER type: the largest size (17-32 px) that still fits 3 lines in the box. The name scales with it
        (15-24 px) and the name + comment block is re-centred in the bar (the 3-line / 17 px case lands exactly on the reference). */
-    var BOX_W = 670, MAX_LINES = 3, MIN_PX = 10, MAX_PX = 32, BASE_PX = 17;
+    var BOX_W = 670, MAX_LINES = 3, MIN_PX = 10, MAX_PX = AM8 ? 28 : 32, BASE_PX = 17, CY = AM8 ? 941 : 945.5;
     var BLOCK_MAX = 84;                                              // name + comment must fit inside the bar (the 3-line / 17 px reference block is 83 px)
     function nameSizeFor(px) { return Math.max(15, Math.min(24, Math.round(px * 15 / BASE_PX))); }
     function fitLine(l) {
@@ -542,7 +746,7 @@
       nameEl.style.fontSize = npx + 'px';
       for (var k = 0; k < 6 && nameEl.scrollWidth > nameEl.clientWidth && npx > 10; k++) { npx -= 1; nameEl.style.fontSize = npx + 'px'; }
       var nameH = l.name ? Math.round(npx * 1.3) : 0, gap = l.name ? 2 : 0, total = nameH + gap + textH;
-      var top = Math.max(898, Math.round(945.5 - total / 2));
+      var top = Math.max(AM8 ? 884 : 898, Math.round(CY - total / 2));
       nameEl.style.top = top + 'px'; nameEl.style.height = nameH + 'px'; nameEl.style.lineHeight = nameH + 'px';
       textEl.style.top = (top + nameH + gap) + 'px'; textEl.style.height = textH + 'px';
     }
@@ -553,8 +757,17 @@
     var rise = [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'translateY(0)' }];
     var sink = [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-12px)' }];
 
+    /* M8: the logo gleams first, then the "AUDIENCE COMMENTS" title; repeats while on air */
+    function gleamSeq() {
+      clearTimeout(gleamT);
+      if (!AM8 || !visible) return;
+      glow.animate([{ backgroundPosition: '100% 0' }, { backgroundPosition: '0% 0' }], { duration: 1200, easing: 'ease-in-out' }).finished
+        .then(function () { if (!visible) return; return title.animate([{ '--gl': 0 }, { '--gl': 1 }], { duration: 1300, easing: 'ease-in-out' }).finished; })
+        .then(function () { gleamT = setTimeout(gleamSeq, 5500); }).catch(function () { gleamT = setTimeout(gleamSeq, 5500); });
+    }
     function playIn() {
       var l = lineOf(row), chars = buildTitle(), ps = [];
+      if (AM8) { clearTimeout(gleamT); gleamT = setTimeout(gleamSeq, 1700); }
       [bg, icon, nameEl, textEl].forEach(function (e) { e.getAnimations().forEach(function (a) { a.cancel(); }); });
       setLine(l);
       ps.push(anim(bg, [{ opacity: 0, transform: 'translateY(26px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 560, easing: EASE_OUT }));
@@ -567,6 +780,7 @@
       return Promise.all(ps);
     }
     function playOut() {
+      clearTimeout(gleamT);
       var chars = Array.prototype.slice.call(title.querySelectorAll('.ch')), ps = [];
       ps.push(anim(textEl, sink, { duration: 220, easing: EASE_IN }));
       ps.push(anim(nameEl, sink, { duration: 220, delay: 30, easing: EASE_IN }));
@@ -589,7 +803,7 @@
         if (visible) return; visible = true;
         sampleOk = false; clearTimeout(sampleTimer);
         if (isPreview) sampleTimer = setTimeout(function () { sampleOk = true; if (visible && !row) queue(function () { return visible ? swap() : null; }); }, 5000);
-        queue(playIn);
+        queue(function () { return fontsP.then(playIn); });
       },
       hide: function () { if (!visible) return; visible = false; queue(playOut); },
       setRow: function (r) { row = r || null; if (visible) queue(function () { return visible ? swap() : null; }); }
@@ -843,6 +1057,107 @@
       hide: function () { if (!visible) return; visible = false; queue(function () { return shown ? playOut() : null; }); }
     };
   })();
+  /* ═════════ M8 COUNTDOWN BUG (theme M8): main plate + a separately toggled timer box ═════════ */
+  var IS_M8LT = document.documentElement.getAttribute('data-theme-name') === 'playoffs';
+  var M8Bug = (function () {
+    var EASE = 'cubic-bezier(.16,.84,.24,1)', EASE_IN = 'cubic-bezier(.55,0,.75,.2)', BACK = 'cubic-bezier(.34,1.45,.64,1)';
+    var visible = false, busy = Promise.resolve(), data = null, shown = null;
+    function anim(el, frames, opts) { return el.animate(frames, Object.assign({ fill: 'both' }, opts)).finished.catch(function () {}); }
+    function fade(el, d, y, ms) { return anim(el, [{ opacity: 0, transform: 'translateY(' + (y || 0) + 'px)' }, { opacity: 1, transform: 'none' }], { duration: ms || 460, delay: d, easing: EASE }); }
+    function gone(el, d, y) { return anim(el, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(' + (y || -8) + 'px)' }], { duration: 220, delay: d, easing: EASE_IN }); }
+    function chars(el, text) { el.innerHTML = ''; return String(text).split('').map(function (ch) { var x = document.createElement('span'); x.className = 'ch'; x.textContent = ch; el.appendChild(x); return x; }); }
+    function rise(sp, d, step) { return Promise.all(sp.map(function (x, i) { return anim(x, [{ transform: 'translateY(115%)' }, { transform: 'translateY(0)' }], { duration: 360, delay: d + i * (step || 16), easing: EASE }); })); }
+    function sink(sp, d) { return Promise.all(sp.map(function (x, i) { return anim(x, [{ transform: 'translateY(0)' }, { transform: 'translateY(-115%)' }], { duration: 170, delay: d + i * 5, easing: EASE_IN }); })); }
+    function kids(el) { return Array.prototype.slice.call(el.children); }
+    function setImg(img, src) { if (!src) { img.removeAttribute('src'); return; } img.onerror = function () { img.onerror = null; img.removeAttribute('src'); }; img.src = src; }
+    function fillArt(d) {
+      [[1, d.home], [2, d.away]].forEach(function (r) { setImg($('m8b-logo' + r[0]), r[1] ? '/assets/team/logos/' + encodeURIComponent(r[1]) + '.png' : ''); });
+      var t = d.match + ' - ' + String(d.bo || '').replace(/\s+/g, ''); $('m8b-match').textContent = t; fitText($('m8b-match'), t, 14, 180, 500, "'Panchang', sans-serif");
+    }
+    function playIn(d) {
+      shown = d; fillArt(d);
+      return Promise.all([
+        fade($('m8b-main'), 0, -16, 520),
+        fade($('m8b-logo1'), 200, 8), fade($('m8b-logo2'), 240, 8),
+        fade($('m8b-match'), 300, 6),
+        anim($('m8b-red'), [{ opacity: 0, transform: 'scale(.3)' }, { opacity: 1, transform: 'none' }], { duration: 440, delay: 380, easing: BACK }),
+        rise(chars($('m8b-s1'), d.s1), 340), rise(chars($('m8b-s2'), d.s2), 380),
+        rise(chars($('m8b-tri1'), d.home || ''), 420), rise(chars($('m8b-tri2'), d.away || ''), 460)]);
+    }
+    function playOut() {
+      var ps = [sink(kids($('m8b-s1')), 0), sink(kids($('m8b-s2')), 20), sink(kids($('m8b-tri1')), 0), sink(kids($('m8b-tri2')), 20)];
+      ['m8b-red', 'm8b-match', 'm8b-logo1', 'm8b-logo2'].forEach(function (id, i) { ps.push(gone($(id), 50 + i * 20)); });
+      ps.push(anim($('m8b-main'), [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-14px)' }], { duration: 300, delay: 180, easing: EASE_IN }));
+      return Promise.all(ps).then(function () { shown = null; ['m8b-s1', 'm8b-s2', 'm8b-tri1', 'm8b-tri2'].forEach(function (id) { $(id).innerHTML = ''; }); });
+    }
+    function swap(d) {
+      var o = shown; shown = d; fillArt(d); var ps = [];
+      [['m8b-s1', 's1'], ['m8b-s2', 's2'], ['m8b-tri1', 'home'], ['m8b-tri2', 'away']].forEach(function (f) {
+        if (o[f[1]] === d[f[1]]) return;
+        var el = $(f[0]); ps.push(sink(kids(el), 0).then(function () { return rise(chars(el, d[f[1]] || ''), 0); }));
+      });
+      return Promise.all(ps);
+    }
+    function key(d) { return d ? JSON.stringify([d.match, d.bo, d.home, d.away, d.s1, d.s2]) : ''; }
+    function queue(fn) { busy = busy.then(fn, fn); return busy; }
+    return {
+      setData: function (d) {
+        data = d; M8BugTimer.setData(d);
+        if (visible) queue(function () { if (!visible) return null; if (!shown) return playIn(data); return key(shown) !== key(data) ? swap(data) : null; });
+      },
+      show: function () { if (visible) return; visible = true; queue(function () { return data ? playIn(data) : null; }); },
+      hide: function () { if (!visible) return; visible = false; queue(function () { return shown ? playOut() : null; }); }
+    };
+  })();
+  /* the timer box: slides DOWN from behind the main plate; HH:MM:SS over a dim COMING UP ticker (state.bugTimer, same clock as the MCT bug) */
+  var M8BugTimer = (function () {
+    var EASE = 'cubic-bezier(.16,.84,.24,1)', EASE_IN = 'cubic-bezier(.55,0,.75,.2)';
+    var visible = false, busy = Promise.resolve(), data = null, tick = null, lastTxt = '', up = false;
+    var phrase = 'UPCOMING        ', unit = phrase + phrase + phrase;
+    $('m8b-marq-strip').textContent = unit + unit;
+    function anim(el, frames, opts) { return el.animate(frames, Object.assign({ fill: 'both' }, opts)).finished.catch(function () {}); }
+    function chars(el, text) { el.innerHTML = ''; return String(text).split('').map(function (ch) { var x = document.createElement('span'); x.className = 'ch'; x.textContent = ch; el.appendChild(x); return x; }); }
+    function remain(d) { var t = d.timer || {}; return (t.running && t.endAt) ? Math.max(0, Math.round((t.endAt - (Date.now() + d.offset)) / 1000)) : Math.max(0, Math.round(t.remaining || 0)); }
+    function p2(n) { return String(n).padStart(2, '0'); }
+    function fmt(s) { return p2(Math.floor(s / 3600)) + ':' + p2(Math.floor(s % 3600 / 60)) + ':' + p2(s % 60); }
+    function startTick() {
+      clearInterval(tick);
+      tick = setInterval(function () {
+        if (!up || !data) return;
+        var txt = fmt(remain(data));
+        if (txt === lastTxt) return; lastTxt = txt;
+        var sp = Array.prototype.slice.call($('m8b-timer').children);
+        if (sp.length === txt.length) txt.split('').forEach(function (ch, i) { sp[i].textContent = ch; });
+        else chars($('m8b-timer'), txt).forEach(function (x) { x.style.transform = 'none'; });
+      }, 200);
+    }
+    function playIn() {
+      up = true; lastTxt = data ? fmt(remain(data)) : '00:00:00';
+      var sp = chars($('m8b-timer'), lastTxt);
+      startTick();
+      return Promise.all([
+        anim($('m8b-tbox'), [{ opacity: 0, transform: 'translateY(-82px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 700, easing: EASE }),
+        anim($('m8b-marq'), [{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: 380, easing: EASE }),
+        Promise.all(sp.map(function (x, i) { return anim(x, [{ transform: 'translateY(115%)' }, { transform: 'translateY(0)' }], { duration: 380, delay: 460 + i * 34, easing: EASE }); }))]);
+    }
+    function playOut() {
+      up = false; clearInterval(tick);
+      var sp = Array.prototype.slice.call($('m8b-timer').children);
+      return Promise.all([
+        Promise.all(sp.map(function (x, i) { return anim(x, [{ transform: 'translateY(0)' }, { transform: 'translateY(-115%)' }], { duration: 170, delay: i * 8, easing: EASE_IN }); })),
+        anim($('m8b-marq'), [{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: EASE_IN }),
+        anim($('m8b-tbox'), [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-82px)' }], { duration: 480, delay: 120, easing: EASE_IN })
+      ]).then(function () { $('m8b-timer').innerHTML = ''; });
+    }
+    function queue(fn) { busy = busy.then(fn, fn); return busy; }
+    return {
+      setData: function (d) { data = d; },
+      show: function () { if (visible) return; visible = true; queue(function () { return visible ? playIn() : null; }); },
+      hide: function () { if (!visible) return; visible = false; queue(playOut); },
+      isVisible: function () { return visible; }
+    };
+  })();
+  var BugAny = IS_M8LT ? M8Bug : CountdownBug;
   function bugData(st) {
     var h = st.home || {}, a = st.away || {}, bo = String(st.series || 'BO3').toUpperCase().replace(/^BO\s*/, 'BO ');
     return { stage: String(st.stage || '').toUpperCase(), match: liveMatchLabel(st), bo: bo,
@@ -870,23 +1185,108 @@
     el.style.fontSize = (w > boxW ? Math.max(maxPx * .6, maxPx * boxW / w) : maxPx) + 'px';
   }
   window.__lt = { TalentPredict: TalentPredict, CountdownBug: CountdownBug };   /* test hook (headless checks drive it directly) */
+  /* ═════════ M8 TALENT PREDICT (theme M8): same data as the MCT one (talentData), M8 art + layout ═════════ */
+  var M8Predict = (function () {
+    var EASE = 'cubic-bezier(.16,.84,.24,1)', EASE_IN = 'cubic-bezier(.55,0,.75,.2)';
+    var visible = false, busy = Promise.resolve(), data = null, shown = null;
+    function anim(el, frames, opts) { return el.animate(frames, Object.assign({ fill: 'both' }, opts)).finished.catch(function () {}); }
+    function up(el, d, dy) { return anim(el, [{ opacity: 0, transform: 'translateY(' + (dy || 18) + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 440, delay: d, easing: EASE }); }
+    function down(el, d) { return anim(el, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(12px)' }], { duration: 220, delay: d, easing: EASE_IN }); }
+    function chars(el, text) { el.innerHTML = ''; return String(text).split('').map(function (ch) { var s = document.createElement('span'); s.className = 'ch'; s.textContent = ch; el.appendChild(s); return s; }); }
+    function rise(sp, d, step) { return Promise.all(sp.map(function (s, i) { return anim(s, [{ transform: 'translateY(115%)' }, { transform: 'translateY(0)' }], { duration: 380, delay: d + i * (step || 18), easing: EASE }); })); }
+    function sink(sp, d) { return Promise.all(sp.map(function (s, i) { return anim(s, [{ transform: 'translateY(0)' }, { transform: 'translateY(-115%)' }], { duration: 180, delay: d + i * 6, easing: EASE_IN }); })); }
+    function kids(el) { return Array.prototype.slice.call(el.children); }
+    function setImg(img, src, fb) { if (!src) { img.removeAttribute('src'); return; } img.onerror = function () { img.onerror = function () { img.removeAttribute('src'); }; if (fb) img.src = fb; else img.removeAttribute('src'); }; img.src = src; }
+    function fitName(el, text) { var sp = chars(el, text); fitText(el, text, 16, 126, 700, "'Panchang', sans-serif"); return sp; }
+    function cardsOf(d) {   // talents WITH a prediction get a card, packed left to right (max 3)
+      var list = [];
+      [0, 1, 2].forEach(function (i) { var p = String(d.preds[i] || '').split('-'); if (d.names[i] && p.length === 2 && p[0] !== '' && p[1] !== '') list.push({ name: d.names[i], a: p[0], b: p[1] }); });
+      return [0, 1, 2].map(function (k) { return list[k] || { name: '', a: '-', b: '-' }; });
+    }
+    function cardEls(k) { return ['m8p-card', 'm8p-pimg', 'm8p-logoA', 'm8p-logoB', 'm8p-red', 'm8p-triA', 'm8p-triB'].map(function (p) { return $(p + k); }); }
+    function fillStatic(d) {
+      $('m8p-stage').textContent = d.stage || ''; $('m8p-match').textContent = d.matchLine || '';
+      [0, 1, 2].forEach(function (k) {
+        [['A', d.home], ['B', d.away]].forEach(function (r) {
+          var t = r[1], u = t ? '/assets/team/logos/' + encodeURIComponent(t) : '';
+          setImg($('m8p-logo' + r[0] + k), u ? u + '_3.png' : '', u ? u + '.png' : ''); $('m8p-tri' + r[0] + k).textContent = t || '';
+        });
+      });
+    }
+    function setPhoto(k, name) { var b = name ? '/assets/photo/TALENTS/Middle/' + encodeURIComponent(String(name).trim().toUpperCase() + '_MIDDLE') : ''; setImg($('m8p-pimg' + k), b ? b + '.webp' : '', b ? b + '.png' : ''); }
+    function shade(k, c) {   // the higher pick is white, the lower one dim (tie = both white)
+      var a = parseInt(c.a, 10), b = parseInt(c.b, 10), dim = '#7c7c7c';
+      $('m8p-scA' + k).style.color = (a < b) ? dim : '#fff'; $('m8p-scB' + k).style.color = (b < a) ? dim : '#fff';
+    }
+    function playIn(d) {
+      shown = d; fillStatic(d);
+      var ps = [up($('m8p-title'), 0, 22), up($('m8p-stage'), 300, 8), up($('m8p-match'), 340, 8)];
+      cardsOf(d).forEach(function (c, k) {
+        var t = 300 + k * 130, e = cardEls(k);
+        if (!c.name) { e.forEach(function (x) { x.style.visibility = 'hidden'; }); return; }
+        e.forEach(function (x) { x.style.visibility = ''; });
+        setPhoto(k, c.name); shade(k, c);
+        ps.push(up(e[0], t, 26), up(e[1], t + 160, 24), up(e[2], t + 180, 8), up(e[3], t + 200, 8), up(e[4], t + 240, 6), up(e[5], t + 260, 6), up(e[6], t + 280, 6),
+          rise(chars($('m8p-scA' + k), c.a), t + 280), rise(chars($('m8p-scB' + k), c.b), t + 340), rise(fitName($('m8p-name' + k), c.name), t + 300, 14));
+      });
+      return Promise.all(ps);
+    }
+    function playOut() {
+      var ps = [];
+      [2, 1, 0].forEach(function (k, j) {
+        var t = j * 60;
+        ps.push(sink(kids($('m8p-scA' + k)), t), sink(kids($('m8p-scB' + k)), t), sink(kids($('m8p-name' + k)), t));
+        cardEls(k).forEach(function (x, i) { ps.push(down(x, t + 40 + i * 10)); });
+      });
+      ps.push(down($('m8p-stage'), 120), down($('m8p-match'), 120), down($('m8p-title'), 260));
+      return Promise.all(ps).then(function () { shown = null; [0, 1, 2].forEach(function (k) { ['m8p-scA', 'm8p-scB', 'm8p-name'].forEach(function (p) { $(p + k).innerHTML = ''; }); }); });
+    }
+    function swap(d) {
+      var old = shown; shown = d; fillStatic(d);
+      var oc = cardsOf(old), nc = cardsOf(d), ps = [];
+      nc.forEach(function (c, k) {
+        if (!!c.name !== !!oc[k].name) {
+          var e = cardEls(k);
+          if (c.name) { setPhoto(k, c.name); shade(k, c); e.forEach(function (x, i) { x.style.visibility = ''; ps.push(up(x, i * 20, 14)); }); ps.push(rise(chars($('m8p-scA' + k), c.a), 150), rise(chars($('m8p-scB' + k), c.b), 190), rise(fitName($('m8p-name' + k), c.name), 120, 14)); }
+          else { ps.push(sink(kids($('m8p-scA' + k)), 0), sink(kids($('m8p-scB' + k)), 0), sink(kids($('m8p-name' + k)), 0)); e.forEach(function (x) { ps.push(down(x, 40)); }); }
+          return;
+        }
+        if (!c.name) return;
+        shade(k, c);
+        [['m8p-scA', 'a'], ['m8p-scB', 'b']].forEach(function (f) {
+          if (c[f[1]] === oc[k][f[1]]) return;
+          var el = $(f[0] + k); ps.push(sink(kids(el), 0).then(function () { return rise(chars(el, c[f[1]]), 0); }));
+        });
+        if (c.name !== oc[k].name) { setPhoto(k, c.name); var nm = $('m8p-name' + k); ps.push(sink(kids(nm), 0).then(function () { return rise(fitName(nm, c.name), 0, 14); })); }
+      });
+      return Promise.all(ps);
+    }
+    function key(d) { return d ? JSON.stringify(d) : ''; }
+    function queue(fn) { busy = busy.then(fn, fn); return busy; }
+    return {
+      setData: function (d) { data = d; if (visible) queue(function () { if (!visible) return null; if (!shown) return playIn(data); return key(shown) !== key(data) ? swap(data) : null; }); },
+      show: function () { if (visible) return; visible = true; queue(function () { return data ? playIn(data) : null; }); },
+      hide: function () { if (!visible) return; visible = false; queue(function () { return shown ? playOut() : null; }); }
+    };
+  })();
+  var TalentAny = IS_M8LT ? M8Predict : TalentPredict;
   function talentData(st, c) {
     var h = st.home || {}, a = st.away || {}, sc = (Number(h.score) || 0) + (Number(a.score) || 0);
     var names = c.map(function (n, i) { return n || (isPreview ? ['PANEL HOST', 'CASTER 1', 'CASTER 2'][i] : ''); });
     var preds = Array.isArray(st.predictions) ? st.predictions : [];
-    return { names: names, preds: [0, 1, 2].map(function (i) { return String(preds[i] || ''); }),
+    return { stage: String(st.stage || '').toUpperCase(), names: names, preds: [0, 1, 2].map(function (i) { return String(preds[i] || ''); }),
       home: String(h.short || '').toUpperCase(), away: String(a.short || '').toUpperCase(),
       matchLine: liveMatchLabel(st) + ' - GAME ' + (sc + 1) };
   }
   /* Edit tab (dashboard → Edit → Lower Thirds): the lower third being edited is shown with sample data (edLT), whatever the Match Board holds */
   var edLT = false;
-  var TP_SAMPLE = { names: ['PANEL HOST', 'CASTER 1', 'CASTER 2'], preds: ['3-0', '2-1', '1-2'], home: 'ESB', away: '189', matchLine: 'MATCH 1 - GAME 1' };
+  var TP_SAMPLE = { stage: 'GROUP STAGE', names: ['PANEL HOST', 'CASTER 1', 'CASTER 2'], preds: ['3-0', '2-1', '1-2'], home: 'ESB', away: '189', matchLine: 'MATCH 1 - GAME 1' };
   var BUG_SAMPLE = { stage: 'GROUP STAGE', match: 'MATCH 1', bo: 'BO 3', home: 'ESB', away: '189', s1: '1', s2: '0', timer: { running: false, remaining: 300 }, offset: 0 };
   function pollMatch() {
     fetch('/match/state', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (st) {
       var c = parseCasters(st);
-      TalentPredict.setData(edLT ? TP_SAMPLE : talentData(st, c));
-      CountdownBug.setData(edLT ? BUG_SAMPLE : bugData(st));
+      TalentAny.setData(edLT ? TP_SAMPLE : talentData(st, c));
+      BugAny.setData(edLT ? BUG_SAMPLE : bugData(st));
       var hs = [0, 1, 2].map(function (i) { return String(((st && st.casterHandles) || [])[i] || '').trim(); });
       var ck = c.join('\u0001') + '\u0002' + hs.join('\u0001');
       if (ck === pollMatch.last) return;
@@ -900,7 +1300,8 @@
   var headlineText = '', loaded = false, draft = null;   // draft = headline being typed in the Dynamic tab (preview only)
   function currentText() {
     var t = draft !== null ? draft : headlineText;
-    return (t || (isPreview && !loaded ? SAMPLE : '')).toUpperCase();   // sample only if the saved value couldn't be read
+    t = (t || (isPreview && !loaded ? SAMPLE : ''));
+    return IS_M8LT ? t : t.toUpperCase();   // M8: the headline is shown as typed (sentence case in the guide)   // sample only if the saved value couldn't be read
   }
   var htSaved = { head: '', title: '', ticker: '' }, htDraft = {}, htLoaded = false;
   var HT_SAMPLE = { head: 'WELCOME TO MCT SEA 2026!', title: 'SWISS STAGE', ticker: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.' };
@@ -954,8 +1355,14 @@
       return;
     }
     if (d.name === 'headlineticker') { if (d.action === 'show') htShow(); else HeadlineTicker.hide(); return; }
-    if (d.name === 'countdownbug') { if (d.action === 'show') CountdownBug.show(); else CountdownBug.hide(); return; }
-    if (d.name === 'talentpredict') { if (d.action === 'show') TalentPredict.show(); else TalentPredict.hide(); return; }
+    if (d.name === 'countdownbug') {
+      if (d.action === 'show') BugAny.show();
+      else if (IS_M8LT && M8BugTimer.isVisible()) { M8BugTimer.hide(); ltOn.countdowntimer = false; setTimeout(function () { BugAny.hide(); }, 700); }   /* M8: the timer box leaves first, then the bug */
+      else BugAny.hide();
+      return;
+    }
+    if (d.name === 'countdowntimer') { if (IS_M8LT) { if (d.action === 'show') M8BugTimer.show(); else M8BugTimer.hide(); } return; }
+    if (d.name === 'talentpredict') { if (d.action === 'show') TalentAny.show(); else TalentAny.hide(); return; }
     if (d.name !== 'headline') return;
     if (d.action === 'show') show(); else Headline.hide();
   }
@@ -980,7 +1387,7 @@
         return;
       }
       ltPv = name;
-      var quad = LT_QUAD.top.indexOf(name) !== -1 ? LT_QUAD.top : LT_QUAD.bottom, displaced = false;
+      var quad = LT_QUAD.top.indexOf(name) !== -1 ? LT_QUAD.top : name === 'countdowntimer' ? [] : LT_QUAD.bottom, displaced = false;
       quad.forEach(function (k) { if (k !== name && ltOn[k]) { displaced = true; applyLT({ name: k, action: 'hide' }); } });
       setTimeout(function () { applyLT({ name: name, action: 'show' }); }, displaced ? 750 : 0);
     };
@@ -994,15 +1401,26 @@
       if (nm === 'headlineticker') htDraft = { head: HT_SAMPLE.head, title: HT_SAMPLE.title, ticker: HT_SAMPLE.ticker };
       applyLT({ name: nm, action: 'show' });
       if (nm === 'audiencecomment') AudienceComment.setRow({ name: 'SocialMediaNameHere', message: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida.' });
-      if (nm === 'countdownbug') CountdownBug.setData(BUG_SAMPLE);
-      if (nm === 'talentpredict') TalentPredict.setData(TP_SAMPLE);
+      if (nm === 'countdownbug') { BugAny.setData(BUG_SAMPLE); if (IS_M8LT) applyLT({ name: 'countdowntimer', action: 'show' }); }   /* M8 Edit: the timer box is up too so its rows can be dragged */
+      if (nm === 'talentpredict') {   /* Edit mode: 3 RANDOM casters that have a photo, so the photo rows can be adjusted against a real picture */
+        TalentAny.setData(TP_SAMPLE);
+        fetch('/api/roster', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (ro) {
+          var names = ((ro && ro.talents) || []).slice().sort(function () { return Math.random() - .5; }), ok = [];
+          return names.reduce(function (p, n) {
+            return p.then(function () {
+              if (ok.length >= 3) return;
+              return new Promise(function (res) { var im = new Image(); im.onload = function () { ok.push(n); res(); }; im.onerror = res; im.src = '/assets/photo/TALENTS/Middle/' + encodeURIComponent(String(n).toUpperCase() + '_MIDDLE') + '.webp'; });
+            });
+          }, Promise.resolve()).then(function () { if (ok.length) { TP_SAMPLE = Object.assign({}, TP_SAMPLE, { names: [ok[0], ok[1] || ok[0], ok[2] || ok[0]] }); TalentAny.setData(TP_SAMPLE);   /* new object: the page compares by value against what is shown */ } });
+        }).catch(function () {});
+      }
     };
   });
   /* Edit-tab position overrides (overlay_styles.json "LowerThirds" bucket, theme-scoped server-side). Skipped inside the Edit tab itself
      (its own <style id="sb-live-edit"> is the source of truth while dragging). */
   fetch('/api/overlay-styles?file=LowerThirds', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (styles) {
     if (!styles || document.getElementById('sb-live-edit')) return;
-    var css = Object.keys(styles).filter(function (sel) { return /^#(hl|ht|nt[123]|m8n[123]|ac|cb|tp)-/.test(sel); }).map(function (sel) {
+    var css = Object.keys(styles).filter(function (sel) { return /^#(hl|ht|nt[123]|m8n[123]|m8b|m8p|m8h|m8hl|m8ac|ac|cb|tp)-/.test(sel); }).map(function (sel) {
       var d = Object.keys(styles[sel]).filter(function (p) { return ['left', 'top', 'width', 'height'].indexOf(p) !== -1; }).map(function (p) { return p + ':' + styles[sel][p] + ' !important'; });
       return sel + '{' + d.join(';') + '}';
     }).join('\n');
@@ -1010,7 +1428,7 @@
     var st = document.createElement('style'); st.id = 'lt-overrides'; st.textContent = css; document.head.appendChild(st);
   }).catch(function () {});
   fetch('/overlay/lowerthird-state', { cache: 'no-store' }).then(function (r) { return r.json(); })
-    .then(function (s) { if (!s) return; if (s.countdownbug) CountdownBug.show(); if (s.talentpredict) TalentPredict.show(); if (s.headline) show(); if (s.headlineticker) htShow(); [1, 2, 3].forEach(function (n) { if (s['nametag' + n]) NameTag.show(n); }); }).catch(function () {});
+    .then(function (s) { if (!s) return; if (s.countdownbug) BugAny.show(); if (s.countdowntimer) applyLT({ name: 'countdowntimer', action: 'show' }); if (s.talentpredict) TalentAny.show(); if (s.headline) show(); if (s.headlineticker) htShow(); [1, 2, 3].forEach(function (n) { if (s['nametag' + n]) NameTag.show(n); }); }).catch(function () {});
   fetch('/api/audience-comment', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (a) {
     if (a && a.active) { AudienceComment.setRow(a.row); AudienceComment.show(); }
   }).catch(function () {});

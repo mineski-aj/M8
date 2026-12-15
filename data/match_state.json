@@ -135,7 +135,10 @@
       "series": "BO3",
       "group": "",
       "groupOn": false,
-      "labelManual": true
+      "labelManual": true,
+      "narrativeOn": false,
+      "narrativeType": "Royal Derby",
+      "narrativeText": "test"
     },
     {
       "team1Id": "TY",
@@ -165,7 +168,10 @@
       "time": "9:40 PM",
       "matchLabel": "MATCH 4",
       "series": "BO3",
-      "group": ""
+      "group": "",
+      "narrativeOn": false,
+      "narrativeType": "Royal Derby",
+      "narrativeText": "Test1234"
     },
     {
       "team1Id": "",
@@ -217,7 +223,10 @@
       "score2": 0,
       "vsDisplay": "VS",
       "time": "",
-      "matchLabel": "MATCH 8"
+      "matchLabel": "MATCH 8",
+      "narrativeOn": false,
+      "narrativeType": "Royal Derby",
+      "narrativeText": "psppspsps"
     },
     {
       "team1Id": "",
@@ -260,7 +269,7 @@
       "stageLabel": "",
       "series": "BO5",
       "labelManual": true,
-      "narrativeOn": true,
+      "narrativeOn": false,
       "narrativeType": "Royal Derby",
       "narrativeText": ""
     },
@@ -275,7 +284,10 @@
       "time": "6:20 PM",
       "matchLabel": "Match 2",
       "series": "BO7",
-      "labelManual": true
+      "labelManual": true,
+      "narrativeOn": true,
+      "narrativeType": "Royal Derby",
+      "narrativeText": "test"
     },
     {
       "team1Id": "",
@@ -372,22 +384,22 @@
     "Midnight"
   ],
   "stage": "WILD CARD",
-  "todayMatchCount": 2,
+  "todayMatchCount": 10,
   "tomorrowMatchCount": 10,
   "timezone": "GMT+8",
   "predictions": [
-    "",
+    "2-1",
     "1-0",
     "1-0"
   ],
   "bugTimer": {
-    "running": false,
-    "endAt": null,
-    "remaining": 0
+    "running": true,
+    "endAt": 1797353546719,
+    "remaining": 3600
   },
   "tomorrowSeries": "BO1",
   "todayTitle": "GROUP A",
-  "tomorrowTitle": "LOWER BRACKET FINALS",
+  "tomorrowTitle": "Group B",
   "comingUpText": "COMING UP",
   "todaySlides": [
     {

@@ -27,6 +27,10 @@
       src: local('GeneralSans-Bold'), local('General Sans Bold'), url('/assets/fonts/GeneralSans-Bold.otf') format('opentype');
     }
 
+    @font-face { font-family: 'Panchang'; font-weight: 500; font-display: block; src: url('/assets/fonts/Panchang/Panchang-Medium.otf') format('opentype'); }
+    @font-face { font-family: 'Panchang'; font-weight: 700; font-display: block; src: url('/assets/fonts/Panchang/Panchang-Bold.otf') format('opentype'); }
+    @font-face { font-family: 'Panchang'; font-weight: 800; font-display: block; src: url('/assets/fonts/Panchang/Panchang-Extrabold.otf') format('opentype'); }
+
     * { margin: 0; padding: 0; box-sizing: border-box; }
     /* Transparent 1920x1080 broadcast canvas — this page is ONLY the Post Heatmap scene, always up. */
     html, body { width: 1920px; height: 1080px; overflow: hidden; background: transparent; }
@@ -195,6 +199,25 @@
     #hmm-page.hmm-visible .hmm-label, #hmm-page.hmm-visible .hmm-value, #hmm-page.hmm-visible #hmm-line { animation: mvmRise 520ms cubic-bezier(.16,.84,.24,1) 260ms both; }
     #hmm-page.hmm-visible #hmm-teamlogo, #hmm-page.hmm-visible #hmm-role, #hmm-page.hmm-visible #hmm-name { animation: mvmRise 520ms cubic-bezier(.16,.84,.24,1) 340ms both; }
 
+    /* ── M8 HEATMAP (theme M8; guide assets/overlay/M8/Heatmap/M8_HEATMAP_GUIDE.png) ──
+       Re-skin of the same #hmm-* scene/data path: M8_HEATMAP_TITLER (logo + vertical HEAT MAP, gleam bottom -> top), M8_HEATMAP_LINE (full-frame lines),
+       M8_ROLE_CONTAINER + gold role icon, Panchang texts. Hero (potg art) / player photo / data are unchanged. */
+    .m8hm-only { display: none; }
+    [data-theme-name="playoffs"] .m8hm-only { display: block; }
+    [data-theme-name="playoffs"] #hmm-hud, [data-theme-name="playoffs"] #hmm-logo, [data-theme-name="playoffs"] #hmm-container, [data-theme-name="playoffs"] #hmm-water, [data-theme-name="playoffs"] #hmm-line { display: none; }
+    [data-theme-name="playoffs"] #hmm-title { left: 53px; top: 47px; width: 117px; height: 976px; }
+    #m8hm-glow { left: 53px; top: 47px; width: 117px; height: 976px; pointer-events: none; -webkit-mask: url('/assets/overlay/M8/Heatmap/M8_HEATMAP_TITLER.png') center / 100% 100% no-repeat; mask: url('/assets/overlay/M8/Heatmap/M8_HEATMAP_TITLER.png') center / 100% 100% no-repeat;
+      background: linear-gradient(0deg, rgba(255,255,255,0) 40%, rgba(255,255,255,.95) 50%, rgba(255,255,255,0) 60%) 0 0 / 100% 300% no-repeat; }
+    #m8hm-line { left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+    [data-theme-name="playoffs"] .hmm-label { font: 700 12px/16px 'Panchang', sans-serif; color: #ecd29c; }
+    [data-theme-name="playoffs"] .hmm-value { font: 800 44px/60px 'Panchang', sans-serif; color: #fff; height: 60px; }
+    [data-theme-name="playoffs"] #hmm-dur-label { left: 221px; top: 814px; width: 400px; height: 16px; } [data-theme-name="playoffs"] #hmm-dur { left: 221px; top: 836px; width: 470px; }
+    [data-theme-name="playoffs"] #hmm-stat-label { left: 736px; top: 814px; width: 220px; height: 16px; } [data-theme-name="playoffs"] #hmm-stat { left: 736px; top: 836px; width: 200px; }
+    [data-theme-name="playoffs"] #hmm-kp-label { left: 970px; top: 814px; width: 120px; height: 16px; } [data-theme-name="playoffs"] #hmm-kp { left: 970px; top: 836px; width: 160px; }
+    [data-theme-name="playoffs"] #hmm-teamlogo { left: 306px; top: 925px; width: 80px; height: 78px; }
+    [data-theme-name="playoffs"] #hmm-role { left: 421px; top: 936px; width: 58px; height: 57px; border-radius: 0; background: url('/assets/overlay/M8/Heatmap/M8_ROLE_CONTAINER.png') center / 100% 100% no-repeat; }
+    [data-theme-name="playoffs"] #hmm-role-glyph { left: 14%; top: 14%; width: 72%; height: 72%; background: center / contain no-repeat; -webkit-mask: none; mask: none; }
+    [data-theme-name="playoffs"] #hmm-name { left: 512px; top: 930px; width: 570px; height: 70px; font: 800 52px/70px 'Panchang', sans-serif; color: #fff; }
     .hm-map-box { display: none; }   /* heat trace + dots hidden for now (delete this rule to bring them back) */
     .hm-nophoto #hmm-photo { display: none; }   /* dashboard Control -> Heatmap -> Heatmap Style -> Player Photo off */
     #hm-unused { display: none; }               /* old-design widgets the shared heat/dot code still writes to (timer, progress, legend icons) — not part of the MCT layout */
@@ -217,6 +240,7 @@
       <img id="hmm-photo" src="" alt="">
       <img id="hmm-water" src="/assets/overlay/MCT/postgame/mvp/mvp_frontwater.png" alt="">
       <img id="hmm-title" src="/assets/overlay/MCT/postgame/heatmap/heatmap_text.png" alt="">
+      <img id="m8hm-line" class="m8hm-only" src="/assets/overlay/M8/Heatmap/M8_HEATMAP_LINE.png" alt=""><div id="m8hm-glow" class="m8hm-only"></div>
       <img id="hmm-logo" src="/assets/overlay/MCT/postgame/mvp/mvp_logomct.png" alt="">
       <div id="hmm-dur-label" class="hmm-label">GAME DURATION</div><div id="hmm-dur" class="hmm-value"></div>
       <div id="hmm-stat-label" class="hmm-label">DAMAGE TAKEN</div><div id="hmm-stat" class="hmm-value">-</div>
@@ -241,6 +265,8 @@
       return window.location.origin + path;
     }
 
+    const M8HM = document.documentElement.getAttribute('data-theme-name') === 'playoffs';
+    if (M8HM) document.getElementById('hmm-title').src = '/assets/overlay/M8/Heatmap/M8_HEATMAP_TITLER.png';
     function roleFile(role) {
       const r = (role || '').toLowerCase();
       if (r.includes('gold')) return 'GOLD LANER';
@@ -796,7 +822,7 @@
     function mctHeroArt(set, heroid) { return heroid ? '/assets/hero/' + set + '/' + heroid + '.webp' : ''; }
     function mvmRoleGlyph(roleStr) {
       const f = MCT_ROLE_ART[roleFile(roleStr)];
-      return Promise.resolve(f ? '/assets/overlay/MCT/roles/' + encodeURIComponent(f) + '.webp' : '');
+      return Promise.resolve(f ? (M8HM ? '/assets/overlay/M8/Role/GOLD/' : '/assets/overlay/MCT/roles/') + encodeURIComponent(f) + '.webp' : '');
     }
     function mvmSetIcon(id, url) {
       const el = document.getElementById(id);
@@ -817,10 +843,16 @@
       /* signature photo, else the placeholder (no player photos yet) */
       const ph = document.getElementById(pfx + '-photo');
       ph.style.visibility = '';
+      if (M8HM && pl.name) {   // M8: the FUN pose (hires/FUN_web/<ign>_FUN.webp) -> signature -> placeholder
+        ph.onerror = () => { ph.onerror = () => { ph.onerror = () => { ph.style.visibility = 'hidden'; }; ph.src = '/assets/photo/placeholder.png'; }; ph.src = hlPhotoUrl(pl.name); };
+        ph.src = '/assets/photo/hires/FUN_web/' + encodeURIComponent(pl.name + '_FUN.webp');
+      } else {
       ph.onerror = () => { ph.onerror = () => { ph.style.visibility = 'hidden'; }; ph.src = '/assets/photo/placeholder.png'; };
       ph.src = hlPhotoUrl(pl.name) || '/assets/photo/placeholder.png';
+      }
       const glyph = await mvmRoleGlyph(pl.role), g = document.getElementById(pfx + '-role-glyph');
-      g.style.webkitMaskImage = g.style.maskImage = glyph ? 'url(' + glyph + ')' : 'none';
+      if (M8HM) g.style.backgroundImage = glyph ? 'url(' + glyph + ')' : 'none';   // M8: the gold icon is coloured art, not a mask
+      else g.style.webkitMaskImage = g.style.maskImage = glyph ? 'url(' + glyph + ')' : 'none';
     }
     const HMM_ROLE_STAT = {
       exp_laner:  { label: 'DAMAGE TAKEN', field: 'total_hurt',   game: pl => pl.total_hurt },
@@ -926,8 +958,16 @@
        be a different length than whatever the font-size last shrank to). */
     function hmFitPlayerText() {
       /* measure with the real font: before Monument has loaded the fallback is narrower and nothing would shrink */
-      if (!document.fonts.check('800 57px "Monument Ext MCT"')) { document.fonts.load('800 57px "Monument Ext MCT"').then(() => { if (hmVisible) hmFitPlayerText(); }); }
-      const fit = (el, max, min, w) => { let px = max; el.style.fontSize = px + 'px'; while (el.scrollWidth > w && px > min) { px -= 2; el.style.fontSize = px + 'px'; } };
+      const FF = M8HM ? '800 44px "Panchang"' : '800 57px "Monument Ext MCT"';
+      if (!document.fonts.check(FF)) { document.fonts.load(FF).then(() => { if (hmVisible) hmFitPlayerText(); }); }
+      const fit = (el, max, min, w) => { if (M8HM) w = el.clientWidth || w; let px = max; el.style.fontSize = px + 'px'; while (el.scrollWidth > w && px > min) { px -= 2; el.style.fontSize = px + 'px'; } };
+      if (M8HM) {
+        fit(document.getElementById('hmm-name'), 52, 20, 570);
+        fit(document.getElementById('hmm-stat'), 44, 18, 200);
+        fit(document.getElementById('hmm-kp'), 44, 18, 160);
+        fit(document.getElementById('hmm-dur'), 44, 18, 470);
+        return;
+      }
       fit(document.getElementById('hmm-name'), 84, 40, 560);
       fit(document.getElementById('hmm-stat'), 57, 30, 262);
       fit(document.getElementById('hmm-kp'), 57, 30, 360);
@@ -1010,11 +1050,24 @@
         hmPage.classList.add('hmm-visible');
         hmFitPlayerText();
         requestAnimationFrame(hmFrame);
+        if (M8HM) m8hmGleamStart();
       } finally { hmBusy = false; }
       if (!hmWanted && hmVisible) hmHide();
     }
+    /* M8: the HEAT MAP title gleams from the bottom up, repeating while the page is up; the glow box mirrors the title art (Edit-tab moves are followed) */
+    let m8hmT = null;
+    function m8hmGleamStart() {
+      clearTimeout(m8hmT);
+      const run = () => {
+        if (!hmVisible) return;
+        const g = document.getElementById('m8hm-glow'), t = document.getElementById('hmm-title'), cs = getComputedStyle(t);
+        ['left', 'top', 'width', 'height'].forEach(k => { if (g.style[k] !== cs[k]) g.style[k] = cs[k]; });
+        g.animate([{ backgroundPosition: '0 0' }, { backgroundPosition: '0 100%' }], { duration: 1900, easing: 'ease-in-out' }).finished.then(() => { m8hmT = setTimeout(run, 4500); }).catch(() => { m8hmT = setTimeout(run, 4500); });
+      };
+      m8hmT = setTimeout(run, 1500);
+    }
     function hmHide() {
-      hmWanted = false;
+      hmWanted = false; clearTimeout(m8hmT);
       if (!hmVisible) return;
       hmVisible = false;                  /* stops the RAF loop on its next tick */
       hmPage.classList.remove('hmm-visible');
@@ -1065,7 +1118,7 @@
        selectors, so tuning it in the dashboard's Edit tab (Rebroadcast Mode - Heatmap 1) moves both. */
     const hmmStyles = {};
     function hmmApplyStyles(styles) {
-      for (const sel of Object.keys(styles || {})) if (/^#hmm-/.test(sel)) hmmStyles[sel] = Object.assign(hmmStyles[sel] || {}, styles[sel]);
+      for (const sel of Object.keys(styles || {})) if (/^#(hmm|m8hm)-/.test(sel)) hmmStyles[sel] = Object.assign(hmmStyles[sel] || {}, styles[sel]);
       const css = Object.keys(hmmStyles).map(sel => {
         const decls = Object.keys(hmmStyles[sel]).filter(p => p !== 'cropX' && p !== 'cropY').map(p =>
           (p === 'fontSize' ? 'font-size' : p) + ':' + hmmStyles[sel][p] + ' !important');
