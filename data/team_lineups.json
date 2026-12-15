@@ -273,27 +273,27 @@
     {
       "role": "EXP LANER",
       "ign": "Meow",
-      "id": "local1796613428238233"
+      "id": "local1797321768029227"
     },
     {
       "role": "JUNGLER",
       "ign": "Joww",
-      "id": "local1796613429159306"
+      "id": "local1797321772657422"
     },
     {
       "role": "MID LANER",
       "ign": "HeHeHeHeHe",
-      "id": "local179661342973341"
+      "id": "local1797321773472245"
     },
     {
       "role": "ROAMER",
       "ign": "Gnart",
-      "id": "local1796613430361981"
+      "id": "local1797321774053739"
     },
     {
       "role": "GOLD LANER",
       "ign": "Daylight",
-      "id": "local1796613430915845"
+      "id": "local1797321774545364"
     }
   ],
   "EV": [
@@ -354,27 +354,27 @@
     {
       "role": "EXP LANER",
       "ign": "Songjinwoo",
-      "id": "local1796613308158139"
+      "id": "local1797321828874679"
     },
     {
       "role": "JUNGLER",
       "ign": "Water",
-      "id": "local179661331506599"
+      "id": "local1797321829756438"
     },
     {
       "role": "MID LANER",
       "ign": "LordGuyz",
-      "id": "local1796613366348697"
+      "id": "local1797321830247875"
     },
     {
       "role": "ROAMER",
       "ign": "J4zBin",
-      "id": "local1796613367533307"
+      "id": "local1797321830707303"
     },
     {
       "role": "GOLD LANER",
       "ign": "Gunnz",
-      "id": "local1796613368647913"
+      "id": "local1797321831237803"
     }
   ],
   "FCON": [
@@ -402,6 +402,141 @@
       "role": "GOLD LANER",
       "ign": "",
       "id": ""
+    }
+  ],
+  "DFYG": [
+    {
+      "role": "EXP LANER",
+      "ign": "FishGod",
+      "id": "local1797323001229993"
+    },
+    {
+      "role": "JUNGLER",
+      "ign": "zaoshui",
+      "id": "local1797323001803512"
+    },
+    {
+      "role": "MID LANER",
+      "ign": "Yione",
+      "id": "local1797323002359385"
+    },
+    {
+      "role": "ROAMER",
+      "ign": "zzzed",
+      "id": "local1797323002947302"
+    },
+    {
+      "role": "GOLD LANER",
+      "ign": "Loong",
+      "id": "local1797323003376949"
+    }
+  ],
+  "ARV": [
+    {
+      "role": "EXP LANER",
+      "ign": "BadKot",
+      "id": "local1797322114466850"
+    },
+    {
+      "role": "JUNGLER",
+      "ign": "Magistor",
+      "id": "local1797322115304664"
+    },
+    {
+      "role": "MID LANER",
+      "ign": "Bober",
+      "id": "local1797322115784682"
+    },
+    {
+      "role": "ROAMER",
+      "ign": "Fangor",
+      "id": "local1797322116340796"
+    },
+    {
+      "role": "GOLD LANER",
+      "ign": "superegorka",
+      "id": "local1797322116756554"
+    }
+  ],
+  "TY": [
+    {
+      "role": "EXP LANER",
+      "ign": "Castle",
+      "id": "local1797322215214223"
+    },
+    {
+      "role": "JUNGLER",
+      "ign": "Yustinian",
+      "id": "local1797322215879261"
+    },
+    {
+      "role": "MID LANER",
+      "ign": "Kodjikk",
+      "id": "local1797322216331814"
+    },
+    {
+      "role": "ROAMER",
+      "ign": "AFK",
+      "id": "local1797322216704509"
+    },
+    {
+      "role": "GOLD LANER",
+      "ign": "BlackMarch",
+      "id": "local1797322217210871"
+    }
+  ],
+  "LYON": [
+    {
+      "role": "EXP LANER",
+      "ign": "RR08",
+      "id": "local1797324037796209"
+    },
+    {
+      "role": "JUNGLER",
+      "ign": "bestplayer1",
+      "id": "local179732403866998"
+    },
+    {
+      "role": "MID LANER",
+      "ign": "Mitsuke",
+      "id": "local1797324039151637"
+    },
+    {
+      "role": "ROAMER",
+      "ign": "Merlin",
+      "id": "local179732403965189"
+    },
+    {
+      "role": "GOLD LANER",
+      "ign": "Kisler",
+      "id": "local1797324040108963"
+    }
+  ],
+  "TEC": [
+    {
+      "role": "EXP LANER",
+      "ign": "Alpho",
+      "id": "local1797322815711554"
+    },
+    {
+      "role": "JUNGLER",
+      "ign": "Throwboy",
+      "id": "local1797322817155694"
+    },
+    {
+      "role": "MID LANER",
+      "ign": "Quanok",
+      "id": "local1797322817862557"
+    },
+    {
+      "role": "ROAMER",
+      "ign": "boro",
+      "id": "local1797322818827862"
+    },
+    {
+      "role": "GOLD LANER",
+      "ign": "Carvi",
+      "id": "local1797322819327557"
     }
   ]
 }

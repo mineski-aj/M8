@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <base href="/">
   <script src="html/js/cache-bust.js"></script>
+  <script src="html/js/theme-apply.js"></script>
   <script src="html/js/flags-setting.js"></script>
   <script src="html/js/sponsor-set.js"></script>
   <script src="html/js/event-log-client.js"></script>
@@ -23,6 +24,8 @@
     @font-face { font-family: 'Source Han Sans'; font-weight: 700; font-display: block;
       src: url('/assets/fonts/MCT/SourceHanSans/SourceHanSansCN-Bold.otf') format('opentype'); }
 
+    @font-face { font-family: 'Panchang'; font-weight: 500; font-display: block; src: url('/assets/fonts/Panchang/Panchang-Medium.otf') format('opentype'); }
+    @font-face { font-family: 'Kalnia'; font-weight: 700; font-display: block; src: url('/assets/fonts/Kalnia/Kalnia-Bold.ttf') format('truetype'); }
     @font-face { font-family: 'Built Titling'; font-weight: 600; font-display: block;
       src: url('/assets/fonts/MCT/BuiltTitling/built-titling-sb-5.ttf') format('truetype'); }
     html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
@@ -54,6 +57,9 @@
     .nt-icon { width: 64px; height: 48px; opacity: 0; will-change: transform, opacity; }
     .nt-name { height: 50px; overflow: hidden; white-space: pre; font-family: 'Monument Extended', sans-serif; font-weight: 800; font-size: 42px; line-height: 50px;
       color: #fff; text-transform: uppercase; }
+    /* M8 name tags (theme playoffs): Kalnia name + Panchang role line, white */
+    .nt-name.m8 { height: 56px; line-height: 56px; font-family: 'Kalnia', serif; font-weight: 700; font-size: 52px; }
+    .nt-sub.m8 { font-family: 'Panchang', sans-serif; font-weight: 500; font-size: 15px; color: #fff; }
     .nt-name .ch { display: inline-block; will-change: transform; transform: translateY(115%); }
     .nt-sub { height: 28px; white-space: pre; font-family: 'Source Han Sans', 'General Sans', sans-serif; font-weight: 500; font-size: 21px; line-height: 28px;
       color: #3ff7ee; opacity: 0; will-change: transform, opacity; }
@@ -349,10 +355,19 @@
 
   /* ═════════ NAME TAG ═════════ */
   var NameTag = (function () {
-    var NAME_MAX_PX = 42, EASE_SNAP = 'cubic-bezier(.2,.9,.25,1)', EASE_POP = 'cubic-bezier(.34,1.56,.64,1)', EASE_FAST_IN = 'cubic-bezier(.55,0,.8,.3)';
+    var IS_M8L = document.documentElement.getAttribute('data-theme-name') === 'playoffs', PFX = IS_M8L ? 'm8n' : 'nt';
+    var NAME_MAX_PX = IS_M8L ? 52 : 42, EASE_SNAP = 'cubic-bezier(.2,.9,.25,1)', EASE_POP = 'cubic-bezier(.34,1.56,.64,1)', EASE_FAST_IN = 'cubic-bezier(.55,0,.8,.3)';
     var A = '/assets/overlay/MCT/L3/';
     /* geometry read off the references (1920x1080) */
-    var VARIANTS = {
+    /* M8 (guide assets/overlay/M8/Lower Thirds/3_Caster_L3_Guideline.png + the single / double guides): 1_Name_L3 = one tag (554x135), 2_Name_L3 = double (973x135) */
+    var M8L = '/assets/overlay/M8/Lower%20Thirds/', M8T1 = { src: M8L + '1_Name_L3.png', w: 554 };
+    var VARIANTS_M8 = {
+      1: { top: 865, h: 135, bgs: [{ src: M8T1.src, left: 684, w: 554 }], icon: null, slots: [{ box: 842, w: 374, align: 'left' }] },
+      2: { top: 865, h: 135, bgs: [{ src: M8L + '2_Name_L3.png', left: 474, w: 973 }], icon: null, slots: [{ box: 497, w: 373, align: 'right' }, { box: 1051, w: 373, align: 'left' }] },
+      3: { top: 865, h: 135, bgs: [{ src: M8T1.src, left: 68, w: 554 }, { src: M8T1.src, left: 684, w: 554 }, { src: M8T1.src, left: 1300, w: 554 }], icon: null,
+           slots: [{ box: 226, w: 374, align: 'left' }, { box: 842, w: 374, align: 'left' }, { box: 1458, w: 374, align: 'left' }] }
+    };
+    var VARIANTS = IS_M8L ? VARIANTS_M8 : {
       1: { bg: { src: A + 'mct_singlebg.png', left: 636, w: 648 }, icon: { left: 656, top: 923 },
            slots: [{ box: 756, w: 520, align: 'left' }] },
       2: { bg: { src: A + 'mct_doublebg.png', left: 298, w: 1324 }, icon: { left: 928, top: 922 },
@@ -365,18 +380,22 @@
     function mk(tag, cls, id, css) { var e = document.createElement(tag); e.className = cls; e.id = id; Object.keys(css || {}).forEach(function (k) { e.style[k] = css[k]; }); stage.appendChild(e); return e; }
     Object.keys(VARIANTS).forEach(function (n) {
       var v = VARIANTS[n], t = tags[n] = { n: +n, slots: [] };
-      t.bg = mk('img', 'nt-bg', 'nt' + n + '-bg', { left: v.bg.left + 'px', width: v.bg.w + 'px' }); t.bg.src = v.bg.src; t.bg.alt = '';
+      t.bgs = (v.bgs || [v.bg]).map(function (b, bi) {
+        var css = { left: b.left + 'px', width: b.w + 'px' }; if (v.top) { css.top = v.top + 'px'; css.height = v.h + 'px'; }
+        var e = mk('img', 'nt-bg', PFX + n + '-bg' + (bi ? bi : ''), css); e.src = b.src; e.alt = ''; return e;
+      });
+      t.bg = t.bgs[0];
       if (v.icon) { t.icon = mk('img', 'nt-icon', 'nt' + n + '-icon', { left: v.icon.left + 'px', top: v.icon.top + 'px' }); t.icon.src = A + 'mct_tagicon.png'; t.icon.alt = ''; }
       v.slots.forEach(function (sl, i) {
-        var name = mk('div', 'nt-name', 'nt' + n + '-name' + i, { left: sl.box + 'px', top: '905px', width: sl.w + 'px', textAlign: sl.align });
-        var sub  = mk('div', 'nt-sub',  'nt' + n + '-sub' + i,  { left: sl.box + 'px', top: '953px', width: sl.w + 'px', textAlign: sl.align });
+        var name = mk('div', 'nt-name' + (IS_M8L ? ' m8' : ''), PFX + n + '-name' + i, { left: sl.box + 'px', top: (IS_M8L ? 894 : 905) + 'px', width: sl.w + 'px', textAlign: sl.align });
+        var sub  = mk('div', 'nt-sub' + (IS_M8L ? ' m8' : ''),  PFX + n + '-sub' + i,  { left: sl.box + 'px', top: (IS_M8L ? 945 : 953) + 'px', width: sl.w + 'px', textAlign: sl.align });
         t.slots.push({ name: name, sub: sub, align: sl.align, w: sl.w, text: '' });
       });
     });
 
     function anim(el, frames, opts) { return el.animate(frames, Object.assign({ fill: 'both' }, opts)).finished.catch(function () {}); }
     function fit(text, el, maxW) {
-      var c = document.createElement('canvas').getContext('2d'); c.font = '800 100px "Monument Extended"';
+      var c = document.createElement('canvas').getContext('2d'); c.font = IS_M8L ? '700 100px "Kalnia"' : '800 100px "Monument Extended"';
       var w = c.measureText(text).width || 1;
       el.style.fontSize = Math.max(14, Math.min(NAME_MAX_PX, 100 * maxW / w * 0.985)) + 'px';
       for (var k = 0; k < 4 && el.scrollWidth > maxW; k++) el.style.fontSize = (parseFloat(el.style.fontSize) * maxW / el.scrollWidth * 0.99) + 'px';
@@ -396,8 +415,9 @@
 
     function slotIdxToCaster(si, n) { return (n === 1 ? [0] : n === 2 ? [1, 2] : [0, 1, 2])[si]; }
     function roleLine(slotIdx, tagN, name) {
-      var role = (tagN === 1 || (tagN === 3 && slotIdx === 0)) ? 'PANEL HOST' : 'CASTER';
+      var role = (tagN === 1 || (tagN === 3 && slotIdx === 0)) ? (IS_M8L ? 'HOST' : 'PANEL HOST') : 'CASTER';
       var h = (handles[slotIdxToCaster(slotIdx, tagN)] || '').trim().replace(/^@+/, '');
+      if (IS_M8L) return name ? role + (h ? ' - @' + h : '') : '';   /* M8: role only, plus @socials when the Match Board has them */
       return name ? role + ' - @' + (h || name) : '';
     }
     function namesFor(n) {                          // [{name, sub}] per slot — host = casters[0], caster 1 = [1], caster 2 = [2]
@@ -411,11 +431,13 @@
 
     function playIn(n) {
       var t = tags[n], data = namesFor(n), ps = [];
-      t.bg.getAnimations().forEach(function (a) { a.cancel(); });
-      ps.push(anim(t.bg, [
-        { opacity: 0, transform: 'translateY(26px)' },
-        { opacity: 1, transform: 'translateY(0)' }
-      ], { duration: 560, easing: 'cubic-bezier(.16,.84,.24,1)' }));
+      t.bgs.forEach(function (b, bi) {
+        b.getAnimations().forEach(function (a) { a.cancel(); });
+        ps.push(anim(b, [
+          { opacity: 0, transform: 'translateY(26px)' },
+          { opacity: 1, transform: 'translateY(0)' }
+        ], { duration: 560, delay: bi * 60, easing: 'cubic-bezier(.16,.84,.24,1)' }));
+      });
       if (t.icon) ps.push(anim(t.icon, [{ opacity: 0, transform: 'scale(.55)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 380, delay: 200, easing: EASE_POP }));
       t.slots.forEach(function (sl, i) {
         var base = 230 + i * 70;
@@ -428,10 +450,10 @@
       var t = tags[n], ps = [];
       t.slots.forEach(function (sl, i) { ps.push(charsOut(Array.prototype.slice.call(sl.name.children), i * 40), subOut(sl, i * 40)); });
       if (t.icon) ps.push(anim(t.icon, [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(.6)' }], { duration: 180, delay: 60, easing: EASE_FAST_IN }));
-      ps.push(anim(t.bg, [
+      t.bgs.forEach(function (b) { ps.push(anim(b, [
         { opacity: 1, transform: 'translateY(0)' },
         { opacity: 0, transform: 'translateY(18px)' }
-      ], { duration: 380, delay: 110, easing: 'cubic-bezier(.5,0,.75,0)' }));
+      ], { duration: 380, delay: 110, easing: 'cubic-bezier(.5,0,.75,0)' })); });
       return Promise.all(ps).then(function () { t.slots.forEach(function (sl) { sl.name.innerHTML = ''; sl.sub.textContent = ''; sl.text = ''; }); });
     }
     function swapNames(n) {                         // a caster name changed while the tag is on air
@@ -980,7 +1002,7 @@
      (its own <style id="sb-live-edit"> is the source of truth while dragging). */
   fetch('/api/overlay-styles?file=LowerThirds', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (styles) {
     if (!styles || document.getElementById('sb-live-edit')) return;
-    var css = Object.keys(styles).filter(function (sel) { return /^#(hl|ht|nt[123]|ac|cb|tp)-/.test(sel); }).map(function (sel) {
+    var css = Object.keys(styles).filter(function (sel) { return /^#(hl|ht|nt[123]|m8n[123]|ac|cb|tp)-/.test(sel); }).map(function (sel) {
       var d = Object.keys(styles[sel]).filter(function (p) { return ['left', 'top', 'width', 'height'].indexOf(p) !== -1; }).map(function (p) { return p + ':' + styles[sel][p] + ' !important'; });
       return sel + '{' + d.join(';') + '}';
     }).join('\n');

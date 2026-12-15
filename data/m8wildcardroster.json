@@ -7,397 +7,517 @@
     "GOLD LANER": 5
   },
   "teams": {
-    "10763": {
-      "name": "Team Liquid PH",
-      "tag": "TLPH",
-      "coach": "Aeon"
+    "DFYG": {
+      "name": "DIANFENGYAOGUAI",
+      "tag": "DFYG",
+      "coach": "T1m3go"
     },
-    "10764": {
-      "name": "ONIC PH",
-      "tag": "ONIC",
-      "coach": "PHEWW"
+    "LEON": {
+      "name": "LEON ESPORTS TH",
+      "tag": "LEON",
+      "coach": "Shadow"
     },
-    "10765": {
-      "name": "TNC Pro Team PH",
-      "tag": "TNC",
-      "coach": "E2max"
+    "GZG": {
+      "name": "GUANGZHOU GAMING",
+      "tag": "GZG",
+      "coach": "Sundae"
     },
-    "10845": {
-      "name": "Aurora Gaming PH",
-      "tag": "RORA",
-      "coach": "Master The Basics"
+    "LYON": {
+      "name": "LYON ESPORTS",
+      "tag": "LYON",
+      "coach": "Sindraak"
     },
-    "10973": {
-      "name": "Team Falcons",
-      "tag": "FLCN",
-      "coach": "Ducky"
+    "ARV": {
+      "name": "AUREVIA TEAM",
+      "tag": "ARV",
+      "coach": "Pluto"
     },
-    "10975": {
-      "name": "Twisted Minds PH",
-      "tag": "TWIS",
-      "coach": "Lyrick"
+    "TY": {
+      "name": "TEAM YANDEX",
+      "tag": "TY",
+      "coach": "Ospreay"
     },
-    "11149": {
-      "name": "AP.BREN",
-      "tag": "APBR",
-      "coach": "Bitoy"
+    "FUT": {
+      "name": "FUT ESPORTS",
+      "tag": "FUT",
+      "coach": "TEZET"
     },
-    "11150": {
-      "name": "Smart Omega",
-      "tag": "OMG",
-      "coach": "Wurah"
+    "TEC": {
+      "name": "TITAN ESPORTS CLUB",
+      "tag": "TEC",
+      "coach": "Youngin"
+    },
+    "TEN": {
+      "name": "TENACITY",
+      "tag": "TEN",
+      "coach": "Disdai"
+    },
+    "SGP": {
+      "name": "SAIGON PANTHOM",
+      "tag": "SGP",
+      "coach": "Bear"
     }
   },
   "players": {
-    "915241466": {
-      "ign": "Ryota",
-      "tag": "TNC",
-      "teamId": 10765,
+    "local1797321768029227": {
+      "ign": "Meow",
+      "tag": "SGP",
+      "teamId": "SGP",
       "role": "EXP LANER",
-      "secondaryRole": "JUNGLER"
+      "secondaryRole": ""
     },
-    "1025593308": {
-      "ign": "Sanford",
-      "tag": "TLPH",
-      "teamId": 10763,
-      "role": "EXP LANER",
-      "secondaryRole": "JUNGLER"
-    },
-    "1155833611": {
-      "ign": "Jowm",
-      "tag": "TNC",
-      "teamId": 10765,
-      "role": "GOLD LANER",
-      "secondaryRole": "EXP LANER"
-    },
-    "1155833675": {
-      "ign": "Escalera",
-      "tag": "APBR",
-      "teamId": 11149,
-      "role": "ROAMER",
-      "secondaryRole": "MID LANER"
-    },
-    "1155835108": {
-      "ign": "SuperMarco",
-      "tag": "FLCN",
-      "teamId": 10973,
-      "role": "GOLD LANER",
-      "secondaryRole": "JUNGLER"
-    },
-    "1271650054": {
-      "ign": "Flap",
-      "tag": "FLCN",
-      "teamId": 10973,
-      "role": "EXP LANER",
-      "secondaryRole": "GOLD LANER"
-    },
-    "1271650065": {
-      "ign": "Owgwen",
-      "tag": "FLCN",
-      "teamId": 10973,
-      "role": "ROAMER",
-      "secondaryRole": "MID LANER"
-    },
-    "1271650087": {
-      "ign": "Hadji",
-      "tag": "FLCN",
-      "teamId": 10973,
-      "role": "MID LANER",
-      "secondaryRole": "EXP LANER"
-    },
-    "1271650145": {
-      "ign": "LanceCy",
-      "tag": "APBR",
-      "teamId": 11149,
-      "role": "MID LANER",
-      "secondaryRole": "ROAMER"
-    },
-    "1271650163": {
-      "ign": "KarlTzy",
-      "tag": "TLPH",
-      "teamId": 10763,
+    "local1797321772657422": {
+      "ign": "Joww",
+      "tag": "SGP",
+      "teamId": "SGP",
       "role": "JUNGLER",
-      "secondaryRole": "MID LANER"
+      "secondaryRole": ""
     },
-    "1271650167": {
-      "ign": "Bennyqt",
-      "tag": "TWIS",
-      "teamId": 10975,
-      "role": "GOLD LANER",
-      "secondaryRole": "EXP LANER"
-    },
-    "1271650180": {
-      "ign": "Zaida",
-      "tag": "TNC",
-      "teamId": 10765,
-      "role": "JUNGLER",
-      "secondaryRole": "MID LANER"
-    },
-    "1271650190": {
-      "ign": "Sanji",
-      "tag": "TLPH",
-      "teamId": 10763,
+    "local1797321773472245": {
+      "ign": "HeHeHeHeHe",
+      "tag": "SGP",
+      "teamId": "SGP",
       "role": "MID LANER",
-      "secondaryRole": "JUNGLER"
+      "secondaryRole": ""
     },
-    "1271650280": {
-      "ign": "SuperFrince",
-      "tag": "ONIC",
-      "teamId": 10764,
-      "role": "MID LANER",
-      "secondaryRole": "JUNGLER"
-    },
-    "1271650325": {
-      "ign": "Perkziva",
-      "tag": "OMG",
-      "teamId": 11150,
+    "local1797321774053739": {
+      "ign": "Gnart",
+      "tag": "SGP",
+      "teamId": "SGP",
       "role": "ROAMER",
-      "secondaryRole": "MID LANER"
+      "secondaryRole": ""
     },
-    "1373200860": {
-      "ign": "Yue",
-      "tag": "RORA",
-      "teamId": 10845,
-      "role": "MID LANER",
-      "secondaryRole": "EXP LANER"
-    },
-    "1373200918": {
-      "ign": "Domeng",
-      "tag": "RORA",
-      "teamId": 10845,
+    "local1797321774545364": {
+      "ign": "Daylight",
+      "tag": "SGP",
+      "teamId": "SGP",
       "role": "GOLD LANER",
-      "secondaryRole": "MID LANER"
+      "secondaryRole": ""
     },
-    "1373200964": {
-      "ign": "Louis",
-      "tag": "OMG",
-      "teamId": 11150,
+    "local1797321814028232": {
+      "ign": "HHN",
+      "tag": "SGP",
+      "teamId": "SGP",
+      "role": "MULTIROLE",
+      "secondaryRole": "",
+      "main": false
+    },
+    "local1797321828874679": {
+      "ign": "Songjinwoo",
+      "tag": "TEN",
+      "teamId": "TEN",
       "role": "EXP LANER",
-      "secondaryRole": "ROAMER"
+      "secondaryRole": ""
     },
-    "1373201033": {
-      "ign": "Kirk",
-      "tag": "ONIC",
-      "teamId": 10764,
-      "role": "EXP LANER",
-      "secondaryRole": "ROAMER"
-    },
-    "1373201049": {
-      "ign": "K1NGKONG",
-      "tag": "ONIC",
-      "teamId": 10764,
+    "local1797321829756438": {
+      "ign": "Water",
+      "tag": "TEN",
+      "teamId": "TEN",
       "role": "JUNGLER",
-      "secondaryRole": "MID LANER"
+      "secondaryRole": ""
     },
-    "1373808356": {
-      "ign": "Shizou",
-      "tag": "APBR",
-      "teamId": 11149,
-      "role": "GOLD LANER",
-      "secondaryRole": "JUNGLER"
-    },
-    "1373808369": {
-      "ign": "SUPERYOSHI",
-      "tag": "ONIC",
-      "teamId": 10764,
-      "role": "ROAMER",
-      "secondaryRole": "EXP LANER"
-    },
-    "1475950580": {
-      "ign": "Daiki",
-      "tag": "TLPH",
-      "teamId": 10763,
-      "role": "GOLD LANER",
-      "secondaryRole": "EXP LANER"
-    },
-    "1475950590": {
-      "ign": "Ferdz",
-      "tag": "FLCN",
-      "teamId": 10973,
-      "role": "EXP LANER",
-      "secondaryRole": "ROAMER"
-    },
-    "1475950612": {
-      "ign": "Minguin",
-      "tag": "OMG",
-      "teamId": 11150,
+    "local1797321830247875": {
+      "ign": "LordGuyz",
+      "tag": "TEN",
+      "teamId": "TEN",
       "role": "MID LANER",
-      "secondaryRole": "GOLD LANER"
+      "secondaryRole": ""
     },
-    "1475950692": {
-      "ign": "Vinnn",
-      "tag": "TNC",
-      "teamId": 10765,
+    "local1797321830707303": {
+      "ign": "J4zBin",
+      "tag": "TEN",
+      "teamId": "TEN",
+      "role": "ROAMER",
+      "secondaryRole": ""
+    },
+    "local1797321831237803": {
+      "ign": "Gunnz",
+      "tag": "TEN",
+      "teamId": "TEN",
+      "role": "GOLD LANER",
+      "secondaryRole": ""
+    },
+    "local1797321879325862": {
+      "ign": "GenolRez",
+      "tag": "TEN",
+      "teamId": "TEN",
+      "role": "MULTIROLE",
+      "secondaryRole": "",
+      "main": false
+    },
+    "local1797322114466850": {
+      "ign": "BadKot",
+      "tag": "ARV",
+      "teamId": "ARV",
+      "role": "EXP LANER",
+      "secondaryRole": ""
+    },
+    "local1797322115304664": {
+      "ign": "Magistor",
+      "tag": "ARV",
+      "teamId": "ARV",
+      "role": "JUNGLER",
+      "secondaryRole": ""
+    },
+    "local1797322115784682": {
+      "ign": "Bober",
+      "tag": "ARV",
+      "teamId": "ARV",
       "role": "MID LANER",
-      "secondaryRole": "ROAMER"
+      "secondaryRole": ""
     },
-    "1475950734": {
-      "ign": "Zehn",
-      "tag": "TNC",
-      "teamId": 10765,
+    "local1797322116340796": {
+      "ign": "Fangor",
+      "tag": "ARV",
+      "teamId": "ARV",
       "role": "ROAMER",
-      "secondaryRole": "MID LANER"
+      "secondaryRole": ""
     },
-    "1475950815": {
-      "ign": "Dann",
-      "tag": "ONIC",
-      "teamId": 10764,
+    "local1797322116756554": {
+      "ign": "superegorka",
+      "tag": "ARV",
+      "teamId": "ARV",
+      "role": "GOLD LANER",
+      "secondaryRole": ""
+    },
+    "local1797322150513445": {
+      "ign": "orb1t",
+      "tag": "ARV",
+      "teamId": "ARV",
+      "role": "MULTIROLE",
+      "secondaryRole": "",
+      "main": false
+    },
+    "local1797322167045866": {
+      "ign": "Dont",
+      "tag": "ARV",
+      "teamId": "ARV",
+      "role": "MULTIROLE",
+      "secondaryRole": "",
+      "main": false
+    },
+    "local1797322215214223": {
+      "ign": "Castle",
+      "tag": "TY",
+      "teamId": "TY",
       "role": "EXP LANER",
-      "secondaryRole": "GOLD LANER"
+      "secondaryRole": ""
     },
-    "1475950942": {
-      "ign": "JamesPangks",
-      "tag": "APBR",
-      "teamId": 11149,
+    "local1797322215879261": {
+      "ign": "Yustinian",
+      "tag": "TY",
+      "teamId": "TY",
       "role": "JUNGLER",
-      "secondaryRole": "EXP LANER"
+      "secondaryRole": ""
     },
-    "1478121246": {
-      "ign": "Koyl",
-      "tag": "RORA",
-      "teamId": 10845,
-      "role": "JUNGLER",
-      "secondaryRole": "GOLD LANER"
-    },
-    "1478121262": {
-      "ign": "Light",
-      "tag": "RORA",
-      "teamId": 10845,
-      "role": "ROAMER",
-      "secondaryRole": "JUNGLER"
-    },
-    "1478121287": {
-      "ign": "JMPINKMAN",
-      "tag": "APBR",
-      "teamId": 11149,
-      "role": "EXP LANER",
-      "secondaryRole": "GOLD LANER"
-    },
-    "1582754146": {
-      "ign": "Allen",
-      "tag": "APBR",
-      "teamId": 11149,
-      "role": "EXP LANER",
-      "secondaryRole": "ROAMER"
-    },
-    "1582754254": {
-      "ign": "Brusko",
-      "tag": "ONIC",
-      "teamId": 10764,
-      "role": "ROAMER",
-      "secondaryRole": "GOLD LANER"
-    },
-    "1582754314": {
-      "ign": "Jaypee",
-      "tag": "TLPH",
-      "teamId": 10763,
-      "role": "ROAMER",
-      "secondaryRole": "GOLD LANER"
-    },
-    "1582754321": {
-      "ign": "Kyle",
-      "tag": "FLCN",
-      "teamId": 10973,
-      "role": "JUNGLER",
-      "secondaryRole": "ROAMER"
-    },
-    "1653526784": {
-      "ign": "Lansu",
-      "tag": "TWIS",
-      "teamId": 10975,
-      "role": "EXP LANER",
-      "secondaryRole": "MID LANER"
-    },
-    "1653526988": {
-      "ign": "Sionnn",
-      "tag": "TWIS",
-      "teamId": 10975,
+    "local1797322216331814": {
+      "ign": "Kodjikk",
+      "tag": "TY",
+      "teamId": "TY",
       "role": "MID LANER",
-      "secondaryRole": "GOLD LANER"
+      "secondaryRole": ""
     },
-    "1722728779": {
-      "ign": "Raizen",
-      "tag": "OMG",
-      "teamId": 11150,
-      "role": "JUNGLER",
-      "secondaryRole": "EXP LANER"
-    },
-    "1722728812": {
-      "ign": "Peuder",
-      "tag": "OMG",
-      "teamId": 11150,
+    "local1797322216704509": {
+      "ign": "AFK",
+      "tag": "TY",
+      "teamId": "TY",
       "role": "ROAMER",
-      "secondaryRole": "EXP LANER"
+      "secondaryRole": ""
     },
-    "1722728882": {
-      "ign": "Savero",
-      "tag": "ONIC",
-      "teamId": 10764,
+    "local1797322217210871": {
+      "ign": "BlackMarch",
+      "tag": "TY",
+      "teamId": "TY",
       "role": "GOLD LANER",
-      "secondaryRole": "EXP LANER"
+      "secondaryRole": ""
     },
-    "1722728916": {
-      "ign": "Yeyeniya",
-      "tag": "TNC",
-      "teamId": 10765,
-      "role": "GOLD LANER",
-      "secondaryRole": "JUNGLER"
+    "local1797322259830524": {
+      "ign": "marbon",
+      "tag": "TY",
+      "teamId": "TY",
+      "role": "MULTIROLE",
+      "secondaryRole": "",
+      "main": false
     },
-    "1810330654": {
-      "ign": "Teddy",
-      "tag": "TLPH",
-      "teamId": 10763,
-      "role": "GOLD LANER",
-      "secondaryRole": "JUNGLER"
-    },
-    "1810330657": {
-      "ign": "Cull",
-      "tag": "OMG",
-      "teamId": 11150,
-      "role": "GOLD LANER",
-      "secondaryRole": "JUNGLER"
-    },
-    "1810330666": {
-      "ign": "Yecs",
-      "tag": "RORA",
-      "teamId": 10845,
-      "role": "GOLD LANER",
-      "secondaryRole": "MID LANER"
-    },
-    "2093991490": {
-      "ign": "KURTT",
-      "tag": "TWIS",
-      "teamId": 10975,
-      "role": "MID LANER",
-      "secondaryRole": "JUNGLER"
-    },
-    "2093991492": {
-      "ign": "Nathzz",
-      "tag": "RORA",
-      "teamId": 10845,
+    "local1797322815711554": {
+      "ign": "Alpho",
+      "tag": "TEC",
+      "teamId": "TEC",
       "role": "EXP LANER",
-      "secondaryRole": "JUNGLER"
+      "secondaryRole": ""
     },
-    "2093991517": {
-      "ign": "Tracyyy",
-      "tag": "TWIS",
-      "teamId": 10975,
-      "role": "ROAMER",
-      "secondaryRole": "MID LANER"
-    },
-    "local1788419747582785": {
-      "ign": "Kayn",
-      "tag": "TWIS",
-      "teamId": "10975",
+    "local1797322817155694": {
+      "ign": "Throwboy",
+      "tag": "TEC",
+      "teamId": "TEC",
       "role": "JUNGLER",
-      "secondaryRole": "GOLD LANER"
+      "secondaryRole": ""
     },
-    "local1789738101051476": {
-      "ign": "SpiderMilez",
-      "tag": "APBR",
-      "teamId": "11149",
+    "local1797322817862557": {
+      "ign": "Quanok",
+      "tag": "TEC",
+      "teamId": "TEC",
+      "role": "MID LANER",
+      "secondaryRole": ""
+    },
+    "local1797322818827862": {
+      "ign": "boro",
+      "tag": "TEC",
+      "teamId": "TEC",
       "role": "ROAMER",
-      "secondaryRole": "MID LANER"
+      "secondaryRole": ""
+    },
+    "local1797322819327557": {
+      "ign": "Carvi",
+      "tag": "TEC",
+      "teamId": "TEC",
+      "role": "GOLD LANER",
+      "secondaryRole": ""
+    },
+    "local179732285357050": {
+      "ign": "Venox",
+      "tag": "TEC",
+      "teamId": "TEC",
+      "role": "MULTIROLE",
+      "secondaryRole": "",
+      "main": false
+    },
+    "local1797322864662546": {
+      "ign": "SANZ",
+      "tag": "TEC",
+      "teamId": "TEC",
+      "role": "MULTIROLE",
+      "secondaryRole": "",
+      "main": false
+    },
+    "local1797322916234175": {
+      "ign": "Eksi",
+      "tag": "FUT",
+      "teamId": "FUT",
+      "role": "EXP LANER",
+      "secondaryRole": ""
+    },
+    "local1797322917579171": {
+      "ign": "Kazue",
+      "tag": "FUT",
+      "teamId": "FUT",
+      "role": "JUNGLER",
+      "secondaryRole": ""
+    },
+    "local1797322918224896": {
+      "ign": "Saiki",
+      "tag": "FUT",
+      "teamId": "FUT",
+      "role": "MID LANER",
+      "secondaryRole": ""
+    },
+    "local1797322918669435": {
+      "ign": "Blotzfet",
+      "tag": "FUT",
+      "teamId": "FUT",
+      "role": "ROAMER",
+      "secondaryRole": ""
+    },
+    "local1797322919115716": {
+      "ign": "Rx",
+      "tag": "FUT",
+      "teamId": "FUT",
+      "role": "GOLD LANER",
+      "secondaryRole": ""
+    },
+    "local1797322927317178": {
+      "ign": "Ranque",
+      "tag": "FUT",
+      "teamId": "FUT",
+      "role": "MULTIROLE",
+      "secondaryRole": "",
+      "main": false
+    },
+    "local1797322965286337": {
+      "ign": "RAGNAR",
+      "tag": "FUT",
+      "teamId": "FUT",
+      "role": "MULTIROLE",
+      "secondaryRole": "",
+      "main": false
+    },
+    "local1797323001229993": {
+      "ign": "FishGod",
+      "tag": "DFYG",
+      "teamId": "DFYG",
+      "role": "EXP LANER",
+      "secondaryRole": ""
+    },
+    "local1797323001803512": {
+      "ign": "zaoshui",
+      "tag": "DFYG",
+      "teamId": "DFYG",
+      "role": "JUNGLER",
+      "secondaryRole": ""
+    },
+    "local1797323002359385": {
+      "ign": "Yione",
+      "tag": "DFYG",
+      "teamId": "DFYG",
+      "role": "MID LANER",
+      "secondaryRole": ""
+    },
+    "local1797323002947302": {
+      "ign": "zzzed",
+      "tag": "DFYG",
+      "teamId": "DFYG",
+      "role": "ROAMER",
+      "secondaryRole": ""
+    },
+    "local1797323003376949": {
+      "ign": "Loong",
+      "tag": "DFYG",
+      "teamId": "DFYG",
+      "role": "GOLD LANER",
+      "secondaryRole": ""
+    },
+    "local1797323009032863": {
+      "ign": "Unicorn",
+      "tag": "DFYG",
+      "teamId": "DFYG",
+      "role": "MULTIROLE",
+      "secondaryRole": ""
+    },
+    "local1797323357463690": {
+      "ign": "Swim",
+      "tag": "DFYG",
+      "teamId": "DFYG",
+      "role": "MULTIROLE",
+      "secondaryRole": ""
+    },
+    "local179732338708632": {
+      "ign": "Modi",
+      "tag": "GZG",
+      "teamId": "GZG",
+      "role": "EXP LANER",
+      "secondaryRole": ""
+    },
+    "local1797323387666270": {
+      "ign": "KH",
+      "tag": "GZG",
+      "teamId": "GZG",
+      "role": "JUNGLER",
+      "secondaryRole": ""
+    },
+    "local1797323388142146": {
+      "ign": "xYing",
+      "tag": "GZG",
+      "teamId": "GZG",
+      "role": "MID LANER",
+      "secondaryRole": ""
+    },
+    "local1797323388664976": {
+      "ign": "Meii",
+      "tag": "GZG",
+      "teamId": "GZG",
+      "role": "ROAMER",
+      "secondaryRole": ""
+    },
+    "local1797323389100317": {
+      "ign": "CY",
+      "tag": "GZG",
+      "teamId": "GZG",
+      "role": "GOLD LANER",
+      "secondaryRole": ""
+    },
+    "local1797323398658383": {
+      "ign": "MaydayW",
+      "tag": "GZG",
+      "teamId": "GZG",
+      "role": "MULTIROLE",
+      "secondaryRole": "",
+      "main": false
+    },
+    "local1797323977619170": {
+      "ign": "Kairo",
+      "tag": "LEON",
+      "teamId": "LEON",
+      "role": "EXP LANER",
+      "secondaryRole": ""
+    },
+    "local1797323978236172": {
+      "ign": "Xerross",
+      "tag": "LEON",
+      "teamId": "LEON",
+      "role": "JUNGLER",
+      "secondaryRole": ""
+    },
+    "local1797323979447177": {
+      "ign": "Karnnz",
+      "tag": "LEON",
+      "teamId": "LEON",
+      "role": "MID LANER",
+      "secondaryRole": ""
+    },
+    "local1797323980093575": {
+      "ign": "Sylvie",
+      "tag": "LEON",
+      "teamId": "LEON",
+      "role": "ROAMER",
+      "secondaryRole": ""
+    },
+    "local1797323980723114": {
+      "ign": "Lrizz",
+      "tag": "LEON",
+      "teamId": "LEON",
+      "role": "GOLD LANER",
+      "secondaryRole": ""
+    },
+    "local1797324005097709": {
+      "ign": "JVCKKK",
+      "tag": "LEON",
+      "teamId": "LEON",
+      "role": "MULTIROLE",
+      "secondaryRole": "",
+      "main": false
+    },
+    "local1797324013092957": {
+      "ign": "SuperManes",
+      "tag": "LEON",
+      "teamId": "LEON",
+      "role": "MULTIROLE",
+      "secondaryRole": "",
+      "main": false
+    },
+    "local1797324037796209": {
+      "ign": "RR08",
+      "tag": "LYON",
+      "teamId": "LYON",
+      "role": "EXP LANER",
+      "secondaryRole": ""
+    },
+    "local179732403866998": {
+      "ign": "bestplayer1",
+      "tag": "LYON",
+      "teamId": "LYON",
+      "role": "JUNGLER",
+      "secondaryRole": ""
+    },
+    "local1797324039151637": {
+      "ign": "Mitsuke",
+      "tag": "LYON",
+      "teamId": "LYON",
+      "role": "MID LANER",
+      "secondaryRole": ""
+    },
+    "local179732403965189": {
+      "ign": "Merlin",
+      "tag": "LYON",
+      "teamId": "LYON",
+      "role": "ROAMER",
+      "secondaryRole": ""
+    },
+    "local1797324040108963": {
+      "ign": "Kisler",
+      "tag": "LYON",
+      "teamId": "LYON",
+      "role": "GOLD LANER",
+      "secondaryRole": ""
     }
   }
 }

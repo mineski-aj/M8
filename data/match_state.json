@@ -1,79 +1,79 @@
 {
   "home": {
-    "teamId": "FCON",
-    "name": "FALCON ESPORTS",
-    "short": "FCON",
+    "teamId": "SGP",
+    "name": "SAIGON PANTHOM",
+    "short": "SGP",
     "score": 0,
     "lineup": [
       {
         "role": "EXP LANER",
-        "ign": "",
-        "id": ""
+        "ign": "Meow",
+        "id": "local1797321768029227"
       },
       {
         "role": "JUNGLER",
-        "ign": "",
-        "id": ""
+        "ign": "Joww",
+        "id": "local1797321772657422"
       },
       {
         "role": "MID LANER",
-        "ign": "",
-        "id": ""
+        "ign": "HeHeHeHeHe",
+        "id": "local1797321773472245"
       },
       {
         "role": "ROAMER",
-        "ign": "",
-        "id": ""
+        "ign": "Gnart",
+        "id": "local1797321774053739"
       },
       {
         "role": "GOLD LANER",
-        "ign": "",
-        "id": ""
+        "ign": "Daylight",
+        "id": "local1797321774545364"
       }
     ],
-    "coach": "Jina"
+    "coach": "Bear"
   },
   "away": {
-    "teamId": "VGR",
-    "name": "VIGOR APEX",
-    "short": "VGR",
+    "teamId": "TEN",
+    "name": "TENACITY",
+    "short": "TEN",
     "score": 0,
     "lineup": [
       {
         "role": "EXP LANER",
-        "ign": "",
-        "id": ""
+        "ign": "Songjinwoo",
+        "id": "local1797321828874679"
       },
       {
         "role": "JUNGLER",
-        "ign": "",
-        "id": ""
+        "ign": "Water",
+        "id": "local1797321829756438"
       },
       {
         "role": "MID LANER",
-        "ign": "",
-        "id": ""
+        "ign": "LordGuyz",
+        "id": "local1797321830247875"
       },
       {
         "role": "ROAMER",
-        "ign": "",
-        "id": ""
+        "ign": "J4zBin",
+        "id": "local1797321830707303"
       },
       {
         "role": "GOLD LANER",
-        "ign": "",
-        "id": ""
+        "ign": "Gunnz",
+        "id": "local1797321831237803"
       }
     ],
-    "coach": "Naga"
+    "coach": "Disdai"
   },
-  "series": "BO5",
+  "series": "BO3",
   "game": 1,
   "match": 1,
   "swapped": false,
   "official": true,
   "week": 8,
-  "day": 5,
+  "day": 1,
   "patch": "Starward Decade 1202",
   "map": "Golden Turret",
   "hosts": [
@@ -94,56 +94,59 @@
   "countdownLabel": "SHOW STARTS IN",
   "goodbyeLabel": "SEE YOU TOMORROW",
   "timer": {
-    "running": false,
-    "endAt": null,
-    "remaining": 0
+    "running": true,
+    "endAt": 1797338713735,
+    "remaining": 10200
   },
   "todayMatches": [
     {
-      "team1Id": "",
-      "team1Name": "",
-      "team1Short": "",
-      "team2Id": "",
-      "team2Name": "",
-      "team2Short": "",
+      "team1Id": "SGP",
+      "team1Name": "SAIGON PANTHOM",
+      "team1Short": "SGP",
+      "team2Id": "TEN",
+      "team2Name": "TENACITY",
+      "team2Short": "TEN",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
       "time": "2:10 PM",
-      "matchLabel": "MATCH 9",
-      "series": "BO5",
+      "matchLabel": "Match 1",
+      "series": "BO3",
       "group": "",
       "stageLabel": "",
       "groupOn": false,
-      "labelManual": true
+      "labelManual": true,
+      "narrativeOn": false,
+      "narrativeType": "Royal Derby",
+      "narrativeText": "Test narative"
     },
     {
-      "team1Id": "FCON",
-      "team1Name": "FALCON ESPORTS",
-      "team1Short": "FCON",
-      "team2Id": "",
-      "team2Name": "",
-      "team2Short": "",
+      "team1Id": "LYON",
+      "team1Name": "LYON ESPORTS",
+      "team1Short": "LYON",
+      "team2Id": "TY",
+      "team2Name": "TEAM YANDEX",
+      "team2Short": "TY",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
       "time": "4:40 PM",
       "matchLabel": "match 2",
-      "series": "BO7",
+      "series": "BO3",
       "group": "",
       "groupOn": false,
       "labelManual": true
     },
     {
-      "team1Id": "EV",
-      "team1Name": "TEAM EVIL",
-      "team1Short": "EV",
-      "team2Id": "VGR",
-      "team2Name": "VIGOR APEX",
-      "team2Short": "VGR",
-      "score1": 1,
-      "score2": 2,
-      "vsDisplay": "1 - 2",
+      "team1Id": "TY",
+      "team1Name": "TEAM YANDEX",
+      "team1Short": "TY",
+      "team2Id": "TEC",
+      "team2Name": "TITAN ESPORTS CLUB",
+      "team2Short": "TEC",
+      "score1": 0,
+      "score2": 0,
+      "vsDisplay": "VS",
       "time": "7:10 PM",
       "matchLabel": "MATCH 3",
       "series": "BO3",
@@ -163,6 +166,84 @@
       "matchLabel": "MATCH 4",
       "series": "BO3",
       "group": ""
+    },
+    {
+      "team1Id": "",
+      "team1Name": "",
+      "team1Short": "",
+      "team2Id": "",
+      "team2Name": "",
+      "team2Short": "",
+      "score1": 0,
+      "score2": 0,
+      "vsDisplay": "VS",
+      "time": "",
+      "matchLabel": "MATCH 5"
+    },
+    {
+      "team1Id": "",
+      "team1Name": "",
+      "team1Short": "",
+      "team2Id": "",
+      "team2Name": "",
+      "team2Short": "",
+      "score1": 0,
+      "score2": 0,
+      "vsDisplay": "VS",
+      "time": "",
+      "matchLabel": "MATCH 6"
+    },
+    {
+      "team1Id": "",
+      "team1Name": "",
+      "team1Short": "",
+      "team2Id": "",
+      "team2Name": "",
+      "team2Short": "",
+      "score1": 0,
+      "score2": 0,
+      "vsDisplay": "VS",
+      "time": "",
+      "matchLabel": "MATCH 7"
+    },
+    {
+      "team1Id": "",
+      "team1Name": "",
+      "team1Short": "",
+      "team2Id": "",
+      "team2Name": "",
+      "team2Short": "",
+      "score1": 0,
+      "score2": 0,
+      "vsDisplay": "VS",
+      "time": "",
+      "matchLabel": "MATCH 8"
+    },
+    {
+      "team1Id": "",
+      "team1Name": "",
+      "team1Short": "",
+      "team2Id": "",
+      "team2Name": "",
+      "team2Short": "",
+      "score1": 0,
+      "score2": 0,
+      "vsDisplay": "VS",
+      "time": "",
+      "matchLabel": "MATCH 9"
+    },
+    {
+      "team1Id": "",
+      "team1Name": "",
+      "team1Short": "",
+      "team2Id": "",
+      "team2Name": "",
+      "team2Short": "",
+      "score1": 0,
+      "score2": 0,
+      "vsDisplay": "VS",
+      "time": "",
+      "matchLabel": "MATCH 10"
     }
   ],
   "tomorrowMatches": [
@@ -175,10 +256,13 @@
       "team2Short": "",
       "vsDisplay": "VS",
       "time": "2:10 PM",
-      "matchLabel": "match 9",
+      "matchLabel": "Match 1",
       "stageLabel": "",
       "series": "BO5",
-      "labelManual": true
+      "labelManual": true,
+      "narrativeOn": true,
+      "narrativeType": "Royal Derby",
+      "narrativeText": ""
     },
     {
       "team1Id": "",
@@ -189,9 +273,97 @@
       "team2Short": "",
       "vsDisplay": "VS",
       "time": "6:20 PM",
-      "matchLabel": "match 6",
+      "matchLabel": "Match 2",
       "series": "BO7",
       "labelManual": true
+    },
+    {
+      "team1Id": "",
+      "team1Name": "",
+      "team1Short": "",
+      "team2Id": "",
+      "team2Name": "",
+      "team2Short": "",
+      "vsDisplay": "VS",
+      "time": "",
+      "matchLabel": "MATCH 3"
+    },
+    {
+      "team1Id": "",
+      "team1Name": "",
+      "team1Short": "",
+      "team2Id": "",
+      "team2Name": "",
+      "team2Short": "",
+      "vsDisplay": "VS",
+      "time": "",
+      "matchLabel": "MATCH 4"
+    },
+    {
+      "team1Id": "",
+      "team1Name": "",
+      "team1Short": "",
+      "team2Id": "",
+      "team2Name": "",
+      "team2Short": "",
+      "vsDisplay": "VS",
+      "time": "",
+      "matchLabel": "MATCH 5"
+    },
+    {
+      "team1Id": "",
+      "team1Name": "",
+      "team1Short": "",
+      "team2Id": "",
+      "team2Name": "",
+      "team2Short": "",
+      "vsDisplay": "VS",
+      "time": "",
+      "matchLabel": "MATCH 6"
+    },
+    {
+      "team1Id": "",
+      "team1Name": "",
+      "team1Short": "",
+      "team2Id": "",
+      "team2Name": "",
+      "team2Short": "",
+      "vsDisplay": "VS",
+      "time": "",
+      "matchLabel": "MATCH 7"
+    },
+    {
+      "team1Id": "",
+      "team1Name": "",
+      "team1Short": "",
+      "team2Id": "",
+      "team2Name": "",
+      "team2Short": "",
+      "vsDisplay": "VS",
+      "time": "",
+      "matchLabel": "MATCH 8"
+    },
+    {
+      "team1Id": "",
+      "team1Name": "",
+      "team1Short": "",
+      "team2Id": "",
+      "team2Name": "",
+      "team2Short": "",
+      "vsDisplay": "VS",
+      "time": "",
+      "matchLabel": "MATCH 9"
+    },
+    {
+      "team1Id": "",
+      "team1Name": "",
+      "team1Short": "",
+      "team2Id": "",
+      "team2Name": "",
+      "team2Short": "",
+      "vsDisplay": "VS",
+      "time": "",
+      "matchLabel": "MATCH 10"
     }
   ],
   "panel": [
@@ -199,9 +371,9 @@
     "Brigida",
     "Midnight"
   ],
-  "stage": "GRAND FINALS",
-  "todayMatchCount": 1,
-  "tomorrowMatchCount": 1,
+  "stage": "WILD CARD",
+  "todayMatchCount": 2,
+  "tomorrowMatchCount": 10,
   "timezone": "GMT+8",
   "predictions": [
     "",
@@ -214,59 +386,62 @@
     "remaining": 0
   },
   "tomorrowSeries": "BO1",
-  "todayTitle": "LOWER BRACKET FINAL",
+  "todayTitle": "GROUP A",
   "tomorrowTitle": "LOWER BRACKET FINALS",
   "comingUpText": "COMING UP",
   "todaySlides": [
     {
-      "count": 1,
+      "count": 3,
       "timezone": "GMT+8",
-      "title": "GRAND FINAL",
+      "title": "GROUP B",
       "matches": [
         {
-          "team1Id": "",
-          "team1Name": "",
-          "team1Short": "",
-          "team2Id": "",
-          "team2Name": "",
-          "team2Short": "",
+          "team1Id": "LYON",
+          "team1Name": "LYON ESPORTS",
+          "team1Short": "LYON",
+          "team2Id": "LEON",
+          "team2Name": "LEON ESPORTS TH",
+          "team2Short": "LEON",
           "time": "6:20PM",
-          "series": "BO7",
+          "series": "BO3",
           "group": "",
           "stageLabel": "",
-          "matchLabel": "MATCH 10",
+          "matchLabel": "GROUP B - MATCH 4",
           "groupOn": false,
           "score1": 0,
-          "score2": 0
+          "score2": 0,
+          "narrativeOn": true,
+          "narrativeType": "Royal Derby",
+          "narrativeText": "Slide 2"
         },
         {
-          "team1Id": "FLCA",
-          "team1Name": "TEAM FALCONS ACADEMY",
-          "team1Short": "FLCA",
-          "team2Id": "SRGA",
-          "team2Name": "SELANGOR RED GIANTS ACADEMY",
-          "team2Short": "SRGA",
+          "team1Id": "FUT",
+          "team1Name": "FUT ESPORTS",
+          "team1Short": "FUT",
+          "team2Id": "LEON",
+          "team2Name": "LEON ESPORTS TH",
+          "team2Short": "LEON",
           "time": "7:40PM",
           "series": "BO3",
           "group": "",
           "stageLabel": "",
-          "matchLabel": "group d - match 2",
+          "matchLabel": "MATCH 5",
           "groupOn": false,
           "score1": 0,
           "score2": 0
         },
         {
-          "team1Id": "BTRA",
-          "team1Name": "BIGETRON ACADEMY",
-          "team1Short": "BTRA",
-          "team2Id": "SRGA",
-          "team2Name": "SELANGOR RED GIANTS ACADEMY",
-          "team2Short": "SRGA",
+          "team1Id": "TY",
+          "team1Name": "TEAM YANDEX",
+          "team1Short": "TY",
+          "team2Id": "LYON",
+          "team2Name": "LYON ESPORTS",
+          "team2Short": "LYON",
           "time": "9:10PM",
           "series": "BO3",
           "group": "",
           "stageLabel": "",
-          "matchLabel": "group d - match 3",
+          "matchLabel": "MATCH 6",
           "groupOn": false,
           "score1": 0,
           "score2": 0
@@ -326,10 +501,10 @@
       ]
     }
   ],
-  "todaySlideCount": 2,
+  "todaySlideCount": 1,
   "tomorrowSlides": [
     {
-      "count": 1,
+      "count": 2,
       "timezone": "GMT+8",
       "title": "GRAND FINALS",
       "matches": [
@@ -381,7 +556,7 @@
       "matches": []
     }
   ],
-  "tomorrowSlideCount": 2,
+  "tomorrowSlideCount": 1,
   "stageOptions": {
     "mct": [
       "Group Stage",
@@ -394,5 +569,6 @@
     "Test",
     "uomiph",
     "burritocastph"
-  ]
+  ],
+  "dayText": "DAY 1"
 }

@@ -2597,6 +2597,14 @@
     cb.addEventListener('click', function () { copyRoute('/overlay/fullscreen/tomorrow/next', "Tomorrow's Schedule next-page route", cb); });
     var readout = el('span', '', ''); readout.style.cssText = 'font-size:12px;color:#889;';
     wrap.appendChild(btn); wrap.appendChild(cb); wrap.appendChild(readout);
+    if (currentTheme === 'playoffs') {   /* M8: optional match title ("MATCH 1") above the time — GET /overlay/tomorrow-title[/on|off] */
+      var lab = el('label', '', ''); lab.style.cssText = 'flex-basis:100%;display:flex;align-items:center;gap:8px;font-size:13px;color:#cfd3ea;cursor:pointer;';
+      var chk = document.createElement('input'); chk.type = 'checkbox'; chk.style.cssText = 'width:16px;height:16px;accent-color:#3fcf6a;cursor:pointer;';
+      lab.appendChild(chk); lab.appendChild(document.createTextNode('Show match title (Match 1)'));
+      chk.addEventListener('change', function () { fetch('/overlay/tomorrow-title/' + (chk.checked ? 'on' : 'off'), { cache: 'no-store' }).catch(function () {}); });
+      fetch('/overlay/tomorrow-title', { cache: 'no-store' }).then(function (x) { return x.json(); }).then(function (o) { chk.checked = !!o.on; }).catch(function () {});
+      wrap.appendChild(lab);
+    }
     tomorrowUI = { readout: readout };
     fetch('/overlay/tomorrow-page', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(tomorrowReadout).catch(function () {});
     return wrap;
@@ -2628,6 +2636,14 @@
     cb.addEventListener('click', function () { copyRoute('/overlay/fullscreen/schedule/next', "Today's Schedule highlight route", cb); });
     var readout = el('span', '', ''); readout.style.cssText = 'font-size:12px;color:#889;';
     wrap.appendChild(btn); wrap.appendChild(cb); wrap.appendChild(readout);
+    if (currentTheme === 'playoffs') {   /* M8: optional match title ("MATCH 1 - BO3") above the time — server setting GET /overlay/schedule-title[/on|off] */
+      var lab = el('label', '', ''); lab.style.cssText = 'flex-basis:100%;display:flex;align-items:center;gap:8px;font-size:13px;color:#cfd3ea;cursor:pointer;';
+      var chk = document.createElement('input'); chk.type = 'checkbox'; chk.style.cssText = 'width:16px;height:16px;accent-color:#3fcf6a;cursor:pointer;';
+      lab.appendChild(chk); lab.appendChild(document.createTextNode('Show match title (Match 1)'));
+      chk.addEventListener('change', function () { fetch('/overlay/schedule-title/' + (chk.checked ? 'on' : 'off'), { cache: 'no-store' }).catch(function () {}); });
+      fetch('/overlay/schedule-title', { cache: 'no-store' }).then(function (x) { return x.json(); }).then(function (o) { chk.checked = !!o.on; }).catch(function () {});
+      wrap.appendChild(lab);
+    }
     scheduleUI = { readout: readout };
     fetch('/overlay/schedule-highlight', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(scheduleReadout).catch(function () {});
     return wrap;
@@ -3936,7 +3952,7 @@
     if (body.children.length) body.appendChild(el('div', 'divider'));
     body.appendChild(el('div', 'features-label', 'Scene Background'));
     var row = el('div', 'feature-row');
-    row.appendChild(el('div', 'feature-name', typeof ov.sceneBgToggle === 'string' ? ov.sceneBgToggle : 'All postgame scenes'));
+    row.appendChild(el('div', 'feature-name', typeof ov.sceneBgToggle === 'string' ? (currentTheme === 'playoffs' ? 'Background' : ov.sceneBgToggle) : 'All postgame scenes'));
     var b = el('button', 'btn btn-toggle btn-toggle-on', '');
     b.addEventListener('click', function () { fetch('/overlay/fs-bg/' + (fsBgOn ? 'off' : 'on')).catch(function () {}); });   /* button flips from the SSE echo */
     fsBgBtns.push(b); row.appendChild(b);
@@ -4152,6 +4168,7 @@
   var MCT_HIDDEN_CHECKS   = ['teamfightcheck', 'golddiffcheck', 'livewinrate', 'sideexpcheck', 'sidetakencheck', 'sidegolddistricheck', 'sidekdadistricheck', 'bpmmeter', 'stolengold'];
   var MCT_HIDDEN_FEATURES = ['skypiercer', 'lordadv', 'conceal', 'fights', 'stolengold'];
   function mctFilter(ov, list, keyName, hidden) {
+    if (currentTheme === 'playoffs' && ov.id === 'fullscreen') return list.filter(function (x) { return x[keyName] !== 'fs_waiting'; });   /* M8 doesn't use the Waiting Screen (for now) */
     return (currentTheme === 'mct' && ov.id === 'mploverlay7') ? list.filter(function (x) { return hidden.indexOf(x[keyName]) === -1; }) : list;
   }
   function buildControlBody(ov) {
@@ -4432,7 +4449,7 @@
         if (ct.audienceControls) fr.appendChild(buildAudienceControls());
         if (ct.scheduleControls) fr.appendChild(buildScheduleControls());
         if (ct.tomorrowControls) fr.appendChild(buildTomorrowControls());
-        if (ct.tvcVersionControls) fr.appendChild(buildTvcVersionControls());
+        if (ct.tvcVersionControls && currentTheme !== 'playoffs') fr.appendChild(buildTvcVersionControls());
         body.appendChild(fr);
       });
 
@@ -7485,9 +7502,51 @@
   EDIT_CONFIGS.fs_sched9 = fsSchedConfig('sch', "Today's Schedule",    'nine',  'fs_sched9', '__edSchedule9');
   EDIT_CONFIGS.fs_sched4 = fsSchedConfig('sch', "Today's Schedule",    'four',  'fs_sched4', '__edSchedule4');
   EDIT_CONFIGS.fs_sched3 = fsSchedConfig('sch', "Today's Schedule",    'three', 'fs_sched3', '__edSchedule3');
+  /* M8 Today's Schedule (Fullscreen.html, theme M8 only): 10 matches = the guide grid (#sch-x1..10), fewer = 3 boxes on the right (#sch-y1..3). MCT's Today's configs hide under M8. */
+  EDIT_CONFIGS.fs_sched9.themeOnly = 'mct'; EDIT_CONFIGS.fs_sched4.themeOnly = 'mct'; EDIT_CONFIGS.fs_sched3.themeOnly = 'mct';
+  function fsSchedM8Config(lay, key, showFn) {
+    var els = [], defs = {}, N = lay === 'x' ? 10 : lay === 'b' ? 2 : 3;
+    els.push({ group: 'Title', id: '#sch-title-img', name: 'Title Art (gleam follows)' }); defs['#sch-title-img'] = { left: 69, top: 20, width: 1782, height: 309 };
+    els.push({ group: 'Title Day', id: '#sch-title-txt', name: 'Day Text (red)' }); defs['#sch-title-txt'] = { left: 1462, top: 233, width: 300, height: 30 };
+    for (var k = 0; k < N; k++) {
+      var id = '#sch-' + lay + (k + 1), left, top;
+      if (lay === 'b') { left = [128, 1021][k]; top = 457; } else if (lay === 'x') { var r = k < 4 ? 0 : k < 8 ? 1 : 2, c = r === 2 ? (k - 8) + 1 : k % 4; left = [102, 541, 979, 1418][c]; top = [350, 590, 833][r]; } else { left = 1328; top = [340, 565, 790][k]; }
+      els.push({ group: 'Match ' + (k + 1), id: id, name: 'Match ' + (k + 1) + ' Box' }); defs[id] = { left: left, top: top };
+      var lid = id + ' .sc-mlab';   /* the match title ("MATCH 1"), relative to its box */
+      els.push({ group: 'Match ' + (k + 1) + ' Title', id: lid, name: 'Match ' + (k + 1) + ' Title Text' });
+      defs[lid] = lay === 'b' ? { left: 102, top: 60, width: 560, height: 20, fontSize: 22 } : lay === 'x' ? { left: 133, top: 30, width: 130, height: 20, fontSize: 11 } : { left: 78, top: 18, width: 300, height: 20, fontSize: 12 };
+      var nid = id + ' .sc-mnar', ntid = id + ' .sc-mnart', nsc = lay === 'x' ? 1 : lay === 'b' ? 765 / 397 : 455 / 397;   /* Narrative banner (art) + its details text, relative to the box */
+      els.push({ group: 'Match ' + (k + 1) + ' Narrative', id: nid, name: 'Match ' + (k + 1) + ' Narrative Banner' });
+      els.push({ group: 'Match ' + (k + 1) + ' Narrative Text', id: ntid, name: 'Match ' + (k + 1) + ' Narrative Text' });
+      defs[nid] = { left: 0, top: lay === 'b' ? -172 : Math.round(-85 * nsc), width: Math.round(397 * nsc), height: Math.round(137 * nsc) };
+      defs[ntid] = { left: Math.round(18 * nsc), top: lay === 'b' ? -54 : Math.round(-31 * nsc), width: Math.round(361 * nsc), height: Math.round(40 * nsc), fontSize: Math.round(15 * nsc) };
+    }
+    return { label: "Today's Schedule — " + (lay === 'x' ? '10 Matches (grid)' : lay === 'b' ? '2 Matches (big)' : '1, 3-9 Matches (3 on the right)') + ' · Fullscreen', themeOnly: 'playoffs', file: 'Fullscreen.html', styleFile: 'Fullscreen',
+             defaultsKey: 'sb_edit_defaults_' + key, elements: els, defaults: defs, preFn: showFn, showFn: showFn };
+  }
+  EDIT_CONFIGS.fs_sched_m8x = fsSchedM8Config('x', 'fs_sched_m8x', '__edSchedule10');
+  EDIT_CONFIGS.fs_sched_m8b = fsSchedM8Config('b', 'fs_sched_m8b', '__edSchedule2');
+  EDIT_CONFIGS.fs_sched_m8y = fsSchedM8Config('y', 'fs_sched_m8y', '__edSchedule3');
+  /* M8 Tomorrow's Schedule: full-frame title art + red stage/day texts + 4 match boxes (each with its narrative banner + text, relative to its box) */
+  (function () {
+    var els = [], defs = {};
+    els.push({ group: 'Title', id: '#tmr-title-img', name: 'Title Art (full frame shadow + title)' }); defs['#tmr-title-img'] = { left: 0, top: 0, width: 1920, height: 1080 };
+    els.push({ group: 'Stage', id: '#tmr-stage-txt', name: 'Stage Text (red)' }); defs['#tmr-stage-txt'] = { left: 53, top: 1006, width: 240, height: 30 };
+    els.push({ group: 'Day', id: '#tmr-day-txt', name: 'Day Text (red)' }); defs['#tmr-day-txt'] = { left: 303, top: 1006, width: 230, height: 30 };
+    for (var k = 0; k < 4; k++) {
+      var id = '#tmr-m' + (k + 1), nid = id + ' .sc-mnar', ntid = id + ' .sc-mnart';
+      els.push({ group: 'Match ' + (k + 1), id: id, name: 'Match ' + (k + 1) + ' Box' }); defs[id] = { left: [573, 903, 1232, 1562][k], top: 907 };
+      els.push({ group: 'Match ' + (k + 1) + ' Title', id: id + ' .sc-mlab', name: 'Match ' + (k + 1) + ' Title Text' }); defs[id + ' .sc-mlab'] = { left: 103, top: 26, width: 100, height: 20, fontSize: 9 };
+      els.push({ group: 'Match ' + (k + 1) + ' Narrative', id: nid, name: 'Match ' + (k + 1) + ' Narrative Banner' }); defs[nid] = { left: 0, top: -69, width: 307, height: 106 };
+      els.push({ group: 'Match ' + (k + 1) + ' Narrative Text', id: ntid, name: 'Match ' + (k + 1) + ' Narrative Text' }); defs[ntid] = { left: 14, top: -28, width: 279, height: 31, fontSize: 12 };
+    }
+    EDIT_CONFIGS.fs_tmr_m8 = { label: "Tomorrow's Schedule — M8 (4 per page) · Fullscreen", themeOnly: 'playoffs', file: 'Fullscreen.html', styleFile: 'Fullscreen',
+      defaultsKey: 'sb_edit_defaults_fs_tmr_m8', elements: els, defaults: defs, preFn: '__edTomorrow4', showFn: '__edTomorrow4' };
+  })();
   EDIT_CONFIGS.fs_tmr9   = fsSchedConfig('tmr', "Tomorrow's Schedule", 'nine',  'fs_tmr9',   '__edTomorrow9');
   EDIT_CONFIGS.fs_tmr4   = fsSchedConfig('tmr', "Tomorrow's Schedule", 'four',  'fs_tmr4',   '__edTomorrow4');
   EDIT_CONFIGS.fs_tmr3   = fsSchedConfig('tmr', "Tomorrow's Schedule", 'three', 'fs_tmr3',   '__edTomorrow3');
+  EDIT_CONFIGS.fs_tmr9.themeOnly = 'mct'; EDIT_CONFIGS.fs_tmr4.themeOnly = 'mct'; EDIT_CONFIGS.fs_tmr3.themeOnly = 'mct';
 
   /* ── Rebroadcast: Lower Thirds (LowerThirds.html, styleFile 'LowerThirds'; REBROADCAST mode only) ──
      Every element keeps its own id; text boxes are position-only (their size is auto-fitted by the page). showFn __edLT_<name> shows that lower third with sample data. */
@@ -7514,6 +7573,15 @@
       list.push(['nt' + n + '-name' + i, 'Name ' + (i + 1), 'Text', x, 905], ['nt' + n + '-sub' + i, 'Role Line ' + (i + 1), 'Text', x, 953]);
     });
     EDIT_CONFIGS['lt_nametag' + n] = ltConfig('lt_nametag' + n, 'Name Tag ' + n, '__edLT_nametag' + n, list);
+    EDIT_CONFIGS['lt_nametag' + n].themeOnly = 'mct';
+  });
+  /* M8 name tags (ids m8n<n>-...): tag 1 = 1_Name_L3, tag 2 = 2_Name_L3, tag 3 = three 1_Name_L3 tags */
+  [[1, [[684, 554]], [842]], [2, [[474, 973]], [497, 1051]], [3, [[68, 554], [684, 554], [1300, 554]], [226, 842, 1458]]].forEach(function (v) {
+    var n = v[0], list = [];
+    v[1].forEach(function (b, i) { list.push(['m8n' + n + '-bg' + (i ? i : ''), v[1].length > 1 ? 'Background ' + (i + 1) : 'Background', 'Art', b[0], 865, b[1], 135]); });
+    v[2].forEach(function (x, i) { list.push(['m8n' + n + '-name' + i, 'Name ' + (i + 1), 'Text', x, 894], ['m8n' + n + '-sub' + i, 'Role Line ' + (i + 1), 'Text', x, 945]); });
+    EDIT_CONFIGS['lt_nametag' + n + '_m8'] = ltConfig('lt_nametag' + n + '_m8', 'Name Tag ' + n + ' (M8)', '__edLT_nametag' + n, list);
+    EDIT_CONFIGS['lt_nametag' + n + '_m8'].themeOnly = 'playoffs';
   });
   EDIT_CONFIGS.lt_audience = ltConfig('lt_audience', 'Audience Comment', '__edLT_audiencecomment', [
     ['ac-bg', 'Background', 'Art', 298, 896, 1324, 99], ['ac-icon', 'Tag Icon', 'Art', 448, 922, 64, 48],
@@ -7544,7 +7612,7 @@
   /* Waiting Screen / Waiting TVC text placement (Fullscreen.html; selectors are mode-scoped because the TVC re-lays the same elements out) */
   function fsWaitConfig(key, label, pre, showFn, d) {
     var els = [], defs = {};
-    [['#wt-comingup', 'Coming Up Text', d.cu], ['#wt-stage', 'Stage - Day Text', d.st]].forEach(function (e) {
+    [['#wt-comingup', 'Coming Up Text', d.cu], ['#wt-timer', 'Timer', d.tm], ['#wt-stage', 'Stage - Day Text', d.st]].forEach(function (e) {
       var id = pre + ' ' + e[0];
       els.push({ group: e[1], id: id, name: e[1] }); defs[id] = { left: e[2][0], top: e[2][1] };
     });
@@ -7556,8 +7624,8 @@
     return { label: label + ' · Fullscreen', file: 'Fullscreen.html', styleFile: 'Fullscreen', defaultsKey: 'sb_edit_defaults_' + key,
              elements: els, defaults: defs, preFn: showFn, showFn: showFn };
   }
-  EDIT_CONFIGS.fs_waiting    = fsWaitConfig('fs_waiting',    'Waiting Screen', '#waiting:not(.tvc)', '__edWaiting',    { cu: [72, 798],  st: [72, 962], sc: [1696, 26, 174, 34], sl: [1696, 66, 174, 58] });
-  EDIT_CONFIGS.fs_waitingtvc = fsWaitConfig('fs_waitingtvc', 'Waiting TVC',    '#waiting.tvc',       '__edWaitingTvc', { cu: [664, 783], st: [664, 942], sc: [1574, 822, 174, 34], sl: [1574, 860, 174, 58] });
+  EDIT_CONFIGS.fs_waiting    = fsWaitConfig('fs_waiting',    'Waiting Screen', '#waiting:not(.tvc)', '__edWaiting',    { cu: [72, 798],  tm: [70, 832],  st: [72, 962], sc: [1696, 26, 174, 34], sl: [1696, 66, 174, 58] });
+  EDIT_CONFIGS.fs_waitingtvc = fsWaitConfig('fs_waitingtvc', 'Waiting TVC',    '#waiting.tvc',       '__edWaitingTvc', { cu: [664, 783], tm: [662, 814], st: [664, 942], sc: [1574, 822, 174, 34], sl: [1574, 860, 174, 58] });
 
   /* ── Rebroadcast Mode - Heatmap 1 (heatmap.html; its own style bucket 'Heatmap', separate from the Postgame MCT heatmap) ── */
   EDIT_CONFIGS.rb_heatmap1 = {
@@ -7567,12 +7635,45 @@
   };
 
   /* Waiting Lobby (Fullscreen.html #lobby): the two IGN text boxes — the Edit preview shows ThePiscesOwl on both sides; the name auto-shrinks to fit its box width */
+  EDIT_CONFIGS.fs_waiting.themeOnly = 'mct';   /* M8 has no Waiting Screen */
   EDIT_CONFIGS.fs_lobby = {
+    themeOnly: 'mct',
     label: 'Waiting Lobby · Fullscreen', file: 'Fullscreen.html', styleFile: 'Fullscreen', defaultsKey: 'sb_edit_defaults_fs_lobby',
     elements: [{ group: 'IGN Left', id: '#lb-name1', name: 'IGN Left' }, { group: 'IGN Right', id: '#lb-name2', name: 'IGN Right' }, { group: 'Match Text', id: '#lb-match', name: 'Match Text (Title - Match)' }],
     defaults: { '#lb-name1': { left: 198, top: 924, width: 380, height: 44 }, '#lb-name2': { left: 1357, top: 924, width: 380, height: 44 }, '#lb-match': { left: 810, top: 621, width: 300, height: 34, fontSize: 27 } },
     preFn: '__edLobby', showFn: '__edLobby'
   };
+
+  /* M8 Waiting Lobby (Fullscreen.html #m8lobby, ids m8l-*): every element editable — the two player photos (position + size), vertical names, matchbox, timer, sponsors … */
+  (function () {
+    var els = [], defs = {};
+    function add(id, name, grp, d) { els.push({ group: grp || name, id: id, name: name }); defs[id] = d; }
+    add('#m8l-photo1', 'Player Photo Left', 'Player Photo Left', { left: -445, top: -13, width: 1550, height: 1550 });
+    add('#m8l-photo2', 'Player Photo Right', 'Player Photo Right', { left: -516, top: -54, width: 1550, height: 1550 });
+    add('#m8l-watermark', 'Watermark (in front)', 'Watermark', { left: 0, top: 0, width: 1920, height: 1080 });
+    add('#m8l-fshadow', 'Bottom Shadow', 'Bottom Shadow', { left: 0, top: 884, width: 1920, height: 196 });
+    add('#m8l-fshadow-op', 'Bottom Shadow Opacity (Font Size = %)', 'Bottom Shadow Opacity', { left: 0, top: 0, width: 0, height: 0, fontSize: 80 });
+    add('#m8l-shadow', 'Shadow (behind photos)', 'Shadow', { left: 0, top: 0, width: 1920, height: 1080 });
+    add('#m8l-timer', 'Timer', 'Timer', { left: 560, top: 310, width: 800, height: 110 });
+    add('#m8l-box', 'Matchbox', 'Matchbox', { left: 589, top: 402, width: 786, height: 355 });
+    add('#m8l-label', 'Match Label', 'Match Label', { left: 854, top: 498, width: 260, height: 48, fontSize: 17 });
+    add('#m8l-logo1', 'Team Logo Left', 'Team Logo Left', { left: 663, top: 480, width: 175, height: 175 });
+    add('#m8l-logo2', 'Team Logo Right', 'Team Logo Right', { left: 1141, top: 494, width: 175, height: 175 });
+    add('#m8l-sc1', 'Score Left', 'Score Left', { left: 867, top: 549, width: 120, height: 70, fontSize: 56 });
+    add('#m8l-sc2', 'Score Right', 'Score Right', { left: 983, top: 549, width: 120, height: 70, fontSize: 56 });
+    add('#m8l-tri1', 'Tricode Left', 'Tricode Left', { left: 867, top: 625, width: 120, height: 28, fontSize: 22 });
+    add('#m8l-tri2', 'Tricode Right', 'Tricode Right', { left: 983, top: 625, width: 120, height: 28, fontSize: 22 });
+    add('#m8l-nicon1', 'Name Icon Left', 'Name Left', { left: 516, top: 465, width: 30, height: 30 });
+    add('#m8l-name1', 'Player Name Left', 'Name Left', { left: 510, top: 515, width: 44, height: 340, fontSize: 30 });
+    add('#m8l-nicon2', 'Name Icon Right', 'Name Right', { left: 1428, top: 465, width: 30, height: 30 });
+    add('#m8l-name2', 'Player Name Right', 'Name Right', { left: 1422, top: 515, width: 44, height: 340, fontSize: 30 });
+    add('#m8l-sp1', 'Sponsor 1', 'Sponsor 1', { left: 613, top: 934, width: 123, height: 69 });
+    add('#m8l-sp2', 'Sponsor 2', 'Sponsor 2', { left: 808, top: 937, width: 115, height: 65 });
+    add('#m8l-sp3', 'Sponsor 3', 'Sponsor 3', { left: 996, top: 941, width: 102, height: 58 });
+    add('#m8l-sp4', 'Sponsor 4', 'Sponsor 4', { left: 1143, top: 915, width: 190, height: 107 });
+    EDIT_CONFIGS.fs_lobby_m8 = { label: 'Waiting Lobby · Fullscreen', themeOnly: 'playoffs', file: 'Fullscreen.html', styleFile: 'Fullscreen', defaultsKey: 'sb_edit_defaults_fs_lobby_m8',
+      elements: els, defaults: defs, preFn: '__edM8Lobby', showFn: '__edM8Lobby' };
+  })();
 
   /* Ingame Kill Events (MCT, ingame.html): one Edit entry per event that shows a player popup. The video plays to its fully-visible frame and freezes there
      (previewKe_<event> in overlay-killevents.js) with the preview name ThePisces0wl; the IGN box is placed per event via #ket-root[data-ke="<event>"]. */
@@ -7612,6 +7713,20 @@
       '#cr-line-r': { left: 823, top: 31, width: 575, height: 22 }, '#cr-sw-r': { left: 1398, top: 31, width: 42, height: 22 },
       '#cr-title': { left: 50, top: 886 }, '#cr-loc': { left: 50, top: 1012 },
       '#cr-logo': { left: 1589, top: 65, width: 156, height: 207 }, '#cr-viewport': { left: 1440, top: 0, width: 454, height: 1080 }
+    },
+    preFn: '__edCredits', showFn: '__edCredits', themeOnly: 'mct'
+  };
+  EDIT_CONFIGS.fs_credits_m8 = {   /* M8 End Credits: frame, title art, logo, reel panel */
+    label: 'End Credits (M8) · Fullscreen', file: 'Fullscreen.html', styleFile: 'Fullscreen', defaultsKey: 'sb_edit_defaults_fs_credits_m8', themeOnly: 'playoffs',
+    elements: [
+      { group: 'Frame', id: '#cr-frame', name: 'TVC Frame' }, { group: 'Title', id: '#cr-ols', name: 'One Last Stand (title art)' },
+      { group: 'Logo', id: '#cr-m8logo', name: 'M8 Logo (+ Wild Card)' }, { group: 'Reel', id: '#cr-viewport', name: 'Credits Panel' },
+      { group: 'Sponsor Titles', id: '#cr-scroll .cr-spl', name: 'Sponsor Titles (all — Powered by…)' }, { group: 'Sponsor Logos', id: '#cr-scroll .cr-slogo', name: 'Sponsor Logos (all)' }
+    ],
+    defaults: {
+      '#cr-frame': { left: 32, top: 73, width: 1378, height: 763 }, '#cr-ols': { left: 49, top: 875, width: 995, height: 110 },
+      '#cr-m8logo': { left: 1535, top: 50, width: 215, height: 268 }, '#cr-viewport': { left: 1440, top: 0, width: 400, height: 1080 },
+      '#cr-scroll .cr-spl': { fontSize: 15 }, '#cr-scroll .cr-slogo': { width: 190, height: 70 }   /* one row each: the rule applies to every sponsor title / logo */
     },
     preFn: '__edCredits', showFn: '__edCredits'
   };
@@ -8529,6 +8644,7 @@
   window.editThemeChanged = function () {
     var c = EDIT_CONFIGS[currentConfigKey];
     if (c && c.defaultsMct && document.getElementById('edit-config-select')) loadConfig(currentConfigKey);
+    if (window.editModeChanged) window.editModeChanged();   /* re-list the scenes that exist for this theme */
   };
 
   function loadConfig(key) {
@@ -8714,7 +8830,8 @@
       return { key: k, label: label, name: i < 0 ? label : label.slice(0, i), group: i < 0 ? 'Other' : label.slice(i + 3) };
     });
     var items = allItems;   /* the current mode's subset — rebuilt by refreshItems() */
-    function refreshItems() { items = allItems.filter(function(it) { var m = modeOf(it.key); return m === 'BOTH' || m === curMode(); }); }
+    function themeOk(k) { var t = EDIT_CONFIGS[k] && EDIT_CONFIGS[k].themeOnly; return !t || t === (window.__dashTheme || 'playoffs'); }   /* some scenes exist for one theme only */
+    function refreshItems() { items = allItems.filter(function(it) { var m = modeOf(it.key); return (m === 'BOTH' || m === curMode()) && themeOk(it.key); }); }
     refreshItems();
     var shown = [], hi = 0;
     function esc(t) { return t.replace(/[&<>]/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
@@ -8783,7 +8900,7 @@
     window.editModeChanged = function() {
       refreshItems();
       if (!list.hidden) render(input.dataset.typed === '1' ? input.value : '');
-      var cm = modeOf(currentConfigKey); if (cm === 'BOTH' || cm === curMode()) return;
+      var cm = modeOf(currentConfigKey); if ((cm === 'BOTH' || cm === curMode()) && themeOk(currentConfigKey)) return;
       var first = items.slice().sort(function(a, b) { return a.group.localeCompare(b.group) || a.name.localeCompare(b.name); })[0];
       var editActive = document.querySelector('.tab-btn[data-page="edit"]').classList.contains('active');
       if (first) { if (editActive) loadConfig(first.key); else { currentConfigKey = first.key; sel.value = first.key; input.value = currentLabel(); } return; }

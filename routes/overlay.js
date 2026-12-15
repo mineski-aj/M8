@@ -81,6 +81,30 @@ router.get('/overlay/tvc-version/:v', (req, res) => {
   try { fs.writeFileSync(TVC_VERSION_FILE, JSON.stringify({ version: v })); } catch (e) { console.warn('[tvc version] save failed:', e.message); }
   res.set({ 'Cache-Control': 'no-store' }).json({ ok: true, version: v });
 });
+// M8 Today's Schedule: show the match title ("MATCH 1 - BO3") above the time. Persisted; Fullscreen.html polls GET, the Control card's checkbox sets it.
+const SCHED_TITLE_FILE = require('path').join(__dirname, '..', 'data', 'schedule_title.json');
+let schedTitleOn = false;
+try { schedTitleOn = !!JSON.parse(fs.readFileSync(SCHED_TITLE_FILE, 'utf8')).on; } catch {}
+// Same for the M8 Tomorrow's Schedule (its own setting).
+const TMR_TITLE_FILE = require('path').join(__dirname, '..', 'data', 'tomorrow_title.json');
+let tmrTitleOn = false;
+try { tmrTitleOn = !!JSON.parse(fs.readFileSync(TMR_TITLE_FILE, 'utf8')).on; } catch {}
+router.get('/overlay/tomorrow-title', (req, res) => res.set({ 'Cache-Control': 'no-store' }).json({ on: tmrTitleOn }));
+router.get('/overlay/tomorrow-title/:v', (req, res) => {
+  const v = String(req.params.v).toLowerCase();
+  if (v !== 'on' && v !== 'off') return res.status(400).json({ error: 'on or off' });
+  tmrTitleOn = v === 'on';
+  try { fs.writeFileSync(TMR_TITLE_FILE, JSON.stringify({ on: tmrTitleOn })); } catch (e) { console.warn('[tomorrow title] save failed:', e.message); }
+  res.set({ 'Cache-Control': 'no-store' }).json({ ok: true, on: tmrTitleOn });
+});
+router.get('/overlay/schedule-title', (req, res) => res.set({ 'Cache-Control': 'no-store' }).json({ on: schedTitleOn }));
+router.get('/overlay/schedule-title/:v', (req, res) => {
+  const v = String(req.params.v).toLowerCase();
+  if (v !== 'on' && v !== 'off') return res.status(400).json({ error: 'on or off' });
+  schedTitleOn = v === 'on';
+  try { fs.writeFileSync(SCHED_TITLE_FILE, JSON.stringify({ on: schedTitleOn })); } catch (e) { console.warn('[schedule title] save failed:', e.message); }
+  res.set({ 'Cache-Control': 'no-store' }).json({ ok: true, on: schedTitleOn });
+});
 router.get('/overlay/fullscreen-state', (req, res) => {
   res.set({ 'Cache-Control': 'no-store' }).json(state.fullscreens || {});
 });
@@ -99,7 +123,7 @@ function scheduleCount(slide) {
   let list, n;
   if (slide <= 0) { n = parseInt(ms.todayMatchCount, 10); n = (n >= 1 && n <= 10) ? n : 2; list = ms.todayMatches || []; }
   else { const ex = (ms.todaySlides || [])[slide - 1] || {}; n = parseInt(ex.count, 10); n = (n >= 1 && n <= 10) ? n : 3; list = ex.matches || []; }
-  return Math.min(9, n);   // every match up to the count (an unpicked team shows as TBD)
+  return Math.min(10, n);   // every match up to the count (an unpicked team shows as TBD); 10 = the M8 Today's Schedule grid
 }
 function scheduleInfo() { return { index: state.scheduleHighlight, count: scheduleCount(), slide: state.scheduleSlide, slides: scheduleSlides() }; }
 function scheduleBroadcast() {
@@ -117,8 +141,8 @@ function tomorrowInfo() {
   if (state.tomorrowPos.slide >= slides) state.tomorrowPos = { slide: 0, page: 0 };
   const sl = state.tomorrowPos.slide;
   const src = sl <= 0 ? { count: ms.tomorrowMatchCount } : ((ms.tomorrowSlides || [])[sl - 1] || {});
-  let n = parseInt(src.count, 10); n = (n >= 1 && n <= 10) ? n : 3; n = Math.min(9, n);
-  const pages = n < 9 ? Math.ceil(n / 3) : 1;   // fewer than 9 matches = 3 per page
+  let n = parseInt(src.count, 10); n = (n >= 1 && n <= 10) ? n : 3; n = Math.min(require('../lib/theme').getTheme() === 'playoffs' ? 10 : 9, n);
+  const pages = require('../lib/theme').getTheme() === 'playoffs' ? Math.ceil(n / 4) : (n < 9 ? Math.ceil(n / 3) : 1);   // M8: 4 boxes per page; MCT: fewer than 9 matches = 3 per page
   return { slide: sl, slides, page: state.tomorrowPos.page, pages };
 }
 function tomorrowBroadcast() {

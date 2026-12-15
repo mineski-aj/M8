@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <base href="/">
   <script src="html/js/cache-bust.js"></script>
+  <script src="html/js/theme-apply.js"></script>
   <script src="html/js/flags-setting.js"></script>
   <script src="html/js/sponsor-set.js"></script>
   <script src="html/js/sponsor-cursor.js"></script>
@@ -21,6 +22,10 @@
       src: url('/assets/fonts/MCT/SourceHanSans/SourceHanSansCN-Bold.otf') format('opentype'); }
     @font-face { font-family: 'General Sans'; font-weight: 500; font-display: block;
       src: url('/assets/fonts/GeneralSans-Medium.otf') format('opentype'); }
+
+    @font-face { font-family: 'Panchang'; font-weight: 500; font-display: block; src: url('/assets/fonts/Panchang/Panchang-Medium.otf') format('opentype'); }
+    @font-face { font-family: 'Panchang'; font-weight: 700; font-display: block; src: url('/assets/fonts/Panchang/Panchang-Bold.otf') format('opentype'); }
+    @font-face { font-family: 'Panchang'; font-weight: 800; font-display: block; src: url('/assets/fonts/Panchang/Panchang-Extrabold.otf') format('opentype'); }
 
     :root {
       --cyan: #3ff7ee;
@@ -222,6 +227,41 @@
     .sc-lab, .sc-bo { text-align: center; font-family: 'Monument Extended', sans-serif; font-weight: 400; color: var(--cyan); text-transform: uppercase; white-space: nowrap; display: flex; align-items: center; justify-content: center; }
     .sc-vs, .sc-tri { text-align: center; font-family: 'Monument Extended', sans-serif; font-weight: 800; color: #fff; white-space: nowrap; display: flex; align-items: center; justify-content: center; }
     .sc-time { text-align: center; font-family: 'Source Han Sans', 'General Sans', sans-serif; font-weight: 500; color: #fff; white-space: nowrap; text-transform: uppercase; display: flex; align-items: center; justify-content: center; }
+    /* ───────── M8 TODAY'S SCHEDULE (theme M8; guide assets/overlay/M8/Today Sched/M8_TODAYSCHED_GUIDELINE.png) ─────────
+       10 matches = the guide's grid (4 / 4 / 2 centred); fewer than 10 = 3 TVC-sized boxes on the right, paged 3 at a time. Background = the FLAT loop (it carries the HUD row). */
+    .m8s-only { display: none; }
+    [data-theme-name="playoffs"] .m8s-only { display: block; }
+    [data-theme-name="playoffs"] #schedule .sc-title-img { left: 69px; top: 20px; width: 1782px; height: 309px; }
+    [data-theme-name="playoffs"] #schedule .sc-title-txt { left: 1462px; top: 233px; width: 300px; height: 30px; justify-content: flex-end; text-align: right; font: 700 15px/30px 'Panchang', sans-serif; color: #e3001b; letter-spacing: .5px; }
+    #sch-gleam { left: 69px; top: 20px; width: 1782px; height: 309px; pointer-events: none;   /* a light stripe sweeps across the title art (masked to it) every 5 s; box is kept in sync with #sch-title-img */
+      -webkit-mask: url('/assets/overlay/M8/Today%20Sched/M8_TODAYSCHED_TITLE.png') center / 100% 100% no-repeat; mask: url('/assets/overlay/M8/Today%20Sched/M8_TODAYSCHED_TITLE.png') center / 100% 100% no-repeat;
+      background: linear-gradient(105deg, rgba(255,255,255,0) 40%, rgba(255,255,255,.95) 50%, rgba(255,255,255,0) 60%) 100% 0 / 300% 100% no-repeat; animation: m8gleam 5s linear infinite; }
+    #schedule .sc-m.m8 .sc-box { background: url('/assets/overlay/M8/Today%20Sched/M8_TodaySched_MatchBox.png') center / 100% 100% no-repeat; transition: filter 350ms ease; }
+    #schedule .sc-m.m8.big .sc-box { background-image: url('/assets/overlay/M8/Today%20Sched/M8_TodaySched_MatchBox2.png'); }   /* exactly 2 matches: the big layout */
+    #schedule .sc-m.m8.hl .sc-box { filter: brightness(1.18) drop-shadow(0 0 16px rgba(255,208,120,.85)); }
+    #schedule .sc-m.m8 img.sc-mlogo { object-fit: contain; }
+    #schedule .sc-m.m8 .sc-mtri, #schedule .sc-m.m8 .sc-mtime, #schedule .sc-m.m8 .sc-mlab { font-family: 'Panchang', sans-serif; font-weight: 500; color: #fff; text-align: center; white-space: pre; display: flex; align-items: center; justify-content: center; text-transform: uppercase; }
+    #schedule .sc-m.m8 .sc-mlab { color: #f3d98c; display: none; }
+    /* Narrative banner above a match (Match Board: Narrative checkbox + details) — sits BEHIND the match box */
+    #schedule .sc-m.m8 .sc-mnar { position: absolute; display: none; background: url('/assets/overlay/M8/Today%20Sched/NARATIVE_v2.png') 0 0 / 100% 100% no-repeat; clip-path: polygon(0 0, 100% 0, 100% 100%, 95% 100%, 95% 70%, 5% 70%, 5% 100%, 0 100%); pointer-events: none; }
+    #schedule .sc-m.m8 .sc-mnart { position: absolute; display: none; font-family: 'Panchang', sans-serif; font-weight: 700; color: #f3d98c; text-align: center; white-space: nowrap; text-transform: uppercase; align-items: center; justify-content: center; pointer-events: none; text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+    #schedule.m8-title .sc-m.m8 .sc-mlab { display: flex; }   /* Control card checkbox "Show match title" */
+    /* ───────── M8 TOMORROW'S SCHEDULE (theme M8; guide assets/overlay/M8/Tomorrow Schedule/M8_TOMORROW-SCHEDULE_guide.png) ─────────
+       Bottom strip: M8_TOMORROW_SCHEDULE.png = full-frame shadow + title (0,0 1920x1080), red stage / day texts under it, up to 4 match boxes per page. */
+    .m8t-only { display: none; }
+    [data-theme-name="playoffs"] .m8t-only { display: block; }
+    [data-theme-name="playoffs"] #tomorrow .sc-title-img { left: 0; top: 0; width: 1920px; height: 1080px; }
+    [data-theme-name="playoffs"] #tomorrow .sc-title-txt { display: none; }
+    #tmr-stage-txt, #tmr-day-txt { height: 30px; font: 700 14px/30px 'Panchang', sans-serif; color: #e3001b; letter-spacing: .4px; white-space: nowrap; pointer-events: none; text-transform: uppercase; }
+    #tmr-stage-txt { left: 53px; top: 1006px; width: 240px; text-align: left; }
+    #tmr-day-txt { left: 303px; top: 1006px; width: 230px; text-align: right; }
+    #tomorrow .sc-m.m8 .sc-box { background: url('/assets/overlay/M8/Tomorrow%20Schedule/M8_Tomorrow_Sched_Matchbox.png') center / 100% 100% no-repeat; }
+    #tomorrow .sc-m.m8 img.sc-mlogo { object-fit: contain; }
+    #tomorrow .sc-m.m8 .sc-mlab { font-family: 'Panchang', sans-serif; font-weight: 500; color: #f3d98c; text-align: center; white-space: pre; display: none; align-items: center; justify-content: center; text-transform: uppercase; }
+    #tomorrow.m8-title .sc-m.m8 .sc-mlab { display: flex; }   /* Control card checkbox "Show match title" */
+    #tomorrow .sc-m.m8 .sc-mtri, #tomorrow .sc-m.m8 .sc-mtime { font-family: 'Panchang', sans-serif; font-weight: 500; color: #fff; text-align: center; white-space: pre; display: flex; align-items: center; justify-content: center; text-transform: uppercase; }
+    #tomorrow .sc-m.m8 .sc-mnar { position: absolute; display: none; background: url('/assets/overlay/M8/Tomorrow%20Schedule/M8_Tomorrow_Sched_Matchbox_Narrative.png') 0 0 / 100% 100% no-repeat; pointer-events: none; }
+    #tomorrow .sc-m.m8 .sc-mnart { position: absolute; display: none; font-family: 'Panchang', sans-serif; font-weight: 700; color: #f3d98c; text-align: center; white-space: nowrap; text-transform: uppercase; align-items: center; justify-content: center; pointer-events: none; text-shadow: 0 1px 3px rgba(0,0,0,.8); }
     /* ───────── END CREDITS (Fullscreen → End Credits; guide: the MPLS18 credit reel, MCT look) ─────────
        Background = the shared FsBg loop. Top line + "2026 SEA" are crops of the MCT HUD sprite (mvp_hud.png footer pieces) laid out along the top;
        title / location bottom-left; MCT logo + the scrolling reel in the right-hand panel. Reel: text from the Dynamic tab (End Credits box),
@@ -252,12 +292,100 @@
     #cr-scroll .cr-gap { height: 1.143em; flex: none; }
     #cr-scroll .cr-spl { margin-top: 6px; }
     #cr-scroll .cr-slogo { display: block; max-width: 200px; max-height: 66px; object-fit: contain; margin: 8px 0 8px; }
+    /* ───────── M8 END CREDITS (theme M8; guide assets/overlay/M8/End Credit/M8_WC-B20-END-CREDIT_Guide.png) ─────────
+       Frame + "One Last Stand" title + M8 logo (with WILD CARD baked in) replace the MCT top line / title / location / logo; the reel keeps its
+       logic, centred at x 1640. Sponsors under M8 = the fixed PH End_Credits list (sponsorHtml). Background = the shared REV loop. */
+    .m8cr { display: none; }
+    [data-theme-name="playoffs"] .m8cr { display: block; pointer-events: none; }
+    [data-theme-name="playoffs"] #cr-sw-l, [data-theme-name="playoffs"] #cr-line-l, [data-theme-name="playoffs"] #cr-hs-text, [data-theme-name="playoffs"] #cr-line-r,
+    [data-theme-name="playoffs"] #cr-sw-r, [data-theme-name="playoffs"] #cr-title, [data-theme-name="playoffs"] #cr-loc, [data-theme-name="playoffs"] #cr-logo { display: none; }
+    #cr-frame { left: 32px; top: 73px; width: 1378px; height: 763px; }
+    #cr-ols { left: 49px; top: 875px; width: 995px; height: 110px; }
+    #cr-m8logo { left: 1535px; top: 50px; width: 215px; height: 268px; }
+    [data-theme-name="playoffs"] #cr-viewport { left: 1440px; width: 400px; }
+    [data-theme-name="playoffs"] #cr-scroll .cr-spl { margin-top: 14px; font-weight: 400; }
+    [data-theme-name="playoffs"] #cr-scroll .cr-slogo { width: 190px; height: 70px; max-width: none; max-height: none; margin: 6px 0 10px; }   /* one rule for every sponsor logo: the Edit tab row sets width/height for all */
+    /* ───────── M8 WAITING TVC (theme M8 only; guide assets/overlay/M8/Waiting TVC/M8_Waiting_TVC_Guide.png) ─────────
+       Same data / animation / v2 match list as the MCT TVC, re-skinned: M8 matchbox art per row (+ the Select2 glow on the live/checked match,
+       whose label reads UPCOMING), gold timer, M8 logo, "WORLD CHAMPIONSHIP" top texts, REV loop + BG SHADOW with the video window punched out. */
+    .m8-only, .tvc-box, .tvc-glow { display: none; }
+    #fs-shadow { left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0; transition: opacity 500ms ease; pointer-events: none; }
+    #fs-shadow.on { opacity: 1; }
+    [data-theme-name="playoffs"] #fs-bg { display: none; }    [data-theme-name="playoffs"] #waiting.tvc.v2 { --grad-text: linear-gradient(180deg, #f7e8b4 0%, #dcbb68 48%, #b88a3a 100%); }
+    [data-theme-name="playoffs"] #waiting.tvc.v2 .m8-only { display: block; }
+    [data-theme-name="playoffs"] #waiting.tvc.v2 #wf-hud, [data-theme-name="playoffs"] #waiting.tvc.v2 .gl, [data-theme-name="playoffs"] #waiting.tvc.v2 .tvc-ln { display: none; }
+    .m8-top { top: 28px; width: 233px; text-align: center; font-family: 'Monument Extended', sans-serif; font-weight: 400; font-size: 12px; line-height: 18px; letter-spacing: .5px; color: rgba(255,255,255,.55); white-space: nowrap; text-transform: uppercase; }
+    #m8-top-l { left: 559px; } #m8-top-r { left: 1127px; }
+    #m8-logo { left: 267px; top: 771px; width: 195px; height: 204px; }
+    /* gleam: a light stripe sweeps across the logo (masked to the logo shape) every 5 s */
+    #m8-gleam { left: 267px; top: 771px; width: 195px; height: 204px; pointer-events: none;
+      -webkit-mask: url('/assets/overlay/M8/Waiting TVC/M8_LOGO_2D_GOLD.png') center / 100% 100% no-repeat; mask: url('/assets/overlay/M8/Waiting TVC/M8_LOGO_2D_GOLD.png') center / 100% 100% no-repeat;
+      background: linear-gradient(105deg, rgba(255,255,255,0) 38%, rgba(255,255,255,1) 50%, rgba(255,255,255,0) 62%) 100% 0 / 300% 100% no-repeat; animation: m8gleam 5s linear infinite; }
+    @keyframes m8gleam { 0% { background-position: 100% 0; } 18% { background-position: 0% 0; } 100% { background-position: 0% 0; } }
+    [data-theme-name="playoffs"] #waiting.tvc.v2 #tvc-list .tvc-box { display: block; left: 137px; top: 0; width: 455px; height: 188px; background: url('/assets/overlay/M8/Waiting TVC/M8_Matchbox.png') center / 100% 100% no-repeat; }
+    [data-theme-name="playoffs"] #waiting.tvc.v2 #tvc-list .tvc-glow { display: block; left: 153px; top: 15px; width: 422px; height: 158px; opacity: 0; transition: opacity 400ms; mix-blend-mode: screen; background: url('/assets/overlay/M8/Waiting TVC/M8_Matchbox_Select2.png') center / 100% 100% no-repeat; }
+    [data-theme-name="playoffs"] #waiting.tvc.v2 #tvc-list .tvc-row.sel .tvc-glow { display: none; }
+    [data-theme-name="playoffs"] #waiting.tvc.v2 #tvc-list .tvc-row.sel .tvc-box { left: 137px; top: 0; width: 455px; height: 189px; background-image: url('/assets/overlay/M8/Waiting TVC/M8_Matchbox_Select.png'); }   /* selected match = the glowing container art (491x204 art scaled to the normal 455px box width) */
+    [data-theme-name="playoffs"] #waiting.tvc.v2 #tvc-list .wm-tile { background: none; width: 120px; height: 120px; top: 26px; }
+    [data-theme-name="playoffs"] #waiting.tvc.v2 #tvc-list .wm-tile img { left: 0; top: 0; width: 120px; height: 120px; }
+    [data-theme-name="playoffs"] #waiting.tvc.v2 #tvc-list .wm-tile.t-l { left: 153px; } [data-theme-name="playoffs"] #waiting.tvc.v2 #tvc-list .wm-tile.t-r { left: 456px; }
+    [data-theme-name="playoffs"] #waiting.tvc.v2 #tvc-list .wm-label { left: 261px; width: 200px; top: 22px; height: 20px; line-height: 20px; font-family: 'Panchang', sans-serif; font-weight: 500; font-size: 10.5px; color: #ecd49a; }
+    [data-theme-name="playoffs"] #waiting.tvc.v2 #tvc-list .tvc-row.sel .wm-label { font-family: 'Panchang', sans-serif; font-weight: 500; color: #f3d98c; }
+    [data-theme-name="playoffs"] #waiting.tvc.v2 #tvc-list .wm-score { left: 261px; width: 200px; top: 51px; font-size: 44px; font-family: 'Panchang', sans-serif; font-weight: 700; }
+    [data-theme-name="playoffs"] #waiting.tvc.v2 #tvc-list .wm-score .wm-dash { width: 40px; height: 1px; margin: 0; background: none; }
+    [data-theme-name="playoffs"] #waiting.tvc.v2 #tvc-list .wm-bo { display: none; }
+    [data-theme-name="playoffs"] #waiting.tvc.v2 #tvc-list .wm-tri { width: 90px; top: 110px; font-family: 'Panchang', sans-serif; font-weight: 500; font-size: 12.5px; }
+    [data-theme-name="playoffs"] #waiting.tvc.v2 #tvc-list .wm-tri.t-l { left: 271px; } [data-theme-name="playoffs"] #waiting.tvc.v2 #tvc-list .wm-tri.t-r { left: 362px; }
+    [data-theme-name="playoffs"] #waiting.tvc.v2 #tvc-list .wm-time { left: 261px; width: 200px; top: 139px; font-family: 'Panchang', sans-serif; font-weight: 500; font-size: 11px; color: #ecd49a; }
+    [data-theme-name="playoffs"] #waiting.tvc.v2 #wt-timer { left: 662px; top: 802px; font-size: 138px; font-family: 'Panchang', sans-serif; font-weight: 800; }
+    [data-theme-name="playoffs"] #waiting.tvc.v2 #wt-timer .d { width: var(--digit-w-p, .86em); } [data-theme-name="playoffs"] #waiting.tvc.v2 #wt-timer .c { width: var(--colon-w-p, .42em); }
+    [data-theme-name="playoffs"] #waiting.tvc.v2 #wt-comingup { left: 662px; top: 785px; font-family: 'Panchang', sans-serif; font-weight: 700; font-size: 25px; }
+    [data-theme-name="playoffs"] #waiting.tvc.v2 #wt-stage { left: 662px; top: 942px; font-family: 'Panchang', sans-serif; font-weight: 700; font-size: 27px; }
+    [data-theme-name="playoffs"] #waiting.tvc.v2 #sp-cat { left: 1491px; top: 812px; width: 300px; font-family: 'Source Han Sans', sans-serif; font-weight: 500; font-size: 25px; }
+    [data-theme-name="playoffs"] #waiting.tvc.v2 #sp-logo { left: 1491px; top: 853px; width: 300px; height: 74px; }
+    /* ───────── M8 WAITING LOBBY (theme M8; guide assets/overlay/M8/Waiting lobby/M8_WAITING_LOBBY_GUIDE.png) ─────────
+       Own scene (#m8lobby, ids m8l-*) so the MCT lobby is untouched. Background = M8_WC-BG LOOP FLAT.webm (FsBg swaps the loop while it is on air). */
+    @font-face { font-family: 'Kalnia'; font-weight: 700; font-display: block; src: url('/assets/fonts/Kalnia/Kalnia-Bold.ttf') format('truetype'); }
+    #m8lobby { left: 0; top: 0; width: 1920px; height: 1080px; }
+    #m8lobby.off { visibility: hidden; pointer-events: none; }
+    #m8lobby > * { position: absolute; }
+    #m8l-watermark { left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+    #m8l-fshadow { left: 0; top: 884px; width: 1920px; height: 196px; pointer-events: none; background: linear-gradient(0deg, #000 0%, rgba(0,0,0,0) 100%); }   /* black → transparent, bottom strip; opacity = the dial below */
+    #m8l-fshadow-op { left: 0; top: 0; width: 0; height: 0; font-size: 80px; visibility: hidden; pointer-events: none; }   /* Edit-tab dial: its Font Size row = the bottom shadow's opacity in % */
+    #m8l-shadow { left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+    /* each photo sits in a clip window on its own side (so an arm never runs behind the matchbox) with a soft fade on the inner edge; photo left/top are relative to its window */
+    .m8l-phw { top: 0; width: 600px; height: 1080px; overflow: hidden; }
+    #m8l-phw1 { left: 0; -webkit-mask-image: linear-gradient(90deg, #000 0, #000 76%, transparent 100%); mask-image: linear-gradient(90deg, #000 0, #000 76%, transparent 100%); }
+    #m8l-phw2 { left: 1320px; -webkit-mask-image: linear-gradient(270deg, #000 0, #000 76%, transparent 100%); mask-image: linear-gradient(270deg, #000 0, #000 76%, transparent 100%); }
+    .m8l-photo { position: absolute; top: -13px; width: 1550px; height: 1550px; object-fit: contain; }
+    .m8l-photo:not([src]) { visibility: hidden; }
+    #m8l-photo1 { left: -445px; } #m8l-photo2 { left: -516px; top: -54px; }
+    #m8l-timer { left: 560px; top: 310px; width: 800px; height: 110px; display: flex; align-items: center; justify-content: center; font-family: 'Kalnia', serif; font-weight: 700; font-size: 94px; line-height: 1; white-space: nowrap; }
+    #m8l-timer .d, #m8l-timer .c { display: inline-block; text-align: center; color: transparent; background: linear-gradient(180deg, #f7e8b4 0%, #dcbb68 48%, #b88a3a 100%); -webkit-background-clip: text; background-clip: text; }
+    #m8l-timer .d { width: var(--m8l-dw, .7em); } #m8l-timer .c { width: var(--m8l-cw, .3em); }
+    #m8l-box { left: 589px; top: 402px; width: 786px; height: 355px; }
+    #m8l-label { left: 854px; top: 498px; width: 260px; height: 48px; display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'Panchang', sans-serif; font-weight: 500; font-size: 17px; line-height: 1.2; color: #ecd49a; white-space: pre; text-transform: uppercase; }
+    #m8l-label > span { display: block; }
+    .m8l-logo { top: 480px; width: 175px; height: 175px; object-fit: contain; } #m8l-logo1 { left: 663px; } #m8l-logo2 { left: 1141px; top: 494px; }
+    .m8l-logo:not([src]), .m8l-nicon:not([src]), .m8l-sp:not([src]) { visibility: hidden; }
+    .m8l-sc { top: 549px; width: 120px; height: 70px; text-align: center; font-family: 'Panchang', sans-serif; font-weight: 700; font-size: 56px; line-height: 70px; color: #fff; }
+    #m8l-sc1 { left: 867px; } #m8l-sc2 { left: 983px; }
+    .m8l-tri { top: 625px; width: 120px; height: 28px; text-align: center; font-family: 'Panchang', sans-serif; font-weight: 500; font-size: 22px; line-height: 28px; color: #fff; white-space: nowrap; }
+    #m8l-tri1 { left: 867px; } #m8l-tri2 { left: 983px; }
+    .m8l-nicon { top: 465px; width: 30px; height: 30px; object-fit: contain; } #m8l-nicon1 { left: 516px; } #m8l-nicon2 { left: 1428px; }
+    .m8l-name { top: 515px; width: 44px; height: 340px; writing-mode: vertical-rl; font-family: 'Panchang', sans-serif; font-weight: 500; font-size: 30px; line-height: 44px; letter-spacing: 1px; color: #fff; white-space: pre; text-transform: uppercase; overflow: hidden; }
+    #m8l-name1 { left: 510px; } #m8l-name2 { left: 1422px; }
+    .m8l-sp { object-fit: contain; }
+    #m8l-sp1 { left: 613px; top: 934px; width: 123px; height: 69px; } #m8l-sp2 { left: 808px; top: 937px; width: 115px; height: 65px; }
+    #m8l-sp3 { left: 996px; top: 941px; width: 102px; height: 58px; } #m8l-sp4 { left: 1143px; top: 915px; width: 190px; height: 107px; }
   </style>
 </head>
 <body>
 <div id="stage">
   <img id="fs-bg" src="/assets/overlay/MCT/postgame/mvp/mvp_background.png" alt="">
   <video id="fs-bg-video" src="/assets/webm/MCT-FHD-BG%20LOOP.webm" loop muted playsinline preload="auto"></video>
+  <script>if (document.documentElement.getAttribute('data-theme-name') === 'playoffs') document.getElementById('fs-bg-video').src = '/assets/webm/M8_WC-BG%20LOOP%20REV.webm';</script>   <!-- M8 theme: its own loop -->
+  <img id="fs-shadow" src="/assets/overlay/M8/Waiting%20TVC/BG%20SHADOW.png" alt="">
   <div id="lobby" class="off">
     <img id="lb-photo1" class="lb-photo" alt=""><img id="lb-photo2" class="lb-photo" alt="">
     <img id="lb-grad" src="/assets/overlay/MCT/waiting%20lobby/mctlobby_gradientonplayer.png" alt="">
@@ -277,18 +405,34 @@
     <img id="lb-role1" class="lb-role" alt=""><img id="lb-role2" class="lb-role" alt="">
     <div id="lb-name1" class="lb-name"></div><div id="lb-name2" class="lb-name"></div>
   </div>
+  <div id="m8lobby" class="off">
+    <img id="m8l-shadow" src="/assets/overlay/M8/Waiting%20lobby/Shadow.png" alt="">
+    <div id="m8l-phw1" class="m8l-phw"><img id="m8l-photo1" class="m8l-photo" alt=""></div><div id="m8l-phw2" class="m8l-phw"><img id="m8l-photo2" class="m8l-photo" alt=""></div>
+        <div id="m8l-fshadow"></div><div id="m8l-fshadow-op"></div>
+    <div id="m8l-timer"></div>
+    <img id="m8l-box" src="/assets/overlay/M8/Waiting%20lobby/Matchbox.png" alt="">
+    <div id="m8l-label"></div>
+    <img id="m8l-logo1" class="m8l-logo" alt=""><img id="m8l-logo2" class="m8l-logo" alt="">
+    <div id="m8l-sc1" class="m8l-sc">0</div><div id="m8l-sc2" class="m8l-sc">0</div>
+    <div id="m8l-tri1" class="m8l-tri"></div><div id="m8l-tri2" class="m8l-tri"></div>
+    <img id="m8l-nicon1" class="m8l-nicon" alt=""><img id="m8l-nicon2" class="m8l-nicon" alt="">
+    <div id="m8l-name1" class="m8l-name"></div><div id="m8l-name2" class="m8l-name"></div>
+    <img id="m8l-sp1" class="m8l-sp" alt=""><img id="m8l-sp2" class="m8l-sp" alt=""><img id="m8l-sp3" class="m8l-sp" alt=""><img id="m8l-sp4" class="m8l-sp" alt="">
+    <img id="m8l-watermark" src="/assets/overlay/M8/Waiting%20lobby/Watermark.png" alt="">
+  </div>
   <div id="credits" class="off">
     <div id="cr-sw-l" class="cr-hs"></div><div id="cr-line-l" class="cr-hs"></div><div id="cr-hs-text" class="cr-hs"></div><div id="cr-line-r" class="cr-hs"></div><div id="cr-sw-r" class="cr-hs"></div>
     <div id="cr-title"><div class="cr-tl"><span>2026 MLBB SEA</span></div><div class="cr-tl"><span>CHAMPIONSHIP TOUR</span></div></div>
     <div id="cr-loc"><svg viewBox="0 0 13 15"><path d="M6.5 1C3.7 1 1.5 3.2 1.5 6c0 3.6 5 8 5 8s5-4.4 5-8c0-2.8-2.2-5-5-5zm0 7a2 2 0 110-4 2 2 0 010 4z" fill="none" stroke="#43fff0" stroke-width="1.6"/></svg>THAILAND BANGKOK 12.09–12.13</div>
     <img id="cr-logo" src="/assets/overlay/MCT/waiting%20lobby/mctlobby_logo.png" alt="">
+    <img id="cr-frame" class="m8cr" src="/assets/overlay/M8/End%20Credit/M8_TVC_Frame.png" alt=""><img id="cr-ols" class="m8cr" src="/assets/overlay/M8/End%20Credit/One%20Last%20Stand.png" alt=""><img id="cr-m8logo" class="m8cr" src="/assets/overlay/M8/Role/M8_LOGO_GOLD_WHITETEXT.webp" alt="">
     <div id="cr-viewport"><div id="cr-scroll"></div></div>
   </div>
   <div id="schedule" class="off">
-    <img id="sch-title-img" class="sc-title-img" src="/assets/overlay/MCT/Today's Schedule/Today's Sched Title.png" alt=""><div id="sch-title-txt" class="sc-title-txt"></div>
+    <img id="sch-title-img" class="sc-title-img" src="/assets/overlay/MCT/Today's Schedule/Today's Sched Title.png" alt=""><div id="sch-gleam" class="m8s-only"></div><div id="sch-title-txt" class="sc-title-txt"></div>
   </div>
   <div id="tomorrow" class="off">
-    <img id="tmr-title-img" class="sc-title-img" src="/assets/overlay/MCT/Today's Schedule/Today's Sched Title.png" alt=""><div id="tmr-title-txt" class="sc-title-txt"></div>
+    <img id="tmr-title-img" class="sc-title-img" src="/assets/overlay/MCT/Today's Schedule/Today's Sched Title.png" alt=""><div id="tmr-title-txt" class="sc-title-txt"></div><div id="tmr-stage-txt" class="m8t-only"></div><div id="tmr-day-txt" class="m8t-only"></div>
   </div>
   <div id="waiting" class="off">
     <div id="wt-timer"></div>
@@ -319,6 +463,8 @@
       <img id="wm-n-fl" class="wm-flag tvc-only" alt=""><img id="wm-n-fr" class="wm-flag tvc-only" alt="">
     </div>
     <div id="tvc-list"></div>
+    <div id="m8-top-l" class="m8-top m8-only">WORLD CHAMPIONSHIP</div><div id="m8-top-r" class="m8-top m8-only">WORLD CHAMPIONSHIP</div>
+    <img id="m8-logo" class="m8-only" src="/assets/overlay/M8/Waiting%20TVC/M8_LOGO_2D_GOLD.png" alt=""><div id="m8-gleam" class="m8-only"></div>
     <div id="wt-line-top" class="tvc-only"></div><div id="wt-line-mid" class="tvc-only"></div><div id="wt-line-bot" class="tvc-only"></div>
 
     <img id="wf-hud" src="/assets/overlay/MCT/Waiting Screen/mtct_waiting_hud.png" alt="">
@@ -371,7 +517,12 @@
       timerEl.style.setProperty('--colon-w', (cv.measureText(':').width / 146 + 0.04) + 'em');
     }
   }
-  if (document.fonts && document.fonts.load) document.fonts.load('800 146px "Monument Extended"').then(measureDigits, measureDigits);
+  function measureDigitsP() {   /* M8 TVC timer is Panchang ExtraBold */
+    var cv = document.createElement('canvas').getContext('2d'); cv.font = '800 146px "Panchang"';
+    var w = 0; '0123456789'.split('').forEach(function (d) { w = Math.max(w, cv.measureText(d).width); });
+    if (w > 0) { timerEl.style.setProperty('--digit-w-p', (w / 146 + 0.02) + 'em'); timerEl.style.setProperty('--colon-w-p', (cv.measureText(':').width / 146 + 0.04) + 'em'); }
+  }
+  if (document.fonts && document.fonts.load) { document.fonts.load('800 146px "Monument Extended"').then(measureDigits, measureDigits); document.fonts.load('800 146px "Panchang"').then(measureDigitsP, measureDigitsP); }
   setInterval(renderTimer, 100);
 
   /* ── matches ── */
@@ -405,7 +556,8 @@
   /* a side with no team yet (Match Board "TBD") shows the MCT logo + "TBD" (empty matches show TBD vs TBD everywhere) */
   var TBD_LOGO = '/assets/overlay/MCT/postgame/mct_m_logo.png';
   function logo(img, tag) {
-    var src = tag ? '/assets/team/logos/' + encodeURIComponent(tag) + '.png' : TBD_LOGO, key = tag || '__tbd';
+    var tbd = document.documentElement.getAttribute('data-theme-name') === 'mct' ? TBD_LOGO : '/assets/overlay/M8/Role/M8_LOGO_3D.webp';
+    var src = tag ? '/assets/team/logos/' + encodeURIComponent(tag) + '.png' : tbd, key = tag || '__tbd';
     if (img.dataset.tag !== key) { img.dataset.tag = key; img.src = src; }
     img.style.display = '';
   }
@@ -476,7 +628,7 @@
 
   /* ── Waiting TVC match list: every Today match (all slides), 3 per page, flips page every CYCLE_MS when there are more than 3 ── */
   var TvcList = (function () {
-    var box = $('tvc-list'), TOPS = [150, 361, 572], rows = [], lines = [], page = 0, built = false, flipping = false, sig = '';
+    var M8 = document.documentElement.getAttribute('data-theme-name') === 'playoffs', box = $('tvc-list'), TOPS = M8 ? [112, 330, 548] : [150, 361, 572], rows = [], lines = [], page = 0, built = false, flipping = false, sig = '';
     var cv = document.createElement('canvas').getContext('2d');
     function el(tag, cls, parent) { var e = document.createElement(tag); if (cls) e.className = cls; parent.appendChild(e); return e; }
     function build() {
@@ -485,6 +637,7 @@
       TOPS.forEach(function (T) {
         var r = el('div', 'tvc-row', box); r.style.top = T + 'px';
         var o = { r: r };
+        if (M8) { el('div', 'tvc-box', r); o.gl = el('div', 'tvc-glow', r); }   /* M8: matchbox art + the Select2 glow of the live match */
         var tl = el('div', 'wm-tile t-l', r); o.il = el('img', '', tl);
         var tr = el('div', 'wm-tile t-r', r); o.ir = el('img', '', tr);
         o.lab = el('div', 'wm-label', r); o.sc = el('div', 'wm-score', r); o.bo = el('div', 'wm-bo', r);
@@ -495,18 +648,27 @@
     function pages() { return Math.max(1, Math.ceil(teamsOf(state).length / 3)); }
     function paint() {
       if (!built) build();
-      var list = teamsOf(state), n = pages(); if (page >= n) page = 0;
+      var list = teamsOf(state), n = pages(), liveIdx = (parseInt(state.match, 10) || 1) - 1; if (page >= n) page = 0;
       var slice = list.slice(page * 3, page * 3 + 3);
+      var t0 = M8 ? 424 - (slice.length * 188 + (slice.length - 1) * 30) / 2 : 0;   /* M8: fewer than 3 matches sit centred in the left column (block centre y 424) */
       rows.forEach(function (o, k) {
         var m = slice[k], i = page * 3 + k;
         o.r.style.display = m ? '' : 'none'; if (!m) return;
+        if (M8) o.r.style.top = (t0 + k * 218) + 'px';
         logo(o.il, m.team1Short); logo(o.ir, m.team2Short);
         var lt = matchLabelText(m, i + 1), px = 10;
+        if (M8) {   /* M8: "<label> - BO3", the checked (live) match reads UPCOMING + glow */
+          var sel = i === liveIdx; o.r.classList.toggle('sel', sel);
+          if (sel) { lt = 'UPCOMING'; cv.font = '500 14.7px "Panchang", sans-serif'; px = 14.7; }
+          else { lt += ' - ' + String((m && m.series) || state.series || 'BO3').toUpperCase().replace(/\s+/g, ''); cv.font = '500 10.5px "Panchang", sans-serif'; px = 10.5; }
+          var w8 = cv.measureText(lt).width; if (w8 > 190) px = Math.max(8, px * 190 / w8);
+        } else {
         cv.font = '400 10px "Monument Extended", sans-serif'; var w = cv.measureText(lt).width; if (w > 166) px = Math.max(7, 10 * 166 / w);
+        }
         o.lab.textContent = lt; o.lab.style.fontSize = px + 'px';
         var a = m.score1 || 0, b = m.score2 || 0, need = Math.ceil((parseInt(String((m && m.series) || state.series || 'BO3').replace(/\D/g, ''), 10) || 3) / 2);
         var cls = function (lost) { return lost ? 'wm-lost' : 'wm-win'; };
-        if (a + b > 0) o.sc.innerHTML = '<span class="' + cls(b >= need && b > a) + '">' + a + '</span><span class="wm-dash"></span><span class="' + cls(a >= need && a > b) + '">' + b + '</span>'; else o.sc.textContent = 'VS';
+        if (a + b > 0) o.sc.innerHTML = '<span class="' + cls(b >= need && b > a) + '">' + a + '</span><span class="wm-dash"></span><span class="' + cls(a >= need && a > b) + '">' + b + '</span>'; else if (M8) o.sc.innerHTML = '<span class="wm-win">0</span><span class="wm-dash"></span><span class="wm-win">0</span>'; else o.sc.textContent = 'VS';
         o.bo.textContent = String((m && m.series) || state.series || 'BO3').toUpperCase().replace(/\s+/g, '');
         o.nl.textContent = m.team1Short || 'TBD'; o.nr.textContent = m.team2Short || 'TBD';
         o.tm.textContent = timeText(m, m._tz);
@@ -523,7 +685,7 @@
     }
     function apply() {
       if (!state || flipping) return;
-      var s = JSON.stringify(teamsOf(state).map(function (m) { return [m.team1Short, m.team2Short, m.time, m.series, m.score1, m.score2, m.matchLabel, m.group, m._tz, m._n]; })) + '|' + state.timezone + '|' + state.series;
+      var s = JSON.stringify(teamsOf(state).map(function (m) { return [m.team1Short, m.team2Short, m.time, m.series, m.score1, m.score2, m.matchLabel, m.group, m._tz, m._n]; })) + '|' + state.timezone + '|' + state.series + '|' + state.match;
       if (s === sig && built) return; sig = s; paint();
     }
     function flip() {
@@ -537,7 +699,7 @@
   /* Waiting TVC design (1 = original, 2 = match list); set from the Control card, polled */
   function pollTvcVersion() {
     fetch('/overlay/tvc-version', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
-      var v2 = !d || d.version !== 1, w = $('waiting');
+      var v2 = !d || d.version !== 1 || document.documentElement.getAttribute('data-theme-name') === 'playoffs', w = $('waiting');   /* M8 only has the match-list design (v2) */
       if (w.classList.contains('v2') !== v2) { w.classList.toggle('v2', v2); if (v2) TvcList.apply(); }
     }).catch(function () {});
   }
@@ -554,6 +716,7 @@
     state = s;
     if (typeof s.serverNow === 'number') clockOffset = s.serverNow - Date.now();
     if (s.timer) timer = s.timer;
+    if (window.__m8lobby) window.__m8lobby.apply(s);
     if (window.__lobby) window.__lobby.apply(s);   /* Waiting Lobby: live match + stage */
     if (window.__schedule) window.__schedule.refresh();   /* Today's Schedule: matches from the Match Board */
     if (window.__tomorrow) window.__tomorrow.refresh();   /* Tomorrow's Schedule */
@@ -692,6 +855,8 @@
       var P = [], d = dirIn ? 1 : -1;
       if (dirIn) {
         P.push(A($('wf-hud'), [{ opacity: 0, transform: 'scale(1.025)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 700, easing: OUT }));
+        ['m8-logo', 'm8-gleam'].forEach(function (id) { P.push(A($(id), [{ opacity: 0, transform: 'scale(.9)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 650, delay: 300, easing: OUT })); });
+        ['m8-top-l', 'm8-top-r'].forEach(function (id) { P.push(A($(id), [{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: 260, easing: OUT })); });
         P.push(A($('gl-left'),  [{ opacity: 0, transform: 'translateX(-34px)' }, { opacity: 1, transform: 'translateX(0)' }], { duration: 600, delay: 260, easing: OUT }));
         P.push(A($('gl-right'), [{ opacity: 0, transform: 'translateX(34px)' },  { opacity: 1, transform: 'translateX(0)' }], { duration: 600, delay: 260, easing: OUT }));
         P.push(A($('sp-cat'),  [{ transform: 'translateY(-22px)' }, { transform: 'translateY(0)' }], { duration: 520, delay: 200, easing: OUT }));
@@ -734,6 +899,8 @@
         cells.forEach(function (c, i) { P.push(A(c, [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-40%) scale(.9)' }], { duration: 300, delay: 60 + (cells.length - 1 - i) * 22, easing: EXIT })); });
         P.push(A($('sp-cat'),  [{ transform: 'translateY(0)' }, { transform: 'translateY(-20px)' }], { duration: 300, delay: 120, easing: EXIT }));
         P.push(A($('sp-logo'), [{ transform: 'translateY(0)' }, { transform: 'translateY(-20px)' }], { duration: 300, delay: 120, easing: EXIT }));
+        ['m8-logo', 'm8-gleam'].forEach(function (id) { P.push(A($(id), [{ opacity: 1 }, { opacity: 0 }], { duration: 320, delay: 150, easing: EXIT })); });
+        ['m8-top-l', 'm8-top-r'].forEach(function (id) { P.push(A($(id), [{ opacity: 1 }, { opacity: 0 }], { duration: 300, delay: 150, easing: EXIT })); });
         P.push(A($('gl-left'),  [{ opacity: 1, transform: 'translateX(0)' }, { opacity: 0, transform: 'translateX(-30px)' }], { duration: 340, delay: 200, easing: EXIT }));
         P.push(A($('gl-right'), [{ opacity: 1, transform: 'translateX(0)' }, { opacity: 0, transform: 'translateX(30px)' }], { duration: 340, delay: 200, easing: EXIT }));
         P.push(A($('wf-hud'), [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.02)' }], { duration: 420, delay: 300, easing: EXIT }));
@@ -965,6 +1132,147 @@
   window.__lobby = Lobby;
   window.__edLobby = function () { FsBg.scene('lobby', true); Lobby.edit(); };   /* Edit tab showFn/preFn for the Waiting Lobby */
 
+  /* ═════════ M8 WAITING LOBBY (theme M8; Dashboard → Control → Fullscreen → Waiting Lobby uses this instead of the MCT lobby) ═════════
+     Same data as the MCT lobby: Match Board teams / line-up / live match + the shared Waiting timer (HH:MM:SS here). Players cycle every 4 s
+     (left side = _RIGHT photo, right side = _LEFT photo). Sponsors = a fixed row of 4 logos from assets/sponsor/BAKCUP SPONSOR PNG. */
+  var M8Lobby = (function () {
+    var OUT = 'cubic-bezier(.16,.84,.24,1)', BACK = 'cubic-bezier(.34,1.4,.64,1)', EXIT = 'cubic-bezier(.5,0,.75,0)';
+    var scene = $('m8lobby'), visible = false, live = [], seq = 0, players = [[], []], pi = 0, cycleT = null, teams = ['', ''], lastKey = '', lastState = null, rosterP = null, edHold = false;
+    var ROLE_ORDER = ['EXP LANER', 'JUNGLER', 'MID LANER', 'ROAMER', 'GOLD LANER'];
+    var SPONSORS = [['ORIGINAL', 'REALME'], ['White', 'VISA'], ['ORIGINAL', '1PLAY'], ['White', 'TODAK-WHITE']];   /* [folder, file] left → right, as in the guide */
+    SPONSORS.forEach(function (sp, i) { $('m8l-sp' + (i + 1)).src = '/assets/sponsor/BAKCUP%20SPONSOR%20PNG/' + sp[0] + '/' + encodeURIComponent(sp[1]) + '.png'; });
+    function A(el, frames, o) { if (!el) return Promise.resolve(); var a = el.animate(frames, Object.assign({ fill: 'both' }, o)); live.push(a); return a.finished.catch(function () {}); }
+    function cancelAll() { live.forEach(function (a) { try { a.cancel(); } catch (e) {} }); live = []; }
+    function setImg(img, src, fb) { if (!src) { img.removeAttribute('src'); return; } img.onerror = function () { img.onerror = function () { img.removeAttribute('src'); }; if (fb) img.src = fb; else img.removeAttribute('src'); }; img.src = src; }
+    /* timer HH:MM:SS, every character in a fixed-width cell (widest Kalnia digit) so digits never shift */
+    var tcells = [], tEl = $('m8l-timer');
+    function measure() {
+      var cv = document.createElement('canvas').getContext('2d'); cv.font = '700 100px "Kalnia"';
+      var w = 0; '0123456789'.split('').forEach(function (d) { w = Math.max(w, cv.measureText(d).width); });
+      if (w > 0) { tEl.style.setProperty('--m8l-dw', (w / 100 + 0.02) + 'em'); tEl.style.setProperty('--m8l-cw', (cv.measureText(':').width / 100 + 0.03) + 'em'); }
+    }
+    if (document.fonts && document.fonts.load) { document.fonts.load('700 100px "Kalnia"').then(measure, measure); document.fonts.load('500 20px "Panchang"'); document.fonts.load('700 56px "Panchang"'); }
+    '00:00:00'.split('').forEach(function (ch) { var x = document.createElement('span'); x.className = ch === ':' ? 'c' : 'd'; x.textContent = ch; tEl.appendChild(x); tcells.push(x); });
+    setInterval(function () {
+      var r = remaining(), h = Math.floor(r / 3600), m = Math.floor(r % 3600 / 60), sec = r % 60, p2 = function (n) { return (n < 10 ? '0' : '') + n; };
+      var txt = p2(h) + ':' + p2(m) + ':' + p2(sec);
+      for (var i = 0; i < tcells.length; i++) if (tcells[i].textContent !== txt.charAt(i)) tcells[i].textContent = txt.charAt(i);
+    }, 100);
+    function roleIdx(r) { r = String(r || '').toUpperCase(); return r.indexOf('EXP') >= 0 ? 0 : r.indexOf('JUNG') >= 0 ? 1 : r.indexOf('MID') >= 0 ? 2 : r.indexOf('ROAM') >= 0 ? 3 : r.indexOf('GOLD') >= 0 ? 4 : 9; }
+    var ROLE_ICON = ['EXP LANE', 'JUNGLER', 'MID LANE', 'ROAMER', 'GOLD LANE'];
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (($('m8l-label').dataset.txt || '')) fitLabel(); });
+    setInterval(function () {   /* bottom shadow opacity = the dial's font-size in % (Edit tab) */
+      var op = $('m8l-fshadow-op'), sh = $('m8l-fshadow'); if (!op || !sh) return;
+      var v = parseFloat(getComputedStyle(op).fontSize); if (isFinite(v)) sh.style.opacity = Math.max(0, Math.min(1, v / 100));
+    }, 300);
+    function rosterData() { if (!rosterP) rosterP = fetch('/api/roster', { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return null; }); return rosterP; }
+    var cv2 = document.createElement('canvas').getContext('2d');
+    function fitLabel() {   /* centred; too wide -> 2 lines (split nearest the middle, prefer at ' - '); still too wide / tall -> shrink the font to fit the box */
+      var el = $('m8l-label'), txt = el.dataset.txt || '', cs = getComputedStyle(el), box = parseFloat(cs.width) || 260, bh = parseFloat(cs.height) || 28, px = parseFloat(cs.fontSize) || 17;
+      var sp = el.firstChild && el.firstChild.tagName === 'SPAN' ? el.firstChild : null;
+      if (!sp) { el.textContent = ''; sp = document.createElement('span'); el.appendChild(sp); }
+      cv2.font = '500 ' + px + 'px "Panchang"';
+      function wd(t) { return cv2.measureText(t).width; }
+      var lines = [txt], k = 1;
+      if (wd(txt) > box) {
+        var best = null, bestW = 1e9;
+        for (var i = 1; i < txt.length - 1; i++) {
+          if (txt.charAt(i) !== ' ') continue;
+          var w = Math.max(wd(txt.slice(0, i)), wd(txt.slice(i + 1))), dash = txt.charAt(i - 1) === '-' ? 0.88 : (txt.charAt(i + 1) === '-' ? 1.3 : 1);   /* prefer breaking after a dash, never before one */
+          if (w * dash < bestW) { bestW = w * dash; best = i; }
+        }
+        if (best !== null) { lines = [txt.slice(0, best), txt.slice(best + 1)]; k = 2; }
+      }
+      var maxW = Math.max.apply(null, lines.map(wd)) || 1, sc = Math.min(1, box / maxW, k === 2 ? bh / (px * 1.2 * 2) : 1);
+      sp.textContent = lines.join('\n'); sp.style.fontSize = (sc * 100).toFixed(1) + '%';
+    }
+    function applyMatch(s) {
+      lastState = s;
+      var h = s.home || {}, a = s.away || {}, tris = [String(h.short || '').toUpperCase(), String(a.short || '').toUpperCase()];
+      var lmN = parseInt(s.match, 10) || 1, list = teamsOf(s), m = list[lmN - 1] || {};
+      $('m8l-label').dataset.txt = ('NEXT ' + matchLabelText(m, lmN) + ' - ' + String(m.series || s.series || 'BO3').toUpperCase().replace(/\s+/g, '')).toUpperCase(); fitLabel();
+      $('m8l-sc1').textContent = m.score1 || 0; $('m8l-sc2').textContent = m.score2 || 0;
+      function lineupOf(side) { return (side && Array.isArray(side.lineup)) ? side.lineup.filter(function (p) { return p && p.ign; }).map(function (p) { return { ign: p.ign, role: p.role }; }) : []; }
+      var lus = [lineupOf(h), lineupOf(a)], key = JSON.stringify(lus);
+      if (tris.join('|') === teams.join('|') && key === lastKey) return;
+      teams = tris; lastKey = key;
+      rosterData().then(function (ro) {
+        tris.forEach(function (tri, k) {
+          var n = k + 1, tag = encodeURIComponent(tri), url = tri ? '/assets/team/logos/' + tag + '.png' : '';
+          $('m8l-tri' + n).textContent = tri;
+          setImg($('m8l-logo' + n), url);
+          var src = (ro && ro.players ? Object.keys(ro.players).map(function (i) { return ro.players[i]; }) : []).filter(function (p) { return String(p.tag || '').toUpperCase() === tri && p.main !== false; });
+          var pl = lus[k].length ? lus[k] : ROLE_ORDER.map(function (r) { return src.filter(function (p) { return roleIdx(p.role) === ROLE_ORDER.indexOf(r); })[0]; }).filter(Boolean);
+          players[k] = pl.map(function (p, i) { return { p: p, i: i }; }).sort(function (a, b) { return (roleIdx(a.p.role) - roleIdx(b.p.role)) || (a.i - b.i); }).map(function (o) { return o.p; });   /* EXP, JUNGLE, MID, ROAM, GOLD (anyone else last) */
+        });
+        pi = 0; paintPlayers(false);
+      });
+    }
+    function fitName(el) {   /* vertical name shrinks to its box height */
+      el.style.fontSize = ''; var cs = getComputedStyle(el), box = parseFloat(cs.height) || 340, px = parseFloat(cs.fontSize) || 30;
+      cv2.font = '500 ' + px + 'px "Panchang"'; var w = cv2.measureText(el.textContent.toUpperCase()).width + el.textContent.length;   /* + letter-spacing */
+      if (w > box) el.style.fontSize = (px * box / w).toFixed(1) + 'px';
+    }
+    function paintPlayer(k, p, animate) {
+      var n = k + 1, pose = k ? 'LEFT' : 'RIGHT', photo = $('m8l-photo' + n), name = $('m8l-name' + n);
+      function put() {
+        setImg(photo, p ? '/assets/photo/hires/' + pose + '_web/' + encodeURIComponent(p.ign + '_' + pose) + '.webp' : '');
+        name.textContent = (p && p.ign) || ''; fitName(name);
+        var ri = p ? roleIdx(p.role) : 9; setImg($('m8l-nicon' + n), ri < 5 ? '/assets/overlay/M8/Role/WHITE/' + encodeURIComponent(ROLE_ICON[ri]) + '.webp' : '');
+      }
+      if (!animate) { put(); return Promise.resolve(); }
+      var dx = k ? 60 : -60;
+      [photo, name].forEach(function (e) { e.getAnimations().forEach(function (a) { a.cancel(); }); });
+      var outs = [photo.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(' + dx + 'px)' }], { duration: 320, easing: EXIT, fill: 'forwards' }),
+                  name.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, easing: EXIT, fill: 'forwards' })];
+      return Promise.all(outs.map(function (a) { return a.finished.catch(function () {}); })).then(function () {
+        put();
+        var ins = [photo.animate([{ opacity: 0, transform: 'translateX(' + dx + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 560, easing: OUT, fill: 'backwards' }),
+                   name.animate([{ opacity: 0, transform: 'translateY(-24px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 120, easing: OUT, fill: 'backwards' })];
+        outs.forEach(function (a) { a.cancel(); });
+        return Promise.all(ins.map(function (a) { return a.finished.catch(function () {}); })).then(function () { ins.forEach(function (a) { a.cancel(); }); });
+      });
+    }
+    function paintPlayers(animate) { [0, 1].forEach(function (k) { var l = players[k]; paintPlayer(k, l.length ? l[pi % l.length] : null, animate); }); }
+    function startCycle() { clearInterval(cycleT); cycleT = setInterval(function () { if (!visible || edHold) return; pi++; paintPlayers(true); }, 4000); }
+    function build(show) {
+      var P = [], q = $;
+      if (show) {
+        P.push(A(q('m8l-fshadow'), [{ opacity: 0 }, { opacity: 1 }], { duration: 700, delay: 260, easing: OUT }));
+        P.push(A(q('m8l-shadow'), [{ opacity: 0 }, { opacity: 1 }], { duration: 700, easing: OUT }));
+        P.push(A(q('m8l-watermark'), [{ opacity: 0 }, { opacity: 1 }], { duration: 700, delay: 300, easing: OUT }));
+        P.push(A(q('m8l-photo1'), [{ opacity: 0, transform: 'translateX(-90px)' }, { opacity: 1, transform: 'none' }], { duration: 760, delay: 120, easing: OUT }));
+        P.push(A(q('m8l-photo2'), [{ opacity: 0, transform: 'translateX(90px)' }, { opacity: 1, transform: 'none' }], { duration: 760, delay: 160, easing: OUT }));
+        tcells.forEach(function (c, i) { P.push(A(c, [{ opacity: 0, transform: 'translateY(46%) scale(.86)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: 300 + i * 50, easing: BACK })); });
+        P.push(A(q('m8l-box'), [{ opacity: 0, transform: 'translateY(22px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 420, easing: OUT }));
+        ['m8l-label', 'm8l-logo1', 'm8l-logo2', 'm8l-sc1', 'm8l-sc2', 'm8l-tri1', 'm8l-tri2'].forEach(function (id, i) { P.push(A(q(id), [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: 560 + i * 45, easing: OUT })); });
+        ['m8l-nicon1', 'm8l-name1', 'm8l-nicon2', 'm8l-name2'].forEach(function (id, i) { P.push(A(q(id), [{ opacity: 0, transform: 'translateY(-18px)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: 640 + i * 40, easing: OUT })); });
+        ['m8l-sp1', 'm8l-sp2', 'm8l-sp3', 'm8l-sp4'].forEach(function (id, i) { P.push(A(q(id), [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: 700 + i * 70, easing: OUT })); });
+      } else {
+        ['m8l-sp4', 'm8l-sp3', 'm8l-sp2', 'm8l-sp1', 'm8l-name2', 'm8l-nicon2', 'm8l-name1', 'm8l-nicon1', 'm8l-tri2', 'm8l-tri1', 'm8l-sc2', 'm8l-sc1', 'm8l-logo2', 'm8l-logo1', 'm8l-label', 'm8l-box'].forEach(function (id, i) { P.push(A(q(id), [{ opacity: 1 }, { opacity: 0 }], { duration: 260, delay: i * 12, easing: EXIT })); });
+        tcells.forEach(function (c, i) { P.push(A(c, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-40%) scale(.9)' }], { duration: 300, delay: 60 + (tcells.length - 1 - i) * 22, easing: EXIT })); });
+        P.push(A(q('m8l-photo1'), [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(-70px)' }], { duration: 380, delay: 120, easing: EXIT }));
+        P.push(A(q('m8l-photo2'), [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(70px)' }], { duration: 380, delay: 120, easing: EXIT }));
+        P.push(A(q('m8l-fshadow'), [{ opacity: 1 }, { opacity: 0 }], { duration: 380, delay: 200, easing: EXIT }));
+        P.push(A(q('m8l-shadow'), [{ opacity: 1 }, { opacity: 0 }], { duration: 380, delay: 260, easing: EXIT }));
+        P.push(A(q('m8l-watermark'), [{ opacity: 1 }, { opacity: 0 }], { duration: 380, delay: 200, easing: EXIT }));
+      }
+      return Promise.all(P);
+    }
+    function go(show) {
+      if (show === visible && !live.length) return;
+      visible = show; var my = ++seq;
+      cancelAll();
+      if (show) { scene.classList.remove('off'); startCycle(); if (lastState) { teams = ['', '']; applyMatch(lastState); } } else clearInterval(cycleT);
+      build(show).then(function () { if (my !== seq) return; if (show) cancelAll(); else { scene.classList.add('off'); cancelAll(); } });
+    }
+    return { show: function () { go(true); }, hide: function () { go(false); }, apply: applyMatch, edit: function () { edHold = true; go(true); } };
+  })();
+  window.__m8lobby = M8Lobby;
+  var IS_M8 = document.documentElement.getAttribute('data-theme-name') === 'playoffs';
+  var LobbyAny = { show: function () { (IS_M8 ? M8Lobby : Lobby).show(); }, hide: function () { (IS_M8 ? M8Lobby : Lobby).hide(); } };
+  window.__edM8Lobby = function () { FsBg.scene('lobby', true); M8Lobby.edit(); };   /* Edit tab showFn/preFn for the M8 Waiting Lobby */
+
   /* ═════════ TODAY'S + TOMORROW'S SCHEDULE (Dashboard → Control → Fullscreen → Today's Schedule; SSE 'fullscreen' {name:'schedule'}) ═════════
      Data: Match Board today's matches (teams, time + timezone, series, matchLabel) — only matches that have teams, max 9.
      Layout: 1-3 matches = the 3-match guide (one per row, big tiles); exactly 4 = the 4-match guide (2 columns x 2 rows); 5-9 = the 9-match guide (3 columns x 3 rows, row-major).
@@ -974,8 +1282,19 @@
   function makeSchedule(cfg) {   /* cfg: {id, global, list(state), highlight, auto} — one factory for Today's Schedule (highlight) and Tomorrow's (auto-paging) */
     var OUT = 'cubic-bezier(.16,.84,.24,1)', BACK = 'cubic-bezier(.34,1.4,.64,1)', EXIT = 'cubic-bezier(.5,0,.75,0)';
     var builtLay = '';
+    var M8S = IS_M8 && cfg.id === 'schedule';   /* M8 Today's Schedule: own layouts + art (Tomorrow's keeps the MCT look) */
+    var M8LAY = { m: { bw: 307, bh: 126, cols: [573, 903, 1232, 1562], top: 907, logo: 70, lx: 59, rx: 253, ly: 53, tri: 11, triY: 99, tm: 14, tmY: 59, narTop: -69, ntTop: -28, narH: 106, tom: true, lab: 9, labY: 36, labW: 100, short: true },
+    b: { bw: 765, bh: 315, cols: [128, 1021], top: 457, logo: 193, lx: 152, rx: 604, ly: 138, tri: 32, triY: 262, tm: 38, tmY: 160, lab: 22, labY: 70, labW: 560, narTop: -172, ntTop: -54, big: true },
+    x: { bw: 397, bh: 163, cols: [102, 541, 979, 1418], tops: [350, 590, 833], rowN: [4, 4, 2], logo: 100, lx: 79, rx: 313, ly: 69, tri: 15, triY: 134, tm: 19, tmY: 80, lab: 11, labY: 40, labW: 130, short: true },
+                  y: { bw: 455, bh: 189, left: 1328, tops: [340, 565, 790], logo: 115, lx: 90, rx: 364, ly: 80, tri: 17, triY: 155, tm: 22, tmY: 96, lab: 12, labY: 28, labW: 300 } };
+    var M8T = IS_M8 && cfg.id === 'tomorrow', M8X = M8S || M8T, PP = M8T ? 4 : 3;   /* M8T: Tomorrow's bottom-strip layout, 4 boxes per page */
     var scene = $(cfg.id), visible = false, live = [], seq = 0, hl = 0, builtN = -1, M = [], page = 0, flipping = false, pendingHl = null, pendingPos = null;   /* pendingHl = {i, s} (cursor + slide) */
     var titleImg = scene.querySelector('.sc-title-img'), titleTxt = scene.querySelector('.sc-title-txt'), autoT = null;
+    if (M8S) {
+      titleImg.src = '/assets/overlay/M8/Today%20Sched/M8_TODAYSCHED_TITLE.png';
+      setInterval(function () { var g = $('sch-gleam'), cs = getComputedStyle(titleImg); if (!g) return; ['left', 'top', 'width', 'height'].forEach(function (p) { if (g.style[p] !== cs[p]) g.style[p] = cs[p]; }); }, 300);   /* gleam follows the title art (Edit tab moves one) */
+    }
+    if (M8T) titleImg.src = '/assets/overlay/M8/Tomorrow%20Schedule/M8_TOMORROW_SCHEDULE.png';
     function autoMs() { var v = cfg.ms ? parseFloat(cfg.ms(state || {})) : 5; return (v >= 2 && v <= 120 ? v : 5) * 1000; }   /* Tomorrow's: Match Board "Seconds per page" */
     /* positions measured from the two guides (tile boxes + text rows); *Y values are offsets from the tile's top, centres of the text rows */
     var LAY = {
@@ -988,22 +1307,24 @@
     var fadeUp = function (y) { return [{ opacity: 0, transform: 'translateY(' + y + 'px)' }, { opacity: 1, transform: 'translateY(0)' }]; };
     function mk(cls, parent, css) { var d = document.createElement('div'); d.className = cls; d.style.cssText = css || ''; parent.appendChild(d); return d; }
     function allItems() {
-      return cfg.list(state).map(function (m, i) { return { m: m || {}, i: i }; }).slice(0, 9);   /* every match up to the count — an unpicked team shows the MCT logo + TBD */
+      return cfg.list(state).map(function (m, i) { return { m: m || {}, i: i }; }).slice(0, M8X ? 10 : 9);   /* every match up to the count — an unpicked team shows the MCT logo + TBD */
     }
     /* exactly 9 matches = the 9-match guide on one page; fewer = the 3-match guide, paged 3 at a time (page 1 = matches 1-3, page 2 = 4-6, page 3 = 7-8…) */
-    function isPaged(total) { return total < 9 && total !== 4; }   // 4 matches = the 4-match guide on one page
-    function pageOf(i, total) { return (isPaged(total) && i > 0) ? Math.floor((i - 1) / 3) : 0; }   // which page the highlight cursor i (1-based, 0 = none) lives on
+    function isPaged(total) { return M8T ? total > 4 : M8S ? total < 10 : (total < 9 && total !== 4); }   // 4 matches = the 4-match guide on one page
+    function pageOf(i, total) { return (isPaged(total) && i > 0) ? Math.floor((i - 1) / PP) : 0; }   // which page the highlight cursor i (1-based, 0 = none) lives on
     function items() {
       var all = allItems();
-      return isPaged(all.length) ? all.slice(page * 3, page * 3 + 3) : all;
+      return isPaged(all.length) ? all.slice(page * PP, page * PP + PP) : all;
     }
-    function layoutName(total) { return total === 9 ? 'nine' : total === 4 ? 'four' : 'three'; }
+    function layoutName(total) { if (M8T) return 'm'; if (M8S) return total === 10 ? 'x' : total === 2 ? 'b' : 'y'; return total === 9 ? 'nine' : total === 4 ? 'four' : 'three'; }
     /* (re)build the match DOM for n matches */
     function build(n) {
       cancelAll();
       M.forEach(function (o) { o.w.remove(); }); M = [];
       builtN = n;
-      var lname = layoutName(allItems().length), L = LAY[lname], per = L.cols.length;
+      var lname = layoutName(allItems().length);
+      if (M8X) { buildM8(n, lname); paintHl(); return; }
+      var L = LAY[lname], per = L.cols.length;
       for (var k = 0; k < n; k++) {
         var col = L.cols[k % per], row = Math.floor(k / per), ty = L.y0 + row * L.pitch;
         var lc = col.l + L.tw / 2, rc = col.r + L.tw / 2, mid = (lc + rc) / 2, gap = col.r - (col.l + L.tw);
@@ -1031,11 +1352,67 @@
       }
       paintHl();
     }
+    function LAY0(l) { return M8LAY[l] || {}; }
+    if (M8X) { var pollTitle = function () { fetch(M8T ? '/overlay/tomorrow-title' : '/overlay/schedule-title', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (o) { scene.classList.toggle('m8-title', !!o.on || !!edSampleN); }).catch(function () {}); }; pollTitle(); setInterval(pollTitle, 1500); }
+    /* Narrative banner: on only when the match has Narrative checked AND details text; Edit mode (sample matches) forces it on so the rows can be dragged */
+    var NAR_ART_BIG = { 'Royal Derby': '/assets/overlay/M8/Today%20Sched/NARATIVE_BIG_v2.png' };
+    var NAR_ART_T = { 'Royal Derby': '/assets/overlay/M8/Tomorrow%20Schedule/M8_Tomorrow_Sched_Matchbox_Narrative.png' };
+    var NAR_ART = { 'Royal Derby': '/assets/overlay/M8/Today%20Sched/NARATIVE_v2.png' };
+    function narFit(el, text) {
+      var c = document.createElement('canvas').getContext('2d'); c.font = '700 100px "Panchang"';
+      var wpx = parseFloat(el.style.width) || 300, base = parseFloat(el.dataset.fs || el.style.fontSize) || 17; el.dataset.fs = base;
+      var w = c.measureText(text).width || 1; el.style.fontSize = Math.max(base * 0.55, Math.min(base, 100 * wpx / w)) + 'px';
+    }
+    function narApply(o, m, animate) {
+      var txt = String((m && m.narrativeText) || '').replace(/\s+/g, ' ').trim().toUpperCase(), on = !!(m && m.narrativeOn && txt);
+      var type = (m && m.narrativeType) || 'Royal Derby';
+      if (edSampleN) { on = true; txt = txt || 'LOREM IPSUM DOLOR SIT AMET'; }
+      if (on) { o.nar.style.backgroundImage = "url('" + (function (m2) { return m2[type] || m2['Royal Derby']; })(o.tom ? NAR_ART_T : o.big ? NAR_ART_BIG : NAR_ART) + "')"; if (o.nart.textContent !== txt) { o.nart.textContent = txt; narFit(o.nart, txt); } }
+      if (on === !!o.narOn) return;
+      o.narOn = on;
+      var els = [o.nar, o.nart];
+      if (o.narA) { o.narA.forEach(function (a) { try { a.cancel(); } catch (e) {} }); o.narA = null; }
+      if (on) {
+        els.forEach(function (e) { e.style.display = e === o.nart ? 'flex' : 'block'; });
+        if (animate && visible) o.narA = els.map(function (e, i) { return e.animate(fadeUp(22), { duration: 520, delay: i * 80, easing: OUT, fill: 'backwards' }); });
+      } else if (animate && visible) {
+        o.narA = els.map(function (e) { return e.animate([{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(14px)' }], { duration: 300, easing: EXIT, fill: 'forwards' }); });
+        setTimeout(function () { if (!o.narOn) { els.forEach(function (e) { e.style.display = 'none'; }); if (o.narA) o.narA.forEach(function (a) { try { a.cancel(); } catch (e2) {} }); o.narA = null; } }, 320);
+      } else els.forEach(function (e) { e.style.display = 'none'; });
+    }
+    function buildM8(n, lname) {
+      var L = M8LAY[lname], sc = L.bw / 397;
+      for (var k = 0; k < n; k++) {
+        var left, top;
+        if (lname === 'b' || lname === 'm') { left = L.cols[k]; top = L.top; } else if (lname === 'x') { var r = k < 4 ? 0 : k < 8 ? 1 : 2, c = r === 2 ? (k - 8) + 1 : k % 4; left = L.cols[c]; top = L.tops[r]; } else { left = L.left; top = L.tops[k]; }
+        var w = mk('sc-m m8', scene, 'left:' + left + 'px;top:' + top + 'px;width:' + L.bw + 'px;height:' + L.bh + 'px;transform-origin:50% 50%;');
+        w.id = cfg.pfx + '-' + lname + (k + 1);
+        var o = { w: w };
+        var ns = L.bw / 397;   /* narrative banner (397x137 art) tucks 85px (scaled) behind the box top */
+        o.big = !!L.big; o.tom = !!L.tom; w.classList.toggle('big', o.big);
+        o.nar = mk('sc-mnar', w, 'left:0;top:' + (L.narTop !== undefined ? L.narTop : -85 * ns) + 'px;width:' + L.bw + 'px;height:' + (L.narH || 137 * ns) + 'px;');
+        o.nart = mk('sc-mnart', w, 'left:' + (18 * ns) + 'px;top:' + (L.ntTop !== undefined ? L.ntTop : (64 - 10 - 85) * ns) + 'px;width:' + (361 * ns) + 'px;height:' + (40 * ns) + 'px;font-size:' + (15 * ns) + 'px;');
+        o.tl = mk('sc-box', w, 'left:0;top:0;width:' + L.bw + 'px;height:' + L.bh + 'px;');
+        function lg(cx) { var im = document.createElement('img'); im.className = 'sc-mlogo'; im.alt = ''; im.style.cssText = 'position:absolute;left:' + (cx - L.logo / 2) + 'px;top:' + (L.ly - L.logo / 2) + 'px;width:' + L.logo + 'px;height:' + L.logo + 'px;'; w.appendChild(im); return im; }
+        function tx(cls, cx, cy, wd, fs) { var h = Math.ceil(fs * 2.7); return mk(cls, w, 'left:' + (cx - wd / 2) + 'px;top:' + (cy - h / 2) + 'px;width:' + wd + 'px;height:' + h + 'px;font-size:' + fs + 'px;line-height:1.3;'); }
+        o.il = lg(L.lx); o.ir = lg(L.rx);
+        o.nl = tx('sc-mtri', L.lx, L.triY, 130, L.tri); o.nr = tx('sc-mtri', L.rx, L.triY, 130, L.tri);
+        o.time = tx('sc-mtime', L.bw / 2, L.tmY, 130, L.tm);
+        if (L.lab) { o.lab = mk('sc-mlab', w, 'left:' + (L.bw / 2 - L.labW / 2) + 'px;top:' + (L.labY - 10) + 'px;width:' + L.labW + 'px;height:20px;font-size:' + L.lab + 'px;line-height:20px;'); }
+        M.push(o);
+      }
+    }
     /* title text (Match Board Title box) — shrink to fit the title plate, 14 px minimum */
     /* title is always centred on the cyan plate (x 1427); max width 380 keeps it clear of the right end */
     var TITLE_MAX = 36, TITLE_W = 380, TITLE_CX = 1427, titleShown = null;
     function fillTitle() {
       var t = String((cfg.title ? cfg.title(state) : state[cfg.titleKey]) || '').replace(/\s+/g, ' ').trim().toUpperCase();
+      if (M8T) {   /* red stage (left) + day (right) under the title art; day = Match Board Tomorrow title box, else dayText / day + 1 */
+        var stg = String(state.stage || '').replace(/\s+/g, ' ').trim().toUpperCase(), dd = t;
+        if (!dd) { var base = (typeof state.dayText === 'string') ? state.dayText : (state.day ? 'DAY ' + state.day : ''); dd = /\d+/.test(base) ? base.replace(/\d+/, function (n) { return String(parseInt(n, 10) + 1); }).replace(/\s+/g, ' ').trim().toUpperCase() : base.trim().toUpperCase(); }
+        [['tmr-stage-txt', stg], ['tmr-day-txt', dd]].forEach(function (p) { var e = $(p[0]); e.textContent = p[1]; var cv = document.createElement('canvas').getContext('2d'); cv.font = '700 100px "Panchang"'; var w = cv.measureText(p[1]).width || 1, mw = parseFloat(getComputedStyle(e).width) || 230; e.style.fontSize = Math.max(8, Math.min(14, 100 * (mw - 4) / w)) + 'px'; }); return;
+      }
+      if (M8S) { t = (typeof state.dayText === 'string') ? state.dayText.replace(/\s+/g, ' ').trim().toUpperCase() : (state.day ? 'DAY ' + state.day : ''); if (t === titleShown) return; titleShown = t; titleTxt.textContent = t; return; }   /* M8: the red day text on the divider (the stage is baked into the title art) */
       if (t === titleShown) return; titleShown = t;
       titleTxt.textContent = t;
       var c = document.createElement('canvas').getContext('2d'); c.font = '700 100px "Source Han Sans"';
@@ -1047,13 +1424,21 @@
     if (document.fonts && document.fonts.load) document.fonts.load('700 36px "Source Han Sans"').then(function () { titleShown = null; if (state) fillTitle(); });
     function fill() {
       fillTitle();
-      var total = allItems().length, pages = isPaged(total) ? Math.max(1, Math.ceil(total / 3)) : 1;
+      var total = allItems().length, pages = isPaged(total) ? Math.max(1, Math.ceil(total / PP)) : 1;
       if (page >= pages) page = 0;
-      var it = items(), lay = layoutName(total);
-      if (it.length !== builtN || builtLay !== lay) { builtLay = lay; build(it.length); }
+      var it = items(), lay = layoutName(total), fresh = (it.length !== builtN || builtLay !== lay);
+      if (fresh) { builtLay = lay; build(it.length); }
       it.forEach(function (x, k) {
         var o = M[k], m = x.m;
         logo(o.il, m.team1Short); logo(o.ir, m.team2Short);
+        if (M8X) {
+          o.nl.textContent = m.team1Short || 'TBD'; o.nr.textContent = m.team2Short || 'TBD';
+          var tt = timeText(m, cfg.tz ? cfg.tz(state) : undefined), mm = tt.match(/^(\S+(?:\s?[AP]M)?)\s+(.*)$/i);
+          o.time.textContent = mm ? mm[1] + '\n' + mm[2].replace(/(GMT|UTC)\s*([+-])/i, '$1 $2') : tt;
+          narApply(o, m, !fresh);
+          if (o.lab) o.lab.textContent = LAY0(lay).short ? (((m && m.matchLabel) || '').trim() || ('MATCH ' + (x.i + 1))).toUpperCase() : matchLabelText(m, x.i + 1) + ' - BO' + String((m && m.series) || state.series || 'BO3').toUpperCase().replace(/\D/g, '');
+          return;
+        }
         o.lab.textContent = matchLabelText(m, x.i + 1);
         o.bo.textContent = LAY[lay].boPre + String((m && m.series) || state.series || 'BO3').toUpperCase().replace(/\D/g, '');
         o.nl.textContent = m.team1Short || 'TBD'; o.nr.textContent = m.team2Short || 'TBD';
@@ -1061,7 +1446,7 @@
       });
     }
     function paintHl() {
-      var base = isPaged(allItems().length) ? page * 3 : 0;   // M[k] is match number base + k + 1
+      var base = isPaged(allItems().length) ? page * PP : 0;   // M[k] is match number base + k + 1
       M.forEach(function (o, k) {
         var on = hl === base + k + 1;
         o.w.classList.toggle('hl', on);
@@ -1137,11 +1522,11 @@
     function autoSchedule() {
       clearTimeout(autoT);
       if (!cfg.auto || !visible) return;
-      var total = allItems().length, pages = isPaged(total) ? Math.ceil(total / 3) : 1, slides = cfg.slides ? cfg.slides(state || {}) : 1;
+      var total = allItems().length, pages = isPaged(total) ? Math.ceil(total / PP) : 1, slides = cfg.slides ? cfg.slides(state || {}) : 1;
       if (pages < 2 && slides < 2) return;
       autoT = setTimeout(function () {
         if (!visible) return;
-        var t = allItems().length, pg = isPaged(t) ? Math.ceil(t / 3) : 1, sl = cfg.slides ? cfg.slides(state || {}) : 1;
+        var t = allItems().length, pg = isPaged(t) ? Math.ceil(t / PP) : 1, sl = cfg.slides ? cfg.slides(state || {}) : 1;
         if (flipping || live.length || (pg < 2 && sl < 2)) { autoSchedule(); return; }
         if (page + 1 < pg) flipTo(page + 1, 0);                                   // next page of this slide
         else if (sl > 1) flipSlide(((cfg.getSlide() || 0) + 1) % sl, 0);          // last page: next slide (title + matches), after the last slide back to slide 1
@@ -1151,7 +1536,31 @@
     /* in: title fades up, then each match builds from the centre (tiles pop out, texts rise), staggered 70 ms; out: faster, in reverse.
        matchesOnly = a page flip: the title box stays put. */
     function anim(dirIn, matchesOnly) {
-      var P = [];
+      var P = [], gl = $('sch-gleam');
+      if (M8X) {
+        if (dirIn) {
+          if (!matchesOnly && M8T) P.push(A(titleImg, [{ opacity: 0 }, { opacity: 1 }], { duration: 700, easing: OUT }), A($('tmr-stage-txt'), fadeUp(10), { duration: 520, delay: 250, easing: OUT }), A($('tmr-day-txt'), fadeUp(10), { duration: 520, delay: 300, easing: OUT }));
+          else if (!matchesOnly) P.push(A(titleImg, fadeUp(16), { duration: 600, easing: OUT }), A(gl, fadeUp(16), { duration: 600, easing: OUT }), A(titleTxt, fadeUp(12), { duration: 520, delay: 200, easing: OUT }));
+          M.forEach(function (o, k) {
+            var s = k * 70;
+            if (o.narOn) { P.push(A(o.nar, fadeUp(30), { duration: 560, delay: 460 + s, easing: OUT })); P.push(A(o.nart, fadeUp(14), { duration: 460, delay: 620 + s, easing: OUT })); }
+            P.push(A(o.tl, fadeUp(26), { duration: 560, delay: 220 + s, easing: OUT }));
+            [o.il, o.ir].forEach(function (e) { P.push(A(e, [{ opacity: 0, transform: 'scale(.8)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 520, delay: 320 + s, easing: BACK })); });
+            [o.lab, o.time, o.nl, o.nr].forEach(function (e, i) { P.push(A(e, fadeUp(12), { duration: 440, delay: 400 + s + i * 40, easing: OUT })); });
+          });
+        } else {
+          var nn = M.length;
+          M.forEach(function (o, k) {
+            var s = (nn - 1 - k) * 22;
+            [o.time, o.nr, o.nl, o.lab, o.il, o.ir].forEach(function (e, i) { P.push(A(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 240, delay: s + i * 14, easing: EXIT })); });
+            if (o.narOn) { [o.nart, o.nar].forEach(function (e, i) { P.push(A(e, [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(14px)' }], { duration: 260, delay: s + i * 30, easing: EXIT })); }); }
+            P.push(A(o.tl, [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(14px)' }], { duration: 300, delay: 90 + s, easing: EXIT }));
+          });
+          if (!matchesOnly && M8T) { [$('tmr-stage-txt'), $('tmr-day-txt'), titleImg].forEach(function (e) { P.push(A(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 320, delay: 140, easing: EXIT })); }); }
+          else if (!matchesOnly) { [titleTxt, titleImg, gl].forEach(function (e) { P.push(A(e, [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(12px)' }], { duration: 320, delay: 140, easing: EXIT })); }); }
+        }
+        return Promise.all(P);
+      }
       if (dirIn) {
         if (!matchesOnly) P.push(A(titleImg, fadeUp(16), { duration: 560, easing: OUT }), A(titleTxt, fadeUp(16), { duration: 560, delay: 80, easing: OUT }));
         M.forEach(function (o, k) {
@@ -1195,7 +1604,7 @@
   function listOf(arr, cnt, dflt) { var n = parseInt(cnt, 10); n = (n >= 1 && n <= 10) ? n : dflt; return (arr || []).slice(0, n); }
   /* Today's Schedule slides: slide 0 = the Match Board's normal Today's Matches, slide n = state.todaySlides[n-1] { count, timezone, title, matches } */
   var schedSlide = 0;
-  function slideData(s) { return schedSlide > 0 ? ((s.todaySlides || [])[schedSlide - 1] || {}) : null; }
+  function slideData(s) { return (schedSlide > 0 && !edSampleN) ? ((s.todaySlides || [])[schedSlide - 1] || {}) : null; }
   var Schedule = makeSchedule({ id: 'schedule', global: '__schedule', pfx: 'sch', titleKey: 'todayTitle', highlight: true, auto: false,
     getSlide: function () { return schedSlide; }, setSlide: function (n) { schedSlide = n; },
     title: function (s) { var d = slideData(s); return d ? d.title : s.todayTitle; },
@@ -1203,7 +1612,7 @@
     list: function (s) { var d = slideData(s); if (!d) { var c0 = parseInt(s.todayMatchCount, 10); return padTo(s.todayMatches, (c0 >= 1 && c0 <= 10) ? c0 : 2); } var n = parseInt(d.count, 10); n = (n >= 1 && n <= 10) ? n : 3; return padTo(d.matches, n); } });
   /* Tomorrow's Schedule slides: slide 0 = Tomorrow's Matches, slide n = state.tomorrowSlides[n-1]; auto-advances every "Seconds per page" */
   var tmrSlide = 0;
-  function tmrData(s) { return tmrSlide > 0 ? ((s.tomorrowSlides || [])[tmrSlide - 1] || {}) : null; }
+  function tmrData(s) { return (tmrSlide > 0 && !edSampleN) ? ((s.tomorrowSlides || [])[tmrSlide - 1] || {}) : null; }
   var Tomorrow = makeSchedule({ id: 'tomorrow', global: '__tomorrow', pfx: 'tmr', titleKey: 'tomorrowTitle', highlight: false, auto: false,   /* manual: the Control tab's Next button steps pages / slides (server cursor) */
     getSlide: function () { return tmrSlide; }, setSlide: function (n) { tmrSlide = n; },
     slides: function (s) { var n = parseInt(s.tomorrowSlideCount, 10); return (n >= 1 && n <= 5) ? n : 1; },
@@ -1220,7 +1629,10 @@
     function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
     function A(el, frames, o) { if (!el) return null; var a = el.animate(frames, Object.assign({ fill: 'both' }, o)); live.push(a); return a; }
     function cancelAll() { live.forEach(function (a) { try { a.cancel(); } catch (e) {} }); live = []; }
+    /* M8 (Rebroadcast = PH set): fixed order, label + logo from assets/sponsor/PH/End_Credits */
+    var M8_CR_SPONSORS = [['Powered by', 'Moonton.png'], ['Official Gaming Phone', 'REALME.png'], ['Official Payment Partner', 'VISA.png'], ['Official Trading Card Partner', '1PLAY.png'], ['Official Chair Partner', 'TODAK-WHITE.png'], ['Official Accommodations Partner', 'RESERVATIONAI.png']];
     function sponsorHtml(cfg) {
+      if (IS_M8) return M8_CR_SPONSORS.map(function (s) { return '<div class="cr-l cr-spl">' + esc(s[0]) + '</div><img class="cr-slogo" src="/assets/sponsor/PH/End_Credits/' + encodeURIComponent(s[1]) + '" alt="">'; }).join('');
       var base = (cfg && cfg.base) || '/assets/sponsor/PH/', out = '';
       ((cfg && cfg.categories) || []).forEach(function (cat) {
         if (!cat.logos || !cat.logos.length) return;
@@ -1232,7 +1644,9 @@
       });
       return out;
     }
+    var edKeep = false;   /* Edit tab: keep the sample reel built synchronously (its rows need the nodes before the async fetch) */
     function build(text, cfg) {
+      if (edKeep && sc.children.length) return;
       var html = '', hadSp = false, sp = sponsorHtml(cfg);
       String(text || '').split(/\r?\n/).forEach(function (raw) {
         var t = raw.trim();
@@ -1261,9 +1675,13 @@
       });
       A(q('cr-loc'), [{ opacity: 0, transform: 'translateX(-30px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 650, easing: OUT });
       A(q('cr-logo'), [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 400, easing: OUT });
+      A(q('cr-frame'), [{ opacity: 0 }, { opacity: 1 }], { duration: 800, delay: 150, easing: OUT });
+      A(q('cr-ols'), [{ opacity: 0, transform: 'translateY(22px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 450, easing: OUT });
+      A(q('cr-m8logo'), [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 400, easing: OUT });
       A(vp, [{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: 700 });
     }
     function go(show) {
+      if (show && visible) return;   /* a repeat show must not bump `my`, or the first show's async build is dropped (scene stuck .off — seen in the Edit tab, which calls show twice) */
       var seq = ++my;
       if (!show) {
         if (!visible) return;
@@ -1283,17 +1701,20 @@
         scrollOnce(); intro();
       });
     }
-    var api = { show: function () { go(true); }, hide: function () { go(false); }, rebuild: function () { cancelAll(); go(true); } };
+    var api = { show: function () { go(true); }, hide: function () { go(false); }, rebuild: function () { cancelAll(); go(true); }, prebuild: function () { edKeep = false; build('Sample name', null); edKeep = true; } };
     window.__credits = api;
     return api;
   })();
   /* ── looping background: shown while Waiting Screen or Waiting Lobby is on air and Scene Background is on ── */
+  var M8_LOOPS = { rev: '/assets/webm/M8_WC-BG%20LOOP%20REV.webm', flat: '/assets/webm/M8_WC-BG%20LOOP%20FLAT.webm' }, M8Bg = document.documentElement.getAttribute('data-theme-name') === 'playoffs';
   var FsBg = (function () {
-    var bgOn = true, on = { waiting: false, waitingtvc: false, lobby: false, credits: false }, pauseT = null, img = $('fs-bg'), vid = $('fs-bg-video');
+    var bgOn = true, on = { waiting: false, waitingtvc: false, lobby: false, credits: false, schedule: false, tomorrow: false }, pauseT = null, img = $('fs-bg'), vid = $('fs-bg-video'), shadow = $('fs-shadow');
     function sync() {
-      var show = bgOn && (on.waiting || on.waitingtvc || on.lobby || on.credits);
+      var show = bgOn && (on.waiting || on.waitingtvc || on.lobby || on.credits || on.schedule || on.tomorrow);
       document.body.classList.toggle('tvc-bg', on.waitingtvc);   /* TVC: punch the video window out of the background so the feed shows through */
       img.classList.toggle('on', show); vid.classList.toggle('on', show);
+      if (M8Bg) { var want = on.lobby ? M8_LOOPS.flat : M8_LOOPS.rev; if (vid.dataset.loop !== want) { vid.dataset.loop = want; vid.src = want; if (show) { var pp = vid.play(); if (pp && pp.catch) pp.catch(function () {}); } } }   /* M8: the Waiting Lobby has its own loop (FLAT), everything else REV */
+      shadow.classList.toggle('on', show && on.waitingtvc);   /* BG SHADOW art (M8 TVC); the image is harmless/invisible elsewhere because it only shows on the TVC */
       clearTimeout(pauseT);
       if (show) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
       else pauseT = setTimeout(function () { vid.pause(); }, 600);
@@ -1305,24 +1726,25 @@
         LOCAL ONLY: shows the scene inside this ?preview=1 iframe so it can be checked before going live — no server route, no SSE, nothing
         reaches the browser sources. Showing one replaces whatever else is up in the iframe (same one-at-a-time rule as the real toggles);
         hiding it puts the iframe back on the real on-air state. The iframe otherwise stays a monitor of the real state. */
-  window.__edCredits = function () { FsBg.scene('credits', true); Credits.show(); };   /* Edit tab showFn/preFn for the End Credits scene */
+  window.__edCredits = function () { FsBg.scene('credits', true); Credits.prebuild(); Credits.show(); };   /* Edit tab showFn/preFn for the End Credits scene */
   [['__edWaiting', 'waiting'], ['__edWaitingTvc', 'tvc']].forEach(function (d) {   /* Edit tab showFn/preFn for the Waiting Screen / Waiting TVC (sets the .tvc class synchronously) */
     window[d[0]] = function () { Waiting.show(d[1]); FsBg.scene(d[1] === 'tvc' ? 'waitingtvc' : 'waiting', true); };
   });
-  [['__edSchedule9', 9, 'schedule'], ['__edSchedule4', 4, 'schedule'], ['__edSchedule3', 3, 'schedule'], ['__edTomorrow9', 9, 'tomorrow'], ['__edTomorrow4', 4, 'tomorrow'], ['__edTomorrow3', 3, 'tomorrow']].forEach(function (d) {
+  [['__edSchedule10', 10, 'schedule'], ['__edSchedule2', 2, 'schedule'], ['__edSchedule9', 9, 'schedule'], ['__edSchedule4', 4, 'schedule'], ['__edSchedule3', 3, 'schedule'], ['__edTomorrow9', 9, 'tomorrow'], ['__edTomorrow4', 4, 'tomorrow'], ['__edTomorrow3', 3, 'tomorrow']].forEach(function (d) {
     window[d[0]] = function () {   /* Edit tab showFn: sample matches + the scene up (and the other scene down) */
-      edSampleN = d[1];
+      edSampleN = d[1]; schedSlide = 0; tmrSlide = 0;   /* Edit always shows slide 1 (the live on-air slide must not swap the layout being edited) */
       (d[2] === 'schedule' ? Tomorrow : Schedule).hide();
       state = edSample(state || {}); apply(state);   /* synchronous: the slots must exist before the Edit tab attaches its drag handlers (preFn) */
       (d[2] === 'schedule' ? Schedule : Tomorrow).show();
+      if (IS_M8) { FsBg.scene('schedule', d[2] === 'schedule'); FsBg.scene('tomorrow', d[2] !== 'schedule'); }
     };
   });
   /* Edit-tab position overrides for the schedules (overlay_styles.json "Fullscreen" bucket, theme-scoped server-side): selectors #sch-* / #tmr-*.
      Skipped inside the Edit tab itself (its own live <style id="sb-live-edit"> is the source of truth while dragging). */
   fetch('/api/overlay-styles?file=Fullscreen', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (styles) {
     if (!styles || document.getElementById('sb-live-edit')) return;
-    var css = Object.keys(styles).filter(function (sel) { return /^#(sch|tmr|cr|lb)-/.test(sel) || /^#waiting[: .]/.test(sel); }).map(function (sel) {
-      var okp = ['left', 'top', 'width', 'height'].concat(/#sp-cat$/.test(sel) ? ['fontSize'] : []);   /* the sponsor title also takes a font size */
+    var css = Object.keys(styles).filter(function (sel) { return /^#(sch|tmr|cr|lb|m8l)-/.test(sel) || /^#waiting[: .]/.test(sel); }).map(function (sel) {
+      var okp = ['left', 'top', 'width', 'height'].concat(/#sp-cat$|\.sc-mlab$|\.sc-mnart$|\.cr-spl$|^#m8l-(label|sc\d|tri\d|name\d|fshadow-op)$/.test(sel) ? ['fontSize'] : []);   /* the sponsor title also takes a font size */
       var d = Object.keys(styles[sel]).filter(function (p) { return okp.indexOf(p) !== -1; }).map(function (p) { return (p === 'fontSize' ? 'font-size' : p) + ':' + styles[sel][p] + (p === 'fontSize' && !/px$/.test(String(styles[sel][p])) ? 'px' : '') + ' !important'; });
       return sel + '{' + d.join(';') + '}';
     }).join('\n');
@@ -1332,10 +1754,10 @@
   var SCENES = {
     waiting:    { on: function () { Waiting.show('waiting'); },  off: function () { Waiting.hide(); }, bg: true },
     waitingtvc: { on: function () { Waiting.show('tvc'); },      off: function () { Waiting.hide(); }, bg: true },
-    lobby:      { on: function () { Lobby.show(); },             off: function () { Lobby.hide(); },   bg: true },
+    lobby:      { on: function () { LobbyAny.show(); },          off: function () { LobbyAny.hide(); },   bg: true },
     credits:    { on: function () { Credits.show(); },           off: function () { Credits.hide(); }, bg: true },
-    schedule:   { on: function () { Schedule.show(); },          off: function () { Schedule.hide(); } },
-    tomorrow:   { on: function () { Tomorrow.show(); },          off: function () { Tomorrow.hide(); } }
+    schedule:   { on: function () { Schedule.show(); },          off: function () { Schedule.hide(); }, bg: IS_M8 },   /* M8: FLAT loop behind Today's Schedule; MCT stays transparent */
+    tomorrow:   { on: function () { Tomorrow.show(); },          off: function () { Tomorrow.hide(); }, bg: IS_M8 }
   };
   var pvName = null;   // the scene currently being previewed (a delayed syncReal must not clobber a newer preview)
   function syncReal() {   /* put the iframe back on the real on-air state (scenes that are on air are shown; nothing else is touched) */
@@ -1361,13 +1783,13 @@
       try { var d = JSON.parse(e.data);
         if (d.name === 'tomorrow') { if (d.action === 'show') Tomorrow.show(); else if (d.action === 'page') Tomorrow.goto(d.slide, d.page); else if (d.action === 'hide') Tomorrow.hide(); }   /* transparent: no FsBg */
         if (d.name === 'waiting' || d.name === 'waitingtvc') { var wm = d.name === 'waitingtvc' ? 'tvc' : 'waiting'; if (d.action === 'show') Waiting.show(wm); else Waiting.hide(wm); }
-        if (d.name === 'lobby') { if (d.action === 'show') Lobby.show(); else Lobby.hide(); }
+        if (d.name === 'lobby') { if (d.action === 'show') LobbyAny.show(); else LobbyAny.hide(); }
         if (d.name === 'credits') { if (d.action === 'show') Credits.show(); else Credits.hide(); }
         if (d.name === 'schedule') { if (d.action === 'highlight') Schedule.highlight(d.index, d.slide); else if (d.action === 'show') Schedule.show(); else Schedule.hide(); }   /* transparent: no FsBg */
-        if (d.name === 'waiting' || d.name === 'waitingtvc' || d.name === 'lobby' || d.name === 'credits') FsBg.scene(d.name, d.action === 'show'); } catch (err) {}
+        if (d.name === 'waiting' || d.name === 'waitingtvc' || d.name === 'lobby' || d.name === 'credits' || (IS_M8 && (d.name === 'schedule' || d.name === 'tomorrow') && d.action !== 'highlight' && d.action !== 'page')) FsBg.scene(d.name, d.action === 'show'); } catch (err) {}
     });
     fetch('/overlay/fullscreen-state', { cache: 'no-store' }).then(function (r) { return r.json(); })
-      .then(function (st) { if (st && st.waiting) { Waiting.show('waiting'); FsBg.scene('waiting', true); } if (st && st.waitingtvc) { Waiting.show('tvc'); FsBg.scene('waitingtvc', true); } if (st && st.credits) { Credits.show(); FsBg.scene('credits', true); } if (st && st.lobby) { Lobby.show(); FsBg.scene('lobby', true); } if (st && st.tomorrow) { Tomorrow.show(); fetch('/overlay/tomorrow-page', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (t) { Tomorrow.goto(t.slide, t.page); }).catch(function () {}); } if (st && st.schedule) { Schedule.show(); fetch('/overlay/schedule-highlight', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (h) { Schedule.highlight(h.index, h.slide); }).catch(function () {}); } }).catch(function () {});
+      .then(function (st) { if (st && st.waiting) { Waiting.show('waiting'); FsBg.scene('waiting', true); } if (st && st.waitingtvc) { Waiting.show('tvc'); FsBg.scene('waitingtvc', true); } if (st && st.credits) { Credits.show(); FsBg.scene('credits', true); } if (IS_M8 && st && st.schedule) FsBg.scene('schedule', true); if (IS_M8 && st && st.tomorrow) FsBg.scene('tomorrow', true); if (st && st.lobby) { LobbyAny.show(); FsBg.scene('lobby', true); } if (st && st.tomorrow) { Tomorrow.show(); fetch('/overlay/tomorrow-page', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (t) { Tomorrow.goto(t.slide, t.page); }).catch(function () {}); } if (st && st.schedule) { Schedule.show(); fetch('/overlay/schedule-highlight', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (h) { Schedule.highlight(h.index, h.slide); }).catch(function () {}); } }).catch(function () {});
     sse.addEventListener('fsbg', function (e) { try { FsBg.setBg(JSON.parse(e.data).on !== false); } catch (err) {} });
   })();
 })();

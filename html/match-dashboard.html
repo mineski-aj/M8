@@ -221,6 +221,16 @@
     .match-oh-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
     .match-oh-row .match-oh-inp { flex: 1 1 auto; font-size: 12px; }
     .match-card-hdr .match-stage-inp { flex: 1 1 140px; min-width: 0; font-size: 12px; }
+    /* M8 Rebroadcast: the "Match label" box is hidden (Narrative replaces it); the Narrative row only exists under M8 */
+    body.m8-rb .match-card-hdr .match-stage-inp:not(.match-group-inp) { display: none; }
+    .m8-nar { display: none; }
+    body.m8-rb .m8-nar { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+    .m8-nar label { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #cfd3ea; cursor: pointer; }
+    .m8-nar input[type=checkbox] { width: 16px; height: 16px; accent-color: #e6b422; cursor: pointer; }
+    .m8-nar .nar-sel { width: 130px; flex: 0 0 auto; font-size: 12px; }
+    .m8-nar .nar-txt { flex: 1 1 200px; min-width: 0; font-size: 12px; }
+    .m8-nar .nar-sub { display: none; flex: 1 1 100%; gap: 8px; align-items: center; }
+    .m8-nar.on .nar-sub { display: flex; }
     .match-body { display: flex; align-items: center; gap: 6px; }
     .match-team-sel { flex: 1; font-size: 12px; min-width: 0; }
     .match-score-ctrl { display: flex; align-items: center; gap: 3px; flex-shrink: 0; }
@@ -410,7 +420,8 @@
       </div>
       <div class="meta-field">
         <div class="meta-label">Day</div>
-        <div class="spinner-row">
+        <input type="text" id="day-input" placeholder="e.g. DAY 3" maxlength="40" autocomplete="off">
+        <div class="spinner-row" style="display:none">
           <button class="btn btn-spin" id="day-minus">−</button>
           <div class="spinner-val" id="day-val">1</div>
           <button class="btn btn-spin" id="day-plus">+</button>
@@ -651,7 +662,7 @@
   /* REBROADCAST: most matches a day ("Number of matches" spinners, match picker, cards). M8 theme's Today's Matches allows 10, everything
      else (MCT, and Tomorrow's in both themes) 9. MAX_MATCHES = the overall ceiling (match picker options are built up to it). */
   var MAX_MATCHES = 10;
-  function maxMatchesFor(key) { return (key === 'todayMatchCount' && poTheme && !mctTheme) ? 10 : 9; }
+  function maxMatchesFor(key) { return (poTheme && !mctTheme) ? 10 : 9;   /* M8: Today's AND Tomorrow's allow 10 */ }
   var localState  = {
     home:    { teamId: '', name: 'Home Team', short: 'HME', score: 0, lineup: [] },
     away:    { teamId: '', name: 'Away Team', short: 'AWY', score: 0, lineup: [] },
@@ -816,6 +827,8 @@
     });
     document.getElementById('week-val').textContent   = s.week  || 1;
     document.getElementById('day-val').textContent    = s.day   || 1;
+    var dIn = document.getElementById('day-input');   /* Day = a plain text box (state.dayText; empty = blank on air); a number inside it also drives state.day */
+    if (dIn && document.activeElement !== dIn) dIn.value = (typeof s.dayText === 'string') ? s.dayText : 'DAY ' + (s.day || 1);
     document.getElementById('patch-input').value      = s.patch || 'Decisive Battle 420';
     document.getElementById('map-select').value       = s.map   || 'Flying Cloud';
     var hosts     = s.hosts     || ['None','None','None'];
@@ -1386,7 +1399,20 @@
     push({ week: localState.week });
   });
 
-  /* ── DAY SPINNER ── */
+  /* ── DAY TEXT BOX ── (replaces the −/+ spinner; the old buttons stay in the DOM, hidden) */
+  (function () {
+    var dIn = document.getElementById('day-input'); if (!dIn) return;
+    function commit() {
+      var t = dIn.value.replace(/\s+/g, ' ').trim(), mm = t.match(/\d+/), patch = { dayText: t };
+      localState.dayText = t;
+      if (mm) { var n = Math.min(dayMax(), Math.max(1, parseInt(mm[0], 10))); if (n !== localState.day) { localState.day = n; patch.day = n; document.getElementById('day-val').textContent = n; if (localState.goodbyeLabel !== GOODBYE_SUNDAY) { localState.goodbyeLabel = computeGoodbye(n); patch.goodbyeLabel = localState.goodbyeLabel; } } }
+      push(patch);
+      updatePreview(); updateMatchPicker(); clampMatchToDay(); syncGoodbyeSelect(); renderTodayMatches(); renderTomorrowMatches();
+    }
+    dIn.addEventListener('change', commit);
+    dIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') { dIn.blur(); } });
+  })();
+  /* ── DAY SPINNER (hidden; kept so nothing that references it breaks) ── */
   document.getElementById('day-minus').addEventListener('click', function () {
     localState.day = Math.max(1, (localState.day || 1) - 1);
     document.getElementById('day-val').textContent = localState.day;
@@ -1514,6 +1540,7 @@
     if (po === poTheme && mct === mctTheme && applyThemeLayout.done) return;
     applyThemeLayout.done = true;
     poTheme = po; mctTheme = mct;
+    document.body.classList.toggle('m8-rb', po && !mct);   /* M8 theme (Rebroadcast): Narrative row, no Match label box */
     applyStageOptions();
     var wf = document.getElementById('week-field');
     if (wf) wf.style.display = po ? 'none' : '';
@@ -1610,6 +1637,27 @@
     if (rebroadcastMode) while (list.length < matchCountOf('todayMatchCount'))   // REBROADCAST: up to maxMatchesFor('todayMatchCount') matches
       list.push({ team1Id: '', team1Name: '', team1Short: '', team2Id: '', team2Name: '', team2Short: '', score1: 0, score2: 0, vsDisplay: 'VS', time: '' });
     return list;
+  }
+
+  /* M8 Narrative (Today's Schedule banner above a match): checkbox + type list + details. State per match: narrativeOn / narrativeType / narrativeText.
+     Unchecked or empty details = no banner on air. update(patch) saves it on the match. */
+  var NARRATIVE_TYPES = ['Royal Derby'];
+  function buildNarrativeRow(m, disabled, update) {
+    var row = document.createElement('div'); row.className = 'm8-nar' + (m.narrativeOn ? ' on' : '');
+    var lab = document.createElement('label'), chk = document.createElement('input'); chk.type = 'checkbox'; chk.checked = !!m.narrativeOn; chk.disabled = !!disabled;
+    lab.appendChild(chk); lab.appendChild(document.createTextNode('Narrative'));
+    var sub = document.createElement('div'); sub.className = 'nar-sub';
+    var sel = document.createElement('select'); sel.className = 'nar-sel';
+    NARRATIVE_TYPES.forEach(function (t) { var o = document.createElement('option'); o.value = t; o.textContent = t; sel.appendChild(o); });
+    sel.value = NARRATIVE_TYPES.indexOf(m.narrativeType) >= 0 ? m.narrativeType : NARRATIVE_TYPES[0];
+    var txt = document.createElement('input'); txt.type = 'text'; txt.className = 'nar-txt'; txt.placeholder = 'Details (e.g. LOREM IPSUM DOLOR SIT AMET)'; txt.maxLength = 80; txt.value = m.narrativeText || '';
+    sub.appendChild(sel); sub.appendChild(txt);
+    chk.addEventListener('change', function () { row.classList.toggle('on', chk.checked); update({ narrativeOn: chk.checked, narrativeType: sel.value, narrativeText: txt.value }); });
+    sel.addEventListener('change', function () { update({ narrativeType: sel.value }); });
+    txt.addEventListener('blur', function () { update({ narrativeText: txt.value }); });
+    txt.addEventListener('keydown', function (e) { if (e.key === 'Enter') txt.blur(); });
+    row.appendChild(lab); row.appendChild(sub);
+    return row;
   }
 
   function computeVsStr(m) {
@@ -1792,6 +1840,7 @@
       body.appendChild(t1Wrap); body.appendChild(s1Ctrl); body.appendChild(vsEl);
       body.appendChild(s2Ctrl); body.appendChild(t2Wrap);
       card.appendChild(body);
+      card.appendChild(buildNarrativeRow(m, disabled, function (p) { var tm = getMatches().slice(); tm[i] = Object.assign({}, tm[i], p); saveMatches(tm); }));
 
       /* open house time — shown on the Playoffs Waiting TVC's "MATCH n OPEN
          HOUSE" bar above this match */
@@ -1944,7 +1993,9 @@
           return ctrl;
         }
         body.appendChild(side(1)); body.appendChild(scoreCtrl(false)); body.appendChild(vs); body.appendChild(scoreCtrl(true)); body.appendChild(side(2));
-        card.appendChild(body); list.appendChild(card);
+        card.appendChild(body);
+        card.appendChild(buildNarrativeRow(m, false, function (p) { updM(p); }));
+        list.appendChild(card);
       })(i);
       panel.appendChild(list); host.appendChild(panel);
     })(j);
@@ -1962,11 +2013,12 @@
     return img;
   }
   var TBD_LOGO = '/assets/overlay/MCT/postgame/mct_m_logo.png';   /* MCT theme: a TBD (unpicked) team shows the MCT logo */
+  var TBD_LOGO_M8 = '/assets/overlay/M8/Role/M8_LOGO_3D.webp';   /* M8 theme: TBD shows the M8 World Championship logo */
   function updateLogoEl(img, tag) {
-    img.classList.toggle('tbd-logo', !tag && mctTheme);
+    img.classList.toggle('tbd-logo', !tag);
     if (tag) { img.src = logoUrl(tag); img.style.display = ''; }
     else if (mctTheme) { img.src = TBD_LOGO; img.style.display = ''; }
-    else { img.src = ''; img.style.display = 'none'; }
+    else { img.src = TBD_LOGO_M8; img.style.display = ''; }
   }
 
   function buildMatchTeamSel(selectedId, onChange) {
@@ -2181,6 +2233,7 @@
 
       body.appendChild(t1Wrap); body.appendChild(vsEl); body.appendChild(t2Wrap);
       card.appendChild(body);
+      card.appendChild(buildNarrativeRow(m, disabled, function (p) { var tm = getTomorrowMatches().slice(); tm[i] = Object.assign({}, tm[i], p); saveTomorrowMatches(tm); }));
 
       /* open house time — same field as Today's matches */
       var ohRow = document.createElement('div');
