@@ -538,5 +538,86 @@
       "ign": "Carvi",
       "id": "local1797322819327557"
     }
+  ],
+  "FUT": [
+    {
+      "role": "EXP LANER",
+      "ign": "Eksi",
+      "id": "local1797322916234175"
+    },
+    {
+      "role": "JUNGLER",
+      "ign": "Kazue",
+      "id": "local1797322917579171"
+    },
+    {
+      "role": "MID LANER",
+      "ign": "Saiki",
+      "id": "local1797322918224896"
+    },
+    {
+      "role": "ROAMER",
+      "ign": "Blotzfet",
+      "id": "local1797322918669435"
+    },
+    {
+      "role": "GOLD LANER",
+      "ign": "Rx",
+      "id": "local1797322919115716"
+    }
+  ],
+  "GZG": [
+    {
+      "role": "EXP LANER",
+      "ign": "Modi",
+      "id": "local179732338708632"
+    },
+    {
+      "role": "JUNGLER",
+      "ign": "KH",
+      "id": "local1797323387666270"
+    },
+    {
+      "role": "MID LANER",
+      "ign": "xYing",
+      "id": "local1797323388142146"
+    },
+    {
+      "role": "ROAMER",
+      "ign": "Meii",
+      "id": "local1797323388664976"
+    },
+    {
+      "role": "GOLD LANER",
+      "ign": "CY",
+      "id": "local1797323389100317"
+    }
+  ],
+  "LEON": [
+    {
+      "role": "EXP LANER",
+      "ign": "Kairo",
+      "id": "local1797323977619170"
+    },
+    {
+      "role": "JUNGLER",
+      "ign": "Xerross",
+      "id": "local1797323978236172"
+    },
+    {
+      "role": "MID LANER",
+      "ign": "Karnnz",
+      "id": "local1797323979447177"
+    },
+    {
+      "role": "ROAMER",
+      "ign": "Sylvie",
+      "id": "local1797323980093575"
+    },
+    {
+      "role": "GOLD LANER",
+      "ign": "Lrizz",
+      "id": "local1797323980723114"
+    }
   ]
 }

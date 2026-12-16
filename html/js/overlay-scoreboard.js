@@ -538,25 +538,29 @@ function sbUpdateGoldLead(total1, total2) {
 
 /* ── Shrink-to-fit text (binary search font-size) — used by the
    patch/casters boxes below since their content length varies a lot. ── */
-/* Team name box (#scoreboard-name-c1/c2): the box width is the container (CSS / Edit tab); the name auto-shrinks (down to 9px) to stay inside it.
-   Re-fits when the text, the box width or the loaded font changes — the first fit used to run before Panchang loaded and measured the fallback font. */
-var sbNameFontsReady = false;
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(function() { sbNameFontsReady = true; });
+/* Team name box (#scoreboard-name-c1/c2): the box width is the container (CSS / Edit tab); the name auto-shrinks (down to 9px) to stay inside it. */
+/* Re-checked on every poll (cheap: one scrollWidth read): the name must always fit the box minus a small safety margin. A one-shot fit measured the fallback font
+   before Panchang loaded, so the name came out too wide and got cropped by the box. A font load or a changed text / box width restarts from the full size. */
+var sbNameFontEpoch = 0;
+if (document.fonts) { document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', function() { sbNameFontEpoch++; }); document.fonts.ready.then(function() { sbNameFontEpoch++; }); }
+/* content width of the text itself (scrollWidth is never below the box width, so it cannot tell "fits with room to spare" from "fits exactly") */
+function sbTextW(el) { var r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; }
 function sbFitTeamName(el, nm) {
-  var key = nm + '|' + el.clientWidth + '|' + sbNameFontsReady;
-  if (el.dataset.fitKey === key) return;
-  el.dataset.fitKey = key;
-  if (el.textContent !== nm) el.textContent = nm;
-  el.style.fontSize = '';
-  var maxPx = parseFloat(getComputedStyle(el).fontSize) || 25, W = el.clientWidth;
-  if (!W || el.scrollWidth <= W) return;
-  var lo = 9, hi = maxPx;
+  var key = nm + '|' + el.clientWidth + '|' + sbNameFontEpoch;
+  var W = el.clientWidth - 8;   /* safety margin so the last letter is never clipped by the box */
+  if (el.dataset.fitKey !== key) {
+    el.dataset.fitKey = key;
+    if (el.textContent !== nm) el.textContent = nm;
+    el.style.removeProperty('font-size');
+  }
+  if (!W || sbTextW(el) <= W) return;
+  var hi = parseFloat(getComputedStyle(el).fontSize) || 25, lo = 9;
   while (hi - lo > 0.25) {
     var mid = (lo + hi) / 2;
-    el.style.fontSize = mid + 'px';
-    if (el.scrollWidth <= W) lo = mid; else hi = mid;
+    el.style.setProperty('font-size', mid + 'px', 'important');
+    if (sbTextW(el) <= W) lo = mid; else hi = mid;
   }
-  el.style.fontSize = lo + 'px';
+  el.style.setProperty('font-size', lo + 'px', 'important');   /* !important: a saved Edit-tab font-size is injected !important and would beat a plain inline size */
 }
 function sbFitText(el, maxWidth, maxPx) {
   maxPx = maxPx || 13;

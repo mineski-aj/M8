@@ -7938,6 +7938,13 @@
     });
   })();
 
+  /* Ingame LORD / TURTLE SPAWNED card (M8, overlay-objbug.js obs*): the art is one finished image per objective (the gleam follows it) */
+  [['lord', 'Lord', 114], ['turtle', 'Turtle', 111]].forEach(function (k) {
+    var sel = '#obs-' + k[0], d = {}; d[sel] = { left: 1664, top: k[2], width: 256, height: 243 };
+    EDIT_CONFIGS['obs_' + k[0]] = { label: k[1] + ' Spawned Card (M8) · Ingame', themeOnly: 'playoffs', file: 'ingame.html', styleFile: 'mploverlay_v7',
+      defaultsKey: 'sb_edit_defaults_obs_' + k[0], elements: [{ group: k[1] + ' Spawned', id: sel, name: k[1] + ' Spawned Card (art + gleam)' }], defaults: d, showFn: 'previewObs_' + k[0] };
+  });
+
   /* End Credits (Fullscreen.html #credits): every element its own selector; the reel box is the scrolling panel (its size also sets the fade mask) */
   EDIT_CONFIGS.fs_credits = {
     label: 'End Credits · Fullscreen', file: 'Fullscreen.html', styleFile: 'Fullscreen', defaultsKey: 'sb_edit_defaults_fs_credits',

@@ -73,6 +73,11 @@ function objSpawnPlayNext() {
   if (objSpawnPlaying || objSpawnQueue.length === 0) return;
   objSpawnPlaying = true;
   var entry = objSpawnQueue.shift();
+  /* M8: the "LORD / TURTLE SPAWNED" card (overlay-objbug.js) instead of a video */
+  if (typeof obsPlay === 'function' && typeof obbIsM8 === 'function' && obbIsM8()) {
+    obsPlay(entry.kind, function() { objSpawnPlaying = false; objSpawnPlayNext(); });
+    return;
+  }
   /* 10th Anniversary and Playoffs each have their own lordspawn/turtlespawn.webm. */
   var spawnTheme = document.documentElement.getAttribute('data-theme');
   objSpawnVideoEl.src = document.documentElement.getAttribute('data-theme-name') === 'mct'

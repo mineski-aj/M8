@@ -1,71 +1,71 @@
 {
   "home": {
-    "teamId": "SGP",
-    "name": "SAIGON PANTHOM",
-    "short": "SGP",
+    "teamId": "LEON",
+    "name": "LEON ESPORTS TH",
+    "short": "LEON",
     "score": 0,
     "lineup": [
       {
         "role": "EXP LANER",
-        "ign": "Meow",
-        "id": "local1797321768029227"
+        "ign": "Kairo",
+        "id": "local1797323977619170"
       },
       {
         "role": "JUNGLER",
-        "ign": "Joww",
-        "id": "local1797321772657422"
+        "ign": "Xerross",
+        "id": "local1797323978236172"
       },
       {
         "role": "MID LANER",
-        "ign": "HeHeHeHeHe",
-        "id": "local1797321773472245"
+        "ign": "Karnnz",
+        "id": "local1797323979447177"
       },
       {
         "role": "ROAMER",
-        "ign": "Gnart",
-        "id": "local1797321774053739"
+        "ign": "Sylvie",
+        "id": "local1797323980093575"
       },
       {
         "role": "GOLD LANER",
-        "ign": "Daylight",
-        "id": "local1797321774545364"
+        "ign": "Lrizz",
+        "id": "local1797323980723114"
       }
     ],
-    "coach": "Bear"
+    "coach": "Shadow"
   },
   "away": {
-    "teamId": "TEN",
-    "name": "TENACITY",
-    "short": "TEN",
+    "teamId": "LYON",
+    "name": "LYON ESPORTS",
+    "short": "LYON",
     "score": 0,
     "lineup": [
       {
         "role": "EXP LANER",
-        "ign": "Songjinwoo",
-        "id": "local1797321828874679"
+        "ign": "RR08",
+        "id": "local1797324037796209"
       },
       {
         "role": "JUNGLER",
-        "ign": "Water",
-        "id": "local1797321829756438"
+        "ign": "bestplayer1",
+        "id": "local179732403866998"
       },
       {
         "role": "MID LANER",
-        "ign": "LordGuyz",
-        "id": "local1797321830247875"
+        "ign": "Mitsuke",
+        "id": "local1797324039151637"
       },
       {
         "role": "ROAMER",
-        "ign": "J4zBin",
-        "id": "local1797321830707303"
+        "ign": "Merlin",
+        "id": "local179732403965189"
       },
       {
         "role": "GOLD LANER",
-        "ign": "Gunnz",
-        "id": "local1797321831237803"
+        "ign": "Kisler",
+        "id": "local1797324040108963"
       }
     ],
-    "coach": "Disdai"
+    "coach": "Sindraak"
   },
   "series": "BO3",
   "game": 1,
@@ -100,12 +100,12 @@
   },
   "todayMatches": [
     {
-      "team1Id": "SGP",
-      "team1Name": "SAIGON PANTHOM",
-      "team1Short": "SGP",
-      "team2Id": "TEN",
-      "team2Name": "TENACITY",
-      "team2Short": "TEN",
+      "team1Id": "LEON",
+      "team1Name": "LEON ESPORTS TH",
+      "team1Short": "LEON",
+      "team2Id": "LYON",
+      "team2Name": "LYON ESPORTS",
+      "team2Short": "LYON",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
@@ -121,12 +121,12 @@
       "narrativeText": "Test narative"
     },
     {
-      "team1Id": "LYON",
-      "team1Name": "LYON ESPORTS",
-      "team1Short": "LYON",
-      "team2Id": "TY",
-      "team2Name": "TEAM YANDEX",
-      "team2Short": "TY",
+      "team1Id": "TY",
+      "team1Name": "TEAM YANDEX",
+      "team1Short": "TY",
+      "team2Id": "TEC",
+      "team2Name": "TITAN ESPORTS CLUB",
+      "team2Short": "TEC",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",

@@ -74,3 +74,40 @@ function obbUpdate(tRemain, lRemain) {
 function obbTest(kind, secs) { obbFrozen = true; obbShow(kind, secs == null ? 20 : secs); }
 window.previewObb_turtle = function() { obbTest('turtle', 20); };
 window.previewObb_lord = function() { obbTest('lord', 20); };
+
+/* ── M8 "LORD SPAWNED" / "TURTLE SPAWNED" card (replaces the spawn video under M8; played by objSpawnPlayNext in overlay-objectivespawn.js) ──
+   Finished art (sponsor baked in) m8_Ingame_lordspawn.png / m8_Ingame_turtlespawn.png, 256x243 at 1664,114 / 1664,111 (template-matched on the guides).
+   Slides in from the right, a white gleam (the art itself used as the mask) sweeps once, holds OBS_HOLD_MS, slides out. Edit rows: #obs-lord / #obs-turtle. */
+var OBS_HOLD_MS = 5000, OBS_IN_MS = 560, OBS_OUT_MS = 480;
+var obsTimers = [], obsSyncTimer = null, obsCur = null;
+function obsEl(kind) { return { art: document.getElementById('obs-' + kind), gl: document.getElementById('obs-' + kind + '-gl') }; }
+function obsClear() { obsTimers.forEach(clearTimeout); obsTimers = []; if (obsSyncTimer) { clearInterval(obsSyncTimer); obsSyncTimer = null; } }
+function obsSyncGleam(kind) {   /* gleam box = the art's box, so Edit-tab moves / resizes are followed */
+  var e = obsEl(kind); if (!e.art || !e.gl) return;
+  var cs = getComputedStyle(e.art), s = e.gl.style;
+  s.left = cs.left; s.top = cs.top; s.width = cs.width; s.height = cs.height;
+}
+function obsShow(kind, auto) {
+  var e = obsEl(kind); if (!e.art) return;
+  obsClear();
+  if (obsCur && obsCur !== kind) obsHideNow(obsCur);
+  obsCur = kind;
+  e.art.src = OBB_DIR + 'm8_Ingame_' + kind + 'spawn.png';
+  e.gl.style.webkitMaskImage = e.gl.style.maskImage = 'url("' + OBB_DIR + 'm8_Ingame_' + kind + 'spawn.png")';
+  obsSyncGleam(kind); obsSyncTimer = setInterval(function() { obsSyncGleam(kind); }, 300);
+  e.gl.classList.remove('obs-gl-go');
+  void e.art.offsetWidth;
+  e.art.classList.add('obs-in'); e.gl.classList.add('obs-in');
+  obsTimers.push(setTimeout(function() { void e.gl.offsetWidth; e.gl.classList.add('obs-gl-go'); }, OBS_IN_MS + 80));
+}
+function obsHideNow(kind) { var e = obsEl(kind); if (!e.art) return; e.art.classList.remove('obs-in'); e.gl.classList.remove('obs-in', 'obs-gl-go'); }
+function obsPlay(kind, done) {
+  obsShow(kind);
+  obsTimers.push(setTimeout(function() {
+    obsHideNow(kind);
+    obsTimers.push(setTimeout(function() { obsClear(); obsCur = null; if (done) done(); }, OBS_OUT_MS));
+  }, OBS_IN_MS + OBS_HOLD_MS));
+}
+/* Edit tab preview: held open, no auto-hide */
+window.previewObs_lord = function() { obsShow('lord'); };
+window.previewObs_turtle = function() { obsShow('turtle'); };
