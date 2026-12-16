@@ -388,11 +388,11 @@ registerPollHandler(function(data) {
   }
 
   /* Full team names (M8 top bar) — fall back to the tricode */
-  [[c1, 'scoreboard-name-c1', 330], [c2, 'scoreboard-name-c2', 329]].forEach(function(x) {
+  [[c1, 'scoreboard-name-c1'], [c2, 'scoreboard-name-c2']].forEach(function(x) {
     var el = document.getElementById(x[1]);
     if (!el || !x[0]) return;
     var nm = String(x[0].team_name || x[0].team_simple_name || '').toUpperCase();
-    if (el.textContent !== nm) { el.textContent = nm; sbFitText(el, x[2], 25); }
+    sbFitTeamName(el, nm);
   });
 
   /* Team logos — only reload when team name changes */
@@ -538,6 +538,26 @@ function sbUpdateGoldLead(total1, total2) {
 
 /* ── Shrink-to-fit text (binary search font-size) — used by the
    patch/casters boxes below since their content length varies a lot. ── */
+/* Team name box (#scoreboard-name-c1/c2): the box width is the container (CSS / Edit tab); the name auto-shrinks (down to 9px) to stay inside it.
+   Re-fits when the text, the box width or the loaded font changes — the first fit used to run before Panchang loaded and measured the fallback font. */
+var sbNameFontsReady = false;
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(function() { sbNameFontsReady = true; });
+function sbFitTeamName(el, nm) {
+  var key = nm + '|' + el.clientWidth + '|' + sbNameFontsReady;
+  if (el.dataset.fitKey === key) return;
+  el.dataset.fitKey = key;
+  if (el.textContent !== nm) el.textContent = nm;
+  el.style.fontSize = '';
+  var maxPx = parseFloat(getComputedStyle(el).fontSize) || 25, W = el.clientWidth;
+  if (!W || el.scrollWidth <= W) return;
+  var lo = 9, hi = maxPx;
+  while (hi - lo > 0.25) {
+    var mid = (lo + hi) / 2;
+    el.style.fontSize = mid + 'px';
+    if (el.scrollWidth <= W) lo = mid; else hi = mid;
+  }
+  el.style.fontSize = lo + 'px';
+}
 function sbFitText(el, maxWidth, maxPx) {
   maxPx = maxPx || 13;
   el.style.fontSize = maxPx + 'px';

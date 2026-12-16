@@ -7599,6 +7599,396 @@
       "top": "940px",
       "width": "100px",
       "height": "100px"
+    },
+    "#ket-photo-clip[data-ke=\"doublekill\"]": {
+      "left": "634px",
+      "top": "757px",
+      "width": "215px",
+      "height": "194px"
+    },
+    "#ket-root[data-ke=\"doublekill\"] #ket-plate-role": {
+      "left": "643px",
+      "top": "961px",
+      "width": "22px",
+      "height": "24px"
+    },
+    "#ket-root[data-ke=\"doublekill\"] #ket-plate-name": {
+      "left": "689px",
+      "top": "960px",
+      "width": "183px",
+      "height": "26px",
+      "fontSize": "17px"
+    },
+    "#ket-root[data-ke=\"doublekill\"] #ket-plate-logo": {
+      "left": "901px",
+      "top": "947px",
+      "width": "50px",
+      "height": "50px"
+    },
+    "#ket-photo-clip[data-ke=\"firstblood\"]": {
+      "left": "856px",
+      "top": "760px",
+      "width": "215px",
+      "height": "194px"
+    },
+    "#ket-root[data-ke=\"firstblood\"] #ket-plate-role": {
+      "left": "826px",
+      "top": "961px",
+      "width": "22px",
+      "height": "24px"
+    },
+    "#ket-root[data-ke=\"firstblood\"] #ket-plate-name": {
+      "left": "872px",
+      "top": "960px",
+      "width": "183px",
+      "height": "26px",
+      "fontSize": "17px"
+    },
+    "#ket-root[data-ke=\"firstblood\"] #ket-plate-logo": {
+      "left": "1083px",
+      "top": "948px",
+      "width": "50px",
+      "height": "50px"
+    },
+    "#ket-photo-clip[data-ke=\"triplekill\"]": {
+      "left": "687px",
+      "top": "760px",
+      "width": "215px",
+      "height": "194px"
+    },
+    "#ket-root[data-ke=\"triplekill\"] #ket-plate-role": {
+      "left": "676px",
+      "top": "961px",
+      "width": "22px",
+      "height": "24px"
+    },
+    "#ket-root[data-ke=\"triplekill\"] #ket-plate-name": {
+      "left": "722px",
+      "top": "960px",
+      "width": "183px",
+      "height": "26px",
+      "fontSize": "17px"
+    },
+    "#ket-root[data-ke=\"triplekill\"] #ket-plate-logo": {
+      "left": "933px",
+      "top": "947px",
+      "width": "50px",
+      "height": "50px"
+    },
+    "#ket-photo-clip[data-ke=\"maniac\"]": {
+      "left": "680px",
+      "top": "757px",
+      "width": "215px",
+      "height": "194px"
+    },
+    "#ket-root[data-ke=\"maniac\"] #ket-plate-role": {
+      "left": "703px",
+      "top": "961px",
+      "width": "22px",
+      "height": "24px"
+    },
+    "#ket-root[data-ke=\"maniac\"] #ket-plate-name": {
+      "left": "749px",
+      "top": "960px",
+      "width": "183px",
+      "height": "26px",
+      "fontSize": "17px"
+    },
+    "#ket-root[data-ke=\"maniac\"] #ket-plate-logo": {
+      "left": "960px",
+      "top": "943px",
+      "width": "50px",
+      "height": "50px"
+    },
+    "#ket-photo-clip[data-ke=\"savage\"]": {
+      "left": "854px",
+      "top": "757px",
+      "width": "215px",
+      "height": "194px"
+    },
+    "#ket-root[data-ke=\"savage\"] #ket-plate-role": {
+      "left": "817px",
+      "top": "961px",
+      "width": "22px",
+      "height": "24px"
+    },
+    "#ket-root[data-ke=\"savage\"] #ket-plate-name": {
+      "left": "863px",
+      "top": "960px",
+      "width": "183px",
+      "height": "26px",
+      "fontSize": "17px"
+    },
+    "#ket-root[data-ke=\"savage\"] #ket-plate-logo": {
+      "left": "1075px",
+      "top": "945px",
+      "width": "50px",
+      "height": "50px"
+    },
+    "#ket-root[data-ke=\"perfectturtle\"] #ket-plate-name": {
+      "left": "828px",
+      "top": "947px",
+      "width": "230px",
+      "height": "34px",
+      "fontSize": "17px"
+    },
+    "#ket-root[data-ke=\"perfectturtle\"] #ket-plate-logo": {
+      "left": "868px",
+      "top": "815px",
+      "width": "150px",
+      "height": "150px"
+    },
+    "#ket-photo-clip[data-ke=\"turtleslain\"]": {
+      "left": "590px",
+      "top": "773px",
+      "width": "202px",
+      "height": "193.3px"
+    },
+    "#ket-root[data-ke=\"turtleslain\"] #ket-plate-role": {
+      "left": "610px",
+      "top": "972px",
+      "width": "26px",
+      "height": "24px"
+    },
+    "#ket-root[data-ke=\"turtleslain\"] #ket-plate-name": {
+      "left": "660px",
+      "top": "968px",
+      "width": "190px",
+      "height": "28px",
+      "fontSize": "17px"
+    },
+    "#ket-root[data-ke=\"turtleslain\"] #ket-plate-logo": {
+      "left": "865px",
+      "top": "956px",
+      "width": "50px",
+      "height": "50px"
+    },
+    "#ket-root[data-ke=\"turtlesteal\"] #ket-plate-name": {
+      "left": "664px",
+      "top": "968px",
+      "width": "176px",
+      "height": "32px",
+      "fontSize": "17px"
+    },
+    "#ket-root[data-ke=\"turtlesteal\"] #ket-plate-logo": {
+      "left": "568px",
+      "top": "793px",
+      "width": "200px",
+      "height": "200px"
+    },
+    "#ket-root[data-ke=\"wipedout\"] #ket-plate-name": {
+      "left": "940px",
+      "top": "963px",
+      "width": "184px",
+      "height": "26px",
+      "fontSize": "17px"
+    },
+    "#ket-root[data-ke=\"wipedout\"] #ket-plate-logo": {
+      "left": "960px",
+      "top": "818px",
+      "width": "150px",
+      "height": "150px"
+    },
+    "#ket-photo-clip[data-ke=\"lordsteal\"]": {
+      "left": "582px",
+      "top": "768px",
+      "width": "185px",
+      "height": "177px"
+    },
+    "#ket-root[data-ke=\"lordsteal\"] #ket-plate-role": {
+      "left": "610px",
+      "top": "972px",
+      "width": "26px",
+      "height": "24px"
+    },
+    "#ket-root[data-ke=\"lordsteal\"] #ket-plate-name": {
+      "left": "660px",
+      "top": "968px",
+      "width": "190px",
+      "height": "28px",
+      "fontSize": "17px"
+    },
+    "#ket-root[data-ke=\"lordsteal\"] #ket-plate-logo": {
+      "left": "866px",
+      "top": "956px",
+      "width": "50px",
+      "height": "50px"
+    },
+    "#ket-photo-clip[data-ke=\"lordslain\"]": {
+      "left": "582px",
+      "top": "788px",
+      "width": "185px",
+      "height": "177px"
+    },
+    "#ket-root[data-ke=\"lordslain\"] #ket-plate-role": {
+      "left": "610px",
+      "top": "972px",
+      "width": "26px",
+      "height": "24px"
+    },
+    "#ket-root[data-ke=\"lordslain\"] #ket-plate-name": {
+      "left": "660px",
+      "top": "968px",
+      "width": "190px",
+      "height": "28px",
+      "fontSize": "17px"
+    },
+    "#ket-root[data-ke=\"lordslain\"] #ket-plate-logo": {
+      "left": "866px",
+      "top": "957px",
+      "width": "50px",
+      "height": "50px"
+    },
+    "#obb-cont": {
+      "left": "1664px",
+      "top": "165px",
+      "width": "256px",
+      "height": "122px"
+    },
+    "#obb-icon": {
+      "left": "1712px",
+      "top": "216px",
+      "width": "43px",
+      "height": "43px"
+    },
+    "#obb-title": {
+      "left": "1767px",
+      "top": "184px",
+      "width": "141px",
+      "height": "18px",
+      "fontSize": "12.5px"
+    },
+    "#obb-timer": {
+      "left": "1760px",
+      "top": "213px",
+      "width": "147px",
+      "height": "44px",
+      "fontSize": "40px"
+    },
+    "#scoreboard-gametime": {
+      "left": "960px",
+      "top": "112px",
+      "fontSize": "15px"
+    },
+    "#scoreboard-kills-c1": {
+      "left": "835px",
+      "top": "7px",
+      "fontSize": "34px"
+    },
+    "#scoreboard-kills-c2": {
+      "left": "1085px",
+      "top": "7px",
+      "fontSize": "34px"
+    },
+    "#scoreboard-tricode-c1": {
+      "left": "383px",
+      "top": "111px",
+      "fontSize": "15px"
+    },
+    "#scoreboard-tricode-c2": {
+      "left": "1537px",
+      "top": "111px",
+      "fontSize": "15px"
+    },
+    "#scoreboard-name-c1": {
+      "left": "455px",
+      "top": "33px",
+      "width": "350px",
+      "fontSize": "25px"
+    },
+    "#scoreboard-name-c2": {
+      "left": "1119px",
+      "top": "33px",
+      "width": "344px",
+      "fontSize": "25px"
+    },
+    "#scoreboard-turtle-c1": {
+      "left": "617px",
+      "top": "85px",
+      "fontSize": "19px"
+    },
+    "#scoreboard-lord-c1": {
+      "left": "697px",
+      "top": "85px",
+      "fontSize": "19px"
+    },
+    "#scoreboard-tower-c1": {
+      "left": "771px",
+      "top": "85px",
+      "fontSize": "19px"
+    },
+    "#scoreboard-gold-c1": {
+      "left": "499px",
+      "top": "85px",
+      "fontSize": "19px"
+    },
+    "#sb-goldlead-c1": {
+      "left": "516px",
+      "top": "115px",
+      "fontSize": "15px"
+    },
+    "#scoreboard-turtle-c2": {
+      "left": "1302px",
+      "top": "85px",
+      "fontSize": "19px"
+    },
+    "#scoreboard-lord-c2": {
+      "left": "1221px",
+      "top": "85px",
+      "fontSize": "19px"
+    },
+    "#scoreboard-tower-c2": {
+      "left": "1146px",
+      "top": "85px",
+      "fontSize": "19px"
+    },
+    "#scoreboard-gold-c2": {
+      "left": "1418px",
+      "top": "85px",
+      "fontSize": "19px"
+    },
+    "#sb-goldlead-c2": {
+      "left": "1400px",
+      "top": "115px",
+      "fontSize": "15px"
+    },
+    "#sb-score-c1": {
+      "left": "825px",
+      "top": "73px"
+    },
+    "#sb-score-c2": {
+      "left": "1040px",
+      "top": "73px"
+    },
+    "#sb-sponsor-loop": {
+      "left": "1590px",
+      "top": "6px"
+    },
+    "#sb-map": {
+      "left": "1786px",
+      "top": "101px"
+    },
+    "#sb-logo-c1": {
+      "left": "349px",
+      "top": "16px"
+    },
+    "#sb-logo-c2": {
+      "left": "1500px",
+      "top": "18px"
+    },
+    "#sb-mi-patch": {
+      "left": "1808px",
+      "top": "101px",
+      "width": "108px",
+      "height": "24px",
+      "fontSize": "11px"
+    },
+    "#sb-mi-casters": {
+      "left": "1603px",
+      "top": "101px",
+      "width": "182px",
+      "height": "24px",
+      "fontSize": "11px"
     }
   },
   "Draft::playoffs": {

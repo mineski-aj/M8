@@ -9202,10 +9202,12 @@
       } catch (e) {}
       return isPreviewFrame ? Object.assign({ campid: 1 }, MVM_SAMPLE) : null;   /* preview with no feed: sample; on air with no feed: nothing to show */
     }
-    function mvmSetIcon(id, url) {
+    /* keepEmpty (M8 equipment slots): an empty / broken slot stays visible so its EMPTY_ITEMSLOT background shows instead of vanishing */
+    function mvmSetIcon(id, url, keepEmpty) {
       const el = document.getElementById(id);
-      el.onerror = () => { el.style.visibility = 'hidden'; };
-      el.style.visibility = url ? '' : 'hidden';
+      const keep = !!keepEmpty && document.documentElement.getAttribute('data-pg-m8') === '1';
+      el.onerror = () => { if (keep) el.removeAttribute('src'); else el.style.visibility = 'hidden'; };
+      el.style.visibility = (url || keep) ? '' : 'hidden';
       if (url) el.src = url; else el.removeAttribute('src');
     }
     function mvmFitName(el) {
@@ -9354,7 +9356,7 @@
       const rm = pl.rune_map || {};
       [pl.rune_id, pl.rune_map_1 || rm['1'], pl.rune_map_2 || rm['2'], pl.rune_map_3 || rm['3']].forEach((r, i) => mvmSetIcon('mvm-rune-' + i, mvRuneUrl(r)));
       const items = pl.equip_list || [];
-      for (let i = 0; i < 6; i++) mvmSetIcon('mvm-item-' + i, items[i] && items[i].value ? '/assets/game/items/' + items[i].value + '.png' : '');
+      for (let i = 0; i < 6; i++) mvmSetIcon('mvm-item-' + i, items[i] && items[i].value ? '/assets/game/items/' + items[i].value + '.png' : '', true);
     }
     let mvmPotm = false;   /* true = Player of the Match title (showPotmScene), false = MVP */
     function showPotmScene() { mvmPotm = true; return mvmShowImpl(); }

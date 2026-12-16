@@ -81,6 +81,18 @@ router.get('/overlay/tvc-version/:v', (req, res) => {
   try { fs.writeFileSync(TVC_VERSION_FILE, JSON.stringify({ version: v })); } catch (e) { console.warn('[tvc version] save failed:', e.message); }
   res.set({ 'Cache-Control': 'no-store' }).json({ ok: true, version: v });
 });
+// M8 Today's Schedule design: 1 = the grid / list, 2 = the Tomorrow-style bottom strip. Persisted; Fullscreen.html polls GET, the Control card's V2 button sets it.
+const SCHED_VER_FILE = require('path').join(__dirname, '..', 'data', 'schedule_version.json');
+let schedVersion = 1;
+try { const v = parseInt(JSON.parse(fs.readFileSync(SCHED_VER_FILE, 'utf8')).version, 10); if (v === 1 || v === 2) schedVersion = v; } catch {}
+router.get('/overlay/schedule-version', (req, res) => res.set({ 'Cache-Control': 'no-store' }).json({ version: schedVersion }));
+router.get('/overlay/schedule-version/:v', (req, res) => {
+  const v = parseInt(req.params.v, 10);
+  if (v !== 1 && v !== 2) return res.status(400).json({ error: 'version must be 1 or 2' });
+  schedVersion = v;
+  try { fs.writeFileSync(SCHED_VER_FILE, JSON.stringify({ version: v })); } catch (e) { console.warn('[schedule version] save failed:', e.message); }
+  res.set({ 'Cache-Control': 'no-store' }).json({ ok: true, version: v });
+});
 // M8 Today's Schedule: show the match title ("MATCH 1 - BO3") above the time. Persisted; Fullscreen.html polls GET, the Control card's checkbox sets it.
 const SCHED_TITLE_FILE = require('path').join(__dirname, '..', 'data', 'schedule_title.json');
 let schedTitleOn = false;
@@ -125,11 +137,27 @@ function scheduleCount(slide) {
   else { const ex = (ms.todaySlides || [])[slide - 1] || {}; n = parseInt(ex.count, 10); n = (n >= 1 && n <= 10) ? n : 3; list = ex.matches || []; }
   return Math.min(10, n);   // every match up to the count (an unpicked team shows as TBD); 10 = the M8 Today's Schedule grid
 }
-function scheduleInfo() { return { index: state.scheduleHighlight, count: scheduleCount(), slide: state.scheduleSlide, slides: scheduleSlides() }; }
+state.schedulePage = 0;   // page cursor of the Today's "Next" button (steps pages, then slides)
+function schedulePp() { return (require('../lib/theme').getTheme() === 'playoffs' && schedVersion === 2) ? 4 : 3; }
+function schedulePages() {
+  const n = scheduleCount(), M8 = require('../lib/theme').getTheme() === 'playoffs';
+  if (M8) return schedVersion === 2 ? Math.max(1, Math.ceil(n / 4)) : (n === 10 ? 1 : Math.max(1, Math.ceil(n / 3)));
+  return (n < 9 && n !== 4) ? Math.ceil(n / 3) : 1;
+}
+function scheduleInfo() { return { index: state.scheduleHighlight, count: scheduleCount(), slide: state.scheduleSlide, slides: scheduleSlides(), page: state.schedulePage, pages: schedulePages() }; }
 function scheduleBroadcast() {
+  { const pg = schedulePages(); if (state.scheduleHighlight > 0 && pg > 1) state.schedulePage = Math.floor((state.scheduleHighlight - 1) / schedulePp()); else if (state.schedulePage >= pg) state.schedulePage = 0; }   // the page follows the highlight cursor
   const msg = 'event: fullscreen\ndata: ' + JSON.stringify(Object.assign({ name: 'schedule', action: 'highlight' }, scheduleInfo())) + '\n\n';
   state.overlayClients.forEach(c => { try { c.write(msg); } catch {} });
 }
+router.get('/overlay/fullscreen/schedule/page-next', (req, res) => {   // Today's "Next": page -> page -> next slide -> ... -> slide 1 (like Tomorrow's)
+  const t = scheduleInfo();
+  if (t.page + 1 < t.pages) state.schedulePage = t.page + 1;
+  else { state.schedulePage = 0; if (t.slides > 1) { state.scheduleSlide = (t.slide + 1) % t.slides; state.scheduleHighlight = 0; } }
+  const msg = 'event: fullscreen\ndata: ' + JSON.stringify(Object.assign({ name: 'schedule', action: 'page' }, scheduleInfo())) + '\n\n';
+  state.overlayClients.forEach(c => { try { c.write(msg); } catch {} });
+  res.set({ 'Cache-Control': 'no-store' }).json(Object.assign({ ok: true }, scheduleInfo()));
+});
 router.get('/overlay/schedule-highlight', (req, res) => {
   res.set({ 'Cache-Control': 'no-store' }).json(scheduleInfo());
 });
@@ -185,7 +213,7 @@ router.get('/overlay/fullscreen/schedule/next', (req, res) => {
       if (k !== name && state.fullscreens[k]) { state.fullscreens[k] = false; state.overlayClients.forEach(c => { try { c.write('event: fullscreen\ndata: ' + JSON.stringify({ name: k, action: 'hide' }) + '\n\n'); } catch {} }); }
     });
     state.fullscreens[name] = action === 'show';
-    if (name === 'schedule' && action === 'show') { state.scheduleHighlight = 0; state.scheduleSlide = 0; }
+    if (name === 'schedule' && action === 'show') { state.scheduleHighlight = 0; state.scheduleSlide = 0; state.schedulePage = 0; }
     if (name === 'tomorrow' && action === 'show') state.tomorrowPos = { slide: 0, page: 0 };   // every fresh show starts with nothing highlighted
     state.overlayClients.forEach(c => { try { c.write('event: fullscreen\ndata: ' + JSON.stringify({ name, action }) + '\n\n'); } catch {} });
     res.set({ 'Cache-Control': 'no-store' }).json({ ok: true, name, action });

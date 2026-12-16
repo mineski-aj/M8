@@ -112,7 +112,7 @@ function objSpawnEnqueue(kind, force) {
 
 function objSpawnUpdate(data) {
   var gameTime = data.game_time;
-  if (typeof gameTime !== 'number') return;
+  if (typeof gameTime !== 'number') { if (typeof obbUpdate === 'function') obbUpdate(null, null); return; }
 
   /* Refresh guard — if this page load's very first poll already reads a
      game_time past the turtle→Lord transform point, that transform
@@ -178,6 +178,14 @@ function objSpawnUpdate(data) {
       objSpawnEnqueue('lord');
     }
     prevLordLeft = lordLeft;
+  }
+
+  /* M8 timer bug (overlay-objbug.js): seconds left until each objective spawns */
+  if (typeof obbUpdate === 'function') {
+    var obbT = (!turtleDisabledForMatch && typeof data.tortoise_left_time === 'number') ? data.tortoise_left_time : -1;
+    var obbL = pendingLordGameTime != null ? pendingLordGameTime - gameTime
+             : (firstLordHandled && typeof lordLeft === 'number') ? lordLeft : -1;
+    obbUpdate(obbT, obbL);
   }
 }
 registerPollHandler(objSpawnUpdate);

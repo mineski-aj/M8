@@ -2637,6 +2637,20 @@
     cb.addEventListener('click', function () { copyRoute('/overlay/fullscreen/schedule/next', "Today's Schedule highlight route", cb); });
     var readout = el('span', '', ''); readout.style.cssText = 'font-size:12px;color:#889;';
     wrap.appendChild(btn); wrap.appendChild(cb); wrap.appendChild(readout);
+    var nbtn = el('button', 'btn btn-show', 'Next');   /* pages like Tomorrow's Next: next page, then the next slide … back to slide 1 */
+    nbtn.title = 'Next page, then the next slide … back to slide 1 (V2: 4 matches per page).';
+    nbtn.addEventListener('click', function () { fetch('/overlay/fullscreen/schedule/page-next', { cache: 'no-store' }).catch(function () {}); });
+    var ncb = document.createElement('button'); ncb.className = 'btn btn-copy'; ncb.title = "Copy Today's Schedule next-page route"; ncb.innerHTML = '<span class="copy-icon">⧉</span>';
+    ncb.addEventListener('click', function () { copyRoute('/overlay/fullscreen/schedule/page-next', "Today's Schedule next-page route", ncb); });
+    wrap.appendChild(nbtn); wrap.appendChild(ncb);
+    if (currentTheme === 'playoffs') {   /* M8: V1 / V2 design switch (GET /overlay/schedule-version[/1|2]); green = V2 (Tomorrow-style bottom strip), red = V1 */
+      var vb = el('button', 'btn', 'V2'), vcur = 1;
+      vb.style.cssText = 'padding:4px 14px;font-size:12px;font-weight:700;';
+      var paintV = function (v) { vcur = v; vb.style.background = v === 2 ? '#1f5a30' : '#5a2020'; vb.style.borderColor = v === 2 ? '#3fcf6a' : '#e05252'; vb.style.color = v === 2 ? '#7dffa6' : '#ff9a9a'; vb.title = v === 2 ? 'V2 (bottom strip, like Tomorrow) is on — click for V1' : 'V1 (grid / list) is on — click for V2 (bottom strip, like Tomorrow)'; };
+      vb.addEventListener('click', function () { fetch('/overlay/schedule-version/' + (vcur === 2 ? 1 : 2), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { paintV(d.version); }).catch(function () {}); });
+      paintV(1); wrap.appendChild(vb);
+      fetch('/overlay/schedule-version', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { paintV(d.version); }).catch(function () {});
+    }
     if (currentTheme === 'playoffs') {   /* M8: optional match title ("MATCH 1 - BO3") above the time — server setting GET /overlay/schedule-title[/on|off] */
       var lab = el('label', '', ''); lab.style.cssText = 'flex-basis:100%;display:flex;align-items:center;gap:8px;font-size:13px;color:#cfd3ea;cursor:pointer;';
       var chk = document.createElement('input'); chk.type = 'checkbox'; chk.style.cssText = 'width:16px;height:16px;accent-color:#3fcf6a;cursor:pointer;';
@@ -2702,7 +2716,7 @@
   dashboardSSE.addEventListener('fullscreen', function (e) {
     try {
       var d = JSON.parse(e.data);
-      if (d.action === 'highlight') { scheduleReadout(d); return; }
+      if (d.action === 'highlight' || (d.name === 'schedule' && d.action === 'page')) { scheduleReadout(d); return; }
       if (d.action === 'page') { tomorrowReadout(d); return; }   // Tomorrow's Schedule cursor moved   // Today's Schedule cursor moved — not a show/hide
       setFullscreenScene(d.name, d.action === 'show');
       if (d.name === 'tomorrow' && d.action === 'show') fetch('/overlay/tomorrow-page', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(tomorrowReadout).catch(function () {});
@@ -4197,7 +4211,6 @@
   function postMct() { return currentTheme === 'mct' || currentTheme === 'playoffs'; }
   function ingameTrimmed() { return currentTheme === 'mct' || currentTheme === 'playoffs'; }
   function mctFilter(ov, list, keyName, hidden) {
-    if (currentTheme === 'playoffs' && ov.id === 'fullscreen') return list.filter(function (x) { return x[keyName] !== 'fs_waiting'; });   /* M8 doesn't use the Waiting Screen (for now) */
     return (ingameTrimmed() && ov.id === 'mploverlay7') ? list.filter(function (x) { return hidden.indexOf(x[keyName]) === -1; }) : list;
   }
   function buildControlBody(ov) {
@@ -4911,8 +4924,8 @@
     '#scoreboard-kills-c2':   { left: 1085,    top: 7,       fontSize: 34 },
     '#scoreboard-tricode-c1': { left: 383,     top: 111,     fontSize: 15 },
     '#scoreboard-tricode-c2': { left: 1537,    top: 111,     fontSize: 15 },
-    '#scoreboard-name-c1':    { left: 458,     top: 33,      fontSize: 25 },
-    '#scoreboard-name-c2':    { left: 1459,    top: 33,      fontSize: 25 },
+    '#scoreboard-name-c1':    { left: 452,     top: 33,      width: 350, fontSize: 25 },
+    '#scoreboard-name-c2':    { left: 1119,    top: 33,      width: 344, fontSize: 25 },
     '#scoreboard-turtle-c1':  { left: 617,     top: 85,      fontSize: 19 },
     '#scoreboard-lord-c1':    { left: 697,     top: 85,      fontSize: 19 },
     '#scoreboard-tower-c1':   { left: 771,     top: 85,      fontSize: 19 },
@@ -7652,6 +7665,23 @@
   EDIT_CONFIGS.fs_tmr9   = fsSchedConfig('tmr', "Tomorrow's Schedule", 'nine',  'fs_tmr9',   '__edTomorrow9');
   EDIT_CONFIGS.fs_tmr4   = fsSchedConfig('tmr', "Tomorrow's Schedule", 'four',  'fs_tmr4',   '__edTomorrow4');
   EDIT_CONFIGS.fs_tmr3   = fsSchedConfig('tmr', "Tomorrow's Schedule", 'three', 'fs_tmr3',   '__edTomorrow3');
+  /* M8 Today's Schedule V2 (Fullscreen.html #schedule.v2, ids #sch-v2-* / #sch-stage-txt / #sch-day-txt / #sch-v1..4): shadow + header text + 4 match boxes with narrative */
+  (function () {
+    var els = [], defs = {};
+    els.push({ group: 'Shadow', id: '#sch-v2-shadow', name: 'Shadow (full frame)' }); defs['#sch-v2-shadow'] = { left: 0, top: 0, width: 1920, height: 1080 };
+    els.push({ group: 'Title', id: '#sch-v2-title', name: "Header Text (Today's Schedule)" }); defs['#sch-v2-title'] = { left: 35, top: 831, width: 499, height: 201 };
+    els.push({ group: 'Stage', id: '#sch-stage-txt', name: 'Stage Text (red)' }); defs['#sch-stage-txt'] = { left: 53, top: 1006, width: 240, height: 30 };
+    els.push({ group: 'Day', id: '#sch-day-txt', name: 'Day Text (red)' }); defs['#sch-day-txt'] = { left: 303, top: 1006, width: 230, height: 30 };
+    for (var k = 0; k < 4; k++) {
+      var id = '#sch-v' + (k + 1), lid = id + ' .sc-mlab', nid = id + ' .sc-mnar', ntid = id + ' .sc-mnart';
+      els.push({ group: 'Match ' + (k + 1), id: id, name: 'Match ' + (k + 1) + ' Box' }); defs[id] = { left: [573, 903, 1232, 1562][k], top: 907 };
+      els.push({ group: 'Match ' + (k + 1) + ' Title', id: lid, name: 'Match ' + (k + 1) + ' Title Text' }); defs[lid] = { left: 53, top: 9, width: 200, height: 20, fontSize: 9 };
+      els.push({ group: 'Match ' + (k + 1) + ' Narrative', id: nid, name: 'Match ' + (k + 1) + ' Narrative Banner' }); defs[nid] = { left: 0, top: -69, width: 307, height: 106 };
+      els.push({ group: 'Match ' + (k + 1) + ' Narrative Text', id: ntid, name: 'Match ' + (k + 1) + ' Narrative Text' }); defs[ntid] = { left: 14, top: -28, width: 279, height: 31, fontSize: 12 };
+    }
+    EDIT_CONFIGS.fs_sched_m8v2 = { label: "Today's Schedule V2 — M8 (4 per page) · Fullscreen", themeOnly: 'playoffs', file: 'Fullscreen.html', styleFile: 'Fullscreen',
+      defaultsKey: 'sb_edit_defaults_fs_sched_m8v2', elements: els, defaults: defs, preFn: '__edScheduleV2', showFn: '__edScheduleV2' };
+  })();
   EDIT_CONFIGS.fs_tmr9.themeOnly = 'mct'; EDIT_CONFIGS.fs_tmr4.themeOnly = 'mct'; EDIT_CONFIGS.fs_tmr3.themeOnly = 'mct';
 
   /* ── Rebroadcast: Lower Thirds (LowerThirds.html, styleFile 'LowerThirds'; REBROADCAST mode only) ──
@@ -7789,7 +7819,28 @@
   })();
 
   /* Waiting Lobby (Fullscreen.html #lobby): the two IGN text boxes — the Edit preview shows ThePiscesOwl on both sides; the name auto-shrinks to fit its box width */
-  EDIT_CONFIGS.fs_waiting.themeOnly = 'mct';   /* M8 has no Waiting Screen */
+  EDIT_CONFIGS.fs_waiting.themeOnly = 'mct';   /* M8 has its own Waiting Screen config below */
+  (function () {   /* M8 Waiting Screen (Fullscreen.html #waiting.m8ws): shadow, separator, timer, COMING UP, red stage/day, sponsor box + logo, 4 match boxes with narrative */
+    var els = [], defs = {};
+    function add(g, id, n, d) { els.push({ group: g, id: id, name: n }); defs[id] = d; }
+    add('Shadow', '#ws-shadow', 'Shadow (full frame)', { left: 0, top: 0, width: 1920, height: 1080 });
+    add('Separator', '#ws-sep', 'Separator (line + flame)', { left: 35, top: 991, width: 499, height: 41 });
+    add('Timer', '#waiting.m8ws #wt-timer', 'Timer (gold)', { left: 35, top: 845 });
+    add('Coming Up', '#waiting.m8ws #wt-comingup', 'Coming Up Text', { left: 53, top: 818 });
+    add('Stage', '#wsc-stage-txt', 'Stage Text (red)', { left: 53, top: 1006, width: 240, height: 30 });
+    add('Day', '#wsc-day-txt', 'Day Text (red)', { left: 303, top: 1006, width: 230, height: 30 });
+    add('Sponsor Box', '#ws-spbox', 'Sponsor Container', { left: 1636, top: 48, width: 249, height: 129 });
+    add('Sponsor Logo', '#waiting.m8ws #sp-logo', 'Sponsor Logo', { left: 1652, top: 62, width: 217, height: 100 });
+    for (var k = 0; k < 4; k++) {
+      var id = '#wsc-v' + (k + 1), lid = id + ' .sc-mlab', nid = id + ' .sc-mnar', ntid = id + ' .sc-mnart';
+      add('Match ' + (k + 1), id, 'Match ' + (k + 1) + ' Box', { left: [573, 903, 1232, 1562][k], top: 907 });
+      add('Match ' + (k + 1) + ' Title', lid, 'Match ' + (k + 1) + ' Title Text', { left: 53, top: 9, width: 200, height: 20, fontSize: 9 });
+      add('Match ' + (k + 1) + ' Narrative', nid, 'Match ' + (k + 1) + ' Narrative Banner', { left: 0, top: -69, width: 307, height: 106 });
+      add('Match ' + (k + 1) + ' Narrative Text', ntid, 'Match ' + (k + 1) + ' Narrative Text', { left: 14, top: -28, width: 279, height: 31, fontSize: 12 });
+    }
+    EDIT_CONFIGS.fs_waiting_m8 = { label: 'Waiting Screen — M8 · Fullscreen', themeOnly: 'playoffs', file: 'Fullscreen.html', styleFile: 'Fullscreen',
+      defaultsKey: 'sb_edit_defaults_fs_waiting_m8', elements: els, defaults: defs, preFn: '__edWaitingM8', showFn: '__edWaitingM8' };
+  })();
   EDIT_CONFIGS.fs_lobby = {
     themeOnly: 'mct',
     label: 'Waiting Lobby · Fullscreen', file: 'Fullscreen.html', styleFile: 'Fullscreen', defaultsKey: 'sb_edit_defaults_fs_lobby',
@@ -7852,6 +7903,40 @@
       defaults: defs, showFn: 'previewKe_' + ev[0]
     };
   });
+
+
+  /* Ingame Kill Events (M8): per event the player photo box, role icon, IGN box and team logo are each their own Edit row (#ket-root[data-ke="<event>"] <id>); boxes measured from assets/webm/motion/M8/Preview. Geometry = mploverlay_v7.css "M8 KILL EVENTS". */
+  (function () {
+    var G = {"firstblood":{"role":[826,961,22,24],"name":[872,960,183,26],"logo":[1099,961,26,26],"photo":[816,751,215,194]},"doublekill":{"role":[643,961,22,24],"name":[689,960,183,26],"logo":[916,961,26,26],"photo":[633,751,215,194]},"triplekill":{"role":[676,961,22,24],"name":[722,960,183,26],"logo":[949,961,26,26],"photo":[666,751,215,194]},"maniac":{"role":[703,961,22,24],"name":[749,960,183,26],"logo":[976,961,26,26],"photo":[693,751,215,194]},"savage":{"role":[817,961,22,24],"name":[863,960,183,26],"logo":[1090,961,26,26],"photo":[807,751,215,194]},"lordslain":{"role":[610,972,26,24],"name":[660,968,190,28],"logo":[882,971,26,26],"photo":[582,768,185,177]},"lordsteal":{"role":[610,972,26,24],"name":[660,968,190,28],"logo":[882,971,26,26],"photo":[582,768,185,177]},"turtleslain":{"role":[610,972,26,24],"name":[660,968,190,28],"logo":[882,971,26,26],"photo":[582,768,185,177]},"wipedout":{"name":[865,960,184,26],"logo":[1084,958,28,28]},"perfectturtle":{"name":[820,950,230,34],"logo":[891,848,90,80]},"turtlesteal":{"name":[652,963,176,32],"logo":[880,961,34,34]}};
+    var NAMES = {"firstblood":"First Blood","doublekill":"Double Kill","triplekill":"Triple Kill","maniac":"Maniac","savage":"Savage","lordslain":"Lord Slain","lordsteal":"Lord Steal","turtleslain":"Turtle Slain","wipedout":"Wiped Out","perfectturtle":"Perfect Turtle","turtlesteal":"Turtle Steal"};
+    var NM = {"photo":["Player Photo","#ket-photo-clip"],"role":["Player Role Icon","#ket-plate-role"],"name":["Player IGN","#ket-plate-name"],"logo":["Team Logo","#ket-plate-logo"]};
+    Object.keys(G).forEach(function (ev) {
+      var els = [], defs = {};
+      ['photo', 'role', 'name', 'logo'].forEach(function (k) {
+        var b = G[ev][k]; if (!b) return;
+        var sel = k === 'photo' ? '#ket-photo-clip[data-ke="' + ev + '"]' : '#ket-root[data-ke="' + ev + '"] ' + NM[k][1];
+        var nmTxt = (k === 'name' && /^(wipedout|perfectturtle|turtlesteal)$/.test(ev)) ? 'Team Tricode' : NM[k][0];
+        els.push({ group: nmTxt, id: sel, name: nmTxt });
+        defs[sel] = { left: b[0], top: b[1], width: b[2], height: b[3] };
+        if (k === 'name') defs[sel].fontSize = 17;
+      });
+      EDIT_CONFIGS['ke8_' + ev] = { label: NAMES[ev] + ' · Ingame Kill Events (M8)', themeOnly: 'playoffs', file: 'ingame.html', styleFile: 'mploverlay_v7',
+        defaultsKey: 'sb_edit_defaults_ke8_' + ev, elements: els, defaults: defs, showFn: 'previewKe_' + ev };
+    });
+    Object.keys(EDIT_CONFIGS).forEach(function (k) { if (/^ke_/.test(k)) EDIT_CONFIGS[k].themeOnly = 'mct'; });
+  })();
+
+  /* Ingame Objective Timer Bug (M8): TURTLE / LORD TIME bug, every element its own row (overlay-objbug.js; geometry = mploverlay_v7.css "M8 OBJECTIVE TIMER BUG") */
+  (function () {
+    var els = [{ group: 'Container', id: '#obb-cont', name: 'Container' }, { group: 'Icon', id: '#obb-icon', name: 'Turtle / Lord Icon' },
+               { group: 'Title', id: '#obb-title', name: 'Title (TURTLE TIME / LORD TIME)' }, { group: 'Timer', id: '#obb-timer', name: 'Timer (00:20)' }];
+    var defs = { '#obb-cont': { left: 1664, top: 165, width: 256, height: 122 }, '#obb-icon': { left: 1712, top: 216, width: 43, height: 43 },
+                 '#obb-title': { left: 1770, top: 184, width: 141, height: 18, fontSize: 12.5 }, '#obb-timer': { left: 1760, top: 213, width: 147, height: 44, fontSize: 40 } };
+    [['turtle', 'Turtle'], ['lord', 'Lord']].forEach(function (k) {
+      EDIT_CONFIGS['obb_' + k[0]] = { label: k[1] + ' Timer Bug (M8) · Ingame', themeOnly: 'playoffs', file: 'ingame.html', styleFile: 'mploverlay_v7',
+        defaultsKey: 'sb_edit_defaults_obb', elements: els, defaults: defs, showFn: 'previewObb_' + k[0] };
+    });
+  })();
 
   /* End Credits (Fullscreen.html #credits): every element its own selector; the reel box is the scrolling panel (its size also sets the fade mask) */
   EDIT_CONFIGS.fs_credits = {

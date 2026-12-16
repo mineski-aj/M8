@@ -54,7 +54,7 @@ var KILL_EVENT_SPONSOR_SLOT = { 'firstblood.webm': 'firstblood', 'doublekill.web
 /* Saved placement (Sponsors tab ⚙) for the event now playing: applied to the logo box, cleared when the event has none */
 function killEventApplyPlacement(video) {
   var p = KILL_EVENT_SPONSOR_SLOT[video] ? EventSponsors.place(KILL_EVENT_SPONSOR_SLOT[video]) : null;
-  if (killEventIsMct()) {
+  if (killEventIsKet()) {
     var img = document.getElementById('ket-sponsor-img'); if (!img) return;
     var pill = document.getElementById('ket-sponsor');
     var pl = pill ? pill.offsetLeft : 986, pt = pill ? pill.offsetTop : 998;   /* the logo is a child of the pill: convert canvas px to pill-relative */
@@ -83,7 +83,7 @@ function killEventSponsorLogo(video) {
   if (!KILL_EVENT_SPONSORS_ENABLED) return null;
   /* MCT: the sponsor pill shows on every event that has a player popup (the reference has it on Triple Kill AND Lord Slain); an event with its own
      slot uses it, everything else falls back to the Triple Kill sponsor. */
-  if (killEventIsMct()) {
+  if (killEventIsKet()) {
     var mu = EventSponsors.get(KILL_EVENT_SPONSOR_SLOT[video] || 'triplekill');   /* each event has its own slot now — empty = no sponsor on that event */
     return (mu && mu !== 'builtin') ? mu : null;
   }
@@ -157,7 +157,7 @@ var KILL_EVENT_PAUSE = {
 function killEventPauseCfg(video) {
   var cfg = KILL_EVENT_PAUSE[video];
   if (!cfg) return cfg;
-  if (killEventIsMct()) return null;   /* MCT videos are timed as delivered — no freeze-and-hold */
+  if (killEventIsKet()) return null;   /* MCT / M8 videos are timed as delivered — no freeze-and-hold */
   var theme = document.documentElement.getAttribute('data-theme');
   /* Playoffs — the new webms are already longer; no freeze-and-hold. */
   if (theme === '10th_anniversary' || theme === 'playoffs') {
@@ -179,7 +179,7 @@ function killEventPauseCfg(video) {
    KILL_POP_DELAY_MS, so the hold timer = PLAYOFFS_POP_OUT_AT_MS - delay. */
 var KILL_PLAYOFFS_POP_OUT_AT_MS = 2650;
 function killEventHoldExtensionMs(video) {
-  if (killEventIsMct()) return KILL_MCT_HOLD_MS - KILL_POP_HOLD_MS;   /* popup stays up until ~3.2 s of the 4 s clip */
+  if (killEventIsKet()) return KILL_MCT_HOLD_MS - KILL_POP_HOLD_MS;   /* popup stays up until ~3.2 s of the 4 s clip */
   if (killEventIsPlayoffs()) {
     return KILL_PLAYOFFS_POP_OUT_AT_MS - KILL_POP_DELAY_MS - KILL_POP_HOLD_MS;
   }
@@ -213,7 +213,24 @@ var KILL_EVENT_MCT_VIDEO = {
   'turtlesteal.webm':  'C17-TURTLE STEAL.webm',
   'lordevolve.webm':   'C32-LORD EVOLVE.webm',   /* plays once at 18:00 game time (lib/pollers.js) — no player popup */
 };
+/* ── M8 theme ── own videos in assets/webm/motion/M8/ (same popup pieces as MCT, M8 plates). No video = the event is skipped (Lord Spawn / Turtle Spawn / Lord Evolve / Perfect Lord still missing). */
+function killEventIsM8() { var h = document.documentElement; return h.getAttribute('data-theme') === 'playoffs' && h.getAttribute('data-theme-name') !== 'mct'; }
+function killEventIsKet() { return killEventIsMct() || killEventIsM8(); }
+var KILL_EVENT_M8_VIDEO = {
+  'firstblood.webm':   'C07-FIRST BLOOD.webm',
+  'doublekill.webm':   'C08-DOUBLE KILL.webm',
+  'triplekill.webm':   'C09-TRIPLE KILL.webm',
+  'maniac.webm':       'C10-MANIAC.webm',
+  'savage.webm':       'C11-SAVAGE.webm',
+  'lordslain.webm':    'C12-LORD SLAIN.webm',
+  'wipedout.webm':     'C12-WIPED OUT.webm',
+  'lordsteal.webm':    'C13-LORD STEAL.webm',
+  'turtleslain.webm':  'C13-TURTLE SLAIN.webm',
+  'perfectturtle.webm':'C14-PERFECT TURTLE.webm',
+  'turtlesteal.webm':  'C14-TURTLE STEAL.webm',
+};
 function killEventVideoPath(video) {
+  if (killEventIsM8() && KILL_EVENT_M8_VIDEO[video]) return 'assets/webm/motion/M8/' + encodeURIComponent(KILL_EVENT_M8_VIDEO[video]);
   if (killEventIsMct() && KILL_EVENT_MCT_VIDEO[video]) return 'assets/webm/motion/mct/' + encodeURIComponent(KILL_EVENT_MCT_VIDEO[video]);
   if (killEventIsPlayoffs() && KILL_EVENT_PLAYOFFS_VIDEO[video]) {
     return 'assets/overlay/ingame/playoffs/motion/' + KILL_EVENT_PLAYOFFS_VIDEO[video];
@@ -468,6 +485,8 @@ function showKillEventTeamLogo(camp, extraHoldMs, tricodeOverride) {
    plate baked into the video's bottom edge gets [team logo][role tile][name]. Wiped Out has no player — its small centre plate gets the wiping
    team's logo + tricode. A "SPONSORED BY" pill (event sponsor of the page's ?set=, see overlay-eventsponsors.js) sits right of the plate.
    All pieces are real DOM children of #ket-root (own ids) and pop with the same timing as the classic popup. */
+/* the per-event hook goes on #ket-root AND on #ket-photo-clip (the clip is not a child of #ket-root) */
+function ketSetKe(ev) { document.getElementById('ket-root').setAttribute('data-ke', ev); var c = document.getElementById('ket-photo-clip'); if (c) c.setAttribute('data-ke', ev); }
 var ketEls = null;
 function ketInit() {
   if (ketEls) return ketEls;
@@ -498,7 +517,7 @@ function ketSetTeamLogo(img, tricode, normal) {
   var t = encodeURIComponent(String(tricode).toUpperCase());
   img.style.visibility = '';
   img.onerror = function() { img.onerror = function() { img.style.visibility = 'hidden'; }; img.src = '/assets/team/logos/' + t + '.png'; };
-  img.src = '/assets/team/logos/' + t + '.png';
+  img.src = '/assets/team/logos/' + t + (killEventIsM8() && !normal ? '_3' : '') + '.png';   /* M8: white logo first, plain as the fallback */
 }
 function ketTricodeOf(camp) {
   if (!lastData || !lastData.camp_list) return '';
@@ -538,6 +557,17 @@ function ketRoleGlyph(roleNum) {
     im.onerror = function() { res(''); };
     im.src = '/assets/overlay/M8/Ingame/mct_item' + lane + '.png';
   }));
+}
+/* role glyph (M8: the GOLD lane glyph used as a mask on a red fill; MCT: cut from the Item Check art) */
+var KET_M8_LANE = ['EXP LANE', 'JUNGLER', 'MID LANE', 'ROAMER', 'GOLD LANE'];
+function ketApplyRole(e, role) {
+  if (killEventIsM8()) {
+    var ln = KET_M8_LANE[(role || 0) - 1], g = e.roleGlyph;
+    var u = ln ? 'url("/assets/overlay/M8/Role/GOLD/' + encodeURIComponent(ln) + '.webp")' : 'none';
+    g.style.webkitMaskImage = g.style.maskImage = u;
+    return;
+  }
+  ketRoleGlyph(role).then(function(gl) { e.roleGlyph.style.backgroundImage = gl ? 'url(' + gl + ')' : 'none'; });
 }
 /* sponsor art is a full 1920x1080 canvas with the logo somewhere on it — crop to the logo's own bounding box so it fits the pill */
 var ketCropCache = {};
@@ -606,6 +636,7 @@ function ketMaskFor(video) {
 }
 function ketApplyMask(video) {
   var e = ketInit();
+  if (killEventIsM8()) { e.photoClip.style.webkitMaskImage = e.photoClip.style.maskImage = 'none'; return; }   /* M8: the photo is simply cropped at the plate's top edge */
   ketMaskFor(video).then(function(m) {
     var v = m ? 'url(' + m + ')' : 'none';
     e.photoClip.style.webkitMaskImage = e.photoClip.style.maskImage = v;
@@ -627,12 +658,12 @@ function ketShowPlayer(playerName, role, camp, sponsorLogo, extraHoldMs) {
   ketApplyMask(killEventCurrent);
   killShowTimer = setTimeout(function() {
     killShowTimer = null;
-    document.getElementById('ket-root').setAttribute('data-ke', String(killEventCurrent || '').replace(/.webm$/, ''));   /* per-event Edit placement hook (Ingame Kill Events) */
+    ketSetKe(String(killEventCurrent || '').replace(/.webm$/, ''));   /* per-event Edit placement hook (Ingame Kill Events) */
     e.photo.style.visibility = '';
     e.photo.src = 'assets/photo/hires/FRONT_web/' + encodeURIComponent(playerName) + '_FRONT.webp';   /* MCT uses the FRONT pose */
     ketSetName(e.name, playerName, 6);
     ketSetTeamLogo(e.logo, ketTricodeOf(camp));
-    ketRoleGlyph(role).then(function(g) { e.roleGlyph.style.backgroundImage = g ? 'url(' + g + ')' : 'none'; });
+    ketApplyRole(e, role);
     var showSponsor = function(src) { if (src) { e.sponsorImg.src = src; e.sponsor.classList.add('ket-in'); } };
     e.wo.classList.remove('ket-in');
     [e.photoClip, e.logo, e.role, e.name].forEach(function(n) { n.classList.add('ket-in'); });
@@ -640,6 +671,31 @@ function ketShowPlayer(playerName, role, camp, sponsorLogo, extraHoldMs) {
     killBounceTimer = setTimeout(function() {
       killBounceTimer = null; e.photo.classList.remove('ke-bounce'); void e.photo.offsetWidth; e.photo.classList.add('ke-bounce');
     }, KILL_POP_ENTER_MS);
+    killHoldTimer = setTimeout(function() { killHoldTimer = null; ketAllIn(false); }, KILL_POP_HOLD_MS + extraHoldMs);
+  }, KILL_POP_DELAY_MS);
+  killPopCycleEndsAt = Date.now() + KILL_POP_DELAY_MS + KILL_POP_HOLD_MS + extraHoldMs + KILL_POP_EXIT_MS;
+}
+/* M8 popup: photo + role + IGN + team logo (Wiped Out: no photo; Perfect Turtle / Turtle Steal: team tricode only) */
+function ketShowM8(entry, extraHoldMs) {
+  var e = ketInit(); extraHoldMs = extraHoldMs || 0;
+  var ev = String(killEventCurrent || '').replace(/\.webm$/, '');
+  var teamOnly = ev === 'wipedout' || ev === 'perfectturtle' || ev === 'turtlesteal';
+  var tri = entry.teamTricode ? String(entry.teamTricode).toUpperCase() : ketTricodeOf(entry.camp);
+  var label = teamOnly ? tri : (entry.playerName || tri);
+  if (!label) { hideKillEventPlayer(); return; }
+  var withPhoto = !teamOnly && ev !== 'wipedout' && !!entry.playerName;
+  var withRole = !teamOnly && !!entry.playerName && !!entry.role;
+  clearKillTimers(); ketSnapHide(); ketApplyMask(killEventCurrent);
+  killShowTimer = setTimeout(function() {
+    killShowTimer = null;
+    ketSetKe(ev);
+    var nodes = [e.logo, e.name];
+    ketSetName(e.name, label, 6);
+    ketSetTeamLogo(e.logo, tri);
+    if (withPhoto) { e.photo.style.visibility = ''; e.photo.src = 'assets/photo/hires/FRONT_web/' + encodeURIComponent(entry.playerName) + '_FRONT.webp'; nodes.push(e.photoClip); }
+    if (withRole) { ketApplyRole(e, entry.role); nodes.push(e.role); }
+    nodes.forEach(function(n) { n.classList.add('ket-in'); });
+    if (withPhoto) killBounceTimer = setTimeout(function() { killBounceTimer = null; e.photo.classList.remove('ke-bounce'); void e.photo.offsetWidth; e.photo.classList.add('ke-bounce'); }, KILL_POP_ENTER_MS);
     killHoldTimer = setTimeout(function() { killHoldTimer = null; ketAllIn(false); }, KILL_POP_HOLD_MS + extraHoldMs);
   }, KILL_POP_DELAY_MS);
   killPopCycleEndsAt = Date.now() + KILL_POP_DELAY_MS + KILL_POP_HOLD_MS + extraHoldMs + KILL_POP_EXIT_MS;
@@ -659,7 +715,7 @@ function ketShowTeam(camp, extraHoldMs, tricodeOverride) {
     killShowTimer = null;
     var tri = tricodeOverride ? String(tricodeOverride).toUpperCase() : ketTricodeOf(camp);
     if (!tri) return;
-    document.getElementById('ket-root').setAttribute('data-ke', String(killEventCurrent || '').replace(/.webm$/, ''));   /* per-event Edit placement hook */
+    ketSetKe(String(killEventCurrent || '').replace(/.webm$/, ''));   /* per-event Edit placement hook */
     ketSetTeamLogo(e.woLogo, tri, true);   /* on the light plate the normal (colour) logo reads better than the white one */
     e.wo.classList.add('ket-in');
     ketSetTri(tri);
@@ -744,7 +800,9 @@ function playNextKillEvent() {
      mean "no popup at all", so it needs its own check ahead of the
      generic playerName branch below. */
   var isAnniversaryTheme = document.documentElement.getAttribute('data-theme') === '10th_anniversary' || killEventIsPlayoffs(); /* team-logo Wipe Out: anniversary + playoffs */
-  if (killEventIsMct()) {
+  if (killEventIsM8()) {
+    ketShowM8(entry, killEventHoldExtensionMs(entry.video));
+  } else if (killEventIsMct()) {
     if (entry.video === 'perfectturtle.webm' && (entry.camp || entry.teamTricode)) ketShowTeam(entry.camp, killEventHoldExtensionMs(entry.video), entry.teamTricode);   /* Perfect Turtle: team logo + tricode on the Wipe Out plate */
     else if (/^perfect(turtle|lord)\.webm$/.test(entry.video)) hideKillEventPlayer();   /* Perfect Lord (no plate yet): just the webm, no player popup */
     else if (entry.video === 'wipedout.webm' && (entry.camp || entry.teamTricode)) ketShowTeam(entry.camp, killEventHoldExtensionMs(entry.video), entry.teamTricode);
@@ -776,7 +834,9 @@ window.addEventListener('message', function(e) {
 
 function enqueueKillEvent(video, priority, playerIdx, playerName, role, camp, teamTricode) {
   if (!featureEnabled.killevents) return;
-  if (killEventIsMct()) {
+  if (killEventIsM8()) {
+    if (!KILL_EVENT_M8_VIDEO[video]) return;                    /* no M8 video yet (spawns, Lord Evolve, Perfect Lord) */
+  } else if (killEventIsMct()) {
     if (!KILL_EVENT_MCT_VIDEO[video]) return;                   /* no MCT video for this one (Double Kill, Perfect Lord) */
   } else {
     if (video === 'perfectturtle.webm' || video === 'perfectlord.webm' || video === 'lordevolve.webm') return;   /* MCT-only */
@@ -868,7 +928,7 @@ function previewKetEvent(video) {
   ketSnapHide();
   killOverlayEl.style.display = 'block';
   document.getElementById('ket-root').classList.add('ket-edit');   /* Edit tab only: shows the IGN text box outline */
-  document.getElementById('ket-root').setAttribute('data-ke', video.replace(/.webm$/, ''));
+  ketSetKe(video.replace(/.webm$/, ''));
   ketApplyMask(video);
   ketPreviewToggle();
   killVideoEl.onended = null;
@@ -876,17 +936,20 @@ function previewKetEvent(video) {
   function hold() {
     if (done || killVideoEl.currentTime < KET_FREEZE_S) return;
     done = true; killVideoEl.pause(); killVideoEl.removeEventListener('timeupdate', hold);
-    e.photo.style.visibility = 'hidden';   /* no real player behind the preview name */
-    ketSetName(e.name, KET_PREVIEW_NAMES[ketPreviewMode], 6);
-    ketSetTeamLogo(e.logo, ketTricodeOf('blue') || 'RORA');
-    ketRoleGlyph(3).then(function(g) { e.roleGlyph.style.backgroundImage = g ? 'url(' + g + ')' : 'none'; });
-    [e.photoClip, e.logo, e.role, e.name].forEach(function(n) { n.classList.add('ket-in'); });
+    if (killEventIsM8()) { e.photo.style.visibility = ''; e.photo.src = 'assets/photo/hires/FRONT_web/AEON_FRONT.webp'; }   /* M8: show a sample photo so it can be placed */
+    else e.photo.style.visibility = 'hidden';   /* no real player behind the preview name */
+    var pvTri = ketTricodeOf('blue') || 'RORA';
+    ketSetName(e.name, (killEventIsM8() && /^(wipedout|perfectturtle|turtlesteal)\.webm$/.test(video)) ? pvTri : KET_PREVIEW_NAMES[ketPreviewMode], 6);   /* M8 team events: the box holds the team tricode */
+    ketSetTeamLogo(e.logo, pvTri);
+    ketApplyRole(e, 3);
+    var m8team = killEventIsM8() && /^(wipedout|perfectturtle|turtlesteal)\.webm$/.test(video), m8wo = false;
+    (m8team ? [e.logo, e.name] : m8wo ? [e.logo, e.role, e.name] : [e.photoClip, e.logo, e.role, e.name]).forEach(function(n) { n.classList.add('ket-in'); });
   }
   killVideoEl.addEventListener('timeupdate', hold);
   killVideoEl.src = killEventVideoPath(video);
   killVideoEl.play().catch(function() {});
 }
-['firstblood', 'triplekill', 'maniac', 'savage', 'lordslain', 'turtleslain', 'lordsteal', 'turtlesteal'].forEach(function(k) {
+['firstblood', 'doublekill', 'triplekill', 'maniac', 'savage', 'lordslain', 'turtleslain', 'lordsteal', 'turtlesteal'].forEach(function(k) {
   window['previewKe_' + k] = function() { previewKetEvent(k + '.webm'); };
 });
 
@@ -899,7 +962,7 @@ function previewKetTeam(video) {
   ketSnapHide();
   killOverlayEl.style.display = 'block';
   var root = document.getElementById('ket-root');
-  root.classList.add('ket-edit'); root.setAttribute('data-ke', video.replace(/.webm$/, ''));
+  root.classList.add('ket-edit'); ketSetKe(video.replace(/.webm$/, ''));
   killVideoEl.onended = null;
   var done = false;
   fetch('/api/roster', { cache: 'no-store' }).then(function(r) { return r.json(); }).then(function(d) {
@@ -916,4 +979,4 @@ function previewKetTeam(video) {
     killVideoEl.play().catch(function() {});
   });
 }
-['wipedout', 'perfectturtle'].forEach(function(k) { window['previewKe_' + k] = function() { previewKetTeam(k + '.webm'); }; });
+['wipedout', 'perfectturtle'].forEach(function(k) { window['previewKe_' + k] = function() { if (killEventIsM8()) previewKetEvent(k + '.webm'); else previewKetTeam(k + '.webm'); }; });
