@@ -285,7 +285,7 @@
       "matchLabel": "Match 2",
       "series": "BO7",
       "labelManual": true,
-      "narrativeOn": true,
+      "narrativeOn": false,
       "narrativeType": "Royal Derby",
       "narrativeText": "test"
     },
