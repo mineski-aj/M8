@@ -380,9 +380,10 @@ function ggcRowY(id, fallback) {
   return Number.isFinite(v) ? v : fallback;
 }
 
-let ggcMct = false;   /* true while the MCT panel (overlay-goldgraphmct.js) is the one on air */
+let ggcMct = false;   /* true while a custom panel (MCT or M8, overlay-goldgraphmct.js) is the one on air */
+let ggcPanel = null;  /* ... and which one */
 function ggcRenderChart(fullSeries, fullEvents) {
-  if (ggcMct) { ggmPanel.render(fullSeries); return; }
+  if (ggcMct) { ggcPanel.render(fullSeries); return; }
   const svg = document.getElementById('ggc-chart');
   if (!svg) return;
   if (!fullSeries.length) return; /* nothing recorded yet — leave the persistent elements at whatever (blank, pre-first-render) state they're already in */
@@ -711,7 +712,8 @@ function ggcPlayHeaderFlourish() {
 
 function ggcAnimateIn() {
   ggcShouldShow = true;
-  ggcMct = ggmIsMct();
+  ggcPanel = ggcPanelFor();
+  ggcMct = !!ggcPanel;
   clearTimeout(ggcOutTimer);
   clearTimeout(ggcRevealTimer);
   clearTimeout(ggcEventsRevealTimer);
@@ -719,7 +721,7 @@ function ggcAnimateIn() {
   const overlay = document.getElementById('gold-graph-check-overlay');
   const svg     = document.getElementById('ggc-chart');
   clip.style.display = ggcMct ? 'none' : 'block';
-  if (ggcMct) ggmPanel.show();
+  if (ggcMct) ggcPanel.show();
 
   /* Arm the event-icon left-to-right fade-in for this show — see the big
      comment on ggcEventsRevealArmed above. The very next ggcRenderChart()
@@ -765,7 +767,7 @@ function ggcAnimateIn() {
 
 function ggcAnimateOut() {
   ggcShouldShow = false;
-  if (ggcMct) ggmPanel.hide();
+  if (ggcMct) ggcPanel.hide();
   clearInterval(ggcPollTimer);
   ggcPollTimer = null;
   clearTimeout(ggcRevealTimer);

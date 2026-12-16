@@ -4,8 +4,14 @@ let PUI_TOPS         = [346, 436, 526, 616, 706];   /* MCT: reference cards star
 /* MCT (data-theme-name="mct") has its own card layout: no hero / ult / death timer; spell + emblem sit in the backer's two circles,
    level is "LV.nn" top-right, plus a gold row. Layout in the MCT PLAYER UI block of mploverlay_v7.css. */
 const PUI_MCT        = document.documentElement.getAttribute('data-theme-name') === 'mct';
-const PUI_NAME_MAX_W = PUI_MCT ? 94 : 76;
+/* M8 (data-theme "playoffs", not MCT) now uses the same card as MCT with its own backer (m8_uiblue_main_new.png, guide M8_SIDE_OVERLAY_NEW_GUIDE.png):
+   the backer's "bear" hole shows the game's own hero portrait, so no hero / ult / death timer; spell + emblem in its two circles, level
+   top-right, gold row. Guide card tops are 345 / 435 / 524 / 614 / 703 (89.5px pitch). Layout in the M8 PLAYER UI block of mploverlay_v7.css. */
+const PUI_M8         = document.documentElement.getAttribute('data-theme') === 'playoffs' && !PUI_MCT;
+const PUI_NEW        = PUI_MCT || PUI_M8;
+const PUI_NAME_MAX_W = PUI_NEW ? 94 : 76;
 if (PUI_MCT) PUI_TOPS = [345, 435, 525, 615, 705];
+if (PUI_M8)  PUI_TOPS = [345, 435, 524, 614, 703];
 const PUI_ART        = 'assets/overlay/M8/Ingame/';
 const PUI_SPELLS     = { 20020:'Retribution', 20030:'Inspire', 20040:'Sprint', 20050:'Revitalize', 20060:'Aegis', 20070:'Petrify',
                          20080:'Purify', 20100:'Flicker', 20140:'Flameshot', 20150:'Execute', 20160:'Arrival', 20190:'Vengeance' };
@@ -55,7 +61,7 @@ function puiBuildCard(i) {
   card.style.top = PUI_TOPS[seatIdx] + 'px';
 
   const bg = puiEl('img', 'pui-bg', card);
-  bg.src = PUI_ART + (PUI_MCT ? 'mct_uibacker.png' : 'm8_uiblue_main.png');
+  bg.src = PUI_ART + (PUI_MCT ? 'mct_uibacker.png' : 'm8_uiblue_main_new.png');
   bg.alt = '';
 
   const hero = puiEl('img', 'pui-e pui-hero', card);
@@ -84,7 +90,7 @@ function puiBuildCard(i) {
   /* MCT only (hidden by CSS elsewhere): coin + total gold */
   const goldWrap = puiEl('div', 'pui-e pui-gold', card);
   const goldIcon = puiEl('img', 'pui-gold-icon', goldWrap);
-  goldIcon.src = PUI_ART + 'mct_goldicon.png'; goldIcon.alt = '';
+  goldIcon.src = PUI_ART + (PUI_M8 ? 'm8_goldicon.png' : 'mct_goldicon.png'); goldIcon.alt = '';
   const goldVal = puiEl('span', 'pui-gold-val', goldWrap);
 
   const emblem = puiBuildIc(card, 'emblem', 'img');
@@ -249,9 +255,9 @@ function puiUpdate(data) {
     ref.level.textContent = p.level != null ? p.level : '';
     puiUpdateUlti(i, ref, p);
 
-    if (PUI_MCT) ref.goldVal.textContent = p.gold != null ? Math.round(p.gold) : '';
+    if (PUI_NEW) ref.goldVal.textContent = p.gold != null ? Math.round(p.gold) : '';
 
-    if (!PUI_MCT && p.heroid && ref.heroId !== p.heroid) { ref.heroId = p.heroid; ref.hero.src = heroWebUrl(p.heroid); }
+    if (!PUI_NEW && p.heroid && ref.heroId !== p.heroid) { ref.heroId = p.heroid; ref.hero.src = heroWebUrl(p.heroid); }
 
     ref.nameInner.textContent = p.name || '';
     puiFitName(ref.nameInner);

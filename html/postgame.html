@@ -7,6 +7,16 @@
   <base href="/">
   <script src="html/js/cache-bust.js"></script>
   <script src="html/js/theme-apply.js"></script>
+  <script src="html/js/m8-post-layout.js"></script>
+  <script>
+    /* Postgame: the M8 theme currently renders EXACTLY like MCT (data-theme-name="mct" forced) so both share one set of scenes/art/Edit rows
+       until M8 gets its own. Remove this block (and dashboard.html's postMct()) to split them again. */
+    (function () {
+      var orig = window.applyTheme;
+      window.applyTheme = function (t) { orig(t); document.documentElement.setAttribute('data-pg-m8', window.CURRENT_THEME === 'mct' ? '0' : '1'); document.documentElement.setAttribute('data-theme-name', 'mct'); window.CURRENT_THEME = 'mct'; };
+      window.applyTheme(window.CURRENT_THEME);
+    })();
+  </script>
   <script src="html/js/sponsor-set.js"></script>
   <script src="html/js/sponsor-cursor.js"></script>
   <script src="html/js/po-gold-text.js"></script>
@@ -1691,6 +1701,32 @@
       background: url('/assets/overlay/MCT/postgame/mct_m_logo.png') center / contain no-repeat; }   /* 400x310 art, gradient baked in */
     #mch-stage { left: 710px; top: 203px; width: 500px; height: 40px; text-align: center; white-space: nowrap; font: 800 33px/40px 'Monument Ext MCT', sans-serif; color: #fff; }
     #mch-matchgame { left: 710px; top: 239px; width: 500px; height: 30px; text-align: center; white-space: nowrap; font: 700 21px/30px 'Source Han Sans MCT', sans-serif; color: #43fff0; }
+    /* ── M8 POSTGAME HEADER (html[data-pg-m8="1"]; guide assets/overlay/M8/PostGame/Header/M8_POSTGAME_HEADER_Guide.png) — re-skins the shared #mct-hdr:
+       gold-rimmed logo containers (M8_Postgame_Header_LogoCont.png, right one mirrored), white tricode / VICTORY (DEFEAT dark red), white kill
+       scores, M8 gold logo in the centre, WILD CARD + MATCH n GAME n, series pips (m8_scoreYES / m8_scoreEMPTY) and a soft top shadow. Flags + HUD are not used. ── */
+    #mch-shadow { display: none; }
+    html[data-pg-m8="1"] #mch-shadow { display: block; left: 0; top: 0; width: 1920px; height: 380px; background: radial-gradient(ellipse 70% 100% at 50% 0%, rgba(0,0,0,.4) 0%, rgba(0,0,0,.22) 45%, rgba(0,0,0,0) 100%); }
+    html[data-pg-m8="1"] #mch-hud, html[data-pg-m8="1"] .mch-flag { display: none !important; }
+    html[data-pg-m8="1"] .pgg-tile { width: 191px; height: 202px; border: 0; border-radius: 0; background: none; }
+    html[data-pg-m8="1"] .pgg-tile::before { content: ''; position: absolute; inset: 0; background: url('/assets/overlay/M8/PostGame/Header/M8_Postgame_Header_LogoCont.png') 0 0 / 100% 100% no-repeat; }
+    html[data-pg-m8="1"] #mch-tile2::before { transform: scaleX(-1); }
+    html[data-pg-m8="1"] #mch-tile1 { left: 43px; top: 25px; } html[data-pg-m8="1"] #mch-tile2 { left: 1686px; top: 25px; }
+    html[data-pg-m8="1"] .pgg-logo { width: 120px; height: 120px; }
+    html[data-pg-m8="1"] #mch-logo1 { left: 79px; top: 74px; } html[data-pg-m8="1"] #mch-logo2 { left: 1722px; top: 74px; }
+    html[data-pg-m8="1"] .pgg-tri { color: #fff; font: 700 52px/70px 'Panchang', sans-serif; letter-spacing: 0; }
+    html[data-pg-m8="1"] #mch-tri1 { left: 244px; top: 56px; } html[data-pg-m8="1"] #mch-tri2 { left: 1346px; top: 56px; }
+    html[data-pg-m8="1"] .pgg-res { font: 700 28px/40px 'Panchang', sans-serif; }
+    html[data-pg-m8="1"] .pgg-res.pgg-win { color: #fff; } html[data-pg-m8="1"] .pgg-res.pgg-lose { color: #a00000; }
+    html[data-pg-m8="1"] #mch-res1 { left: 244px; top: 119px; } html[data-pg-m8="1"] #mch-res2 { left: 1381px; top: 119px; }
+    html[data-pg-m8="1"] .pgg-sw { width: 80px; height: 40px; }
+    html[data-pg-m8="1"] #mch-sw1 { left: 244px; top: 169px; } html[data-pg-m8="1"] #mch-sw2 { left: 1596px; top: 169px; }
+    html[data-pg-m8="1"] .pgg-score { font: 700 60px/80px 'Panchang', sans-serif; }
+    @font-face { font-family: 'Panchang'; font-weight: 700; font-display: block; src: url('/assets/fonts/Panchang/Panchang-Bold.otf') format('opentype'); }
+    html[data-pg-m8="1"] #mch-score1 { left: 618px; top: 91px; } html[data-pg-m8="1"] #mch-score2 { left: 1108px; top: 91px; }
+    html[data-pg-m8="1"] #mch-mark { left: 891px; top: 49px; width: 138px; height: 146px; background-image: url('/assets/overlay/M8/Role/M8_LOGO_GOLD.webp'); }
+    @font-face { font-family: 'Panchang'; font-weight: 600; font-display: block; src: url('/assets/fonts/Panchang/Panchang-Semibold.otf') format('opentype'); }
+    html[data-pg-m8="1"] #mch-stage { left: 710px; top: 215px; font: 600 25px/40px 'Panchang', sans-serif; }
+    html[data-pg-m8="1"] #mch-matchgame { left: 710px; top: 244px; font: 600 17px/30px 'Panchang', sans-serif; color: #fff; }
     .pgg-panel { width: 529px; box-sizing: border-box; background: linear-gradient(180deg, rgba(36,86,170,.34), rgba(36,96,200,.5)); }
     #pgg-panel1 { left: 75px; top: 347px; height: 275px; border: 1.5px solid rgba(67,255,240,.75); }
     #pgg-panel2 { left: 75px; top: 704px; height: 271px; border: 1.5px solid #ffe100; }
@@ -1928,6 +1964,128 @@
     #mcp-page.mcp-visible .mcp-it.mcp-it, #mcp-page.mcp-visible .mcp-em.mcp-em, #mcp-page.mcp-visible .mcp-st.mcp-st { animation: mcpFadeIn 420ms ease calc(250ms + var(--r) * 40ms) both; }
     #mcp-page.mcp-visible.mcp-swapin .mcp-it.mcp-it, #mcp-page.mcp-visible.mcp-swapin .mcp-em.mcp-em, #mcp-page.mcp-visible.mcp-swapin .mcp-st.mcp-st { animation-delay: calc(var(--r) * 40ms); }
     #mcp-page.mcp-visible .mcp-out.mcp-out.mcp-out { animation: mcpOut 300ms ease both; }   /* the outgoing block on a swap */
+    /* ── M8 POST GAME ITEMS / EMBLEM / STATS (html[data-pg-m8="1"]; guides assets/overlay/M8/PostGame/POST/M8_POST_*_GUIDE.jpg) — the MCT #mcp-page
+       re-skinned: M8post_playercont / M8post_middlecont art, gold lvl box, Panchang texts, gold role glyphs, empty-slot art, gold / silver stat bars,
+       M8 middle-column icons. Geometry = html/js/m8-post-layout.js (injected as <style id="m8-post-css">). ── */
+    html[data-pg-m8="1"] .mcp-spell { border: 2px solid #e2c079; background: #2a1d0c; }
+    html[data-pg-m8="1"] .mcp-lvl { background: url('/assets/overlay/M8/PostGame/POST/M8post_lvlBox.png') 0 0 / 100% 100% no-repeat; color: #1a1208; font: 700 16px/34px 'Panchang', sans-serif; }
+    html[data-pg-m8="1"] .mcp-role { background-size: contain; background-position: center; }
+    html[data-pg-m8="1"] .mcp-name { font: 700 20px/24px 'Panchang', sans-serif; text-transform: none; color: #e6cf98; background: linear-gradient(180deg, #f7e6b4 0%, #e0c27f 55%, #c79f56 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    html[data-pg-m8="1"] .mcp-lbl { font: 600 14px/18px 'Panchang', sans-serif; color: #d9d2c2; }
+    html[data-pg-m8="1"] .mcp-val { font: 800 25px/30px 'Panchang', sans-serif; color: #f6efe0; }
+    html[data-pg-m8="1"] .mcp-div { background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.32) 22%, rgba(255,255,255,.32) 78%, rgba(255,255,255,0)); }
+    html[data-pg-m8="1"] .mcp-item { border: 2px solid #34312e; background: #121110 url('/assets/overlay/M8/Ingame/M8%20Ingame/ITEM%20BUILD/EMPTY_ITEMSLOT.png') center / cover no-repeat; }
+    html[data-pg-m8="1"] .mcp-emb { border: 2px solid #3a3836; padding: 0; background: #3b4a56; object-fit: contain; }
+    html[data-pg-m8="1"] .mcp-emb[id$="-0"] { background: radial-gradient(circle at 50% 40%, #7a4a9c, #4b2b68); }
+    html[data-pg-m8="1"] .mcp-emb.mcp-set { background: #4a5a9e; border-color: #3a3836; padding: 0; }
+    html[data-pg-m8="1"] .mcp-slbl { font: 600 12.4px/18px 'Panchang', sans-serif; color: #efe6d0; }
+    html[data-pg-m8="1"] .mcp-slbl.mcp-dl, html[data-pg-m8="1"] .mcp-slbl.mcp-tl { color: #efe6d0; }
+    html[data-pg-m8="1"] .mcp-sbar { background: #0b0a09; }
+    html[data-pg-m8="1"] .mcp-L.mcp-db > .mcp-sfill { background: linear-gradient(90deg, #b88a3e 0%, #dcb872 55%, #f4dca6 100%); }
+    html[data-pg-m8="1"] .mcp-R.mcp-db > .mcp-sfill { background: linear-gradient(270deg, #b88a3e 0%, #dcb872 55%, #f4dca6 100%); }
+    html[data-pg-m8="1"] .mcp-L.mcp-tb > .mcp-sfill { background: linear-gradient(90deg, #8a8a8a 0%, #bdbdbd 55%, #e6e6e6 100%); }
+    html[data-pg-m8="1"] .mcp-R.mcp-tb > .mcp-sfill { background: linear-gradient(270deg, #8a8a8a 0%, #bdbdbd 55%, #e6e6e6 100%); }
+    html[data-pg-m8="1"] .mcp-sfill::after { top: -2px; width: 4px; height: 21px; }
+    html[data-pg-m8="1"] .mcp-db > .mcp-sfill::after { background: #f8e8bd; } html[data-pg-m8="1"] .mcp-tb > .mcp-sfill::after { background: #f4f4f4; }
+    html[data-pg-m8="1"] #mcp-gt-label { font: 700 19px/26px 'Panchang', sans-serif; color: #fff; }
+    html[data-pg-m8="1"] #mcp-gt { font: 800 31px/40px 'Panchang', sans-serif; color: #e8cd8e; background: linear-gradient(180deg, #f8e7b6 0%, #e2c27d 55%, #c79d55 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    html[data-pg-m8="1"] .mcp-mv { font: 500 36px/40px 'General Sans', sans-serif; color: #f3eee2; }
+    html[data-pg-m8="1"] .mcp-arr { clip-path: none; background: url('/assets/overlay/M8/PostGame/M8_POST_ARROW_ICON.png') center / contain no-repeat; display: none; }
+    html[data-pg-m8="1"] .mcp-arr.mcp-lit { display: block; }
+    html[data-pg-m8="1"] .mcp-arrr { scale: -1 1; }
+    html[data-pg-m8="1"] svg.mcp-ico { background: url('/assets/overlay/M8/PostGame/M8_POST_GOLD_ICON.png') center / contain no-repeat; }
+    html[data-pg-m8="1"] svg.mcp-ico > * { display: none; }
+    html[data-pg-m8="1"] img.mcp-ico { object-fit: contain; }
+    html[data-pg-m8="1"] #mcp-sp-label { display: none; }
+    /* ── M8 MVP / POTM SCENE (html[data-pg-m8="1"]; guide assets/overlay/M8/PostGame/MVP/M8_MVP_Guide.png) — same #mvm-* elements, M8 art:
+       the sign art already carries the M8 logo, container / role frame / front wave art, Panchang texts, gold name, red labels, round
+       icons on the M8 slot art, "PRESENTED BY" sponsor title, a gleam that sweeps the sign. Geometry = M8MvpLayout (js/m8-post-layout.js). ── */
+    #mvm-sign-gleam, #mvm-emb-div, #mvm-potm-sign, #mvm-potm-logo { display: none; }
+    /* M8 front marks (M8_WC_FRONT_MARKS.png is 1864x1032, a crop of the 1920x1080 frame -> placed at 28,23); topmost layer, follows the scene background loop */
+    #m8-front { display: none; position: absolute; left: 28px; top: 23px; width: 1864px; height: 1032px; z-index: 9000; pointer-events: none; opacity: 0; transition: opacity 400ms ease; }
+    html[data-pg-m8="1"] #m8-front { display: block; }
+    html[data-pg-m8="1"].m8-front-on #m8-front { opacity: 1; }
+    /* M8 POTM: the same scene with a different header — M8POTM_TEXT (sign), M8POTM_LOGO (M8 logo) and M8POTM2_TEXT (PLAYER OF THE MATCH line, as a background on #mvm-potm-sub) */
+    html[data-pg-m8="1"] #mvm-potm-title { display: none !important; }
+    html[data-pg-m8="1"] #mvm-page.mvm-potm #mvm-potm-sign, html[data-pg-m8="1"] #mvm-page.mvm-potm #mvm-potm-logo { display: block; }
+    html[data-pg-m8="1"] #mvm-potm-sub { font-size: 0 !important; color: transparent !important; text-indent: -9999px; overflow: hidden; background: url('/assets/overlay/M8/PostGame/MVP/M8POTM2_TEXT.png') 0 0 / 100% 100% no-repeat; -webkit-text-stroke: 0; }
+    html[data-pg-m8="1"] #mvm-page.mvm-visible #mvm-potm-sign { animation: mvmFromLeft 600ms cubic-bezier(.16,.84,.24,1) 80ms both; }
+    html[data-pg-m8="1"] #mvm-page.mvm-visible #mvm-potm-logo { animation: mvmFade 600ms ease 120ms both; }
+    html[data-pg-m8="1"] #mvm-hud, html[data-pg-m8="1"] #mvm-logo { display: none !important; }
+    html[data-pg-m8="1"] #mvm-container { -webkit-mask-image: none; mask-image: none; }
+    html[data-pg-m8="1"] #mvm-sign-gleam { display: block; z-index: 3; pointer-events: none; overflow: hidden; -webkit-mask: url('/assets/overlay/M8/PostGame/MVP/M8_mvp_mvpsign.png') 0 0 / 100% 100% no-repeat; mask: url('/assets/overlay/M8/PostGame/MVP/M8_mvp_mvpsign.png') 0 0 / 100% 100% no-repeat; opacity: 0; }
+    html[data-pg-m8="1"] #mvm-page.mvm-visible #mvm-sign-gleam { opacity: 1; }
+    html[data-pg-m8="1"] .mvm-gl-bar { position: absolute; top: -10px; bottom: -10px; left: -160px; width: 110px; transform: skewX(-20deg); opacity: 0; background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.9) 50%, rgba(255,255,255,0) 100%); }
+    #mvm-page.mvm-gleam .mvm-gl-bar { animation: mvmGleam 1100ms ease-in-out both; }
+    @keyframes mvmGleam { 0% { left: -160px; opacity: 1; } 100% { left: 100%; opacity: 1; } }
+    html[data-pg-m8="1"] #mvm-emb-div { display: block; background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.3) 25%, rgba(255,255,255,.3) 75%, rgba(255,255,255,0)); }
+    html[data-pg-m8="1"] #mvm-role { background: url('/assets/overlay/M8/PostGame/MVP/M8_mvp_role.png') 0 0 / 100% 100% no-repeat; border-radius: 0; }
+    html[data-pg-m8="1"] #mvm-role-glyph { left: 12px; top: 13px; width: 30px; height: 34px; background: center / contain no-repeat; -webkit-mask: none; mask: none; }
+    html[data-pg-m8="1"] #mvm-name { font: 700 40px/50px 'Panchang', sans-serif; color: #e6cf98; background: linear-gradient(180deg, #f7e6b4 0%, #e0c27f 55%, #c79f56 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    html[data-pg-m8="1"] .mvm-label { font: 600 16.5px/24px 'Panchang', sans-serif; color: #e3141b; }
+    html[data-pg-m8="1"] .mvm-value { font: 800 42px/50px 'Panchang', sans-serif; color: #fff; }
+    html[data-pg-m8="1"] .mvm-title { color: #e3141b; font-size: 15.7px; position: absolute; }
+    html[data-pg-m8="1"] .mvm-title::before { content: ''; display: inline-block; width: 11px; height: 4px; margin-right: 3px; vertical-align: -1px; background: #e3141b; transform: skewX(-35deg); }
+    /* sponsor title = the sponsor's category (e.g. OFFICIAL PAYMENT PARTNER), white Panchang, bottom-anchored; a long one wraps to 2 balanced lines BEFORE the font shrinks (mvmFitSponsorTitle) */
+    html[data-pg-m8="1"] #mvm-sponsor-title { display: flex; align-items: flex-end; justify-content: center; text-align: center; white-space: pre-line; font: 700 14px/18px 'Panchang', sans-serif; color: #fff; }
+    html[data-pg-m8="1"] #mvm-sponsor-title::before { display: none; }
+    html[data-pg-m8="1"] .mvm-icon { border: 2px solid #3a3836; background: #1c1d20; object-fit: cover; }
+    html[data-pg-m8="1"] .mvm-item { background: #121110 url('/assets/overlay/M8/Ingame/M8%20Ingame/ITEM%20BUILD/EMPTY_ITEMSLOT.png') center / cover no-repeat; }
+    html[data-pg-m8="1"] #mvm-spell { border-color: #6b5326; }
+    html[data-pg-m8="1"] #mvm-rune-0 { background: #4a5a9e; }
+    html[data-pg-m8="1"] .mvm-rune:not(#mvm-rune-0) { background: #2e3943; }
+    /* ── M8 POST H2H (html[data-pg-m8="1"]; guide assets/overlay/M8/PostGame/h2h/m8_PostH2H_Guide.png) — same #p2m-* scene: the player containers
+       (m8_golddistro_cont_left/right) sit BEHIND a clip window holding the hero art + photo, name plate = the container's own bottom strip;
+       GOLD DISTRIBUTION header image; middle container art behind the 5 stat rows (gold / dark bars). Geometry = M8H2HLayout. ── */
+    .p2m-cont { display: none; }
+    html[data-pg-m8="1"] .p2m-cont { display: block; }
+    html[data-pg-m8="1"] .p2m-card { border: 0 !important; border-radius: 0 !important; background: none; }
+    html[data-pg-m8="1"] .p2m-plate { display: none; }
+    html[data-pg-m8="1"] #p2m-hero2 { transform: scaleX(-1); }
+    html[data-pg-m8="1"] .p2m-spell { border: 2px solid #6b5326; background: #2a1d0c; }
+    html[data-pg-m8="1"] .p2m-role { background: none; }
+    html[data-pg-m8="1"] .p2m-role > div { left: 0; top: 0; width: 100%; height: 100%; background: center / contain no-repeat; -webkit-mask: none; mask: none; }
+    html[data-pg-m8="1"] .p2m-name { font: 700 24px/30px 'Panchang', sans-serif; text-transform: uppercase; color: #e6cf98; background: linear-gradient(180deg, #f7e6b4 0%, #e0c27f 55%, #c79f56 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    html[data-pg-m8="1"] .p2m-heroname { font: 600 22px/24px 'Panchang', sans-serif; color: #fff; text-transform: uppercase; }
+    html[data-pg-m8="1"] #p2m-title1 { width: 535px; height: 118px; font-size: 0; background: url('/assets/overlay/M8/PostGame/h2h/GOLD%20DISTRIBUTION.png') 0 0 / 100% 100% no-repeat; }
+    html[data-pg-m8="1"] #p2m-title1 > * { display: none; }
+    html[data-pg-m8="1"] #p2m-title2 { display: none; }
+    html[data-pg-m8="1"] #p2m-panel { border: 0; border-radius: 0; background: url('/assets/overlay/M8/PostGame/h2h/m8_golddistro_cont.png') 0 0 / 100% 100% no-repeat; }
+    html[data-pg-m8="1"] .p2m-lbl { font: 600 17.5px/24px 'Panchang', sans-serif; color: #fff; text-transform: uppercase; }
+    html[data-pg-m8="1"] .p2m-val { font: 800 22px/32px 'Panchang', sans-serif; color: #e8cf99; text-transform: lowercase; }
+    html[data-pg-m8="1"] .p2m-v1 { text-align: left; } html[data-pg-m8="1"] .p2m-v2 { text-align: right; }
+    html[data-pg-m8="1"] .p2m-bar { background: #0b0a09; }
+    html[data-pg-m8="1"] .p2m-fill.p2m-from-l { background: linear-gradient(90deg, #b88a3e 0%, #dcb872 55%, #f4dca6 100%); }
+    html[data-pg-m8="1"] .p2m-fill.p2m-from-r { background: linear-gradient(270deg, #b88a3e 0%, #dcb872 55%, #f4dca6 100%); }
+    html[data-pg-m8="1"] .p2m-fill::after { top: -3px; width: 4px; height: 20px; background: #f8e8bd; }
+    html[data-pg-m8="1"] #p2m-page.p2m-visible .p2m-cont:nth-of-type(1) { animation: p2mFromL 600ms cubic-bezier(.16,.84,.24,1) 150ms both; }
+    html[data-pg-m8="1"] #p2m-page.p2m-visible .p2m-cont:nth-of-type(2) { animation: p2mFromR 600ms cubic-bezier(.16,.84,.24,1) 250ms both; }
+    /* ── M8 POST GOLD GRAPH (html[data-pg-m8="1"]; guide assets/overlay/M8/PostGame/GoldGraph/M8_POST_GoldGraph_Guide.png) — team containers
+       (m8_GoldGraph_Blue/Red_Cont, name list + stat column in one art), GOLD CURVED title image with a gleam, graph container + an M8 chart
+       (cream-gold curve above the baseline, red below, filled areas, dots on the 5-min marks + each segment's extreme, x labels on top).
+       Geometry = M8GgLayout (js/m8-post-layout.js). ── */
+    .pgg-cont, .pgg-goldl, #pgg-title-gleam { display: none; }
+    html[data-pg-m8="1"] .pgg-cont { display: block; }
+    html[data-pg-m8="1"] .pgg-goldl { display: block; }
+    html[data-pg-m8="1"] .pgg-panel, html[data-pg-m8="1"] .pgg-div, html[data-pg-m8="1"] .pgg-coin, html[data-pg-m8="1"] .pgg-ico { display: none !important; }
+    html[data-pg-m8="1"] #pgg-chart > rect, html[data-pg-m8="1"] #pgg-chart > line, html[data-pg-m8="1"] #pgg-line { display: none; }
+    html[data-pg-m8="1"] .pgg-hero { border-radius: 50%; border: 2px solid #cdb27a; box-sizing: border-box; background: #10152c; }
+    html[data-pg-m8="1"] .pgg-role { background: url('/assets/overlay/M8/Heatmap/M8_ROLE_CONTAINER.png') 0 0 / 100% 100% no-repeat; border-radius: 0; overflow: visible; }
+    html[data-pg-m8="1"] .pgg-role > div { left: 14%; top: 14%; width: 72%; height: 72%; background: center / contain no-repeat; -webkit-mask: none; mask: none; }
+    html[data-pg-m8="1"] .pgg-name { font: 700 18px/24px 'Panchang', sans-serif; color: #fff; text-transform: uppercase; }
+    html[data-pg-m8="1"] .pgg-lbl { font: 600 12.6px/14px 'Panchang', sans-serif; text-transform: uppercase; }
+    html[data-pg-m8="1"] .pgg-lbl.pgg-c1 { color: #efe3c4; } html[data-pg-m8="1"] .pgg-lbl.pgg-c2 { color: #e3141b; }
+    html[data-pg-m8="1"] .pgg-olbl { width: 125px; text-align: left; }
+    html[data-pg-m8="1"] .pgg-gold, html[data-pg-m8="1"] .pgg-kda, html[data-pg-m8="1"] .pgg-cnt { text-align: left; font: 800 17.3px/24px 'Panchang', sans-serif; color: #fff; text-transform: uppercase; }
+    html[data-pg-m8="1"] #pgg-title { font-size: 0; background: url('/assets/overlay/M8/PostGame/GoldGraph/GOLD%20CURVED.png') 0 0 / 100% 100% no-repeat; }
+    html[data-pg-m8="1"] #pgg-title > * { display: none; }
+    html[data-pg-m8="1"] #pgg-title-gleam { display: block; z-index: 3; pointer-events: none; overflow: hidden; opacity: 0; -webkit-mask: url('/assets/overlay/M8/PostGame/GoldGraph/GOLD%20CURVED.png') 0 0 / 100% 100% no-repeat; mask: url('/assets/overlay/M8/PostGame/GoldGraph/GOLD%20CURVED.png') 0 0 / 100% 100% no-repeat; }
+    html[data-pg-m8="1"] #pgg-page.pgg-visible #pgg-title-gleam { opacity: 1; }
+    .pgg-gl-bar { position: absolute; top: -6px; bottom: -6px; left: -80px; width: 60px; transform: skewX(-20deg); opacity: 0; background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.9) 50%, rgba(255,255,255,0) 100%); }
+    #pgg-page.pgg-gleam .pgg-gl-bar { animation: pggTitleGleam 1000ms ease-in-out both; }
+    @keyframes pggTitleGleam { 0% { left: -80px; opacity: 1; } 100% { left: 100%; opacity: 1; } }
+    html[data-pg-m8="1"] #pgg-chart .pgg-xlab { font: 500 14px 'Panchang', sans-serif; fill: #fff; }
+    html[data-pg-m8="1"] #pgg-page.pgg-visible .pgg-cont { animation: pggFade 450ms ease both; }
     /* ── MCT postgame sponsor box (MVP / POTM #mvm-sponsor, Post Game Items/Emblem/Stats #mcp-sp) — same architecture + motion as the
        Ingame scoreboard sponsor (#sb-sponsor-loop): a clip box, the logo slides in from the left (0.4 s), holds its duration, slides out
        to the right (0.35 s). The label above it shows that sponsor's entitlement (its category from the Sponsors tab). mctSponsorLoop(). */
@@ -1979,6 +2137,34 @@
     @keyframes m4kRise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
     @keyframes m4kPunch { 0% { transform: scale(1); } 35% { transform: scale(1.2); color: #43fff0; } 100% { transform: none; color: #fff; } }
     @keyframes m4kSink { to { opacity: 0; transform: translateY(50px) scale(.97); } }
+    /* ── M8 POST 4 KEY (html[data-pg-m8="1"]; guide assets/overlay/M8/PostGame/Post4/M8_POSTGAME_POST4_GUIDE.png): the whole card face is
+       M8_POST4_CONT.png (446x747: gold frame, glare window, black name strip, gold stat plate) drawn OVER the hero art + FRONT photo
+       (card ::after); only the gold lane role glyph (assets/overlay/M8/Role/GOLD) sits on the name strip — no spell icon. Name white
+       Panchang Bold, label + number black Panchang Bold / ExtraBold on the gold plate, which gets a one-off gleam (.m4k-plate::after). ── */
+    @font-face { font-family: 'Panchang'; font-weight: 800; font-display: block; src: url('/assets/fonts/Panchang/Panchang-Extrabold.otf') format('opentype'); }
+    html[data-pg-m8="1"] .m4k-card { top: 286px; width: 446px; height: 747px; border: 0; border-radius: 0; background: none; }
+    html[data-pg-m8="1"] .m4k-card::after { content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: url('/assets/overlay/M8/PostGame/Post4/M8_POST4_CONT.png') 0 0 / 100% 100% no-repeat; }
+    html[data-pg-m8="1"] .m4k-hero { left: -27px; top: -45px; width: 473px; height: 792px; }   /* 6 % larger, anchored bottom-right: pushes the art's baked rounded corner out of the square frame */
+    html[data-pg-m8="1"] .m4k-photo { left: 28px; top: 35px; }
+    html[data-pg-m8="1"] .m4k-card::before { box-shadow: inset 0 0 0 3px #f1d89a, inset 0 0 60px rgba(241,216,154,.6); }
+    html[data-pg-m8="1"] .m4k-spell { display: none; }
+    html[data-pg-m8="1"] .m4k-plate { top: 909px; width: 442px; height: 122px; border: 0; background: none; overflow: hidden; }
+    html[data-pg-m8="1"] .m4k-plate::after { content: ''; position: absolute; top: -10px; bottom: -10px; left: -140px; width: 90px; opacity: 0; transform: skewX(-20deg); background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.85) 50%, rgba(255,255,255,0) 100%); }
+    #m4k-page.m4k-gleam .m4k-plate::after { animation: m4kGleam 900ms ease-in-out both; }
+    #m4k-page.m4k-gleam #m4k-plate2::after { animation-delay: 120ms; } #m4k-page.m4k-gleam #m4k-plate3::after { animation-delay: 240ms; } #m4k-page.m4k-gleam #m4k-plate4::after { animation-delay: 360ms; }
+    @keyframes m4kGleam { 0% { left: -140px; opacity: 1; } 100% { left: 520px; opacity: 1; } }
+    html[data-pg-m8="1"] .m4k-role { top: 857px; width: 34px; height: 34px; background: none; }
+    html[data-pg-m8="1"] .m4k-role > div { left: 0; top: 0; width: 100%; height: 100%; background: center / contain no-repeat; -webkit-mask: none; mask: none; }
+    html[data-pg-m8="1"] .m4k-name { top: 860px; font: 700 26px/32px 'Panchang', sans-serif; color: #e8c273; background: linear-gradient(180deg, #fbe7ad 0%, #e8c273 50%, #c9923f 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    html[data-pg-m8="1"] .m4k-label { top: 922px; font: 700 20.5px/26px 'Panchang', sans-serif; color: #0a0a0a; }
+    html[data-pg-m8="1"] .m4k-value { top: 945px; font: 800 73px/84px 'Panchang', sans-serif; color: #0a0a0a; }
+    html[data-pg-m8="1"] #m4k-card1 { left: 50px; } html[data-pg-m8="1"] #m4k-card2 { left: 508px; } html[data-pg-m8="1"] #m4k-card3 { left: 966px; } html[data-pg-m8="1"] #m4k-card4 { left: 1424px; }
+    html[data-pg-m8="1"] #m4k-role1 { left: 75px; } html[data-pg-m8="1"] #m4k-role2 { left: 533px; } html[data-pg-m8="1"] #m4k-role3 { left: 991px; } html[data-pg-m8="1"] #m4k-role4 { left: 1449px; }
+    html[data-pg-m8="1"] #m4k-name1 { left: 126px; } html[data-pg-m8="1"] #m4k-name2 { left: 584px; } html[data-pg-m8="1"] #m4k-name3 { left: 1042px; } html[data-pg-m8="1"] #m4k-name4 { left: 1500px; }
+    html[data-pg-m8="1"] #m4k-label1, html[data-pg-m8="1"] #m4k-value1 { left: 63px; } html[data-pg-m8="1"] #m4k-label2, html[data-pg-m8="1"] #m4k-value2 { left: 521px; }
+    html[data-pg-m8="1"] #m4k-label3, html[data-pg-m8="1"] #m4k-value3 { left: 979px; } html[data-pg-m8="1"] #m4k-label4, html[data-pg-m8="1"] #m4k-value4 { left: 1437px; }
+    html[data-pg-m8="1"] .m4k-value.m4k-punch { animation-name: m4kPunch8 !important; }
+    @keyframes m4kPunch8 { 0% { transform: scale(1); } 35% { transform: scale(1.14); } 100% { transform: none; } }
     #m4k-page.m4k-visible #m4k-card1 { animation: m4kCardIn 520ms cubic-bezier(.2,1.3,.4,1) 120ms both; }
     #m4k-page.m4k-visible #m4k-hero1 { animation: m4kHeroIn 900ms cubic-bezier(.16,.84,.24,1) 120ms both; }
     #m4k-page.m4k-visible #m4k-card1::before { animation: m4kFlash 650ms ease-out 340ms both; }
@@ -2073,6 +2259,26 @@
     #hmm-page.hmm-visible #hmm-photo { animation: mvmFromRight 650ms cubic-bezier(.16,.84,.24,1) 380ms both; }
     #hmm-page.hmm-visible .hmm-label, #hmm-page.hmm-visible .hmm-value, #hmm-page.hmm-visible #hmm-line { animation: mvmRise 520ms cubic-bezier(.16,.84,.24,1) 260ms both; }
     #hmm-page.hmm-visible #hmm-teamlogo, #hmm-page.hmm-visible #hmm-role, #hmm-page.hmm-visible #hmm-name { animation: mvmRise 520ms cubic-bezier(.16,.84,.24,1) 340ms both; }
+    /* ── M8 POST HEATMAP (html[data-pg-m8="1"]; guide assets/overlay/M8/PostGame/Heatmap/M8_WC-D08-HEAT-MAP_Guide.png) — the Rebroadcast M8 heatmap
+       skin (heatmap.html) on #hmm-page, plus the map: M8_Heatmap_map.png (934x656, frame baked in) at 195,138 with the heat + dot canvases over it. ── */
+    #m8hm-line, #m8hm-glow { display: none; }
+    html[data-pg-m8="1"] #m8hm-line, html[data-pg-m8="1"] #m8hm-glow { display: block; }
+    html[data-pg-m8="1"] #hmm-hud, html[data-pg-m8="1"] #hmm-logo, html[data-pg-m8="1"] #hmm-container, html[data-pg-m8="1"] #hmm-water, html[data-pg-m8="1"] #hmm-line { display: none; }
+    html[data-pg-m8="1"] #hmm-map { left: 195px; top: 138px; width: 934px; height: 656px; }
+    html[data-pg-m8="1"] #hmm-heat-canvas { opacity: .9; }
+    html[data-pg-m8="1"] #hmm-title { left: 53px; top: 47px; width: 117px; height: 976px; }
+    #m8hm-glow { left: 53px; top: 47px; width: 117px; height: 976px; pointer-events: none; -webkit-mask: url('/assets/overlay/M8/Heatmap/M8_HEATMAP_TITLER.png') center / 100% 100% no-repeat; mask: url('/assets/overlay/M8/Heatmap/M8_HEATMAP_TITLER.png') center / 100% 100% no-repeat;
+      background: linear-gradient(0deg, rgba(255,255,255,0) 40%, rgba(255,255,255,.95) 50%, rgba(255,255,255,0) 60%) 0 0 / 100% 300% no-repeat; }
+    #m8hm-line { left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+    html[data-pg-m8="1"] .hmm-label { font: 700 12px/16px 'Panchang', sans-serif; color: #ecd29c; }
+    html[data-pg-m8="1"] .hmm-value { font: 800 44px/60px 'Panchang', sans-serif; color: #fff; height: 60px; }
+    html[data-pg-m8="1"] #hmm-dur-label { left: 221px; top: 814px; width: 400px; height: 16px; } html[data-pg-m8="1"] #hmm-dur { left: 221px; top: 836px; width: 470px; }
+    html[data-pg-m8="1"] #hmm-stat-label { left: 736px; top: 814px; width: 220px; height: 16px; } html[data-pg-m8="1"] #hmm-stat { left: 736px; top: 836px; width: 200px; }
+    html[data-pg-m8="1"] #hmm-kp-label { left: 970px; top: 814px; width: 120px; height: 16px; } html[data-pg-m8="1"] #hmm-kp { left: 970px; top: 836px; width: 160px; }
+    html[data-pg-m8="1"] #hmm-teamlogo { left: 306px; top: 925px; width: 80px; height: 78px; }
+    html[data-pg-m8="1"] #hmm-role { left: 421px; top: 936px; width: 58px; height: 57px; border-radius: 0; background: url('/assets/overlay/M8/Heatmap/M8_ROLE_CONTAINER.png') center / 100% 100% no-repeat; }
+    html[data-pg-m8="1"] #hmm-role-glyph { left: 14%; top: 14%; width: 72%; height: 72%; background: center / contain no-repeat; -webkit-mask: none; mask: none; }
+    html[data-pg-m8="1"] #hmm-name { left: 512px; top: 930px; width: 570px; height: 70px; font: 800 52px/70px 'Panchang', sans-serif; color: #fff; }
     /* Scene background toggle (dashboard Control → Postgame → Scene Background): off = transparent, no installed background loop. */
     /* MCT theme: the M8 Matchboard / Middleboard / Playerboard never show (the show functions are no-ops under MCT; this also covers a
        board that was already up when the theme was switched). */
@@ -5688,6 +5894,9 @@
     </div>
     <!-- Post Gold Graph (#pgg-page) — see the POST GOLD GRAPH CSS/JS blocks. Every element is its own absolute child (Edit tab). -->
     <div id="pgg-page">
+      <img id="pgg-cont1" class="pgg-cont" src="" alt=""><img id="pgg-cont2" class="pgg-cont" src="" alt=""><img id="pgg-gcont" class="pgg-cont" src="" alt="">
+      <div id="pgg-goldl-1" class="pgg-lbl pgg-c1 pgg-goldl">GOLD</div><div id="pgg-goldl-2" class="pgg-lbl pgg-c2 pgg-goldl">GOLD</div>
+      <div id="pgg-title-gleam"><div class="pgg-gl-bar"></div></div>
       <div id="pgg-panel1" class="pgg-panel"></div><div id="pgg-panel2" class="pgg-panel"></div>
       <div id="pgg-div1" class="pgg-div"></div><div id="pgg-div2" class="pgg-div"></div>
       <img id="pgg-hero-1-1" class="pgg-hero" style="--r:0" alt=""><div id="pgg-role-1-1" class="pgg-role" style="--r:0"><div></div></div><div id="pgg-name-1-1" class="pgg-name" style="--r:0"></div>
@@ -5730,6 +5939,7 @@
     </div>
     <!-- MCT Post H2H (#p2m-page) — used instead of #p2h-page when data-theme-name="mct". See the MCT POST H2H CSS/JS blocks. -->
     <div id="p2m-page">
+      <img id="p2m-cont1" class="p2m-cont" src="" alt=""><img id="p2m-cont2" class="p2m-cont" src="" alt="">
       <div id="p2m-card1" class="p2m-card"><img id="p2m-hero1" class="p2m-hero" alt=""><img id="p2m-photo1" class="p2m-photo" alt=""></div>
       <div id="p2m-plate1" class="p2m-plate"></div><img id="p2m-spell1" class="p2m-spell" alt=""><div id="p2m-role1" class="p2m-role"><div></div></div>
       <div id="p2m-name1" class="p2m-name"></div><div id="p2m-heroname1" class="p2m-heroname"></div>
@@ -5815,6 +6025,7 @@
     <!-- MCT postgame top bar + HUD (#mct-hdr), shared by Post Gold Graph and MCT Post H2H: it stays up (no re-animation) when one of
          those scenes replaces the other (mctHdrShow / mctHdrRelease). -->
     <div id="mct-hdr">
+      <div id="mch-shadow"></div>
       <img id="mch-flag1" class="mch-flag" alt=""><img id="mch-flag2" class="mch-flag" alt="">
       <div id="mch-tile1" class="pgg-tile"></div><img id="mch-logo1" class="pgg-logo" alt="">
       <div id="mch-tile2" class="pgg-tile"></div><img id="mch-logo2" class="pgg-logo" alt="">
@@ -5836,6 +6047,7 @@
       <img id="hmm-photo" src="" alt="">
       <img id="hmm-water" src="/assets/overlay/MCT/postgame/mvp/mvp_frontwater.png" alt="">
       <img id="hmm-title" src="/assets/overlay/MCT/postgame/heatmap/heatmap_text.png" alt="">
+      <img id="m8hm-line" src="/assets/overlay/M8/Heatmap/M8_HEATMAP_LINE.png" alt=""><div id="m8hm-glow"></div>
       <img id="hmm-logo" src="/assets/overlay/MCT/postgame/mvp/mvp_logomct.png" alt="">
       <div id="hmm-dur-label" class="hmm-label">GAME DURATION</div><div id="hmm-dur" class="hmm-value"></div>
       <div id="hmm-stat-label" class="hmm-label">DAMAGE TAKEN</div><div id="hmm-stat" class="hmm-value">-</div>
@@ -6080,6 +6292,9 @@
       <img id="mvm-photo" src="" alt="">
       <img id="mvm-water" src="/assets/overlay/MCT/postgame/mvp/mvp_frontwater.png" alt="">
       <img id="mvm-sign" src="/assets/overlay/MCT/postgame/mvp/mvp_mvpsign.png" alt="">
+      <img id="mvm-potm-sign" src="" alt=""><img id="mvm-potm-logo" src="" alt="">
+      <div id="mvm-sign-gleam"><div class="mvm-gl-bar"></div></div>
+      <div id="mvm-emb-div"></div>
       <div id="mvm-potm-title">POTM</div>
       <div id="mvm-potm-sub">PLAYER OF THE MATCH</div>
       <img id="mvm-teamlogo" src="" alt="">
@@ -6344,6 +6559,8 @@
         <div class="pb-name"><span id="pb-r5-name"></span></div>
       </div>
     </div>
+    <!-- M8: WORLD CHAMPIONSHIP marks + flames, in front of every scene while a scene (the background loop) is up -->
+    <img id="m8-front" src="/assets/overlay/M8/PostGame/M8_WC_FRONT_MARKS.png" alt="">
   </div>
 
   <script>
@@ -7693,8 +7910,11 @@
     /* MCT theme: one shared background loop (assets/webm/MCT-FHD-BG LOOP.webm) for every postgame scene — plays while a scene is up, pauses
        (frozen on its frame) shortly after the scene hides to save the GPU. The scene-video layers are hidden under MCT. */
     let mctBgPauseTimer = null;
-    function mctBgPlay() { const v = document.getElementById('mct-bg-video'); clearTimeout(mctBgPauseTimer); if (v) v.play().catch(() => {}); }
-    function mctBgPauseSoon() { const v = document.getElementById('mct-bg-video'); clearTimeout(mctBgPauseTimer); mctBgPauseTimer = setTimeout(() => { if (v && !sceneVideoVisible) v.pause(); }, 500); }
+    /* Postgame default background loop: M8 theme = M8_WC-BG LOOP REV.webm, MCT = MCT-FHD-BG LOOP.webm */
+    function mctBgSrc() { const v = document.getElementById('mct-bg-video'); if (!v) return; const want = document.documentElement.getAttribute('data-pg-m8') === '1' ? '/assets/webm/M8_WC-BG%20LOOP%20REV.webm' : '/assets/webm/MCT-FHD-BG%20LOOP.webm'; if (v.getAttribute('src') !== want) v.setAttribute('src', want); }
+    mctBgSrc();
+    function mctBgPlay() { const v = document.getElementById('mct-bg-video'); clearTimeout(mctBgPauseTimer); mctBgSrc(); document.documentElement.classList.add('m8-front-on'); if (v) v.play().catch(() => {}); }
+    function mctBgPauseSoon() { const v = document.getElementById('mct-bg-video'); clearTimeout(mctBgPauseTimer); mctBgPauseTimer = setTimeout(() => { if (v && !sceneVideoVisible) { v.pause(); document.documentElement.classList.remove('m8-front-on'); } }, 500); }
     function showSceneVideo(feature) {
       if (document.documentElement.getAttribute('data-theme-name') === 'mct') { sceneVideoVisible = true; mctBgPlay(); return; }
       if (feature === 'credits' && crOwnBg()) { hideSceneVideo(); return; }   // Credit Reel V2 (playoffs): background is creditsbg.png, nothing underneath
@@ -8989,8 +9209,9 @@
       if (url) el.src = url; else el.removeAttribute('src');
     }
     function mvmFitName(el) {
-      let px = 96; el.style.fontSize = px + 'px';
-      while (el.scrollWidth > 700 && px > 40) { px -= 2; el.style.fontSize = px + 'px'; }
+      const m8 = document.documentElement.getAttribute('data-pg-m8') === '1';
+      let px = m8 ? 40 : 96; el.style.fontSize = px + 'px';
+      while (el.scrollWidth > (m8 ? 640 : 700) && px > (m8 ? 20 : 40)) { px -= 2; el.style.fontSize = px + 'px'; }
     }
     /* MCT postgame sponsor loop — same logic as the Ingame scoreboard sponsor (overlay-scoreboard.js): the ingame list
        (/api/sponsors?ingame=1 + the page's ?set=, so "hidden in ingame" applies), each logo slides in from the left, holds for its
@@ -9071,7 +9292,7 @@
       ph.style.visibility = '';
       /* MVP / POTM scene ('mvm') uses the FUN pose; missing FUN -> signature -> placeholder. Heatmap ('hmm') keeps the signature. */
       const sig = hlPhotoUrl(pl.name) || '/assets/photo/placeholder.png';
-      if (pfx === 'mvm' && pl.name) {
+      if ((pfx === 'mvm' || (pfx === 'hmm' && document.documentElement.getAttribute('data-pg-m8') === '1')) && pl.name) {
         ph.onerror = () => { ph.onerror = () => { ph.onerror = () => { ph.style.visibility = 'hidden'; }; ph.src = '/assets/photo/placeholder.png'; }; ph.src = sig; };
         ph.src = luPoseUrl(pl.name, 'FUN');
       } else {
@@ -9079,9 +9300,51 @@
         ph.src = sig;
       }
       const glyph = await mvmRoleGlyph(pl.role), g = document.getElementById(pfx + '-role-glyph');
+      if (document.documentElement.getAttribute('data-pg-m8') === '1' && pfx === 'hmm') { g.style.backgroundImage = glyph ? 'url(' + glyph.replace('/assets/overlay/MCT/roles/', '/assets/overlay/M8/Role/GOLD/') + ')' : 'none'; return; }   /* M8 heatmap: gold glyph on the dark role container */
+      if (document.documentElement.getAttribute('data-pg-m8') === '1' && pfx === 'mvm') { g.style.backgroundImage = glyph ? 'url(' + glyph.replace('/assets/overlay/MCT/roles/', '/assets/overlay/M8/Role/BLACK/') + ')' : 'none'; return; }   /* M8: black lane glyph on the gold role frame */
       g.style.webkitMaskImage = g.style.maskImage = glyph ? 'url(' + glyph + ')' : 'none';
     }
+    /* M8: inject the generated geometry once, keep the sign gleam's box on the sign (Edit moves) */
+    let mvmGleamBoxTimer = null, mvmGleamTimer = null;
+    function mvmM8Setup() {
+      if (document.documentElement.getAttribute('data-pg-m8') !== '1') return false;
+      if (!document.getElementById('m8-mvp-css') && window.M8MvpLayout) { const st = document.createElement('style'); st.id = 'm8-mvp-css'; st.textContent = M8MvpLayout.css(); document.head.appendChild(st); }
+      const A = '/assets/overlay/M8/PostGame/MVP/', set = (id, url) => { const el = document.getElementById(id); if (el && el.dataset.m8src !== url) { el.dataset.m8src = url; el.src = url; } };
+      set('mvm-potm-sign', A + 'M8POTM_TEXT.png'); set('mvm-potm-logo', A + 'M8POTM_LOGO_2D_WHITE.png');
+      set('mvm-container', A + 'M8_mvp_container.png'); set('mvm-sign', A + 'M8_mvp_mvpsign.png'); set('mvm-water', A + 'm8_mvp_frontwave.png');
+      return true;
+    }
+    function mvmGleamStart() {
+      const sign = document.getElementById(mvmPotm ? 'mvm-potm-sign' : 'mvm-sign'), gl = document.getElementById('mvm-sign-gleam');
+      const mu = 'url(' + sign.dataset.m8src + ')'; gl.style.webkitMaskImage = mu; gl.style.maskImage = mu;   /* the gleam is masked by whichever sign is showing */
+      const sync = () => { const c = getComputedStyle(sign); gl.style.left = c.left; gl.style.top = c.top; gl.style.width = c.width; gl.style.height = c.height; };
+      sync(); clearInterval(mvmGleamBoxTimer); mvmGleamBoxTimer = setInterval(sync, 300);
+      const fire = () => { mvmPage.classList.remove('mvm-gleam'); void mvmPage.offsetWidth; mvmPage.classList.add('mvm-gleam'); };
+      clearInterval(mvmGleamTimer); setTimeout(fire, 1000); mvmGleamTimer = setInterval(fire, 6500);
+    }
+    /* M8 sponsor title: one line if it fits the box, else two balanced lines, and only then a smaller font */
+    function mvmFitSponsorTitle() {
+      const el = document.getElementById('mvm-sponsor-title');
+      if (document.documentElement.getAttribute('data-pg-m8') !== '1') return;
+      const t = el.textContent;
+      if (el.dataset.fitted === t) return;
+      const raw = t.replace(/\s*\n\s*/g, ' ').trim(), W = el.clientWidth || 400, cv = document.createElement('canvas').getContext('2d');
+      const w = (s, px) => { cv.font = '700 ' + px + 'px Panchang'; return cv.measureText(s).width; };
+      let px = 14, out = raw;
+      if (w(raw, px) > W) {
+        const words = raw.split(' ');
+        let best = null;
+        for (let i = 1; i < words.length; i++) { const a = words.slice(0, i).join(' '), b = words.slice(i).join(' '), m = Math.max(w(a, px), w(b, px)); if (!best || m < best.m) best = { a, b, m }; }
+        if (best) { out = best.a + '\n' + best.b; while (best.m > W && px > 8) { px -= .5; best.m = Math.max(w(best.a, px), w(best.b, px)); } }
+        else while (w(raw, px) > W && px > 8) px -= .5;
+      }
+      el.style.fontSize = px + 'px';
+      el.dataset.fitted = out; el.textContent = out;
+    }
+    new MutationObserver(() => mvmFitSponsorTitle()).observe(document.getElementById('mvm-sponsor-title'), { childList: true, characterData: true, subtree: true });
+    function mvmGleamStop() { clearInterval(mvmGleamBoxTimer); clearInterval(mvmGleamTimer); mvmPage.classList.remove('mvm-gleam'); }
     async function mvmApply(pl) {
+      mvmM8Setup();
       const ep = pl.extra_param || {};
       await mctSetIdentity('mvm', pl);
       document.getElementById('mvm-kda').textContent = ep.kda || pl.kda || '-/-/-';
@@ -9096,6 +9359,8 @@
     let mvmPotm = false;   /* true = Player of the Match title (showPotmScene), false = MVP */
     function showPotmScene() { mvmPotm = true; return mvmShowImpl(); }
     async function mvmShowImpl() {
+      /* MVP <-> POTM while one is already up: the scene animates OUT first (its 420 ms hide), then the other animates IN */
+      if (mvmPage.classList.contains('mvm-on') && mvmPage.classList.contains('mvm-potm') !== mvmPotm) await mvmHide();
       mvmPage.classList.toggle('mvm-potm', mvmPotm);
       const playerPromise = mvmFetchPlayer();
       await transitionTo('mvp');
@@ -9112,9 +9377,11 @@
       mvmSponsor.start();
       void mvmPage.offsetWidth;
       mvmPage.classList.add('mvm-visible');
+      if (document.documentElement.getAttribute('data-pg-m8') === '1') mvmGleamStart();
     }
     function mvmHide() {
       mvmPage.classList.remove('mvm-visible');
+      mvmGleamStop();
       return new Promise(resolve => setTimeout(() => { mvmPage.classList.remove('mvm-on'); mvmSponsor.stop(); resolve(); }, 420));
     }
     function mvIsMct() { return document.documentElement.getAttribute('data-theme-name') === 'mct'; }
@@ -11996,6 +12263,10 @@
     const HMM_QUAD = [[105.5, 76.5], [699.5, 48.5], [761.5, 456.5], [22.5, 483.5]];   /* TL, TR, BR, BL in heatmap_map.png px */
     const HMM_RX = 55, HMM_RY = 45;
     const hmmProject = hmSquareToQuad(HMM_QUAD);
+    /* M8 map art (934x656 incl. frame): the same playfield corners, found by matching the MCT map art onto it (uniform x1.04, offset 60,70) */
+    const HMM8_QUAD = [[169.7, 149.6], [787.5, 120.4], [852, 544.8], [83.4, 572.8]];
+    const hmmProject8 = hmSquareToQuad(HMM8_QUAD);
+    const hmM8 = () => document.documentElement.getAttribute('data-pg-m8') === '1';
     const HM_GEOMETRIES = {
       square: { w: HM_CANVAS_SIZE, h: HM_CANVAS_SIZE, radius: HM_HEAT_RADIUS, heat: 'hm-heat-canvas', dot: 'hm-dot-canvas', box: '.hm-map-box',
         toCanvas(gx, gy) {
@@ -12005,10 +12276,10 @@
             y: Math.max(4, Math.min(HM_CANVAS_SIZE - 4, half - gx * HM_MSCALE + gy * HM_MSCALE)),
           };
         } },
-      mct: { w: 786, h: 532, radius: 46, heat: 'hmm-heat-canvas', dot: 'hmm-dot-canvas', box: '#hmm-map',
+      mct: { get w() { return hmM8() ? 934 : 786; }, get h() { return hmM8() ? 656 : 532; }, get radius() { return hmM8() ? 52 : 46; }, heat: 'hmm-heat-canvas', dot: 'hmm-dot-canvas', box: '#hmm-map',
         toCanvas(gx, gy) {
           const nx = gx / HMM_RX, ny = gy / HMM_RY, k = v => Math.max(0.01, Math.min(0.99, v));
-          return hmmProject(k((nx + ny + 1) / 2), k((ny - nx + 1) / 2));
+          return (hmM8() ? hmmProject8 : hmmProject)(k((nx + ny + 1) / 2), k((ny - nx + 1) / 2));
         } },
     };
     let HM_W, HM_H, HM_RADIUS, hmGeoKey = null, hmHeatCtx, hmDotCtx, hmMapBox, hmGameToCanvas, hmHeatBuf, hmImgData, hmPixels;
@@ -12593,7 +12864,33 @@
       document.getElementById('hmm-stat').textContent = val != null ? String(Math.round(val)) : '-';
       document.getElementById('hmm-kp').textContent  = kp  != null ? Math.round(kp) + '%' : '-';
     }
+    /* M8: swap the MCT art for M8's (map frame + title), run the title gleam */
+    let hmmGleamT = null;
+    function hmmM8Setup() {
+      if (!hmM8()) return false;
+      document.getElementById('hmm-map-img').src = '/assets/overlay/M8/PostGame/Heatmap/M8_Heatmap_map.png';
+      document.getElementById('hmm-title').src = '/assets/overlay/M8/Heatmap/M8_HEATMAP_TITLER.png';
+      return true;
+    }
+    function hmmGleamStart() {
+      clearTimeout(hmmGleamT);
+      const run = () => {
+        if (!hmVisible) return;
+        const g = document.getElementById('m8hm-glow'), t = document.getElementById('hmm-title'), cs = getComputedStyle(t);
+        ['left', 'top', 'width', 'height'].forEach(k => { if (g.style[k] !== cs[k]) g.style[k] = cs[k]; });   /* follows Edit-tab moves of the title */
+        g.animate([{ backgroundPosition: '0 0' }, { backgroundPosition: '0 100%' }], { duration: 1900, easing: 'ease-in-out' }).finished.then(() => { hmmGleamT = setTimeout(run, 4500); }).catch(() => { hmmGleamT = setTimeout(run, 4500); });
+      };
+      hmmGleamT = setTimeout(run, 1500);
+    }
     function hmmFitText() {
+      if (hmM8()) {
+        const FF = '800 44px "Panchang"';
+        if (!document.fonts.check(FF)) { document.fonts.load(FF).then(() => { if (hmVisible && hmGeoKey === 'mct') hmmFitText(); }); }
+        const fitM = (el, max, min, w) => { w = el.clientWidth || w; let px = max; el.style.fontSize = px + 'px'; while (el.scrollWidth > w && px > min) { px -= 2; el.style.fontSize = px + 'px'; } };
+        fitM(document.getElementById('hmm-name'), 52, 20, 570); fitM(document.getElementById('hmm-stat'), 44, 18, 200);
+        fitM(document.getElementById('hmm-kp'), 44, 18, 160); fitM(document.getElementById('hmm-dur'), 44, 18, 470);
+        return;
+      }
       /* measure with the real font: before Monument has loaded the fallback is narrower and nothing would shrink */
       if (!document.fonts.check('800 57px "Monument Ext MCT"')) { document.fonts.load('800 57px "Monument Ext MCT"').then(() => { if (hmVisible && hmGeoKey === 'mct') hmmFitText(); }); }
       const fit = (el, max, min, w) => { let px = max; el.style.fontSize = px + 'px'; while (el.scrollWidth > w && px > min) { px -= 2; el.style.fontSize = px + 'px'; } };
@@ -12642,7 +12939,9 @@
                                                 : { page: document.getElementById('heatmap-page'), on: 'hm-on', vis: 'hm-visible' }; }
     async function showPostHeatmap() {
       if (hmVisible) return;
+      hmGeoKey = null;   /* rebuild the geometry every show (MCT vs M8 map sizes) */
       hmUseGeometry(mvIsMct() ? 'mct' : 'square');   /* MCT theme = #hmm-page; picked per show, so a theme switch applies on the next show */
+      hmmM8Setup();
       const { page, on, vis } = hmPage();
       const cfgPromise = fetchHeatmapConfig();
       await transitionTo('heatmap');
@@ -12658,6 +12957,7 @@
       void page.offsetWidth;
       page.classList.add(vis);
       hmFitPlayerText();
+      if (hmM8() && hmGeoKey === 'mct') hmmGleamStart();
       requestAnimationFrame(hmFrame);
     }
 
@@ -12690,7 +12990,7 @@
 
     function hidePostHeatmap() {
       if (!hmVisible) return Promise.resolve();
-      hmVisible = false;
+      hmVisible = false; clearTimeout(hmmGleamT);
       hmClearEventIcons(); /* stop hmFrame's RAF loop from leaving one mid-flight */
       const { page, on, vis } = hmPage();
       page.classList.remove(vis);
@@ -12710,7 +13010,9 @@
        bottom (team 2) of the chart). Curve: cyan above the baseline (team 1 ahead), yellow below (team 2 ahead).
        ════════════════════════════════════════════════ */
     const pggPage = document.getElementById('pgg-page');
-    const PGG_PL = 651, PGG_PT = 347, PGG_PW = 1217, PGG_PH = 628, PGG_BASE = PGG_PT + PGG_PH / 2;
+    let PGG_PL = 651, PGG_PT = 347, PGG_PW = 1217, PGG_PH = 628, PGG_BASE = PGG_PT + PGG_PH / 2;
+    const pggM8 = () => document.documentElement.getAttribute('data-pg-m8') === '1';
+    function pggGeom() { if (pggM8()) { PGG_PL = 652; PGG_PT = 370; PGG_PW = 1216; PGG_PH = 638; } else { PGG_PL = 651; PGG_PT = 347; PGG_PW = 1217; PGG_PH = 628; } PGG_BASE = PGG_PT + PGG_PH / 2; }
     const PGG_ICONS = { turtle: '/assets/overlay/MCT/postgame/mct_turtle.png', lord: '/assets/overlay/MCT/postgame/mct_lord.png', tower: '/assets/overlay/MCT/postgame/mct_turret.png' };   /* cyan MCT art; recoloured per team by #pggTint1/2 */
     let pggVisible = false;
     const pggSvg = (tag, attrs) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); Object.keys(attrs || {}).forEach(k => e.setAttribute(k, attrs[k])); return e; };
@@ -12723,6 +13025,14 @@
        (ceil(Bo/2): BO1 1, BO3 2, BO5 3, BO7 4), cyan = games this team has won (Match Board series score), grey = the rest,
        filled from the centre outward (right team mirrored). The SVG box is 112 px (3 pips); a BO7's 4th pip overflows outward. */
     function pggSwoosh(svg, total, won, mirror) {
+      if (document.documentElement.getAttribute('data-pg-m8') === '1') {   /* M8: series pips, filled ones first from the logo side (art flipped for the right team) */
+        const A = '/assets/overlay/M8/Ingame/', ims = [];
+        for (let k = 0; k < total; k++) ims.push('<image href="' + A + (k < won ? 'm8_scoreYES.png' : 'm8_scoreEMPTY.png') + '" x="' + (mirror ? 63 - k * 23 : k * 23) + '" y="0" width="17" height="40"' + (mirror ? ' transform="translate(' + (2 * (mirror ? 63 - k * 23 : 0) + 17) + ' 0) scale(-1 1)"' : '') + '/>');
+        const html = ims.join('');
+        if (svg.dataset.k === html) return;
+        svg.dataset.k = html; svg.setAttribute('viewBox', '0 0 80 40'); svg.innerHTML = html;
+        return;
+      }
       const band = 'M0 3 C12 -1 22 5 30 13 C37 20 44 25 58 24 L52 28 C38 30 29 25 21 18 C14 12 8 6 0 3 Z';
       const paths = [];
       for (let i = 0; i < total; i++) paths.push('<path transform="translate(' + (i * 27) + ' 0)" d="' + band + '" fill="' + (i >= total - won ? '#43fff0' : '#8f97a3') + '"/>');
@@ -12739,7 +13049,7 @@
     function mctHdrScene(f) { return f === 'goldgraph' || (MCT_HDR_FEATURES.includes(f) && mvIsMct()); }
     function mctHdrShow() {
       clearTimeout(mctHdrTimer);
-      mctHdr.querySelectorAll('.pgg-tri').forEach(el => { let px = 60; el.style.fontSize = px + 'px'; while (el.scrollWidth > 330 && px > 30) { px -= 2; el.style.fontSize = px + 'px'; } });
+      mctHdr.querySelectorAll('.pgg-tri').forEach(el => { el.style.fontSize = ''; let px = parseFloat(getComputedStyle(el).fontSize) || 60; el.style.fontSize = px + 'px'; while (el.scrollWidth > 330 && px > 30) { px -= 2; el.style.fontSize = px + 'px'; } });
       if (mctHdr.classList.contains('mch-visible')) return;   /* already up from the previous scene: no re-animation */
       mctHdr.classList.add('mch-on');
       void mctHdr.offsetWidth;
@@ -12784,7 +13094,51 @@
       return { gd: { win_camp: 1, game_time: 1800, camp_list: [camp(1, 'ONIC'), camp(2, 'BAC')] }, ms: { stage: 'Group Stage', match: 1, game: 3, series: 'BO5', home: { short: 'ONIC', score: 2 }, away: { short: 'BAC', score: 1 } }, pos, ev };
     }
 
+    /* M8 chart: grid + x labels on top + red ticks, filled areas (cream-gold above the baseline, red below), the curve, dots on the 5-min marks and at each segment's extreme.
+       Drawn into <g id="pgg-m8"> (rebuilt per show); revealed left -> right by a clip rect (pggDrawLine). */
+    function pggChartM8(series, T) {
+      const svg = document.getElementById('pgg-chart');
+      ['pgg-grid', 'pgg-ylabels', 'pgg-xlabels', 'pgg-marks'].forEach(id => { document.getElementById(id).innerHTML = ''; });
+      const old = document.getElementById('pgg-m8'); if (old) old.remove();
+      const g = pggSvg('g', { id: 'pgg-m8' }); svg.appendChild(g);
+      const grid = document.getElementById('pgg-grid'), xl = document.getElementById('pgg-xlabels');
+      let maxAbs = 0; series.forEach(p => { maxAbs = Math.max(maxAbs, Math.abs(p.diff)); });
+      const S = [1000, 2000, 2500, 5000, 10000, 20000, 25000, 50000].find(s => 2 * s >= maxAbs * 1.08) || 100000;
+      const yOf = d => Math.max(PGG_PT, Math.min(PGG_PT + PGG_PH, PGG_BASE - (d / (2 * S)) * (PGG_PH / 2)));
+      const xOf = t => PGG_PL + (t / T) * PGG_PW;
+      const gl = (x1, y1, x2, y2, o, w) => grid.appendChild(pggSvg('line', { x1, y1, x2, y2, stroke: 'rgba(255,255,255,' + o + ')', 'stroke-width': w || 1 }));
+      [PGG_PT + PGG_PH / 4, PGG_PT + PGG_PH * 3 / 4].forEach(y => gl(PGG_PL, y, PGG_PL + PGG_PW, y, .1));
+      gl(PGG_PL, PGG_BASE, PGG_PL + PGG_PW, PGG_BASE, .22, 1.2);
+      const xLab = (txt, x, anchor) => { const t = pggSvg('text', { class: 'pgg-xlab', x, y: 332, 'text-anchor': anchor }); t.textContent = txt; xl.appendChild(t);
+        xl.appendChild(pggSvg('line', { x1: x, y1: 342, x2: x, y2: 353, stroke: '#c8141b', 'stroke-width': 1.5 })); };
+      const tickX = [];
+      xLab('00:00', PGG_PL - 3, 'start'); xl.lastChild.setAttribute('x1', PGG_PL); xl.lastChild.setAttribute('x2', PGG_PL);
+      xLab(pggFmtT(T), PGG_PL + PGG_PW + 3, 'end'); xl.lastChild.setAttribute('x1', PGG_PL + PGG_PW); xl.lastChild.setAttribute('x2', PGG_PL + PGG_PW);
+      for (let m = 5; m * 60 < T; m += 5) { const x = xOf(m * 60); tickX.push(m * 60); gl(x, PGG_PT, x, PGG_PT + PGG_PH, .1); if (PGG_PL + PGG_PW - x > 70 && x - PGG_PL > 70) xLab(pggFmtT(m * 60), x, 'middle'); else if (true) xl.appendChild(pggSvg('line', { x1: x, y1: 342, x2: x, y2: 353, stroke: '#c8141b', 'stroke-width': 1.5 })); }
+      const step = Math.max(1, Math.ceil(series.length / 900));
+      const pts = series.filter((p, i) => i % step === 0 || i === series.length - 1);
+      const dStr = pts.map((p, i) => (i ? 'L' : 'M') + xOf(p.t).toFixed(1) + ' ' + yOf(p.diff).toFixed(1)).join('');
+      const x0 = pts.length ? xOf(pts[0].t) : PGG_PL, x1 = pts.length ? xOf(pts[pts.length - 1].t) : PGG_PL;
+      const defs = pggSvg('defs'); g.appendChild(defs);
+      const mkClip = (id, y, h, x, w) => { const c = pggSvg('clipPath', { id }); c.appendChild(pggSvg('rect', { id: id + '-r', x, y, width: w, height: h })); defs.appendChild(c); return c; };
+      mkClip('pggM8Rev', PGG_PT - 30, PGG_PH + 60, PGG_PL - 8, 0);
+      const rev = pggSvg('g', { 'clip-path': 'url(#pggM8Rev)' }); g.appendChild(rev);
+      mkClip('pggM8Up', PGG_PT, PGG_BASE - PGG_PT, PGG_PL - 8, PGG_PW + 16); mkClip('pggM8Dn', PGG_BASE, PGG_PT + PGG_PH - PGG_BASE, PGG_PL - 8, PGG_PW + 16);
+      const area = dStr + 'L' + x1.toFixed(1) + ' ' + PGG_BASE + 'L' + x0.toFixed(1) + ' ' + PGG_BASE + 'Z';
+      [['Up', 'rgba(226,205,150,.28)', '#eedcab'], ['Dn', 'rgba(125,0,0,.7)', '#b30000']].forEach(([k, fill, stroke]) => {
+        const a = pggSvg('path', { d: area, fill, 'clip-path': 'url(#pggM8' + k + ')' }); rev.appendChild(a);
+        rev.appendChild(pggSvg('path', { d: dStr, fill: 'none', stroke, 'stroke-width': 3.2, 'stroke-linejoin': 'round', 'clip-path': 'url(#pggM8' + k + ')' }));
+      });
+      /* dots: start, end, every 5-min mark, and the largest |gap| inside each segment between them */
+      const at = t => { let b = series[0]; series.forEach(p => { if (Math.abs(p.t - t) < Math.abs(b.t - t)) b = p; }); return b; };
+      const marks = [0].concat(tickX, [T]), dots = [];
+      marks.forEach(t => dots.push(at(Math.min(t, series.length ? series[series.length - 1].t : t))));
+      for (let i = 0; i < marks.length - 1; i++) { let best = null; series.forEach(p => { if (p.t > marks[i] + 20 && p.t < marks[i + 1] - 20 && (!best || Math.abs(p.diff) > Math.abs(best.diff))) best = p; }); if (best && Math.abs(best.diff) > S * .15) dots.push(best); }
+      const dg = pggSvg('g', { id: 'pgg-m8-dots' }); g.appendChild(dg);
+      dots.filter(p => p).forEach(p => { const c = pggSvg('circle', { cx: xOf(p.t).toFixed(1), cy: yOf(p.diff).toFixed(1), r: 6.5, fill: p.diff >= 0 ? '#e8d6a2' : '#b30000', stroke: p.diff >= 0 ? '#f6ecc9' : '#e04040', 'stroke-width': 1.5 }); c.style.opacity = 0; dg.appendChild(c); });
+    }
     function pggChart(series, events, T) {
+      if (pggM8()) return pggChartM8(series, T);
       const grid = document.getElementById('pgg-grid'), yl = document.getElementById('pgg-ylabels'), xl = document.getElementById('pgg-xlabels'), marks = document.getElementById('pgg-marks');
       [grid, yl, xl, marks].forEach(g => { g.innerHTML = ''; });
       let maxAbs = 0; series.forEach(p => { maxAbs = Math.max(maxAbs, Math.abs(p.diff)); });
@@ -12865,7 +13219,9 @@
         mctSetTeamLogo(logo, tri);
         if (pfx === 'mch') mctSetFlag(document.getElementById('mch-flag' + n), tri);
         const kills = [1, 2, 3, 4, 5].reduce((a, i) => a + ((c['seat_' + i] || {}).kill_num || 0), 0);
-        document.getElementById(pfx + '-score' + n).textContent = c.score != null ? c.score : kills;
+        /* Edit tab (#edit-iframe): always show double-digit scores so the wider case can be positioned */
+        let inEdit = false; try { inEdit = !!(window.frameElement && window.frameElement.id === 'edit-iframe'); } catch (e) {}
+        document.getElementById(pfx + '-score' + n).textContent = inEdit ? (n === 1 ? 27 : 12) : (c.score != null ? c.score : kills);
         const res = document.getElementById(pfx + '-res' + n);
         res.textContent = win ? (win === n ? 'VICTORY' : 'DEFEAT') : '';
         res.className = 'pgg-res ' + (win === n ? 'pgg-win' : 'pgg-lose');
@@ -12881,7 +13237,15 @@
       const played = (Number((ms.home || {}).score) || 0) + (Number((ms.away || {}).score) || 0), gameNo = played || ms.game;
       document.getElementById(pfx + '-matchgame').textContent = (ms.match ? 'MATCH ' + ms.match : '') + (gameNo ? ' GAME ' + gameNo : '');
     }
+    function pggM8Setup() {
+      if (!pggM8()) return false;
+      if (!document.getElementById('m8-gg-css') && window.M8GgLayout) { const st = document.createElement('style'); st.id = 'm8-gg-css'; st.textContent = M8GgLayout.css(); document.head.appendChild(st); }
+      const A = '/assets/overlay/M8/PostGame/GoldGraph/', set = (id, url) => { const el = document.getElementById(id); if (el && el.dataset.m8src !== url) { el.dataset.m8src = url; el.src = url; } };
+      set('pgg-cont1', A + 'm8_GoldGraph_Blue_Cont.png'); set('pgg-cont2', A + 'm8_GoldGraph_Red_Cont.png'); set('pgg-gcont', A + 'm8_Graph_Cont.png');
+      return true;
+    }
     async function pggApply(d) {
+      pggM8Setup();
       const camps = [1, 2].map(id => (d.gd.camp_list || []).find(c => c.campid === id) || {});
       const win = Number(d.gd.win_camp) || 0;
       for (let k = 0; k < 2; k++) {
@@ -12901,6 +13265,7 @@
           document.getElementById(`pgg-name-${n}-${r}`).textContent = p.name || '';
           const glyph = await mvmRoleGlyph(['exp_laner', 'jungler', 'mid_laner', 'roamer', 'gold_laner'][i]);   /* the row's lane */
           const g = document.getElementById(`pgg-role-${n}-${r}`).firstElementChild;
+          if (pggM8()) { g.style.backgroundImage = glyph ? 'url(' + glyph.replace('/assets/overlay/MCT/roles/', '/assets/overlay/M8/Role/GOLD/') + ')' : 'none'; continue; }   /* M8: gold lane glyph on the dark role frame */
           g.style.webkitMaskImage = g.style.maskImage = glyph ? 'url(' + glyph + ')' : 'none';
         }
         const gold = c.total_money || seats.reduce((a, p) => a + (p.gold || 0), 0);
@@ -12914,13 +13279,30 @@
       const liveDiff = (camps[0].total_money || 0) - (camps[1].total_money || 0);
       const series = pggSeries(d.pos, camps[0].total_money && camps[1].total_money ? liveDiff : null);
       const T = Math.max(60, Number(d.gd.game_time) || 0, series.length ? series[series.length - 1].t : 0);
+      pggGeom();
       pggChart(series, d.ev, T);
     }
     function pggFit() {
       document.querySelectorAll('#pgg-page .pgg-name').forEach(el => { let px = 26; el.style.fontSize = px + 'px'; while (el.scrollWidth > 186 && px > 15) { px -= 1; el.style.fontSize = px + 'px'; } });
     }
     const PGG_DRAW_DELAY = 500, PGG_DRAW_MS = 1700;
+    let pggGleamT = null, pggGleamBoxT = null;
+    function pggGleamStart() {
+      const t = document.getElementById('pgg-title'), gl = document.getElementById('pgg-title-gleam');
+      const sync = () => { const c = getComputedStyle(t); ['left', 'top', 'width', 'height'].forEach(k => { gl.style[k] = c[k]; }); };
+      sync(); clearInterval(pggGleamBoxT); pggGleamBoxT = setInterval(sync, 300);
+      const fire = () => { pggPage.classList.remove('pgg-gleam'); void pggPage.offsetWidth; pggPage.classList.add('pgg-gleam'); };
+      clearInterval(pggGleamT); setTimeout(fire, 1100); pggGleamT = setInterval(fire, 6500);
+    }
+    function pggGleamStop() { clearInterval(pggGleamT); clearInterval(pggGleamBoxT); pggPage.classList.remove('pgg-gleam'); }
     function pggDrawLine() {
+      if (pggM8()) {   /* M8: reveal the curve + areas left -> right with a clip rect, dots pop as it passes */
+        const r = document.getElementById('pggM8Rev-r');
+        if (r) { const an = r.animate([{ width: '0px' }, { width: (PGG_PW + 16) + 'px' }], { duration: PGG_DRAW_MS, delay: PGG_DRAW_DELAY, easing: 'linear', fill: 'both' }); an.finished.then(() => { r.setAttribute('width', PGG_PW + 16); an.cancel(); }).catch(() => {}); }
+        document.querySelectorAll('#pgg-m8-dots circle').forEach(c => { const f = Math.max(0, Math.min(1, (parseFloat(c.getAttribute('cx')) - PGG_PL) / PGG_PW));
+          const an = c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, delay: PGG_DRAW_DELAY + f * PGG_DRAW_MS, fill: 'both' }); an.finished.then(() => { c.style.opacity = 1; an.cancel(); }).catch(() => {}); });
+        return;
+      }
       const ln = document.getElementById('pgg-line'), len = ln.getTotalLength ? ln.getTotalLength() : 0;
       if (len) {
         ln.style.strokeDasharray = len; ln.style.strokeDashoffset = len;
@@ -12955,10 +13337,11 @@
       void pggPage.offsetWidth;
       pggPage.classList.add('pgg-visible');
       pggDrawLine();
+      if (pggM8()) pggGleamStart();
     }
     function hidePostGoldGraph() {
       if (!pggVisible) return Promise.resolve();
-      pggVisible = false;
+      pggVisible = false; pggGleamStop();
       mctHdrHide();
       pggPage.classList.remove('pgg-visible');
       return new Promise(resolve => setTimeout(() => { pggPage.classList.remove('pgg-on'); hideSceneVideo(); resolve(); }, 420));
@@ -12996,7 +13379,15 @@
       const [cfg, gd, ms] = await Promise.all([fetchH2HConfig(), fetchH2HGameData(), j('/match/state')]);
       return { cfg: cfg || {}, gd, ms: ms || {} };
     }
+    function p2mM8Setup() {
+      if (document.documentElement.getAttribute('data-pg-m8') !== '1') return false;
+      if (!document.getElementById('m8-h2h-css') && window.M8H2HLayout) { const st = document.createElement('style'); st.id = 'm8-h2h-css'; st.textContent = M8H2HLayout.css(); document.head.appendChild(st); }
+      const A = '/assets/overlay/M8/PostGame/h2h/', set = (id, url) => { const el = document.getElementById(id); if (el && el.dataset.m8src !== url) { el.dataset.m8src = url; el.src = url; } };
+      set('p2m-cont1', A + 'm8_golddistro_cont_left.png'); set('p2m-cont2', A + 'm8_golddistro_cont_right.png');
+      return true;
+    }
     async function p2mApplyCard(n, seat, role) {
+      p2mM8Setup();
       const set = (id, url) => { const el = document.getElementById(id); el.onerror = () => el.removeAttribute('src'); if (url) el.src = url; else el.removeAttribute('src'); };
       set('p2m-hero' + n, seat && seat.heroid ? mctHeroArt('top4', seat.heroid) : '');
       set('p2m-spell' + n, seat ? ftSpellUrl(seat.skillid) : '');
@@ -13007,7 +13398,9 @@
       document.getElementById('p2m-name' + n).textContent = (seat && seat.name) || '';
       document.getElementById('p2m-heroname' + n).textContent = (seat && (seat.hero_name || '')) || '';
       document.getElementById('p2m-role' + n).style.visibility = seat ? '' : 'hidden';
-      const glyph = seat ? await mvmRoleGlyph(role) : '', g = document.getElementById('p2m-role' + n).firstElementChild;   /* the compared lane's glyph */
+      let glyph = seat ? await mvmRoleGlyph(role) : '';
+      const g = document.getElementById('p2m-role' + n).firstElementChild;   /* the compared lane's glyph */
+      if (document.documentElement.getAttribute('data-pg-m8') === '1') { g.style.backgroundImage = glyph ? 'url(' + glyph.replace('/assets/overlay/MCT/roles/', '/assets/overlay/M8/Role/GOLD/') + ')' : 'none'; return; }   /* M8: gold lane glyph on the dark plate */
       g.style.webkitMaskImage = g.style.maskImage = glyph ? 'url(' + glyph + ')' : 'none';
     }
     async function p2mApply(d) {
@@ -13041,8 +13434,9 @@
       }, delay);
     }
     function p2mFit() {
-      p2mPage.querySelectorAll('.p2m-name').forEach(el => { let px = 26; el.style.fontSize = px + 'px'; while (el.scrollWidth > 296 && px > 13) { px -= 1; el.style.fontSize = px + 'px'; } });
-      p2mPage.querySelectorAll('.p2m-heroname').forEach(el => { let px = 21.5; el.style.fontSize = px + 'px'; while (el.scrollWidth > 340 && px > 11) { px -= 1; el.style.fontSize = px + 'px'; } });
+      const m8 = document.documentElement.getAttribute('data-pg-m8') === '1';
+      p2mPage.querySelectorAll('.p2m-name').forEach(el => { let px = m8 ? 24 : 26; el.style.fontSize = px + 'px'; while (el.scrollWidth > (m8 ? 300 : 296) && px > 13) { px -= 1; el.style.fontSize = px + 'px'; } });
+      p2mPage.querySelectorAll('.p2m-heroname').forEach(el => { let px = m8 ? 22 : 21.5; el.style.fontSize = px + 'px'; while (el.scrollWidth > 340 && px > 11) { px -= 1; el.style.fontSize = px + 'px'; } });
     }
     async function p2mShow() {
       if (p2mVisible) return;
@@ -13128,6 +13522,7 @@
         document.getElementById('m4k-label' + n).textContent = M4K_STATS[k].label;
         document.getElementById('m4k-value' + n).textContent = '0';
         const glyph = await mvmRoleGlyph(seat.laneRole || seat.role), g = document.getElementById('m4k-role' + n).firstElementChild;
+        if (document.documentElement.getAttribute('data-pg-m8') === '1') { g.style.backgroundImage = glyph ? 'url(' + glyph.replace('/assets/overlay/MCT/roles/', '/assets/overlay/M8/Role/BLACK/') + ')' : 'none'; return; }   /* M8: black lane glyph on the gold role frame */
         g.style.webkitMaskImage = g.style.maskImage = glyph ? 'url(' + glyph + ')' : 'none';
       }));
       return leaders.map((seat, k) => Math.round(M4K_STATS[k].get(seat)));
@@ -13146,7 +13541,12 @@
         else { el.classList.remove('m4k-punch'); void el.offsetWidth; el.classList.add('m4k-punch'); }
       })(t0);
     }
-    function m4kFitValue(el) { let px = 74; el.style.fontSize = px + 'px'; while (el.scrollWidth > 420 && px > 36) { px -= 2; el.style.fontSize = px + 'px'; } }
+    function m4kFitValue(el) { let px = document.documentElement.getAttribute('data-pg-m8') === '1' ? 73 : 74; el.style.fontSize = px + 'px'; if (document.documentElement.getAttribute('data-pg-m8') === '1') {   /* M8: the number must stay inside the gold plate (400 px) — measure with canvas, the 420 px box never overflows by itself */
+        const cv = document.createElement('canvas').getContext('2d');
+        for (; px > 36; px -= 2) { cv.font = '800 ' + px + 'px Panchang'; if (cv.measureText(el.textContent).width <= 400) break; }
+        el.style.fontSize = px + 'px'; return;
+      }
+      while (el.scrollWidth > 420 && px > 36) { px -= 2; el.style.fontSize = px + 'px'; } }
     async function m4kShow() {
       if (m4kVisible) return;
       const j = u => fetch(buildUrl(u), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
@@ -13164,13 +13564,14 @@
       if (activeFeature !== 'post4key') return;
       m4kVisible = true;
       showSceneVideo('post4key');
-      m4kPage.classList.remove('m4k-out');
+      m4kPage.classList.remove('m4k-out', 'm4k-gleam');
       m4kPage.querySelectorAll('.m4k-punch').forEach(e => e.classList.remove('m4k-punch'));
       m4kPage.classList.add('m4k-on');
       mctHdrShow();
       m4kFit();
       void m4kPage.offsetWidth;
       m4kPage.classList.add('m4k-visible');
+      setTimeout(() => { if (m4kVisible) m4kPage.classList.add('m4k-gleam'); }, 1300);   /* M8: one gleam across the gold plates once the cards have landed (CSS only acts under data-pg-m8) */
       values.forEach((v, k) => {
         const el = document.getElementById('m4k-value' + (k + 1));
         el.textContent = String(v); m4kFitValue(el); el.textContent = '0';   /* size for the final number, then count up to it */
@@ -13182,7 +13583,7 @@
       m4kVisible = false;
       mctHdrHide();
       m4kPage.classList.add('m4k-out');   /* cards sink out (staggered), the page fades with them */
-      m4kPage.classList.remove('m4k-visible');
+      m4kPage.classList.remove('m4k-visible', 'm4k-gleam');
       return new Promise(resolve => setTimeout(() => { m4kPage.classList.remove('m4k-on', 'm4k-out'); hideSceneVideo(); resolve(); }, 420));
     }
     /* ════════════════════════════════════════════════
@@ -13229,8 +13630,20 @@
       for (let j = 0; j < 6; j++) set(`mcp-item-${n}-${j}`, items[j] && items[j].value ? '/assets/game/items/' + items[j].value + '.png' : '');
       const tal = seat ? mcpTalents(seat) : [null, null, null];
       [tal[0], tal[1], tal[2], seat && seat.rune_id].forEach((id, k) => set(`mcp-emb-${n}-${k}`, mvRuneUrl(id)));
-      const glyph = seat ? await mvmRoleGlyph(lane) : '', g = document.getElementById('mcp-role-' + n);
+      let glyph = seat ? await mvmRoleGlyph(lane) : '';
+      const g = document.getElementById('mcp-role-' + n);
+      if (glyph && document.documentElement.getAttribute('data-pg-m8') === '1') glyph = glyph.replace('/assets/overlay/MCT/roles/', '/assets/overlay/M8/Role/GOLD/');   /* M8: gold lane glyphs */
       g.style.backgroundImage = glyph ? 'url(' + glyph + ')' : 'none';
+    }
+    /* M8: inject the generated geometry once, swap the art/icons (the markup carries the MCT art paths) */
+    function mcpM8Setup() {
+      if (document.documentElement.getAttribute('data-pg-m8') !== '1') return false;
+      if (!document.getElementById('m8-post-css') && window.M8PostLayout) { const st = document.createElement('style'); st.id = 'm8-post-css'; st.textContent = M8PostLayout.css(); document.head.appendChild(st); }
+      const A = '/assets/overlay/M8/PostGame/', set = (id, url) => { const el = document.getElementById(id); if (el && el.dataset.m8src !== url) { el.dataset.m8src = url; el.src = url; } };
+      for (let n = 1; n <= 10; n++) set('mcp-bg-' + n, A + 'POST/M8post_playercont.png');
+      set('mcp-mid', A + 'POST/M8post_middlecont.png');
+      ['tower', 'turtle', 'lord', 'blue', 'red'].forEach((k, i) => set('mcp-ico-' + (i + 1), A + 'M8_POST_' + k.toUpperCase() + (k === 'blue' ? 'BUFF' : k === 'red' ? 'BUFF' : '') + '_ICON.png'));
+      return true;
     }
     function mcpMidRow(r, a, b, fmt) {
       const has = a != null && b != null;
@@ -13240,6 +13653,7 @@
       document.getElementById('mcp-ar-' + r).classList.toggle('mcp-lit', has && b >= a);
     }
     async function mcpApply(gd, pi) {
+      const m8 = mcpM8Setup();
       const camps = [1, 2].map(id => (gd.camp_list || []).find(c => c.campid === id) || null);
       const rows = [];
       camps.forEach((c, k) => { const slots = c ? mctLaneSlots(c) : new Array(5).fill(null);
@@ -13264,14 +13678,21 @@
       const buff = (c, key) => c && c[key] != null ? Number(c[key]) || 0 : null;
       mcpMidRow(4, buff(pc[0], 'red_buff_num'), buff(pc[1], 'red_buff_num'), String);    /* orange = the API's red buff */
       mcpMidRow(5, buff(pc[0], 'blue_buff_num'), buff(pc[1], 'blue_buff_num'), String);  /* purple = blue buff */
+      if (m8) {   /* M8 middle order: gold, tower, turtle, lord, blue buff, red buff */
+        mcpMidRow(2, v(camps[0], 'kill_tortoise'), v(camps[1], 'kill_tortoise'), String);
+        mcpMidRow(3, v(camps[0], 'kill_lord'), v(camps[1], 'kill_lord'), String);
+        mcpMidRow(4, buff(pc[0], 'blue_buff_num'), buff(pc[1], 'blue_buff_num'), String);
+        mcpMidRow(5, buff(pc[0], 'red_buff_num'), buff(pc[1], 'red_buff_num'), String);
+      }
     }
     function mcpFit() {
-      mcpPage.querySelectorAll('.mcp-name').forEach(el => { let px = 20.5; el.style.fontSize = px + 'px'; while (el.scrollWidth > 190 && px > 12) { px -= .5; el.style.fontSize = px + 'px'; } });
+      const m8 = document.documentElement.getAttribute('data-pg-m8') === '1';
+      mcpPage.querySelectorAll('.mcp-name').forEach(el => { let px = m8 ? 20 : 20.5; el.style.fontSize = px + 'px'; while (el.scrollWidth > 190 && px > 12) { px -= .5; el.style.fontSize = px + 'px'; } });
       /* KDA / gold: canvas-measured (the boxes are fixed-width, so scrollWidth can't tell overflow from fit) */
-      const fitW = (el, max, room) => { const w = annivTextWidth(el.textContent, "400 " + max + "px 'Monument Ext MCT'"); el.style.fontSize = (w > room ? Math.max(14, max * room / w) : max).toFixed(1) + 'px'; };
-      mcpPage.querySelectorAll('.mcp-gold').forEach(el => fitW(el, 26, 106));
-      mcpPage.querySelectorAll('.mcp-kda').forEach(el => fitW(el, 26, 140));
-      mcpPage.querySelectorAll('.mcp-mv').forEach(el => { let px = 32; el.style.fontSize = px + 'px'; while (el.scrollWidth > 200 && px > 16) { px -= 1; el.style.fontSize = px + 'px'; } });
+      const fitW = (el, max, room) => { const w = annivTextWidth(el.textContent, m8 ? "800 " + max + "px 'Panchang'" : "400 " + max + "px 'Monument Ext MCT'"); el.style.fontSize = (w > room ? Math.max(14, max * room / w) : max).toFixed(1) + 'px'; };
+      mcpPage.querySelectorAll('.mcp-gold').forEach(el => fitW(el, m8 ? 25 : 26, 106));
+      mcpPage.querySelectorAll('.mcp-kda').forEach(el => fitW(el, m8 ? 25 : 26, 140));
+      mcpPage.querySelectorAll('.mcp-mv').forEach(el => { let px = m8 ? 36 : 32; el.style.fontSize = px + 'px'; while (el.scrollWidth > 200 && px > 16) { px -= 1; el.style.fontSize = px + 'px'; } });
     }
     /* Items <-> Emblems: the outgoing scene's hide keeps the page up when the incoming one is its sibling (mctHdrNext), and the
        incoming show then only swaps the right-hand block (mcpSwap) — rows, photos, middle column and top bar stay still. */

@@ -78,7 +78,50 @@ function buildSwapOverlayMct(i) {
   swapRefs[i] = { clip, oldIcon: old.icon, newIcon: nw.icon, sheen, nameTxt, labelTxt, mct: true };
 }
 
+/* M8 (data-theme playoffs, not MCT): M8_FASTITEMSWAP_CONT.png 534x111 = HOME art, away = flipped + boxes mirrored. FAST ITEM SWAP text art with a one-off gleam,
+   IGN (Panchang), sold item (greyed) -> M8_QUICKSWAP_ARROW -> bought item. Coordinates measured off M8_QUICKSWAP_GUIDE.png. */
+const SWP_M8 = document.documentElement.getAttribute('data-theme') === 'playoffs' && !SWP_MCT;
+const SW8_DIR = 'assets/overlay/M8/Ingame/M8%20Ingame/SIDE%20EVENTS/';
+const SW8_W = 534, SW8_H = 111, SW8_TOPS = [334, 424, 514, 604, 694];
+const SW8_TEXT = { x: 13, y: 25, w: 237, h: 14 }, SW8_NAME = { x: 13, y: 44, w: 300, h: 40 };
+const SW8_OLD = { cx: 368, cy: 53 }, SW8_NEW = { cx: 464, cy: 53 }, SW8_D = 74, SW8_ARROW = { x: 407, y: 37, w: 29, h: 32 };
+function buildSwapOverlayM8(i) {
+  const side = i <= 5 ? 'home' : 'away';
+  const pos  = i <= 5 ? i - 1 : i - 6;
+  const flip = side === 'away';
+  const mxBox = b => flip ? SW8_W - b.x - b.w : b.x;
+  const clip = document.createElement('div');
+  clip.className = 'sw8-clip ' + side;
+  clip.id = `swap-evt-${i}`;
+  clip.style.left = (side === 'home' ? 0 : 1920 - SW8_W) + 'px';
+  clip.style.top  = SW8_TOPS[pos] + 'px';
+  const card = document.createElement('div');
+  card.className = 'sw8-card';
+  const el = (tag, cls, css) => { const e = document.createElement(tag); e.className = cls; if (css) e.style.cssText = css; card.appendChild(e); return e; };
+  const bg = el('img', 'sw8-bg' + (flip ? ' flip' : '')); bg.src = SW8_DIR + 'M8_FASTITEMSWAP_CONT.png'; bg.alt = '';
+  const tx = el('div', 'sw8-text', `left:${mxBox(SW8_TEXT)}px;top:${SW8_TEXT.y}px;width:${SW8_TEXT.w}px;height:${SW8_TEXT.h}px;`);
+  const timg = document.createElement('img'); timg.src = SW8_DIR + 'M8_FASTITEMSWAP_TEXT.png'; timg.alt = ''; tx.appendChild(timg);
+  const gl = document.createElement('div'); gl.className = 'sw8-gleam'; gl.style.cssText = `-webkit-mask-image:url(${SW8_DIR}M8_FASTITEMSWAP_TEXT.png);mask-image:url(${SW8_DIR}M8_FASTITEMSWAP_TEXT.png);`;
+  const bar = document.createElement('div'); bar.className = 'sw8-gleam-bar'; gl.appendChild(bar); tx.appendChild(gl);
+  const nameBox = el('div', 'sw8-name ' + (flip ? 'r' : 'l'), `left:${mxBox(SW8_NAME)}px;top:${SW8_NAME.y}px;width:${SW8_NAME.w}px;height:${SW8_NAME.h}px;`);
+  const nameTxt = document.createElement('span'); nameBox.appendChild(nameTxt);
+  const mkItem = (c, cls) => {
+    const cx = flip ? SW8_W - c.cx : c.cx;
+    const box = el('div', 'sw8-item ' + cls, `left:${cx - SW8_D / 2}px;top:${c.cy - SW8_D / 2}px;width:${SW8_D}px;height:${SW8_D}px;`);
+    const icon = document.createElement('img'); icon.className = 'sw8-icon'; icon.alt = ''; box.appendChild(icon);
+    return { box, icon };
+  };
+  const old = mkItem(SW8_OLD, 'old'), nw = mkItem(SW8_NEW, 'new');
+  const sheen = document.createElement('div'); sheen.className = 'evt-sheen'; nw.box.appendChild(sheen);
+  const arrow = el('img', 'sw8-arrow' + (flip ? ' flip' : ''), `left:${mxBox(SW8_ARROW)}px;top:${SW8_ARROW.y}px;width:${SW8_ARROW.w}px;height:${SW8_ARROW.h}px;`);
+  arrow.src = SW8_DIR + 'M8_QUICKSWAP_ARROW.png'; arrow.alt = '';
+  clip.appendChild(card);
+  document.getElementById('scene').insertBefore(clip, document.getElementById('player-ui-overlay'));
+  swapRefs[i] = { clip, oldIcon: old.icon, newIcon: nw.icon, sheen, nameTxt, gleam: gl, m8: true };
+}
+
 function buildSwapOverlay(i) {
+  if (SWP_M8) { buildSwapOverlayM8(i); return; }
   if (SWP_MCT) { buildSwapOverlayMct(i); return; }
   const side = i <= 5 ? 'home' : 'away';
   const pos  = i <= 5 ? i - 1 : i - 6;
@@ -141,6 +184,7 @@ function buildSwapOverlay(i) {
 }
 
 function resetSwap(i) {
+  if (swapRefs[i].m8) { swapRefs[i].clip.classList.remove('sw8-in'); swapRefs[i].sheen.classList.remove('sweep'); swapRefs[i].gleam.classList.remove('go'); return; }
   if (swapRefs[i].mct) { swapRefs[i].clip.classList.remove('fip2-in'); swapRefs[i].sheen.classList.remove('sweep'); return; }
   const { clip, oldBox, newBox, sheen, swapIcon } = swapRefs[i];
   clip.classList.remove('evt-in');
@@ -155,7 +199,7 @@ function triggerSwap(i, soldId, boughtId) {
   isPlayingSwap[i] = true;
   const btn = document.querySelector(`.swap-debug-btn[data-player="${i}"]`);
   if (btn) btn.disabled = true;
-  const { clip, oldBox, oldIcon, newBox, newIcon, sheen, swapIcon, mct, nameTxt, labelTxt } = swapRefs[i];
+  const { clip, oldBox, oldIcon, newBox, newIcon, sheen, swapIcon, mct, nameTxt, labelTxt, m8, gleam } = swapRefs[i];
 
   let outerGuard;
   let cleanedUp = false;
@@ -175,6 +219,17 @@ function triggerSwap(i, soldId, boughtId) {
   newIcon.src = boughtId ? `assets/game/items/${boughtId}.png` : '';
   resetSwap(i);
   clip.style.display = 'block';
+  if (m8) {   /* M8: slide in, gleam on the title text, sheen on the bought item, hold, slide out */
+    let nm = '';
+    try { nm = getPlayerArranged(lastData, i).player.name || ''; } catch (e) {}
+    nameTxt.textContent = nm;
+    fipFitName(nameTxt, 300, 36);
+    requestAnimationFrame(() => requestAnimationFrame(() => clip.classList.add('sw8-in')));
+    setTimeout(() => { gleam.classList.add('go'); }, 700);
+    setTimeout(() => { sheen.classList.add('sweep'); }, 500);
+    setTimeout(() => { clip.classList.remove('sw8-in'); setTimeout(cleanup, 350); }, 2800);
+    return;
+  }
   if (mct) {   /* MCT: slide in, sheen on the bought item, hold, slide out (First Item Priority timing) */
     let nm = '';
     try { nm = getPlayerArranged(lastData, i).player.name || ''; } catch (e) {}

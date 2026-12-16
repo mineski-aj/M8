@@ -296,7 +296,8 @@ const featureEnabled = {
 /* MCT theme: only the overlays/effects that have an MCT look run; the rest are switched off here (their panels are hidden in
    mploverlay_v7.css too). Kill events are kept (still on the old look). Decided at page load, like every other theme lookup. */
 const MCT_OFF_FEATURES = ['skypiercer', 'lordadv', 'conceal', 'fights', 'stolengold'];
-if (document.documentElement.getAttribute('data-theme-name') === 'mct') {
+/* M8 (data-theme playoffs) follows the same trimmed list as MCT */
+if (document.documentElement.getAttribute('data-theme') === 'playoffs') {
   MCT_OFF_FEATURES.forEach(k => Object.defineProperty(featureEnabled, k, { get: () => false, set: () => {}, enumerable: true, configurable: true }));
 }
 fetch('/overlay/features').then(r => r.json()).then(d => {

@@ -196,10 +196,94 @@ function eccMctUpdate(data) {
   }
 }
 
+/* ── M8 theme: Emblem panel (assets/overlay/M8/Ingame/M8 Ingame/EMBLEM BUILD/ + ITEM BUILD/ shared bits) ─────────
+   Same data as MCT; design laid out from M8_EMBLEM_BUILD_GUIDE.png (panel box x 629..1289, y 727..1080; coordinates are
+   guide minus 629,727). Reuses the Item Build helpers/classes (.ic8-*) from overlay-itemcheck.js. */
+const ECC_M8     = IC_M8;
+const ECC_M8_DIR = '/assets/overlay/M8/Ingame/M8%20Ingame/EMBLEM%20BUILD/';
+/* circle lefts, home side (outer→inner: talents 1,2,3 then the main emblem); away = 660 - left - 41 */
+const ECC_M8_HOME_X = { sub: [34, 79, 123], main: 197 };
+const ECC_M8_HERO_X = { home: 253, away: 364 };
+const ECC_M8_SEP_X  = { home: 182, away: 471 };
+
+function eccM8BuildRow(r) {
+  const row = document.createElement('div');
+  row.className = 'ic8-row';
+  row.style.top = (IC_M8_ROW_TOP + r * IC_M8_PITCH) + 'px';
+  row.style.setProperty('--d',  (200 + r * 80) + 'ms');
+  row.style.setProperty('--xd', (r * 40) + 'ms');
+  const refs = { home: {}, away: {} };
+  ['home', 'away'].forEach(side => {
+    const sep = icM8Img('ic8-sep ic8-' + side, IC_M8_DIR + 'SEPARATOR.png');
+    sep.style.left = ECC_M8_SEP_X[side] + 'px';
+    row.appendChild(sep);
+    const hero = icM8Img('ic8-hero ic8-' + side);
+    hero.style.left = ECC_M8_HERO_X[side] + 'px';
+    hero.onerror = () => { hero.onerror = null; hero.removeAttribute('src'); };
+    row.appendChild(hero);
+    refs[side].hero = hero;
+    const mir = x => side === 'home' ? x : 660 - x - 41;
+    const mk = (x, delay) => {
+      const slot = icM8Img('ic8-slot', IC_M8_DIR + 'EMPTY_ITEMSLOT.png');
+      slot.style.left = mir(x) + 'px'; slot.style.top = IC_M8_ITEM_DY + 'px'; slot.style.setProperty('--id', delay + 'ms');
+      row.appendChild(slot);
+      const im = icM8Img('ic8-item');
+      im.style.left = mir(x) + 'px'; im.style.top = IC_M8_ITEM_DY + 'px'; im.style.setProperty('--id', delay + 'ms');
+      im.onerror = () => { im.onerror = null; im.removeAttribute('src'); im.style.visibility = 'hidden'; };
+      row.appendChild(im);
+      return im;
+    };
+    refs[side].main = mk(ECC_M8_HOME_X.main, 260);                 /* nearest the hero first, then outward */
+    refs[side].subs = [mk(ECC_M8_HOME_X.sub[0], 380), mk(ECC_M8_HOME_X.sub[1], 340), mk(ECC_M8_HOME_X.sub[2], 300)];
+  });
+  return { row, refs };
+}
+
+function eccM8BuildPanel(overlay) {
+  const add = (cls, file, x, y, dir) => {
+    const im = icM8Img(cls, (dir || ECC_M8_DIR) + file);
+    im.style.left = x + 'px'; im.style.top = y + 'px';
+    overlay.appendChild(im); return im;
+  };
+  add('ic8-container', 'M8_EMBLEM_CONTAINER.png', 0, 53);
+  add('ic8-header', 'M8_INGAME_EMBLEM_HEADERBOX.png', 145, 0);
+  add('ic8-headtext', 'M8_INGAME_EMBLEMTEXT.png', 179, 23);
+  icM8AddGleam(overlay, 'M8_INGAME_EMBLEMTEXT.png', 179, 23, 303, 30);
+  const g = overlay.querySelector('.ic8-gleam'); g.style.webkitMaskImage = g.style.maskImage = 'url(' + ECC_M8_DIR + 'M8_INGAME_EMBLEMTEXT.png)';
+  for (let r = 0; r < 5; r++) {
+    const b = eccM8BuildRow(r);
+    overlay.appendChild(b.row);
+    eccRefs['m' + r] = b.refs;
+  }
+  add('ic8-roles', 'M8_ITEMBUILD_ROLES.png', 299, 67, IC_M8_DIR);
+}
+
+function eccM8Update(data) {
+  for (let i = 1; i <= 10; i++) {
+    const campId = i <= 5 ? 1 : 2, slotIdx = i <= 5 ? i : i - 5;
+    const side = i <= 5 ? 'home' : 'away';
+    const seat = getPlayerByRole(data, campId, slotIdx);
+    const ref = eccRefs['m' + (slotIdx - 1)];
+    if (!seat || !ref) continue;
+    const set = (img, url) => {
+      if (url) { if (img.dataset.u !== url) { img.dataset.u = url; img.src = url; } img.style.visibility = ''; }
+      else { img.removeAttribute('src'); delete img.dataset.u; img.style.visibility = 'hidden'; }
+    };
+    const hero = ref[side].hero;
+    const hu = seat.heroid ? 'assets/hero/post/' + seat.heroid + '_POST_HERO.webp' : null;
+    if (hu) { if (hero.dataset.u !== hu) { hero.dataset.u = hu; hero.src = hu; } } else { hero.removeAttribute('src'); delete hero.dataset.u; }
+    set(ref[side].main, eccRuneUrl(seat.rune_id));
+    const rm = seat.rune_map || {};
+    [seat.rune_map_1 || rm['1'], seat.rune_map_2 || rm['2'], seat.rune_map_3 || rm['3']]
+      .forEach((id, k) => set(ref[side].subs[k], eccRuneUrl(id)));
+  }
+}
+
 function eccBuildPanel() {
   const overlay = document.getElementById('emblem-check-overlay');
   if (!overlay) return;
   if (ECC_MCT) { eccMctBuildPanel(overlay); return; }
+  if (ECC_M8) { eccM8BuildPanel(overlay); return; }
 
   const isAnniv = document.documentElement.getAttribute('data-theme') === '10th_anniversary';
   const eccAssetDir = isAnniv ? 'assets/overlay/ingame/anniversary/' : document.documentElement.getAttribute('data-theme') === 'playoffs' ? 'assets/overlay/ingame/playoffs/' : 'assets/overlay/ingame/';
@@ -230,6 +314,7 @@ function eccRuneUrl(id) {
 function eccUpdate(data) {
   if (!eccShouldShow) return;
   if (ECC_MCT) { eccMctUpdate(data); return; }
+  if (ECC_M8) { eccM8Update(data); return; }
   for (let i = 1; i <= 10; i++) {
     const campId  = i <= 5 ? 1 : 2;
     const slotIdx = i <= 5 ? i : i - 5;
@@ -267,7 +352,7 @@ async function eccAnimateIn() {
   clearTimeout(eccOutTimer);
   const clip    = document.getElementById('emblem-check-clip');
   const overlay = document.getElementById('emblem-check-overlay');
-  if (ECC_MCT) {   /* fill + decode every image first so nothing hitches mid-animation (same as icAnimateIn) */
+  if (ECC_MCT || ECC_M8) {   /* fill + decode every image first so nothing hitches mid-animation (same as icAnimateIn) */
     if (lastData) eccUpdate(lastData);
     await icPreloadImages(overlay, 900);
     if (!eccShouldShow) return;
@@ -277,7 +362,8 @@ async function eccAnimateIn() {
     overlay.classList.add('ecc-in');
   }));
 
-  if (ECC_MCT) return;   /* MCT's centre emblems are part of the backer art — no bounce */
+  if (ECC_M8) setTimeout(() => { if (eccShouldShow) icM8PlayGleam(overlay); }, 900);   /* header text gleam, once */
+  if (ECC_MCT || ECC_M8) return;   /* MCT's centre emblems are part of the backer art — no bounce */
   if (lastData) eccUpdate(lastData);
 
   setTimeout(() => {
@@ -296,7 +382,7 @@ function eccAnimateOut() {
   clearTimeout(eccOutTimer);
   eccOutTimer = setTimeout(() => {
     clip.style.display = 'none';
-  }, ECC_MCT ? 750 : 350);
+  }, (ECC_MCT || ECC_M8) ? 750 : 350);
   /* Resume any kill events that queued up while this panel was blocking
      them (see killEventsBlocked() in overlay-killevents.js). */
   playNextKillEvent();
