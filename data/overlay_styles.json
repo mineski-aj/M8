@@ -7601,9 +7601,9 @@
       "height": "100px"
     },
     "#ket-photo-clip[data-ke=\"doublekill\"]": {
-      "left": "634px",
+      "left": "642px",
       "top": "757px",
-      "width": "215px",
+      "width": "200px",
       "height": "194px"
     },
     "#ket-root[data-ke=\"doublekill\"] #ket-plate-role": {
@@ -7619,16 +7619,10 @@
       "height": "26px",
       "fontSize": "17px"
     },
-    "#ket-root[data-ke=\"doublekill\"] #ket-plate-logo": {
-      "left": "901px",
-      "top": "947px",
-      "width": "50px",
-      "height": "50px"
-    },
     "#ket-photo-clip[data-ke=\"firstblood\"]": {
-      "left": "856px",
+      "left": "867px",
       "top": "760px",
-      "width": "215px",
+      "width": "200px",
       "height": "194px"
     },
     "#ket-root[data-ke=\"firstblood\"] #ket-plate-role": {
@@ -7644,16 +7638,10 @@
       "height": "26px",
       "fontSize": "17px"
     },
-    "#ket-root[data-ke=\"firstblood\"] #ket-plate-logo": {
-      "left": "1083px",
-      "top": "948px",
-      "width": "50px",
-      "height": "50px"
-    },
     "#ket-photo-clip[data-ke=\"triplekill\"]": {
-      "left": "687px",
+      "left": "678px",
       "top": "760px",
-      "width": "215px",
+      "width": "200px",
       "height": "194px"
     },
     "#ket-root[data-ke=\"triplekill\"] #ket-plate-role": {
@@ -7669,16 +7657,10 @@
       "height": "26px",
       "fontSize": "17px"
     },
-    "#ket-root[data-ke=\"triplekill\"] #ket-plate-logo": {
-      "left": "933px",
-      "top": "947px",
-      "width": "50px",
-      "height": "50px"
-    },
     "#ket-photo-clip[data-ke=\"maniac\"]": {
       "left": "680px",
       "top": "757px",
-      "width": "215px",
+      "width": "200px",
       "height": "194px"
     },
     "#ket-root[data-ke=\"maniac\"] #ket-plate-role": {
@@ -7694,16 +7676,10 @@
       "height": "26px",
       "fontSize": "17px"
     },
-    "#ket-root[data-ke=\"maniac\"] #ket-plate-logo": {
-      "left": "960px",
-      "top": "943px",
-      "width": "50px",
-      "height": "50px"
-    },
     "#ket-photo-clip[data-ke=\"savage\"]": {
       "left": "854px",
       "top": "757px",
-      "width": "215px",
+      "width": "200px",
       "height": "194px"
     },
     "#ket-root[data-ke=\"savage\"] #ket-plate-role": {
@@ -7719,12 +7695,6 @@
       "height": "26px",
       "fontSize": "17px"
     },
-    "#ket-root[data-ke=\"savage\"] #ket-plate-logo": {
-      "left": "1075px",
-      "top": "945px",
-      "width": "50px",
-      "height": "50px"
-    },
     "#ket-root[data-ke=\"perfectturtle\"] #ket-plate-name": {
       "left": "828px",
       "top": "947px",
@@ -7732,17 +7702,11 @@
       "height": "34px",
       "fontSize": "17px"
     },
-    "#ket-root[data-ke=\"perfectturtle\"] #ket-plate-logo": {
-      "left": "868px",
-      "top": "815px",
-      "width": "150px",
-      "height": "150px"
-    },
     "#ket-photo-clip[data-ke=\"turtleslain\"]": {
-      "left": "590px",
+      "left": "580px",
       "top": "773px",
-      "width": "202px",
-      "height": "193.3px"
+      "width": "200px",
+      "height": "194px"
     },
     "#ket-root[data-ke=\"turtleslain\"] #ket-plate-role": {
       "left": "610px",
@@ -7757,24 +7721,12 @@
       "height": "28px",
       "fontSize": "17px"
     },
-    "#ket-root[data-ke=\"turtleslain\"] #ket-plate-logo": {
-      "left": "865px",
-      "top": "956px",
-      "width": "50px",
-      "height": "50px"
-    },
     "#ket-root[data-ke=\"turtlesteal\"] #ket-plate-name": {
       "left": "664px",
       "top": "968px",
       "width": "176px",
       "height": "32px",
       "fontSize": "17px"
-    },
-    "#ket-root[data-ke=\"turtlesteal\"] #ket-plate-logo": {
-      "left": "568px",
-      "top": "793px",
-      "width": "200px",
-      "height": "200px"
     },
     "#ket-root[data-ke=\"wipedout\"] #ket-plate-name": {
       "left": "940px",
@@ -7783,17 +7735,11 @@
       "height": "26px",
       "fontSize": "17px"
     },
-    "#ket-root[data-ke=\"wipedout\"] #ket-plate-logo": {
-      "left": "960px",
-      "top": "818px",
-      "width": "150px",
-      "height": "150px"
-    },
     "#ket-photo-clip[data-ke=\"lordsteal\"]": {
-      "left": "582px",
-      "top": "768px",
-      "width": "185px",
-      "height": "177px"
+      "left": "580px",
+      "top": "770px",
+      "width": "200px",
+      "height": "194px"
     },
     "#ket-root[data-ke=\"lordsteal\"] #ket-plate-role": {
       "left": "610px",
@@ -7808,17 +7754,11 @@
       "height": "28px",
       "fontSize": "17px"
     },
-    "#ket-root[data-ke=\"lordsteal\"] #ket-plate-logo": {
-      "left": "866px",
-      "top": "956px",
-      "width": "50px",
-      "height": "50px"
-    },
     "#ket-photo-clip[data-ke=\"lordslain\"]": {
       "left": "582px",
-      "top": "788px",
-      "width": "185px",
-      "height": "177px"
+      "top": "771px",
+      "width": "200px",
+      "height": "194px"
     },
     "#ket-root[data-ke=\"lordslain\"] #ket-plate-role": {
       "left": "610px",
@@ -7832,12 +7772,6 @@
       "width": "190px",
       "height": "28px",
       "fontSize": "17px"
-    },
-    "#ket-root[data-ke=\"lordslain\"] #ket-plate-logo": {
-      "left": "866px",
-      "top": "957px",
-      "width": "50px",
-      "height": "50px"
     },
     "#obb-cont": {
       "left": "1664px",
@@ -7989,6 +7923,168 @@
       "width": "182px",
       "height": "24px",
       "fontSize": "11px"
+    },
+    "#ket-root[data-ke=\"doublekill\"] #ket-logo-box": {
+      "left": "901px",
+      "top": "947px",
+      "width": "50px",
+      "height": "50px"
+    },
+    "#ket-root[data-ke=\"firstblood\"] #ket-logo-box": {
+      "left": "1083px",
+      "top": "948px",
+      "width": "50px",
+      "height": "50px"
+    },
+    "#ket-root[data-ke=\"triplekill\"] #ket-logo-box": {
+      "left": "933px",
+      "top": "947px",
+      "width": "50px",
+      "height": "50px"
+    },
+    "#ket-root[data-ke=\"maniac\"] #ket-logo-box": {
+      "left": "960px",
+      "top": "943px",
+      "width": "50px",
+      "height": "50px"
+    },
+    "#ket-root[data-ke=\"savage\"] #ket-logo-box": {
+      "left": "1075px",
+      "top": "945px",
+      "width": "50px",
+      "height": "50px"
+    },
+    "#ket-root[data-ke=\"perfectturtle\"] #ket-logo-box": {
+      "left": "868px",
+      "top": "815px",
+      "width": "150px",
+      "height": "150px"
+    },
+    "#ket-root[data-ke=\"turtleslain\"] #ket-logo-box": {
+      "left": "865px",
+      "top": "956px",
+      "width": "50px",
+      "height": "50px"
+    },
+    "#ket-root[data-ke=\"turtlesteal\"] #ket-logo-box": {
+      "left": "568px",
+      "top": "793px",
+      "width": "200px",
+      "height": "200px"
+    },
+    "#ket-root[data-ke=\"wipedout\"] #ket-logo-box": {
+      "left": "960px",
+      "top": "818px",
+      "width": "150px",
+      "height": "150px"
+    },
+    "#ket-root[data-ke=\"lordsteal\"] #ket-logo-box": {
+      "left": "866px",
+      "top": "956px",
+      "width": "50px",
+      "height": "50px"
+    },
+    "#ket-root[data-ke=\"lordslain\"] #ket-logo-box": {
+      "left": "866px",
+      "top": "957px",
+      "width": "50px",
+      "height": "50px"
+    },
+    "#ket-photo-clip[data-ke=\"lordsteal\"] #ket-photo": {
+      "left": "-45px",
+      "top": "0px",
+      "width": "300px",
+      "height": "270.7px"
+    },
+    "#ket-photo-clip[data-ke=\"firstblood\"] #ket-photo": {
+      "left": "-45px",
+      "top": "0px",
+      "width": "300px",
+      "height": "270.7px"
+    },
+    "#ket-root[data-ke=\"firstblood\"] #ket-plate-logo": {
+      "left": "0px",
+      "top": "0px",
+      "width": "50px",
+      "height": "50px"
+    },
+    "#ket-photo-clip[data-ke=\"doublekill\"] #ket-photo": {
+      "left": "-45px",
+      "top": "0px",
+      "width": "300px",
+      "height": "270.7px"
+    },
+    "#ket-root[data-ke=\"doublekill\"] #ket-plate-logo": {
+      "left": "0px",
+      "top": "0px",
+      "width": "50px",
+      "height": "50px"
+    },
+    "#ket-photo-clip[data-ke=\"lordslain\"] #ket-photo": {
+      "left": "-45px",
+      "top": "0px",
+      "width": "300px",
+      "height": "287px"
+    },
+    "#ket-root[data-ke=\"lordslain\"] #ket-plate-logo": {
+      "left": "0px",
+      "top": "0px",
+      "width": "50px",
+      "height": "50px"
+    },
+    "#ket-root[data-ke=\"lordsteal\"] #ket-plate-logo": {
+      "left": "0px",
+      "top": "0px",
+      "width": "50px",
+      "height": "50px"
+    },
+    "#ket-photo-clip[data-ke=\"maniac\"] #ket-photo": {
+      "left": "-45px",
+      "top": "0px",
+      "width": "300px",
+      "height": "270.7px"
+    },
+    "#ket-root[data-ke=\"maniac\"] #ket-plate-logo": {
+      "left": "0px",
+      "top": "0px",
+      "width": "50px",
+      "height": "50px"
+    },
+    "#ket-photo-clip[data-ke=\"savage\"] #ket-photo": {
+      "left": "-45px",
+      "top": "0px",
+      "width": "300px",
+      "height": "270.7px"
+    },
+    "#ket-root[data-ke=\"savage\"] #ket-plate-logo": {
+      "left": "0px",
+      "top": "0px",
+      "width": "50px",
+      "height": "50px"
+    },
+    "#ket-photo-clip[data-ke=\"triplekill\"] #ket-photo": {
+      "left": "-45px",
+      "top": "0px",
+      "width": "300px",
+      "height": "270.7px"
+    },
+    "#ket-root[data-ke=\"triplekill\"] #ket-plate-logo": {
+      "left": "0px",
+      "top": "0px",
+      "width": "50px",
+      "height": "50px"
+    },
+    "#ket-photo-clip[data-ke=\"turtleslain\"] #ket-photo": {
+      "left": "-45px",
+      "top": "0px",
+      "width": "300px",
+      "height": "287.1px"
+    },
+    "#ket-root[data-ke=\"turtleslain\"] #ket-plate-logo": {
+      "left": "0px",
+      "top": "0px",
+      "width": "50px",
+      "height": "50px"
     }
   },
   "Draft::playoffs": {

@@ -492,7 +492,7 @@ function ketInit() {
   if (ketEls) return ketEls;
   ketEls = {
     photoClip: document.getElementById('ket-photo-clip'), photo: document.getElementById('ket-photo'),
-    logo: document.getElementById('ket-plate-logo'), role: document.getElementById('ket-plate-role'), roleGlyph: document.getElementById('ket-plate-role-glyph'),
+    logo: document.getElementById('ket-plate-logo'), logoBox: document.getElementById('ket-logo-box'), role: document.getElementById('ket-plate-role'), roleGlyph: document.getElementById('ket-plate-role-glyph'),
     name: document.getElementById('ket-plate-name'),
     sponsor: document.getElementById('ket-sponsor'), sponsorImg: document.getElementById('ket-sponsor-img'),
     wo: document.getElementById('ket-wo'), woLogo: document.getElementById('ket-wo-logo'), woTri: document.getElementById('ket-wo-tri'),
@@ -502,11 +502,11 @@ function ketInit() {
 }
 function ketAllIn(on) {
   var e = ketInit();
-  [e.photoClip, e.logo, e.role, e.name, e.sponsor, e.wo].forEach(function(n) { if (n) n.classList.toggle('ket-in', !!on); });
+  [e.photoClip, e.logoBox, e.role, e.name, e.sponsor, e.wo].forEach(function(n) { if (n) n.classList.toggle('ket-in', !!on); });
 }
 function ketSnapHide() {
   var e = ketInit();
-  var nodes = [e.photoClip, e.logo, e.role, e.name, e.sponsor, e.wo];
+  var nodes = [e.photoClip, e.logoBox, e.role, e.name, e.sponsor, e.wo];
   nodes.forEach(function(n) { n.style.transition = 'none'; n.classList.remove('ket-in'); });
   void e.photoClip.offsetWidth;
   nodes.forEach(function(n) { n.style.transition = ''; });
@@ -666,7 +666,7 @@ function ketShowPlayer(playerName, role, camp, sponsorLogo, extraHoldMs) {
     ketApplyRole(e, role);
     var showSponsor = function(src) { if (src) { e.sponsorImg.src = src; e.sponsor.classList.add('ket-in'); } };
     e.wo.classList.remove('ket-in');
-    [e.photoClip, e.logo, e.role, e.name].forEach(function(n) { n.classList.add('ket-in'); });
+    [e.photoClip, e.logoBox, e.role, e.name].forEach(function(n) { n.classList.add('ket-in'); });
     if (sponsorLogo) { ketApplyPlacement_(); ketCropArt(sponsorLogo).then(showSponsor); }
     killBounceTimer = setTimeout(function() {
       killBounceTimer = null; e.photo.classList.remove('ke-bounce'); void e.photo.offsetWidth; e.photo.classList.add('ke-bounce');
@@ -674,6 +674,13 @@ function ketShowPlayer(playerName, role, camp, sponsorLogo, extraHoldMs) {
     killHoldTimer = setTimeout(function() { killHoldTimer = null; ketAllIn(false); }, KILL_POP_HOLD_MS + extraHoldMs);
   }, KILL_POP_DELAY_MS);
   killPopCycleEndsAt = Date.now() + KILL_POP_DELAY_MS + KILL_POP_HOLD_MS + extraHoldMs + KILL_POP_EXIT_MS;
+}
+/* M8 kill-event player photo = the RIGHT pose (assets/photo/hires/RIGHT_web/<ign>_RIGHT.webp); a player without one falls back to FRONT, then nothing */
+function ketSetM8Photo(img, name) {
+  var n = encodeURIComponent(name), srcs = ['assets/photo/hires/RIGHT_web/' + n + '_RIGHT.webp', 'assets/photo/hires/FRONT_web/' + n + '_FRONT.webp'], i = 0;
+  img.style.visibility = '';
+  img.onerror = function() { i++; if (i < srcs.length) img.src = srcs[i]; else img.style.visibility = 'hidden'; };
+  img.src = srcs[0];
 }
 /* M8 popup: photo + role + IGN + team logo (Wiped Out: no photo; Perfect Turtle / Turtle Steal: team tricode only) */
 function ketShowM8(entry, extraHoldMs) {
@@ -689,10 +696,10 @@ function ketShowM8(entry, extraHoldMs) {
   killShowTimer = setTimeout(function() {
     killShowTimer = null;
     ketSetKe(ev);
-    var nodes = [e.logo, e.name];
+    var nodes = [e.logoBox, e.name];
     ketSetName(e.name, label, 6);
     ketSetTeamLogo(e.logo, tri);
-    if (withPhoto) { e.photo.style.visibility = ''; e.photo.src = 'assets/photo/hires/FRONT_web/' + encodeURIComponent(entry.playerName) + '_FRONT.webp'; nodes.push(e.photoClip); }
+    if (withPhoto) { ketSetM8Photo(e.photo, entry.playerName); nodes.push(e.photoClip); }
     if (withRole) { ketApplyRole(e, entry.role); nodes.push(e.role); }
     nodes.forEach(function(n) { n.classList.add('ket-in'); });
     if (withPhoto) killBounceTimer = setTimeout(function() { killBounceTimer = null; e.photo.classList.remove('ke-bounce'); void e.photo.offsetWidth; e.photo.classList.add('ke-bounce'); }, KILL_POP_ENTER_MS);
@@ -920,14 +927,31 @@ function ketPreviewToggle() {
   b.textContent = 'IGN: ' + ketPreviewMode.toUpperCase() + ' (' + KET_PREVIEW_NAMES[ketPreviewMode] + ')';
 }
 var KET_FREEZE_S = 2.6;   /* checked frame by frame: title, icons and (Turtle Slain) the dragon are all fully in by ~2.6 s of the 4 s clip */
+/* Edit-tab preview photo = a CURRENT roster player's photo (assets/photo/hires/FRONT_web, the same files live kill events use): the first roster player (shuffled once per page load) whose photo exists */
+var ketPreviewPhotoUrl = null;
+function ketPickPreviewPhoto() {
+  if (ketPreviewPhotoUrl) return;
+  fetch('/api/roster', { cache: 'no-store' }).then(function(r) { return r.json(); }).then(function(d) {
+    var names = Object.keys((d && d.players) || {}).map(function(k) { return d.players[k].ign; }).filter(Boolean);
+    for (var i = names.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = names[i]; names[i] = names[j]; names[j] = t; }
+    (function next(i) {
+      if (i >= names.length || ketPreviewPhotoUrl) return;
+      var u = 'assets/photo/hires/RIGHT_web/' + encodeURIComponent(names[i]) + '_RIGHT.webp', im = new Image();
+      im.onload = function() { if (!ketPreviewPhotoUrl) { ketPreviewPhotoUrl = u; var p = document.getElementById('ket-photo'); if (p && document.getElementById('ket-root').classList.contains('ket-edit')) p.src = u; } };
+      im.onerror = function() { next(i + 1); };
+      im.src = u;
+    })(0);
+  }).catch(function() {});
+}
 function previewKetEvent(video) {
+  ketPickPreviewPhoto();
   var e = ketInit();
   clearKillTimers(); killEventToken++; killClearPause(); killPauseArmed = false;
   killEventQueue.length = 0; killEventPlaying = false;
   killEventCurrent = video;
   ketSnapHide();
   killOverlayEl.style.display = 'block';
-  document.getElementById('ket-root').classList.add('ket-edit');   /* Edit tab only: shows the IGN text box outline */
+  document.getElementById('ket-root').classList.add('ket-edit'); document.getElementById('ket-photo-clip').classList.add('ket-edit');   /* Edit tab only: shows the IGN text box outline */
   ketSetKe(video.replace(/.webm$/, ''));
   ketApplyMask(video);
   ketPreviewToggle();
@@ -936,14 +960,14 @@ function previewKetEvent(video) {
   function hold() {
     if (done || killVideoEl.currentTime < KET_FREEZE_S) return;
     done = true; killVideoEl.pause(); killVideoEl.removeEventListener('timeupdate', hold);
-    if (killEventIsM8()) { e.photo.style.visibility = ''; e.photo.src = 'assets/photo/hires/FRONT_web/AEON_FRONT.webp'; }   /* M8: show a sample photo so it can be placed */
+    if (killEventIsM8()) { e.photo.style.visibility = ''; e.photo.src = ketPreviewPhotoUrl || 'assets/photo/hires/RIGHT_web/AEON_RIGHT.webp'; }   /* M8: a current roster player's real FRONT photo, so the container / photo can be placed against what goes on air */
     else e.photo.style.visibility = 'hidden';   /* no real player behind the preview name */
     var pvTri = ketTricodeOf('blue') || 'RORA';
     ketSetName(e.name, (killEventIsM8() && /^(wipedout|perfectturtle|turtlesteal)\.webm$/.test(video)) ? pvTri : KET_PREVIEW_NAMES[ketPreviewMode], 6);   /* M8 team events: the box holds the team tricode */
     ketSetTeamLogo(e.logo, pvTri);
     ketApplyRole(e, 3);
     var m8team = killEventIsM8() && /^(wipedout|perfectturtle|turtlesteal)\.webm$/.test(video), m8wo = false;
-    (m8team ? [e.logo, e.name] : m8wo ? [e.logo, e.role, e.name] : [e.photoClip, e.logo, e.role, e.name]).forEach(function(n) { n.classList.add('ket-in'); });
+    (m8team ? [e.logoBox, e.name] : m8wo ? [e.logoBox, e.role, e.name] : [e.photoClip, e.logoBox, e.role, e.name]).forEach(function(n) { n.classList.add('ket-in'); });
   }
   killVideoEl.addEventListener('timeupdate', hold);
   killVideoEl.src = killEventVideoPath(video);
@@ -962,7 +986,7 @@ function previewKetTeam(video) {
   ketSnapHide();
   killOverlayEl.style.display = 'block';
   var root = document.getElementById('ket-root');
-  root.classList.add('ket-edit'); ketSetKe(video.replace(/.webm$/, ''));
+  root.classList.add('ket-edit'); document.getElementById('ket-photo-clip').classList.add('ket-edit'); ketSetKe(video.replace(/.webm$/, ''));
   killVideoEl.onended = null;
   var done = false;
   fetch('/api/roster', { cache: 'no-store' }).then(function(r) { return r.json(); }).then(function(d) {

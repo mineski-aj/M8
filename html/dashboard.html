@@ -2138,7 +2138,10 @@
 
   /* Kill-event player photo test control — see 'Kill event trigger' below */
   var keePlayerMode    = 'live';   /* every dashboard (re)load starts on Live API; Random Test is a per-session manual choice */
-  var keSignatureNames = [];
+  var keSignatureNames = [], keRosterNames = [];   /* Random Test pulls from the current roster (those players have FUN photos), signature list as the fallback */
+  fetch('/api/roster', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(d) {
+    keRosterNames = Object.keys((d && d.players) || {}).map(function(k) { return d.players[k].ign; }).filter(Boolean);
+  }).catch(function(){});
   fetch('/api/signature-photos').then(function(r){ return r.json(); }).then(function(d) {
     keSignatureNames = (d && d.names) || [];
   }).catch(function(){});
@@ -4630,8 +4633,9 @@
             var tricode = keTeamTricodes[Math.floor(Math.random() * keTeamTricodes.length)];
             url += '&teamTricode=' + encodeURIComponent(tricode);
           }
-        } else if (keePlayerMode === 'random' && keSignatureNames.length) {
-          var name = keSignatureNames[Math.floor(Math.random() * keSignatureNames.length)];
+        } else if (keePlayerMode === 'random' && (keRosterNames.length || keSignatureNames.length)) {
+          var keNames = keRosterNames.length ? keRosterNames : keSignatureNames;
+          var name = keNames[Math.floor(Math.random() * keNames.length)];
           var role = 1 + Math.floor(Math.random() * 5); /* 1=EXP 2=JUNGLE 3=MID 4=ROAM 5=GOLD */
           var camp = Math.random() < 0.5 ? 'blue' : 'red';
           url += '&playerName=' + encodeURIComponent(name) + '&role=' + role + '&camp=' + camp;
@@ -7907,13 +7911,23 @@
 
   /* Ingame Kill Events (M8): per event the player photo box, role icon, IGN box and team logo are each their own Edit row (#ket-root[data-ke="<event>"] <id>); boxes measured from assets/webm/motion/M8/Preview. Geometry = mploverlay_v7.css "M8 KILL EVENTS". */
   (function () {
-    var G = {"firstblood":{"role":[826,961,22,24],"name":[872,960,183,26],"logo":[1099,961,26,26],"photo":[816,751,215,194]},"doublekill":{"role":[643,961,22,24],"name":[689,960,183,26],"logo":[916,961,26,26],"photo":[633,751,215,194]},"triplekill":{"role":[676,961,22,24],"name":[722,960,183,26],"logo":[949,961,26,26],"photo":[666,751,215,194]},"maniac":{"role":[703,961,22,24],"name":[749,960,183,26],"logo":[976,961,26,26],"photo":[693,751,215,194]},"savage":{"role":[817,961,22,24],"name":[863,960,183,26],"logo":[1090,961,26,26],"photo":[807,751,215,194]},"lordslain":{"role":[610,972,26,24],"name":[660,968,190,28],"logo":[882,971,26,26],"photo":[582,768,185,177]},"lordsteal":{"role":[610,972,26,24],"name":[660,968,190,28],"logo":[882,971,26,26],"photo":[582,768,185,177]},"turtleslain":{"role":[610,972,26,24],"name":[660,968,190,28],"logo":[882,971,26,26],"photo":[582,768,185,177]},"wipedout":{"name":[865,960,184,26],"logo":[1084,958,28,28]},"perfectturtle":{"name":[820,950,230,34],"logo":[891,848,90,80]},"turtlesteal":{"name":[652,963,176,32],"logo":[880,961,34,34]}};
+    var G = {"firstblood":{"role":[826,961,22,24],"name":[872,960,183,26],"logo":[1083,948,50,50],"photo":[856,760,215,194]},"doublekill":{"role":[643,961,22,24],"name":[689,960,183,26],"logo":[901,947,50,50],"photo":[634,757,215,194]},"triplekill":{"role":[676,961,22,24],"name":[722,960,183,26],"logo":[933,947,50,50],"photo":[687,760,215,194]},"maniac":{"role":[703,961,22,24],"name":[749,960,183,26],"logo":[960,943,50,50],"photo":[680,757,215,194]},"savage":{"role":[817,961,22,24],"name":[863,960,183,26],"logo":[1075,945,50,50],"photo":[854,757,215,194]},"lordslain":{"role":[610,972,26,24],"name":[660,968,190,28],"logo":[866,957,50,50],"photo":[582,788,185,177]},"lordsteal":{"role":[610,972,26,24],"name":[660,968,190,28],"logo":[866,956,50,50],"photo":[565,789,185,177]},"turtleslain":{"role":[610,972,26,24],"name":[660,968,190,28],"logo":[865,956,50,50],"photo":[590,773,202,193.3]},"wipedout":{"name":[865,960,184,26],"logo":[960,818,150,150]},"perfectturtle":{"name":[820,950,230,34],"logo":[868,815,150,150]},"turtlesteal":{"name":[652,963,176,32],"logo":[568,793,200,200]}};
     var NAMES = {"firstblood":"First Blood","doublekill":"Double Kill","triplekill":"Triple Kill","maniac":"Maniac","savage":"Savage","lordslain":"Lord Slain","lordsteal":"Lord Steal","turtleslain":"Turtle Slain","wipedout":"Wiped Out","perfectturtle":"Perfect Turtle","turtlesteal":"Turtle Steal"};
     var NM = {"photo":["Player Photo","#ket-photo-clip"],"role":["Player Role Icon","#ket-plate-role"],"name":["Player IGN","#ket-plate-name"],"logo":["Team Logo","#ket-plate-logo"]};
     Object.keys(G).forEach(function (ev) {
       var els = [], defs = {};
       ['photo', 'role', 'name', 'logo'].forEach(function (k) {
         var b = G[ev][k]; if (!b) return;
+        if (k === 'photo' || k === 'logo') {   /* a CONTAINER (clips its content) + the picture inside it (position/size relative to the container) */
+          var cn = k === 'photo' ? 'Player Photo' : 'Team Logo';
+          var csel = k === 'photo' ? '#ket-photo-clip[data-ke="' + ev + '"]' : '#ket-root[data-ke="' + ev + '"] #ket-logo-box';
+          var isel = k === 'photo' ? csel + ' #ket-photo' : '#ket-root[data-ke="' + ev + '"] #ket-plate-logo';
+          els.push({ group: cn + ' Container', id: csel, name: cn + ' Container' });
+          defs[csel] = { left: b[0], top: b[1], width: b[2], height: b[3] };
+          els.push({ group: cn, id: isel, name: cn + ' (inside the container)' });
+          defs[isel] = { left: 0, top: 0, width: b[2], height: b[3] };
+          return;
+        }
         var sel = k === 'photo' ? '#ket-photo-clip[data-ke="' + ev + '"]' : '#ket-root[data-ke="' + ev + '"] ' + NM[k][1];
         var nmTxt = (k === 'name' && /^(wipedout|perfectturtle|turtlesteal)$/.test(ev)) ? 'Team Tricode' : NM[k][0];
         els.push({ group: nmTxt, id: sel, name: nmTxt });
