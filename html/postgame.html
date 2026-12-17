@@ -1973,6 +1973,7 @@
     html[data-pg-m8="1"] .mcp-name { font: 700 20px/24px 'Panchang', sans-serif; text-transform: none; color: #e6cf98; background: linear-gradient(180deg, #f7e6b4 0%, #e0c27f 55%, #c79f56 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
     html[data-pg-m8="1"] .mcp-lbl { font: 600 14px/18px 'Panchang', sans-serif; color: #d9d2c2; }
     html[data-pg-m8="1"] .mcp-val { font: 800 25px/30px 'Panchang', sans-serif; color: #f6efe0; }
+    html[data-pg-m8="1"] [id^="mcp-gold-"] { font-weight: 700; color: #e6cf98; background: linear-gradient(180deg, #f7e6b4 0%, #e0c27f 55%, #c79f56 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; white-space: nowrap; }   /* the Gold number: plain Bold, gold like the player name (KDA stays ExtraBold white) */
     html[data-pg-m8="1"] .mcp-div { background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.32) 22%, rgba(255,255,255,.32) 78%, rgba(255,255,255,0)); }
     html[data-pg-m8="1"] .mcp-item { border: 2px solid #34312e; background: #121110 url('/assets/overlay/M8/Ingame/M8%20Ingame/ITEM%20BUILD/EMPTY_ITEMSLOT.png') center / cover no-repeat; }
     html[data-pg-m8="1"] .mcp-emb { border: 2px solid #3a3836; padding: 0; background: #3b4a56; object-fit: contain; }
@@ -13614,6 +13615,22 @@
         s.rune_id = 20001; s.rune_map_1 = 811; s.rune_map_2 = 821; s.rune_map_3 = 731; s.total_damage = 20000 + i * 9000 + k * 4000; s.total_hurt = 50000 - i * 7000 + k * 3000; } });
       return d;
     }
+    /* M8 Post Game row IGN / Gold number: shrinks (canvas-measured, so it works while the page is hidden) to stay inside its box instead of being cut off */
+    function mcpInEdit() { try { return !!(window.frameElement && window.frameElement.id === 'edit-iframe'); } catch (e) { return false; } }
+    /* Edit tab: names / gold are re-fitted every 300 ms so resizing their boxes there shows the shrink live */
+    if (mcpInEdit()) setInterval(function() { document.querySelectorAll('[id^="mcp-name-"],[id^="mcp-gold-"]').forEach(function(e) { if (e.textContent) mcpFitName(e); }); }, 300);
+    function mcpFitName(el) {
+      el.style.removeProperty('font-size');
+      if (document.documentElement.getAttribute('data-pg-m8') !== '1') return;
+      const cs = getComputedStyle(el), base = parseFloat(cs.fontSize) || 20, w = parseFloat(cs.width) || 190;
+      const cv = mcpFitName.cv || (mcpFitName.cv = document.createElement('canvas').getContext('2d'));
+      const fit = (px) => { cv.font = cs.fontWeight + ' ' + px + 'px ' + cs.fontFamily; return cv.measureText(el.textContent).width <= w - 4; };
+      if (document.fonts && !document.fonts.check(cs.fontWeight + ' ' + base + 'px Panchang')) { document.fonts.load(cs.fontWeight + ' ' + base + 'px Panchang').then(() => mcpFitName(el)); return; }   /* measure with the real face, not the fallback */
+      if (fit(base)) return;
+      let lo = 10, hi = base;
+      while (hi - lo > 0.25) { const mid = (lo + hi) / 2; if (fit(mid)) lo = mid; else hi = mid; }
+      el.style.setProperty('font-size', lo + 'px', 'important');
+    }
     async function mcpApplyRow(n, seat, lane, pose) {
       const set = (id, url) => { const el = document.getElementById(id); el.onerror = () => el.removeAttribute('src'); if (url) el.src = url; else el.removeAttribute('src'); };
       set('mcp-hero-' + n, seat && seat.heroid ? mctHeroArt('postmatch', seat.heroid) : '');
@@ -13625,9 +13642,9 @@
       if (name) ph.src = luPoseUrl(name, pose); else ph.removeAttribute('src');
       document.getElementById('mcp-lvl-' + n).textContent = seat && seat.level != null ? seat.level : '';
       document.getElementById('mcp-lvl-' + n).style.visibility = seat ? '' : 'hidden';
-      document.getElementById('mcp-name-' + n).textContent = (seat && seat.name) || '';
+      { const ne = document.getElementById('mcp-name-' + n); ne.textContent = (seat && seat.name) || ''; mcpFitName(ne); }
       document.getElementById('mcp-kda-' + n).textContent = seat ? `${seat.kill_num || 0}/${seat.dead_num || 0}/${seat.assist_num || 0}` : '';
-      document.getElementById('mcp-gold-' + n).textContent = seat ? String(Math.round(seat.gold || 0)) : '';
+      { const ge = document.getElementById('mcp-gold-' + n); ge.textContent = seat ? (mcpInEdit() ? '99999' : String(Math.round(seat.gold || 0))) : ''; mcpFitName(ge); }   /* Edit tab: 99999 = the widest value, so the box is easy to size */
       const items = (seat && seat.equip_list) || [];
       for (let j = 0; j < 6; j++) set(`mcp-item-${n}-${j}`, items[j] && items[j].value ? '/assets/game/items/' + items[j].value + '.png' : '');
       const tal = seat ? mcpTalents(seat) : [null, null, null];
@@ -13689,10 +13706,12 @@
     }
     function mcpFit() {
       const m8 = document.documentElement.getAttribute('data-pg-m8') === '1';
-      mcpPage.querySelectorAll('.mcp-name').forEach(el => { let px = m8 ? 20 : 20.5; el.style.fontSize = px + 'px'; while (el.scrollWidth > 190 && px > 12) { px -= .5; el.style.fontSize = px + 'px'; } });
+      /* M8: IGN + gold are fitted to their own boxes by mcpFitName (the generic fitters below would overwrite its !important size) */
+      if (m8) mcpPage.querySelectorAll('.mcp-name, .mcp-gold').forEach(el => mcpFitName(el));
+      else mcpPage.querySelectorAll('.mcp-name').forEach(el => { let px = m8 ? 20 : 20.5; el.style.fontSize = px + 'px'; while (el.scrollWidth > 190 && px > 12) { px -= .5; el.style.fontSize = px + 'px'; } });
       /* KDA / gold: canvas-measured (the boxes are fixed-width, so scrollWidth can't tell overflow from fit) */
       const fitW = (el, max, room) => { const w = annivTextWidth(el.textContent, m8 ? "800 " + max + "px 'Panchang'" : "400 " + max + "px 'Monument Ext MCT'"); el.style.fontSize = (w > room ? Math.max(14, max * room / w) : max).toFixed(1) + 'px'; };
-      mcpPage.querySelectorAll('.mcp-gold').forEach(el => fitW(el, m8 ? 25 : 26, 106));
+      if (!m8) mcpPage.querySelectorAll('.mcp-gold').forEach(el => fitW(el, 26, 106));
       mcpPage.querySelectorAll('.mcp-kda').forEach(el => fitW(el, m8 ? 25 : 26, 140));
       mcpPage.querySelectorAll('.mcp-mv').forEach(el => { let px = m8 ? 36 : 32; el.style.fontSize = px + 'px'; while (el.scrollWidth > 200 && px > 16) { px -= 1; el.style.fontSize = px + 'px'; } });
     }
