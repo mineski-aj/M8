@@ -1,73 +1,73 @@
 {
   "home": {
-    "teamId": "LEON",
-    "name": "LEON ESPORTS TH",
-    "short": "LEON",
+    "teamId": "SGP",
+    "name": "SAIGON PANTHOM",
+    "short": "SGP",
     "score": 0,
     "lineup": [
       {
         "role": "EXP LANER",
-        "ign": "Kairo",
-        "id": "local1797323977619170"
+        "ign": "Meow",
+        "id": "local1797321768029227"
       },
       {
         "role": "JUNGLER",
-        "ign": "Xerross",
-        "id": "local1797323978236172"
+        "ign": "Joww",
+        "id": "local1797321772657422"
       },
       {
         "role": "MID LANER",
-        "ign": "Karnnz",
-        "id": "local1797323979447177"
+        "ign": "HeHeHeHeHe",
+        "id": "local1797321773472245"
       },
       {
         "role": "ROAMER",
-        "ign": "Sylvie",
-        "id": "local1797323980093575"
+        "ign": "Gnart",
+        "id": "local1797321774053739"
       },
       {
         "role": "GOLD LANER",
-        "ign": "Lrizz",
-        "id": "local1797323980723114"
+        "ign": "Daylight",
+        "id": "local1797321774545364"
       }
     ],
-    "coach": "Shadow"
+    "coach": "Bear"
   },
   "away": {
-    "teamId": "LYON",
-    "name": "LYON ESPORTS",
-    "short": "LYON",
+    "teamId": "TEC",
+    "name": "TITAN ESPORTS CLUB",
+    "short": "TEC",
     "score": 0,
     "lineup": [
       {
         "role": "EXP LANER",
-        "ign": "RR08",
-        "id": "local1797324037796209"
+        "ign": "Alpho",
+        "id": "local1797322815711554"
       },
       {
         "role": "JUNGLER",
-        "ign": "bestplayer1",
-        "id": "local179732403866998"
+        "ign": "Throwboy",
+        "id": "local1797322817155694"
       },
       {
         "role": "MID LANER",
-        "ign": "Mitsuke",
-        "id": "local1797324039151637"
+        "ign": "Quanok",
+        "id": "local1797322817862557"
       },
       {
         "role": "ROAMER",
-        "ign": "Merlin",
-        "id": "local179732403965189"
+        "ign": "boro",
+        "id": "local1797322818827862"
       },
       {
         "role": "GOLD LANER",
-        "ign": "Kisler",
-        "id": "local1797324040108963"
+        "ign": "Carvi",
+        "id": "local1797322819327557"
       }
     ],
-    "coach": "Sindraak"
+    "coach": "Youngin"
   },
-  "series": "BO3",
+  "series": "BO1",
   "game": 1,
   "match": 1,
   "swapped": false,
@@ -95,23 +95,23 @@
   "goodbyeLabel": "SEE YOU TOMORROW",
   "timer": {
     "running": true,
-    "endAt": 1797429313337,
-    "remaining": 9650
+    "endAt": 1797476820351,
+    "remaining": 3600
   },
   "todayMatches": [
     {
-      "team1Id": "LEON",
-      "team1Name": "LEON ESPORTS TH",
-      "team1Short": "LEON",
-      "team2Id": "LYON",
-      "team2Name": "LYON ESPORTS",
-      "team2Short": "LYON",
+      "team1Id": "SGP",
+      "team1Name": "SAIGON PANTHOM",
+      "team1Short": "SGP",
+      "team2Id": "TEC",
+      "team2Name": "TITAN ESPORTS CLUB",
+      "team2Short": "TEC",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
       "time": "2:10 PM",
       "matchLabel": "Match 1",
-      "series": "BO3",
+      "series": "BO1",
       "group": "",
       "stageLabel": "",
       "groupOn": false,
@@ -121,18 +121,18 @@
       "narrativeText": "Test narative"
     },
     {
-      "team1Id": "TY",
-      "team1Name": "TEAM YANDEX",
-      "team1Short": "TY",
-      "team2Id": "TEC",
-      "team2Name": "TITAN ESPORTS CLUB",
-      "team2Short": "TEC",
+      "team1Id": "GZG",
+      "team1Name": "GUANGZHOU GAMING",
+      "team1Short": "GZG",
+      "team2Id": "LYON",
+      "team2Name": "LYON ESPORTS",
+      "team2Short": "LYON",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
-      "time": "4:40 PM",
+      "time": "3:10 PM",
       "matchLabel": "match 2",
-      "series": "BO3",
+      "series": "BO1",
       "group": "",
       "groupOn": false,
       "labelManual": true,
@@ -141,118 +141,124 @@
       "narrativeText": "test"
     },
     {
-      "team1Id": "TY",
-      "team1Name": "TEAM YANDEX",
-      "team1Short": "TY",
-      "team2Id": "TEC",
-      "team2Name": "TITAN ESPORTS CLUB",
-      "team2Short": "TEC",
+      "team1Id": "SGP",
+      "team1Name": "SAIGON PANTHOM",
+      "team1Short": "SGP",
+      "team2Id": "TY",
+      "team2Name": "TEAM YANDEX",
+      "team2Short": "TY",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
-      "time": "7:10 PM",
+      "time": "4:10 PM",
       "matchLabel": "MATCH 3",
-      "series": "BO3",
+      "series": "BO1",
       "group": ""
     },
     {
-      "team1Id": "FCON",
-      "team1Name": "FALCON ESPORTS",
-      "team1Short": "FCON",
-      "team2Id": "TEN",
-      "team2Name": "TENACITY",
-      "team2Short": "TEN",
+      "team1Id": "TEC",
+      "team1Name": "TITAN ESPORTS CLUB",
+      "team1Short": "TEC",
+      "team2Id": "GZG",
+      "team2Name": "GUANGZHOU GAMING",
+      "team2Short": "GZG",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
-      "time": "9:40 PM",
+      "time": "5:10 PM",
       "matchLabel": "MATCH 4",
-      "series": "BO3",
+      "series": "BO1",
       "group": "",
       "narrativeOn": false,
       "narrativeType": "Royal Derby",
       "narrativeText": "Test1234"
     },
     {
-      "team1Id": "",
-      "team1Name": "",
-      "team1Short": "",
-      "team2Id": "",
-      "team2Name": "",
-      "team2Short": "",
+      "team1Id": "LYON",
+      "team1Name": "LYON ESPORTS",
+      "team1Short": "LYON",
+      "team2Id": "TY",
+      "team2Name": "TEAM YANDEX",
+      "team2Short": "TY",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
-      "time": "",
-      "matchLabel": "MATCH 5"
+      "time": "6:10 PM",
+      "matchLabel": "MATCH 5",
+      "series": "BO1"
     },
     {
-      "team1Id": "",
-      "team1Name": "",
-      "team1Short": "",
-      "team2Id": "",
-      "team2Name": "",
-      "team2Short": "",
+      "team1Id": "SGP",
+      "team1Name": "SAIGON PANTHOM",
+      "team1Short": "SGP",
+      "team2Id": "GZG",
+      "team2Name": "GUANGZHOU GAMING",
+      "team2Short": "GZG",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
-      "time": "",
-      "matchLabel": "MATCH 6"
+      "time": "7:10 PM",
+      "matchLabel": "MATCH 6",
+      "series": "BO1"
     },
     {
-      "team1Id": "",
-      "team1Name": "",
-      "team1Short": "",
-      "team2Id": "",
-      "team2Name": "",
-      "team2Short": "",
+      "team1Id": "TEC",
+      "team1Name": "TITAN ESPORTS CLUB",
+      "team1Short": "TEC",
+      "team2Id": "TY",
+      "team2Name": "TEAM YANDEX",
+      "team2Short": "TY",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
-      "time": "",
-      "matchLabel": "MATCH 7"
+      "time": "8:10 PM",
+      "matchLabel": "MATCH 7",
+      "series": "BO1"
     },
     {
-      "team1Id": "",
-      "team1Name": "",
-      "team1Short": "",
-      "team2Id": "",
-      "team2Name": "",
-      "team2Short": "",
+      "team1Id": "SGP",
+      "team1Name": "SAIGON PANTHOM",
+      "team1Short": "SGP",
+      "team2Id": "LYON",
+      "team2Name": "LYON ESPORTS",
+      "team2Short": "LYON",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
-      "time": "",
+      "time": "9:10 PM",
       "matchLabel": "MATCH 8",
       "narrativeOn": false,
       "narrativeType": "Royal Derby",
-      "narrativeText": "psppspsps"
+      "narrativeText": "psppspsps",
+      "series": "BO1"
     },
     {
-      "team1Id": "",
-      "team1Name": "",
-      "team1Short": "",
-      "team2Id": "",
-      "team2Name": "",
-      "team2Short": "",
+      "team1Id": "GZG",
+      "team1Name": "GUANGZHOU GAMING",
+      "team1Short": "GZG",
+      "team2Id": "TY",
+      "team2Name": "TEAM YANDEX",
+      "team2Short": "TY",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
-      "time": "",
-      "matchLabel": "MATCH 9"
+      "time": "10:10 PM",
+      "matchLabel": "MATCH 9",
+      "series": "BO1"
     },
     {
-      "team1Id": "",
-      "team1Name": "",
-      "team1Short": "",
-      "team2Id": "",
-      "team2Name": "",
-      "team2Short": "",
+      "team1Id": "TEC",
+      "team1Name": "TITAN ESPORTS CLUB",
+      "team1Short": "TEC",
+      "team2Id": "LYON",
+      "team2Name": "LYON ESPORTS",
+      "team2Short": "LYON",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
-      "time": "",
-      "matchLabel": "MATCH 10"
+      "time": "11:10 PM",
+      "matchLabel": "MATCH 10",
+      "series": "BO1"
     }
   ],
   "tomorrowMatches": [
@@ -394,7 +400,7 @@
   ],
   "bugTimer": {
     "running": true,
-    "endAt": 1797353546719,
+    "endAt": 1797476693381,
     "remaining": 3600
   },
   "tomorrowSeries": "BO1",
