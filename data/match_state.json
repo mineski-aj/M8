@@ -1,71 +1,71 @@
 {
   "home": {
-    "teamId": "SGP",
-    "name": "SAIGON PANTHOM",
-    "short": "SGP",
+    "teamId": "TEN",
+    "name": "TENACITY",
+    "short": "TEN",
     "score": 0,
     "lineup": [
       {
         "role": "EXP LANER",
-        "ign": "Meow",
-        "id": "local1797321768029227"
+        "ign": "Songjinwoo",
+        "id": "local1797321828874679"
       },
       {
         "role": "JUNGLER",
-        "ign": "Joww",
-        "id": "local1797321772657422"
+        "ign": "Water",
+        "id": "local1797321829756438"
       },
       {
         "role": "MID LANER",
-        "ign": "HeHeHeHeHe",
-        "id": "local1797321773472245"
+        "ign": "LordGuyz",
+        "id": "local1797321830247875"
       },
       {
         "role": "ROAMER",
-        "ign": "Gnart",
-        "id": "local1797321774053739"
+        "ign": "J4zBin",
+        "id": "local1797321830707303"
       },
       {
         "role": "GOLD LANER",
-        "ign": "Daylight",
-        "id": "local1797321774545364"
+        "ign": "Gunnz",
+        "id": "local1797321831237803"
       }
     ],
-    "coach": "Bear"
+    "coach": "Disdai"
   },
   "away": {
-    "teamId": "TEC",
-    "name": "TITAN ESPORTS CLUB",
-    "short": "TEC",
+    "teamId": "FUT",
+    "name": "FUT ESPORTS",
+    "short": "FUT",
     "score": 0,
     "lineup": [
       {
         "role": "EXP LANER",
-        "ign": "Alpho",
-        "id": "local1797322815711554"
+        "ign": "Eksi",
+        "id": "local1797322916234175"
       },
       {
         "role": "JUNGLER",
-        "ign": "Throwboy",
-        "id": "local1797322817155694"
+        "ign": "Kazue",
+        "id": "local1797322917579171"
       },
       {
         "role": "MID LANER",
-        "ign": "Quanok",
-        "id": "local1797322817862557"
+        "ign": "Saiki",
+        "id": "local1797322918224896"
       },
       {
         "role": "ROAMER",
-        "ign": "boro",
-        "id": "local1797322818827862"
+        "ign": "Blotzfet",
+        "id": "local1797322918669435"
       },
       {
         "role": "GOLD LANER",
-        "ign": "Carvi",
-        "id": "local1797322819327557"
+        "ign": "Rx",
+        "id": "local1797322919115716"
       }
     ],
-    "coach": "Youngin"
+    "coach": "TEZET"
   },
   "series": "BO1",
   "game": 1,
@@ -73,7 +73,7 @@
   "swapped": false,
   "official": true,
   "week": 8,
-  "day": 1,
+  "day": 2,
   "patch": "Starward Decade 1202",
   "map": "Golden Turret",
   "hosts": [
@@ -100,12 +100,12 @@
   },
   "todayMatches": [
     {
-      "team1Id": "SGP",
-      "team1Name": "SAIGON PANTHOM",
-      "team1Short": "SGP",
-      "team2Id": "TEC",
-      "team2Name": "TITAN ESPORTS CLUB",
-      "team2Short": "TEC",
+      "team1Id": "TEN",
+      "team1Name": "TENACITY",
+      "team1Short": "TEN",
+      "team2Id": "FUT",
+      "team2Name": "FUT ESPORTS",
+      "team2Short": "FUT",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
@@ -121,12 +121,12 @@
       "narrativeText": "Test narative"
     },
     {
-      "team1Id": "GZG",
-      "team1Name": "GUANGZHOU GAMING",
-      "team1Short": "GZG",
-      "team2Id": "LYON",
-      "team2Name": "LYON ESPORTS",
-      "team2Short": "LYON",
+      "team1Id": "LEON",
+      "team1Name": "LEON ESPORTS TH",
+      "team1Short": "LEON",
+      "team2Id": "ARV",
+      "team2Name": "AUREVIA TEAM",
+      "team2Short": "ARV",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
@@ -141,12 +141,12 @@
       "narrativeText": "test"
     },
     {
-      "team1Id": "SGP",
-      "team1Name": "SAIGON PANTHOM",
-      "team1Short": "SGP",
-      "team2Id": "TY",
-      "team2Name": "TEAM YANDEX",
-      "team2Short": "TY",
+      "team1Id": "TEN",
+      "team1Name": "TENACITY",
+      "team1Short": "TEN",
+      "team2Id": "DFYG",
+      "team2Name": "DIANFENGYAOGUAI",
+      "team2Short": "DFYG",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
@@ -156,12 +156,12 @@
       "group": ""
     },
     {
-      "team1Id": "TEC",
-      "team1Name": "TITAN ESPORTS CLUB",
-      "team1Short": "TEC",
-      "team2Id": "GZG",
-      "team2Name": "GUANGZHOU GAMING",
-      "team2Short": "GZG",
+      "team1Id": "FUT",
+      "team1Name": "FUT ESPORTS",
+      "team1Short": "FUT",
+      "team2Id": "LEON",
+      "team2Name": "LEON ESPORTS TH",
+      "team2Short": "LEON",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
@@ -174,12 +174,12 @@
       "narrativeText": "Test1234"
     },
     {
-      "team1Id": "LYON",
-      "team1Name": "LYON ESPORTS",
-      "team1Short": "LYON",
-      "team2Id": "TY",
-      "team2Name": "TEAM YANDEX",
-      "team2Short": "TY",
+      "team1Id": "ARV",
+      "team1Name": "AUREVIA TEAM",
+      "team1Short": "ARV",
+      "team2Id": "DFYG",
+      "team2Name": "DIANFENGYAOGUAI",
+      "team2Short": "DFYG",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
@@ -188,12 +188,12 @@
       "series": "BO1"
     },
     {
-      "team1Id": "SGP",
-      "team1Name": "SAIGON PANTHOM",
-      "team1Short": "SGP",
-      "team2Id": "GZG",
-      "team2Name": "GUANGZHOU GAMING",
-      "team2Short": "GZG",
+      "team1Id": "TEN",
+      "team1Name": "TENACITY",
+      "team1Short": "TEN",
+      "team2Id": "LEON",
+      "team2Name": "LEON ESPORTS TH",
+      "team2Short": "LEON",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
@@ -202,12 +202,12 @@
       "series": "BO1"
     },
     {
-      "team1Id": "TEC",
-      "team1Name": "TITAN ESPORTS CLUB",
-      "team1Short": "TEC",
-      "team2Id": "TY",
-      "team2Name": "TEAM YANDEX",
-      "team2Short": "TY",
+      "team1Id": "FUT",
+      "team1Name": "FUT ESPORTS",
+      "team1Short": "FUT",
+      "team2Id": "DFYG",
+      "team2Name": "DIANFENGYAOGUAI",
+      "team2Short": "DFYG",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
@@ -216,12 +216,12 @@
       "series": "BO1"
     },
     {
-      "team1Id": "SGP",
-      "team1Name": "SAIGON PANTHOM",
-      "team1Short": "SGP",
-      "team2Id": "LYON",
-      "team2Name": "LYON ESPORTS",
-      "team2Short": "LYON",
+      "team1Id": "TEN",
+      "team1Name": "TENACITY",
+      "team1Short": "TEN",
+      "team2Id": "ARV",
+      "team2Name": "AUREVIA TEAM",
+      "team2Short": "ARV",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
@@ -233,12 +233,12 @@
       "series": "BO1"
     },
     {
-      "team1Id": "GZG",
-      "team1Name": "GUANGZHOU GAMING",
-      "team1Short": "GZG",
-      "team2Id": "TY",
-      "team2Name": "TEAM YANDEX",
-      "team2Short": "TY",
+      "team1Id": "LEON",
+      "team1Name": "LEON ESPORTS TH",
+      "team1Short": "LEON",
+      "team2Id": "DFYG",
+      "team2Name": "DIANFENGYAOGUAI",
+      "team2Short": "DFYG",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
@@ -247,12 +247,12 @@
       "series": "BO1"
     },
     {
-      "team1Id": "TEC",
-      "team1Name": "TITAN ESPORTS CLUB",
-      "team1Short": "TEC",
-      "team2Id": "LYON",
-      "team2Name": "LYON ESPORTS",
-      "team2Short": "LYON",
+      "team1Id": "FUT",
+      "team1Name": "FUT ESPORTS",
+      "team1Short": "FUT",
+      "team2Id": "ARV",
+      "team2Name": "AUREVIA TEAM",
+      "team2Short": "ARV",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
@@ -271,9 +271,9 @@
       "team2Short": "",
       "vsDisplay": "VS",
       "time": "2:10 PM",
-      "matchLabel": "Match 1",
+      "matchLabel": "KOL SHowmatch",
       "stageLabel": "",
-      "series": "BO5",
+      "series": "BO3",
       "labelManual": true,
       "narrativeOn": false,
       "narrativeType": "Royal Derby",
@@ -288,8 +288,8 @@
       "team2Short": "",
       "vsDisplay": "VS",
       "time": "6:20 PM",
-      "matchLabel": "Match 2",
-      "series": "BO7",
+      "matchLabel": "match 1",
+      "series": "BO5",
       "labelManual": true,
       "narrativeOn": false,
       "narrativeType": "Royal Derby",
@@ -304,7 +304,9 @@
       "team2Short": "",
       "vsDisplay": "VS",
       "time": "",
-      "matchLabel": "MATCH 3"
+      "matchLabel": "match 2",
+      "labelManual": true,
+      "series": "BO5"
     },
     {
       "team1Id": "",
@@ -391,7 +393,7 @@
   ],
   "stage": "WILD CARD",
   "todayMatchCount": 10,
-  "tomorrowMatchCount": 10,
+  "tomorrowMatchCount": 3,
   "timezone": "GMT+8",
   "predictions": [
     "2-1",
@@ -404,8 +406,8 @@
     "remaining": 9600
   },
   "tomorrowSeries": "BO1",
-  "todayTitle": "GROUP A",
-  "tomorrowTitle": "Group B",
+  "todayTitle": "GROUP B",
+  "tomorrowTitle": "CROSS-GROUP SEMIFINAL",
   "comingUpText": "COMING UP",
   "todaySlides": [
     {
@@ -588,5 +590,5 @@
     "uomiph",
     "burritocastph"
   ],
-  "dayText": "DAY 1"
+  "dayText": "DAY 2"
 }

@@ -13136,6 +13136,120 @@
     "#cr-scroll .cr-slogo": {
       "width": "225px",
       "height": "82.9px"
+    },
+    "#tmr-title-img": {
+      "left": "0px",
+      "top": "0px",
+      "width": "1920px",
+      "height": "1080px"
+    },
+    "#tmr-stage-txt": {
+      "left": "53px",
+      "top": "1006px",
+      "width": "240px",
+      "height": "30px"
+    },
+    "#tmr-day-txt": {
+      "left": "312px",
+      "top": "1006px",
+      "width": "230px",
+      "height": "30px"
+    },
+    "#tmr-m1": {
+      "left": "573px",
+      "top": "907px"
+    },
+    "#tmr-m1 .sc-mlab": {
+      "left": "103px",
+      "top": "26px",
+      "width": "100px",
+      "height": "20px",
+      "fontSize": "9px"
+    },
+    "#tmr-m1 .sc-mnar": {
+      "left": "0px",
+      "top": "-69px",
+      "width": "307px",
+      "height": "106px"
+    },
+    "#tmr-m1 .sc-mnart": {
+      "left": "14px",
+      "top": "-28px",
+      "width": "279px",
+      "height": "31px",
+      "fontSize": "12px"
+    },
+    "#tmr-m2": {
+      "left": "903px",
+      "top": "907px"
+    },
+    "#tmr-m2 .sc-mlab": {
+      "left": "103px",
+      "top": "26px",
+      "width": "100px",
+      "height": "20px",
+      "fontSize": "9px"
+    },
+    "#tmr-m2 .sc-mnar": {
+      "left": "0px",
+      "top": "-69px",
+      "width": "307px",
+      "height": "106px"
+    },
+    "#tmr-m2 .sc-mnart": {
+      "left": "14px",
+      "top": "-28px",
+      "width": "279px",
+      "height": "31px",
+      "fontSize": "12px"
+    },
+    "#tmr-m3": {
+      "left": "1232px",
+      "top": "907px"
+    },
+    "#tmr-m3 .sc-mlab": {
+      "left": "103px",
+      "top": "26px",
+      "width": "100px",
+      "height": "20px",
+      "fontSize": "9px"
+    },
+    "#tmr-m3 .sc-mnar": {
+      "left": "0px",
+      "top": "-69px",
+      "width": "307px",
+      "height": "106px"
+    },
+    "#tmr-m3 .sc-mnart": {
+      "left": "14px",
+      "top": "-28px",
+      "width": "279px",
+      "height": "31px",
+      "fontSize": "12px"
+    },
+    "#tmr-m4": {
+      "left": "1562px",
+      "top": "907px"
+    },
+    "#tmr-m4 .sc-mlab": {
+      "left": "103px",
+      "top": "26px",
+      "width": "100px",
+      "height": "20px",
+      "fontSize": "9px"
+    },
+    "#tmr-m4 .sc-mnar": {
+      "left": "0px",
+      "top": "-69px",
+      "width": "307px",
+      "height": "106px"
+    },
+    "#tmr-m4 .sc-mnart": {
+      "left": "14px",
+      "top": "-28px",
+      "width": "279px",
+      "height": "31px",
+      "fontSize": "12px"
     }
   },
   "LowerThirds::playoffs": {
