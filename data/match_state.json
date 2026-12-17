@@ -94,9 +94,9 @@
   "countdownLabel": "SHOW STARTS IN",
   "goodbyeLabel": "SEE YOU TOMORROW",
   "timer": {
-    "running": true,
-    "endAt": 1797476820351,
-    "remaining": 3600
+    "running": false,
+    "endAt": null,
+    "remaining": 0
   },
   "todayMatches": [
     {
@@ -400,8 +400,8 @@
   ],
   "bugTimer": {
     "running": true,
-    "endAt": 1797476693381,
-    "remaining": 3600
+    "endAt": 1797487235246,
+    "remaining": 9600
   },
   "tomorrowSeries": "BO1",
   "todayTitle": "GROUP A",

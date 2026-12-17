@@ -188,14 +188,6 @@
       "secondaryRole": "",
       "main": false
     },
-    "local1797322167045866": {
-      "ign": "Dont",
-      "tag": "ARV",
-      "teamId": "ARV",
-      "role": "MULTIROLE",
-      "secondaryRole": "",
-      "main": false
-    },
     "local1797322215214223": {
       "ign": "Castle",
       "tag": "TY",
@@ -273,14 +265,6 @@
       "teamId": "TEC",
       "role": "GOLD LANER",
       "secondaryRole": ""
-    },
-    "local179732285357050": {
-      "ign": "Venox",
-      "tag": "TEC",
-      "teamId": "TEC",
-      "role": "MULTIROLE",
-      "secondaryRole": "",
-      "main": false
     },
     "local1797322864662546": {
       "ign": "SANZ",
