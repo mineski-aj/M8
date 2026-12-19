@@ -126,7 +126,8 @@
     .m8b-logo { width: 100px; height: 100px; object-fit: contain; opacity: 0; will-change: transform, opacity; }
     #m8b-logo1 { left: 62px; top: 66px; } #m8b-logo2 { left: 310px; top: 70px; }
     .m8b-logo:not([src]) { visibility: hidden; }
-    #m8b-match { left: 146px; top: 74px; width: 180px; height: 18px; text-align: center; white-space: pre; font-family: 'Panchang', sans-serif; font-weight: 500; font-size: 14px; line-height: 18px; color: #e8e2d4; opacity: 0; will-change: transform, opacity; }
+    #m8b-match .ml { display: block; white-space: pre; line-height: 1.15em; transform-origin: 50% 50%; }
+    #m8b-match { left: 146px; top: 74px; width: 180px; height: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; white-space: pre; font-family: 'Panchang', sans-serif; font-weight: 500; font-size: 14px; line-height: 18px; color: #e8e2d4; opacity: 0; will-change: transform, opacity; }
     .m8b-score { top: 99px; width: 70px; height: 46px; overflow: hidden; text-align: center; white-space: pre; font-family: 'Panchang', sans-serif; font-weight: 700; font-size: 41px; line-height: 46px; color: #fff; }
     #m8b-s1 { left: 163.5px; } #m8b-s2 { left: 239.5px; }
     #m8b-red { left: 229px; top: 113px; width: 17px; height: 17px; opacity: 0; will-change: transform, opacity; }
@@ -1071,9 +1072,26 @@
     function sink(sp, d) { return Promise.all(sp.map(function (x, i) { return anim(x, [{ transform: 'translateY(0)' }, { transform: 'translateY(-115%)' }], { duration: 170, delay: d + i * 5, easing: EASE_IN }); })); }
     function kids(el) { return Array.prototype.slice.call(el.children); }
     function setImg(img, src) { if (!src) { img.removeAttribute('src'); return; } img.onerror = function () { img.onerror = null; img.removeAttribute('src'); }; img.src = src; }
+    /* MATCH n - BOn text: never shrinks — a line wider than its box is squeezed horizontally (scaleX); the Edit tab can set the font size and a two-line mode (match / BOn) */
+    var matchParts = null;
+    function m8bMatchPaint() {
+      var el = $('m8b-match'); if (!el || !matchParts) return;
+      var two = !!window.__m8bTwo, lines = two ? [matchParts[0], matchParts[1]] : [matchParts[0] + ' - ' + matchParts[1]];
+      var cs = getComputedStyle(el), bw = parseFloat(cs.width) || 180;
+      var key = [lines.join('|'), bw, cs.fontSize, cs.fontFamily, cs.fontWeight].join('~'); if (el._lk === key) return; el._lk = key;
+      el.innerHTML = '';
+      lines.forEach(function (t) {
+        var d2 = document.createElement('span'); d2.className = 'ml'; d2.textContent = t; el.appendChild(d2);
+        fitCv.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; var w = fitCv.measureText(t).width || 1;
+        d2.style.transform = w > bw ? 'scaleX(' + (bw / w).toFixed(4) + ')' : '';
+      });
+    }
+    setInterval(m8bMatchPaint, 400);   /* follows live font / width edits */
+    window.__m8bMatchTwoLine = function (v) { window.__m8bTwo = !!v; m8bMatchPaint(); };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(m8bMatchPaint);
     function fillArt(d) {
       [[1, d.home], [2, d.away]].forEach(function (r) { setImg($('m8b-logo' + r[0]), r[1] ? '/assets/team/logos/' + encodeURIComponent(r[1]) + '.png' : ''); });
-      var t = d.match + ' - ' + String(d.bo || '').replace(/\s+/g, ''); $('m8b-match').textContent = t; fitText($('m8b-match'), t, 14, 180, 500, "'Panchang', sans-serif");
+      matchParts = [String(d.match), String(d.bo || '').replace(/\s+/g, '')]; m8bMatchPaint();
     }
     function playIn(d) {
       shown = d; fillArt(d);
@@ -1425,8 +1443,9 @@
      (its own <style id="sb-live-edit"> is the source of truth while dragging). */
   fetch('/api/overlay-styles?file=LowerThirds', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (styles) {
     if (!styles || document.getElementById('sb-live-edit')) return;
+    if (styles['#m8b-match'] && styles['#m8b-match'].twoLine !== undefined && window.__m8bMatchTwoLine) window.__m8bMatchTwoLine(!!styles['#m8b-match'].twoLine);   /* Countdown Bug (M8): two-line match text */
     var css = Object.keys(styles).filter(function (sel) { return /^#(hl|ht|nt[123]|m8n[123]|m8b|m8p|m8h|m8hl|m8ac|ac|cb|tp)-/.test(sel); }).map(function (sel) {
-      var d = Object.keys(styles[sel]).filter(function (p) { return ['left', 'top', 'width', 'height'].indexOf(p) !== -1; }).map(function (p) { return p + ':' + styles[sel][p] + ' !important'; });
+      var d = Object.keys(styles[sel]).filter(function (p) { return ['left', 'top', 'width', 'height'].indexOf(p) !== -1 || (sel === '#m8b-match' && ['fontSize', 'fontFamily', 'fontWeight'].indexOf(p) !== -1); }).map(function (p) { if (p === 'fontFamily') return "font-family:'" + styles[sel][p] + "', sans-serif !important"; if (p === 'fontWeight') return 'font-weight:' + styles[sel][p] + ' !important'; return (p === 'fontSize' ? 'font-size' : p) + ':' + styles[sel][p] + ' !important'; });
       return sel + '{' + d.join(';') + '}';
     }).join('\n');
     if (!css) return;

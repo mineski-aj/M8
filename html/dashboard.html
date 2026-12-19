@@ -7635,9 +7635,9 @@
       var id = '#sch-' + lay + (k + 1), left, top;
       if (lay === 'b') { left = [128, 1021][k]; top = 457; } else if (lay === 'x') { var r = k < 4 ? 0 : k < 8 ? 1 : 2, c = r === 2 ? (k - 8) + 1 : k % 4; left = [102, 541, 979, 1418][c]; top = [350, 590, 833][r]; } else { left = 1328; top = [340, 565, 790][k]; }
       els.push({ group: 'Match ' + (k + 1), id: id, name: 'Match ' + (k + 1) + ' Box' }); defs[id] = { left: left, top: top };
-      var lid = id + ' .sc-mlab';   /* the match title ("MATCH 1"), relative to its box */
-      els.push({ group: 'Match ' + (k + 1) + ' Title', id: lid, name: 'Match ' + (k + 1) + ' Title Text' });
-      defs[lid] = lay === 'b' ? { left: 102, top: 60, width: 560, height: 20, fontSize: 22 } : lay === 'x' ? { left: 133, top: 30, width: 130, height: 20, fontSize: 11 } : { left: 78, top: 18, width: 300, height: 20, fontSize: 12 };
+      var lid = '#schedule [id^="sch-' + lay + '"] .sc-mlab';   /* ONE shared row: the match title (MATCH + BO) of every match box of this layout, relative to each box */
+      if (k === 0) els.push({ group: 'Match Title (all boxes)', id: lid, name: 'MATCH + BO Text (all match boxes of this scene)' });
+      if (k === 0) defs[lid] = lay === 'b' ? { left: 102, top: 60, width: 560, height: 20, fontSize: 22 } : lay === 'x' ? { left: 133, top: 30, width: 130, height: 20, fontSize: 11 } : { left: 78, top: 18, width: 300, height: 20, fontSize: 12 };
       var nid = id + ' .sc-mnar', ntid = id + ' .sc-mnart', nsc = lay === 'x' ? 1 : lay === 'b' ? 765 / 397 : 455 / 397;   /* Narrative banner (art) + its details text, relative to the box */
       els.push({ group: 'Match ' + (k + 1) + ' Narrative', id: nid, name: 'Match ' + (k + 1) + ' Narrative Banner' });
       els.push({ group: 'Match ' + (k + 1) + ' Narrative Text', id: ntid, name: 'Match ' + (k + 1) + ' Narrative Text' });
@@ -7659,7 +7659,7 @@
     for (var k = 0; k < 4; k++) {
       var id = '#tmr-m' + (k + 1), nid = id + ' .sc-mnar', ntid = id + ' .sc-mnart';
       els.push({ group: 'Match ' + (k + 1), id: id, name: 'Match ' + (k + 1) + ' Box' }); defs[id] = { left: [573, 903, 1232, 1562][k], top: 907 };
-      els.push({ group: 'Match ' + (k + 1) + ' Title', id: id + ' .sc-mlab', name: 'Match ' + (k + 1) + ' Title Text' }); defs[id + ' .sc-mlab'] = { left: 103, top: 26, width: 100, height: 20, fontSize: 9 };
+      if (k === 0) { els.push({ group: 'Match Title (all boxes)', id: '#tomorrow .sc-mlab', name: 'MATCH + BO Text (all match boxes of this scene)' }); defs['#tomorrow .sc-mlab'] = { left: 103, top: 26, width: 100, height: 20, fontSize: 9 }; }
       els.push({ group: 'Match ' + (k + 1) + ' Narrative', id: nid, name: 'Match ' + (k + 1) + ' Narrative Banner' }); defs[nid] = { left: 0, top: -69, width: 307, height: 106 };
       els.push({ group: 'Match ' + (k + 1) + ' Narrative Text', id: ntid, name: 'Match ' + (k + 1) + ' Narrative Text' }); defs[ntid] = { left: 14, top: -28, width: 279, height: 31, fontSize: 12 };
     }
@@ -7677,9 +7677,9 @@
     els.push({ group: 'Stage', id: '#sch-stage-txt', name: 'Stage Text (red)' }); defs['#sch-stage-txt'] = { left: 53, top: 1006, width: 240, height: 30 };
     els.push({ group: 'Day', id: '#sch-day-txt', name: 'Day Text (red)' }); defs['#sch-day-txt'] = { left: 303, top: 1006, width: 230, height: 30 };
     for (var k = 0; k < 4; k++) {
-      var id = '#sch-v' + (k + 1), lid = id + ' .sc-mlab', nid = id + ' .sc-mnar', ntid = id + ' .sc-mnart';
+      var id = '#sch-v' + (k + 1), lid = '#schedule [id^="sch-v"] .sc-mlab', nid = id + ' .sc-mnar', ntid = id + ' .sc-mnart';
       els.push({ group: 'Match ' + (k + 1), id: id, name: 'Match ' + (k + 1) + ' Box' }); defs[id] = { left: [573, 903, 1232, 1562][k], top: 907 };
-      els.push({ group: 'Match ' + (k + 1) + ' Title', id: lid, name: 'Match ' + (k + 1) + ' Title Text' }); defs[lid] = { left: 53, top: 9, width: 200, height: 20, fontSize: 9 };
+      if (k === 0) { els.push({ group: 'Match Title (all boxes)', id: lid, name: 'MATCH + BO Text (all match boxes of this scene)' }); defs[lid] = { left: 53, top: 9, width: 200, height: 20, fontSize: 9 }; }
       els.push({ group: 'Match ' + (k + 1) + ' Narrative', id: nid, name: 'Match ' + (k + 1) + ' Narrative Banner' }); defs[nid] = { left: 0, top: -69, width: 307, height: 106 };
       els.push({ group: 'Match ' + (k + 1) + ' Narrative Text', id: ntid, name: 'Match ' + (k + 1) + ' Narrative Text' }); defs[ntid] = { left: 14, top: -28, width: 279, height: 31, fontSize: 12 };
     }
@@ -7747,6 +7747,7 @@
     ['m8b-match', 'Match + BO Text', 'Text', 146, 74, 180, 18], ['m8b-s1', 'Score Left', 'Text', 163.5, 99], ['m8b-s2', 'Score Right', 'Text', 239.5, 99], ['m8b-red', 'Red M Mark', 'Art', 229, 113, 17, 17],
     ['m8b-tri1', 'Tricode Left', 'Text', 163, 151], ['m8b-tri2', 'Tricode Right', 'Text', 239.5, 151]]);
   EDIT_CONFIGS.lt_countdownbug_m8.themeOnly = 'playoffs';
+  EDIT_CONFIGS.lt_countdownbug_m8.defaults['#m8b-match'].fontSize = 14; EDIT_CONFIGS.lt_countdownbug_m8.defaults['#m8b-match'].twoLine = false; EDIT_CONFIGS.lt_countdownbug_m8.defaults['#m8b-match'].fontFamily = 'Panchang'; EDIT_CONFIGS.lt_countdownbug_m8.defaults['#m8b-match'].fontWeight = '500';   /* Font size + "Two lines" checkbox for the Match + BO text */
   EDIT_CONFIGS.lt_countdownbug = ltConfig('lt_countdownbug', 'Countdown Bug', '__edLT_countdownbug', [
     ['cb-main', 'Main Plate', 'Art', 50, 83, 406, 92], ['cb-grouper', 'Stage Strip', 'Art', 168, 57, 288, 26], ['cb-sea', 'SEA Logo', 'Art', 50, 49, 113, 32],
     ['cb-plate1', 'Name Plate Left', 'Art', 50, 175, 99, 27], ['cb-plate2', 'Name Plate Right', 'Art', 357, 175, 99, 27],
@@ -7824,6 +7825,9 @@
 
   /* Waiting Lobby (Fullscreen.html #lobby): the two IGN text boxes — the Edit preview shows ThePiscesOwl on both sides; the name auto-shrinks to fit its box width */
   EDIT_CONFIGS.fs_waiting.themeOnly = 'mct';   /* M8 has its own Waiting Screen config below */
+  window.__addLabTwoLine = function () {   /* every MATCH + BO label row gets the "Two lines" checkbox (defaults only; the font size row already exists) */
+    Object.keys(EDIT_CONFIGS).forEach(function (k) { var c = EDIT_CONFIGS[k]; if (!c || c.file !== 'Fullscreen.html' || !c.defaults) return; Object.keys(c.defaults).forEach(function (sel) { if (/\.sc-mlab$/.test(sel) || /\.wm-label$/.test(sel)) { c.defaults[sel].twoLine = false; c.defaults[sel].fontFamily = 'Panchang'; c.defaults[sel].fontWeight = '500'; } }); });
+  };
   (function () {   /* M8 Waiting Screen (Fullscreen.html #waiting.m8ws): shadow, separator, timer, COMING UP, red stage/day, sponsor box + logo, 4 match boxes with narrative */
     var els = [], defs = {};
     function add(g, id, n, d) { els.push({ group: g, id: id, name: n }); defs[id] = d; }
@@ -7836,15 +7840,21 @@
     add('Sponsor Box', '#ws-spbox', 'Sponsor Container', { left: 1636, top: 48, width: 249, height: 129 });
     add('Sponsor Logo', '#waiting.m8ws #sp-logo', 'Sponsor Logo', { left: 1652, top: 62, width: 217, height: 100 });
     for (var k = 0; k < 4; k++) {
-      var id = '#wsc-v' + (k + 1), lid = id + ' .sc-mlab', nid = id + ' .sc-mnar', ntid = id + ' .sc-mnart';
+      var id = '#wsc-v' + (k + 1), lid = '#wsstrip .sc-mlab', nid = id + ' .sc-mnar', ntid = id + ' .sc-mnart';
       add('Match ' + (k + 1), id, 'Match ' + (k + 1) + ' Box', { left: [573, 903, 1232, 1562][k], top: 907 });
-      add('Match ' + (k + 1) + ' Title', lid, 'Match ' + (k + 1) + ' Title Text', { left: 53, top: 9, width: 200, height: 20, fontSize: 9 });
+      if (k === 0) add('Match Title (all boxes)', lid, 'MATCH + BO Text (all match boxes of this scene)', { left: 53, top: 9, width: 200, height: 20, fontSize: 9 });
       add('Match ' + (k + 1) + ' Narrative', nid, 'Match ' + (k + 1) + ' Narrative Banner', { left: 0, top: -69, width: 307, height: 106 });
       add('Match ' + (k + 1) + ' Narrative Text', ntid, 'Match ' + (k + 1) + ' Narrative Text', { left: 14, top: -28, width: 279, height: 31, fontSize: 12 });
     }
     EDIT_CONFIGS.fs_waiting_m8 = { label: 'Waiting Screen — M8 · Fullscreen', themeOnly: 'playoffs', file: 'Fullscreen.html', styleFile: 'Fullscreen',
       defaultsKey: 'sb_edit_defaults_fs_waiting_m8', elements: els, defaults: defs, preFn: '__edWaitingM8', showFn: '__edWaitingM8' };
   })();
+  (function () {   /* M8 Waiting TVC: the 3 rows' MATCH + BO text (squeezes instead of shrinking; font size + Two lines) */
+    var els = [], defs = {};
+    els.push({ group: 'Match Title (all boxes)', id: '#tvc-list .wm-label', name: 'MATCH + BO Text (all match boxes of this scene)' }); defs['#tvc-list .wm-label'] = { left: 261, top: 22, width: 200, height: 20, fontSize: 10.5 };   /* one row = all 3 match rows of the TVC */
+    EDIT_CONFIGS.fs_waitingtvc_m8 = { label: 'Waiting TVC Match Text — M8 · Fullscreen', themeOnly: 'playoffs', file: 'Fullscreen.html', styleFile: 'Fullscreen', defaultsKey: 'sb_edit_defaults_fs_waitingtvc_m8', elements: els, defaults: defs, preFn: '__edWaitingTvc', showFn: '__edWaitingTvc' };
+  })();
+  window.__addLabTwoLine();
   EDIT_CONFIGS.fs_lobby = {
     themeOnly: 'mct',
     label: 'Waiting Lobby · Fullscreen', file: 'Fullscreen.html', styleFile: 'Fullscreen', defaultsKey: 'sb_edit_defaults_fs_lobby',
@@ -8278,6 +8288,10 @@
        span, since sbFitText() sets that span's font-size inline on every
        poll tick. Width is NOT excluded below — it's still a real CSS box
        dimension, in addition to also feeding the fit budget here. */
+    Object.keys(editValues).forEach(function(sel) {   /* "Two lines" checkbox: a page function, not CSS (Countdown Bug match text, schedule / Waiting Screen / Waiting TVC match labels) */
+      var tv = editValues[sel].twoLine; if (tv === undefined) return;
+      try { if (sel === '#m8b-match') editIframe.contentWindow.__m8bMatchTwoLine(tv); else editIframe.contentWindow.__m8LabelTwoLine(sel, tv); } catch (e) {}
+    });
     var SB_MI_FIT_SELECTORS = { '#sb-mi-patch': 'patch', '#sb-mi-casters': 'casters' };
     Object.keys(SB_MI_FIT_SELECTORS).forEach(function(sel) {
       var p = editValues[sel];
@@ -8308,6 +8322,8 @@
         if (p.height !== undefined) d.push('height:' + p.height + 'px !important');
       }
       if (p.fontSize !== undefined && !skipFontSize) d.push('font-size:' + p.fontSize + 'px !important');
+      if (p.fontFamily) d.push("font-family:'" + p.fontFamily + "', sans-serif !important");   /* font style (match + BO labels) */
+      if (p.fontWeight) d.push('font-weight:' + p.fontWeight + ' !important');
       if (p.strokeWidth !== undefined) d.push('stroke-width:' + p.strokeWidth + 'px !important');
       if (p.r !== undefined) d.push('r:' + p.r + 'px !important');
       if (p.cropX !== undefined || p.cropY !== undefined) {
@@ -8673,6 +8689,31 @@
       vrow.appendChild(vchk);
       ctrl.appendChild(vrow);
     }
+    /* Font style — only for elements that declare fontFamily / fontWeight defaults (the MATCH + BO text rows) */
+    [['fontFamily', 'Font', ['Panchang', 'Kalnia', 'Source Han Sans', 'General Sans', 'Monument Extended']], ['fontWeight', 'Weight', ['400', '500', '600', '700', '800']]].forEach(function(f) {
+      if (!(f[0] in defs)) return;
+      var frow = document.createElement('div'); frow.className = 'edit-ctrl-row';
+      var flbl = document.createElement('div'); flbl.className = 'edit-ctrl-label'; flbl.textContent = f[1];
+      var fsel = document.createElement('select'); fsel.className = 'edit-ctrl-input'; fsel.style.width = '150px';
+      var cur = String(vals[f[0]] !== undefined ? vals[f[0]] : defs[f[0]]);
+      f[2].forEach(function(o) { var op = document.createElement('option'); op.value = o; op.textContent = o; if (o === cur) op.selected = true; fsel.appendChild(op); });
+      fsel.addEventListener('change', function() { pushHistory(); if (!editValues[id]) editValues[id] = {}; editValues[id][f[0]] = fsel.value; applyToEditIframe(); });
+      frow.appendChild(flbl); frow.appendChild(fsel); ctrl.appendChild(frow);
+    });
+    /* Two-line toggle — only for elements that declare a `twoLine` default (Countdown Bug (M8) Match + BO text) */
+    if ('twoLine' in defs) {
+      var trow = document.createElement('div'); trow.className = 'edit-ctrl-row';
+      var tlbl = document.createElement('div'); tlbl.className = 'edit-ctrl-label'; tlbl.textContent = 'Two lines';
+      var tchk = document.createElement('input'); tchk.type = 'checkbox';
+      tchk.checked = vals.twoLine !== undefined ? !!vals.twoLine : !!defs.twoLine;
+      tchk.addEventListener('change', function() {
+        pushHistory();
+        if (!editValues[id]) editValues[id] = {};
+        editValues[id].twoLine = tchk.checked;
+        applyToEditIframe();
+      });
+      trow.appendChild(tlbl); trow.appendChild(tchk); ctrl.appendChild(trow);
+    }
   }
 
   /* Build element list — re-runs whenever the active config changes */
@@ -8828,6 +8869,9 @@
       if (v.cropX    !== undefined) out[sel].cropX    = v.cropX;
       if (v.cropY    !== undefined) out[sel].cropY    = v.cropY;
       if (v.visible === false) out[sel].display = 'none';
+      if (v.twoLine !== undefined) out[sel].twoLine = !!v.twoLine;
+      if (v.fontFamily !== undefined) out[sel].fontFamily = v.fontFamily;
+      if (v.fontWeight !== undefined) out[sel].fontWeight = v.fontWeight;
     });
     var styleFile = EDIT_CONFIGS[currentConfigKey].styleFile;
     /* Multiple configs can share one style file (Waiting Lobby / Team
@@ -8881,6 +8925,9 @@
       if (s.cropX    !== undefined) editValues[sel].cropX    = parseNum(s.cropX);
       if (s.cropY    !== undefined) editValues[sel].cropY    = parseNum(s.cropY);
       if (s.display  !== undefined) editValues[sel].visible  = (s.display !== 'none');
+      if (s.twoLine  !== undefined) editValues[sel].twoLine  = !!s.twoLine;
+      if (s.fontFamily !== undefined) editValues[sel].fontFamily = s.fontFamily;
+      if (s.fontWeight !== undefined) editValues[sel].fontWeight = String(s.fontWeight);
     });
   }
 

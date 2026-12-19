@@ -283,6 +283,9 @@
     #schedule.v2 .sc-m.m8.hl .nu { display: none; }
     #schedule.v2 .sc-m.m8.hl img.sc-mlogo { width: 80px !important; height: 80px !important; top: 17px !important; }
     #schedule.v2 .sc-m.m8.hl img.sc-mlogo:nth-of-type(1) { left: 11.5px !important; } #schedule.v2 .sc-m.m8.hl img.sc-mlogo:nth-of-type(2) { left: 218.5px !important; }
+    .sc-mlab .ml, .wm-label .ml { display: block; white-space: pre; line-height: 1.15em; transform-origin: 50% 50%; }
+    .sc-m.m8 .sc-mlab { flex-direction: column; text-align: center; }
+    [data-theme-name="playoffs"] #tvc-list .wm-label { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
     /* ───────── M8 WAITING SCREEN (waiting mode under M8; guide /assets/overlay/M8/Waiting Screen/m8_waiting_screen_guide.png) ─────────
        Same bottom strip as Today's V2 / Tomorrow (#wsstrip = its own makeSchedule instance, starts at the live Match Board match = UPCOMING, 4 boxes),
        with a gold Kalnia timer + COMING UP + separator + red stage/day instead of a header, and the sponsor loop in its own container. */
@@ -319,6 +322,10 @@
     #wsstrip .sc-m.m8.hl .nu { display: none; }
     #wsstrip .sc-m.m8.hl img.sc-mlogo { width: 80px !important; height: 80px !important; top: 17px !important; }
     #wsstrip .sc-m.m8.hl img.sc-mlogo:nth-of-type(1) { left: 11.5px !important; } #wsstrip .sc-m.m8.hl img.sc-mlogo:nth-of-type(2) { left: 218.5px !important; }
+    /* finished match (a team reached the series win count): the score / result layout of the highlighted box, without the UPCOMING label and the glow box */
+    #wsstrip .sc-m.m8.fin .sc-mu { display: flex; } #wsstrip .sc-m.m8.fin img.sc-mured { display: block; } #wsstrip .sc-m.m8.fin .nu { display: none; }
+    #wsstrip .sc-m.m8.fin img.sc-mlogo { width: 80px !important; height: 80px !important; top: 17px !important; }
+    #wsstrip .sc-m.m8.fin img.sc-mlogo:nth-of-type(1) { left: 11.5px !important; } #wsstrip .sc-m.m8.fin img.sc-mlogo:nth-of-type(2) { left: 218.5px !important; }
     /* ───────── END CREDITS (Fullscreen → End Credits; guide: the MPLS18 credit reel, MCT look) ─────────
        Background = the shared FsBg loop. Top line + "2026 SEA" are crops of the MCT HUD sprite (mvp_hud.png footer pieces) laid out along the top;
        title / location bottom-left; MCT logo + the scrolling reel in the right-hand panel. Reel: text from the Dynamic tab (End Credits box),
@@ -623,6 +630,22 @@
     var g = String((m && m.group) || '').trim();   /* Match Board title box (LB, UP, GROUP A …); empty = match text only */
     return (g ? g + ' - ' + base : base).toUpperCase();   /* always ALL CAPS, whatever was typed in the Match Board */
   }
+  /* MATCH + BO text (schedules, Waiting Screen, Waiting TVC): never shrinks — a line wider than its box is squeezed sideways (scaleX); the Edit tab has a font size and a "Two lines" checkbox per label (LabTwo[selector], saved as `twoLine` in the Fullscreen style bucket) that puts the BOn on its own line */
+  var LabTwo = {};
+  function labSet(el, text, sel) {
+    var two = !!LabTwo[sel], cs = getComputedStyle(el), bw = parseFloat(cs.width) || 0;
+    var key = [text, two, bw, cs.fontSize, cs.fontFamily, cs.fontWeight].join('|');
+    if (el._lk === key) return; el._lk = key;
+    var i = text.lastIndexOf(' - BO'), parts = (two && i > 0) ? [text.slice(0, i), text.slice(i + 3)] : [text];
+    el.innerHTML = '';
+    var cv = labSet.cv || (labSet.cv = document.createElement('canvas').getContext('2d'));
+    parts.forEach(function (t) {
+      var d = document.createElement('span'); d.className = 'ml'; d.textContent = t; el.appendChild(d);
+      cv.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; var w = cv.measureText(t).width || 1;
+      d.style.transform = (bw && w > bw) ? 'scaleX(' + (bw / w).toFixed(4) + ')' : '';
+    });
+  }
+  window.__m8LabelTwoLine = function (sel, v) { LabTwo[sel] = !!v; if (window.__labRepaint) window.__labRepaint(); };
   /* a side with no team yet (Match Board "TBD") shows the MCT logo + "TBD" (empty matches show TBD vs TBD everywhere) */
   var TBD_LOGO = '/assets/overlay/MCT/postgame/mct_m_logo.png';
   function logo(img, tag) {
@@ -710,7 +733,7 @@
         if (M8) { el('div', 'tvc-box', r); o.gl = el('div', 'tvc-glow', r); }   /* M8: matchbox art + the Select2 glow of the live match */
         var tl = el('div', 'wm-tile t-l', r); o.il = el('img', '', tl);
         var tr = el('div', 'wm-tile t-r', r); o.ir = el('img', '', tr);
-        o.lab = el('div', 'wm-label', r); o.sc = el('div', 'wm-score', r); o.bo = el('div', 'wm-bo', r);
+        o.lab = el('div', 'wm-label', r); o.lab.id = 'tvc-lab' + (rows.length + 1); o.sc = el('div', 'wm-score', r); o.bo = el('div', 'wm-bo', r);
         o.nl = el('div', 'wm-tri t-l', r); o.nr = el('div', 'wm-tri t-r', r); o.tm = el('div', 'wm-time', r);
         rows.push(o);
       });
@@ -731,11 +754,11 @@
           var sel = i === liveIdx; o.r.classList.toggle('sel', sel);
           if (sel) { lt = 'UPCOMING'; cv.font = '500 14.7px "Panchang", sans-serif'; px = 14.7; }
           else { lt += ' - ' + String((m && m.series) || state.series || 'BO3').toUpperCase().replace(/\s+/g, ''); cv.font = '500 10.5px "Panchang", sans-serif'; px = 10.5; }
-          var w8 = cv.measureText(lt).width; if (w8 > 190) px = Math.max(8, px * 190 / w8);
         } else {
         cv.font = '400 10px "Monument Extended", sans-serif'; var w = cv.measureText(lt).width; if (w > 166) px = Math.max(7, 10 * 166 / w);
         }
-        o.lab.textContent = lt; o.lab.style.fontSize = px + 'px';
+        o.lab.style.fontSize = px + 'px';
+        if (M8) labSet(o.lab, lt, '#tvc-list .wm-label'); else o.lab.textContent = lt;
         var a = m.score1 || 0, b = m.score2 || 0, need = Math.ceil((parseInt(String((m && m.series) || state.series || 'BO3').replace(/\D/g, ''), 10) || 3) / 2);
         var cls = function (lost) { return lost ? 'wm-lost' : 'wm-win'; };
         if (a + b > 0) o.sc.innerHTML = '<span class="' + cls(b >= need && b > a) + '">' + a + '</span><span class="wm-dash"></span><span class="' + cls(a >= need && a > b) + '">' + b + '</span>'; else if (M8) o.sc.innerHTML = '<span class="wm-win">0</span><span class="wm-dash"></span><span class="wm-win">0</span>'; else o.sc.textContent = 'VS';
@@ -763,7 +786,7 @@
       flipping = true; box.classList.add('out');
       setTimeout(function () { page = (page + 1) % pages(); paint(); box.classList.add('pre'); box.classList.remove('out'); void box.offsetWidth; box.classList.remove('pre'); setTimeout(function () { flipping = false; sig = ''; }, 460); }, 460);
     }
-    return { apply: apply, flip: flip };
+    return { apply: apply, flip: flip, repaint: function () { if (built && !flipping) paint(); } };
   })();
 
   /* Waiting TVC design (1 = original, 2 = match list); set from the Control card, polled */
@@ -777,7 +800,13 @@
   /* ── state poll ── */
   /* Edit tab (dashboard → Edit → Fullscreen schedules): showFn sets __edSampleN so the layout being edited is filled with sample matches regardless of the Match Board */
   var edSampleN = 0, ED_TEAMS = ['ESB', '189', 'TEN', 'EV', 'FCON', 'BAC', 'SGP', '3V', 'VGR', 'FLCA'];
+  function edLoadState() {   /* live Edit mode needs the real Match Board state SYNCHRONOUSLY (the Edit tab attaches its drag handlers right after preFn; a later rebuild would drop them) */
+    if (!edLive || (state && state.todayMatchCount !== undefined)) return;
+    try { var x = new XMLHttpRequest(); x.open('GET', '/match/state', false); x.send(); state = JSON.parse(x.responseText); } catch (e) {}
+  }
+  var edLive = false;   /* Edit tab: Today V2 / Tomorrow / Waiting Screen show the REAL Match Board matches (count + teams) instead of sample ones */
   function edSample(s) {
+    if (edLive && (parseInt(s.todayMatchCount, 10) >= 1 || parseInt(s.tomorrowMatchCount, 10) >= 1)) return Object.assign({}, s, { todaySlideCount: 1, todayTitle: s.todayTitle || 'SAMPLE TITLE', tomorrowTitle: s.tomorrowTitle || 'SAMPLE TITLE' });
     var arr = []; for (var i = 0; i < edSampleN; i++) arr.push({ team1Short: ED_TEAMS[i % 10], team2Short: ED_TEAMS[(i + 3) % 10], time: (2 + i) + ':30 PM', series: 'BO3', matchLabel: 'MATCH ' + (i + 1) });
     return Object.assign({}, s, { todayMatches: arr, tomorrowMatches: arr, todayMatchCount: edSampleN, todaySlideCount: 1, tomorrowMatchCount: edSampleN, todayTitle: s.todayTitle || 'SAMPLE TITLE', tomorrowTitle: s.tomorrowTitle || 'SAMPLE TITLE' });
   }
@@ -1389,7 +1418,7 @@
     function mk(cls, parent, css) { var d = document.createElement('div'); d.className = cls; d.style.cssText = css || ''; parent.appendChild(d); return d; }
     function allItems() {
       var all = cfg.list(state).map(function (m, i) { return { m: m || {}, i: i }; });
-      if (M8W) return all.slice(Math.min(liveIdx(), Math.max(0, all.length - 1)));   /* the live match first, then the following ones (paged 4 at a time, auto-next every 5 s) */
+      if (M8W) return all;   /* every match stays listed (finished ones too), the live one is highlighted; paged 4 at a time, auto-next every 5 s */
       return all.slice(0, M8X ? 10 : 9);   /* every match up to the count — an unpicked team shows the MCT logo + TBD */
     }
     /* exactly 9 matches = the 9-match guide on one page; fewer = the 3-match guide, paged 3 at a time (page 1 = matches 1-3, page 2 = 4-6, page 3 = 7-8…) */
@@ -1533,8 +1562,11 @@
           if (o.ul) {
             o.ul.textContent = M8W ? 'UPCOMING' : 'BO' + String((m && m.series) || state.series || 'BO3').toUpperCase().replace(/\D/g, '');   /* V2 highlighted box: the series (BO3) where UPCOMING used to be */ o.us1.textContent = String(m.score1 || 0); o.us2.textContent = String(m.score2 || 0);
             o.utl.textContent = o.nl.textContent; o.utr.textContent = o.nr.textContent; o.ut.textContent = tt.replace(/\s+/g, ' ').replace(/(GMT|UTC)\s+([+-])/i, '$1$2');
+            if (M8W) { var bn = parseInt(String((m && m.series) || state.series || 'BO3').replace(/\D/g, ''), 10) || 3; var fin = Math.max(parseInt(m.score1, 10) || 0, parseInt(m.score2, 10) || 0) >= Math.ceil(bn / 2); o.w.classList.toggle('fin', fin); o.ul.textContent = fin ? 'BO' + bn : 'UPCOMING';
+              var sa = parseInt(m.score1, 10) || 0, sb = parseInt(m.score2, 10) || 0, need2 = Math.ceil(bn / 2), l1 = sb >= need2 && sb > sa, l2 = sa >= need2 && sa > sb;   /* defeated team = the other side reached the win count: its score + tricode go grey (like the Waiting TVC) */
+              o.us1.style.color = l1 ? '#8c8c8c' : ''; o.utl.style.color = l1 ? '#8c8c8c' : ''; o.us2.style.color = l2 ? '#8c8c8c' : ''; o.utr.style.color = l2 ? '#8c8c8c' : ''; }   /* finished: show the result instead of the match title */
           }
-          if (o.lab) o.lab.textContent = LAY0(lay).short ? (((m && m.matchLabel) || '').trim() || ('MATCH ' + (x.i + 1))).toUpperCase() : matchLabelText(m, x.i + 1) + ' - BO' + String((m && m.series) || state.series || 'BO3').toUpperCase().replace(/\D/g, '');
+          if (o.lab) labSet(o.lab, LAY0(lay).short ? (((m && m.matchLabel) || '').trim() || ('MATCH ' + (x.i + 1))).toUpperCase() : matchLabelText(m, x.i + 1) + ' - BO' + String((m && m.series) || state.series || 'BO3').toUpperCase().replace(/\D/g, ''), cfg.id === 'wsstrip' ? '#wsstrip .sc-mlab' : cfg.id === 'tomorrow' ? '#tomorrow .sc-mlab' : '#schedule [id^="sch-' + lay + '"] .sc-mlab');
           return;
         }
         o.lab.textContent = matchLabelText(m, x.i + 1);
@@ -1739,6 +1771,9 @@
   var WsStrip = makeSchedule({ id: 'wsstrip', global: '__wsstrip', pfx: 'wsc', titleKey: '', highlight: false, auto: true, ms: function () { return 5; },   /* more than 4 matches left: next 4 every 5 s */
     list: function (s) { var c0 = parseInt(s.todayMatchCount, 10); return padTo(s.todayMatches, (c0 >= 1 && c0 <= 10) ? c0 : 2); } });
 
+  window.__labRepaint = function () { ['__schedule', '__tomorrow', '__wsstrip'].forEach(function (k) { if (window[k]) window[k].refresh(); }); TvcList.repaint(); };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { Array.prototype.forEach.call(document.querySelectorAll('.sc-mlab, .wm-label'), function (e) { e._lk = ''; }); window.__labRepaint(); });
+
   /* ═════════ END CREDITS (Dashboard → Control → Fullscreen → End Credits; SSE 'fullscreen' {name:'credits'}) ═════════
      Text = Dynamic tab → End Credits box (/api/dynamic-content credits_text). Sponsors = the PH set, placed where the text has a {sponsors} line
      (or at the end). The reel starts below the panel and scrolls up at CR_SPEED px/s; every fresh show restarts it. */
@@ -1866,15 +1901,18 @@
     window[d[0]] = function () { Waiting.show(d[1]); FsBg.scene(d[1] === 'tvc' ? 'waitingtvc' : 'waiting', true); };
   });
   window.__edWaitingM8 = function () {   /* Edit tab showFn/preFn for the M8 Waiting Screen: sample matches + the scene up */
-    edSampleN = 4; schedSlide = 0; tmrSlide = 0; Schedule.hide(); Tomorrow.hide();
-    state = edSample(state || {}); apply(state);
+    if (window.__edDone === '__edWaitingM8') return; window.__edDone = '__edWaitingM8';   /* 2nd call (showFn) must not rebuild the strip */
+    edLive = true; edSampleN = 4; schedSlide = 0; tmrSlide = 0; Schedule.hide(); Tomorrow.hide();
+    edLoadState(); state = edSample(state || {}); apply(state);
     Waiting.show('waiting'); FsBg.scene('waiting', true);
   };
   [['__edScheduleV2', 8, 'schedule'], ['__edSchedule10', 10, 'schedule'], ['__edSchedule2', 2, 'schedule'], ['__edSchedule9', 9, 'schedule'], ['__edSchedule4', 4, 'schedule'], ['__edSchedule3', 3, 'schedule'], ['__edTomorrow9', 9, 'tomorrow'], ['__edTomorrow4', 4, 'tomorrow'], ['__edTomorrow3', 3, 'tomorrow']].forEach(function (d) {
     window[d[0]] = function () {   /* Edit tab showFn: sample matches + the scene up (and the other scene down) */
-      edSampleN = d[1]; schedSlide = 0; tmrSlide = 0; if (d[2] === 'schedule') Schedule.setV2(d[0] === '__edScheduleV2');   /* Edit always shows slide 1 (the live on-air slide must not swap the layout being edited) */
+      if (window.__edDone === d[0]) return;   /* preFn + showFn both call this: the 2nd call must not rebuild the boxes (that dropped the Edit tab's drag handlers / outlines) */
+      window.__edDone = d[0];
+      edLive = (d[0] === '__edScheduleV2' || d[0] === '__edTomorrow4'); edSampleN = d[1]; schedSlide = 0; tmrSlide = 0; if (d[2] === 'schedule') Schedule.setV2(d[0] === '__edScheduleV2');   /* Edit always shows slide 1 (the live on-air slide must not swap the layout being edited) */
       (d[2] === 'schedule' ? Tomorrow : Schedule).hide();
-      state = edSample(state || {}); apply(state);   /* synchronous: the slots must exist before the Edit tab attaches its drag handlers (preFn) */
+      edLoadState(); state = edSample(state || {}); apply(state);   /* synchronous: the slots must exist before the Edit tab attaches its drag handlers (preFn) */
       (d[2] === 'schedule' ? Schedule : Tomorrow).show();
       if (IS_M8) { FsBg.scene('schedule', d[2] === 'schedule'); FsBg.scene('tomorrow', d[2] !== 'schedule'); }
     };
@@ -1883,9 +1921,11 @@
      Skipped inside the Edit tab itself (its own live <style id="sb-live-edit"> is the source of truth while dragging). */
   fetch('/api/overlay-styles?file=Fullscreen', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (styles) {
     if (!styles || document.getElementById('sb-live-edit')) return;
-    var css = Object.keys(styles).filter(function (sel) { return /^#(sch|tmr|cr|lb|m8l|ws|wsc)-/.test(sel) || /^#waiting[: .]/.test(sel); }).map(function (sel) {
-      var okp = ['left', 'top', 'width', 'height'].concat(/#sp-cat$|\.sc-mlab$|\.sc-mnart$|\.cr-spl$|^#m8l-(label|sc\d|tri\d|name\d|fshadow-op)$/.test(sel) ? ['fontSize'] : []);   /* the sponsor title also takes a font size */
-      var d = Object.keys(styles[sel]).filter(function (p) { return okp.indexOf(p) !== -1; }).map(function (p) { return (p === 'fontSize' ? 'font-size' : p) + ':' + styles[sel][p] + (p === 'fontSize' && !/px$/.test(String(styles[sel][p])) ? 'px' : '') + ' !important'; });
+    Object.keys(styles).forEach(function (k) { if (styles[k] && styles[k].twoLine !== undefined) LabTwo[k] = !!styles[k].twoLine; });   /* "Two lines" checkbox of the MATCH + BO labels */
+    if (window.__labRepaint) window.__labRepaint();
+    var css = Object.keys(styles).filter(function (sel) { return /^#(sch|tmr|cr|lb|m8l|ws|wsc)-/.test(sel) || /^#(schedule|tomorrow|wsstrip|tvc-list) /.test(sel) || /^#waiting[: .]/.test(sel); }).map(function (sel) {
+      var okp = ['left', 'top', 'width', 'height'].concat(/\.sc-mlab$|\.wm-label$/.test(sel) ? ['fontFamily', 'fontWeight'] : []).concat(/#sp-cat$|\.wm-label$|\.sc-mlab$|\.sc-mnart$|\.cr-spl$|^#m8l-(label|sc\d|tri\d|name\d|fshadow-op)$/.test(sel) ? ['fontSize'] : []);   /* the sponsor title also takes a font size */
+      var d = Object.keys(styles[sel]).filter(function (p) { return okp.indexOf(p) !== -1; }).map(function (p) { if (p === 'fontFamily') return "font-family:'" + styles[sel][p] + "', sans-serif !important"; if (p === 'fontWeight') return 'font-weight:' + styles[sel][p] + ' !important'; return (p === 'fontSize' ? 'font-size' : p) + ':' + styles[sel][p] + (p === 'fontSize' && !/px$/.test(String(styles[sel][p])) ? 'px' : '') + ' !important'; });
       return sel + '{' + d.join(';') + '}';
     }).join('\n');
     if (!css) return;
