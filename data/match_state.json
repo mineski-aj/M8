@@ -1,75 +1,75 @@
 {
   "home": {
-    "teamId": "SGP",
-    "name": "SAIGON PANTHOM",
-    "short": "SGP",
+    "teamId": "FUT",
+    "name": "FUT ESPORTS",
+    "short": "FUT",
     "score": 0,
     "lineup": [
       {
         "role": "EXP LANER",
-        "ign": "Meow",
-        "id": "local1797321768029227"
+        "ign": "Eksi",
+        "id": "local1797322916234175"
       },
       {
         "role": "JUNGLER",
-        "ign": "Joww",
-        "id": "local1797321772657422"
+        "ign": "Kazue",
+        "id": "local1797322917579171"
       },
       {
         "role": "MID LANER",
-        "ign": "HeHeHeHeHe",
-        "id": "local1797321773472245"
+        "ign": "Saiki",
+        "id": "local1797322918224896"
       },
       {
         "role": "ROAMER",
-        "ign": "Gnart",
-        "id": "local1797321774053739"
+        "ign": "Blotzfet",
+        "id": "local1797322918669435"
       },
       {
         "role": "GOLD LANER",
-        "ign": "Daylight",
-        "id": "local1797321774545364"
+        "ign": "Rx",
+        "id": "local1797322919115716"
       }
     ],
-    "coach": "Bear"
+    "coach": "TEZET"
   },
   "away": {
-    "teamId": "LEON",
-    "name": "LEON ESPORTS TH",
-    "short": "LEON",
+    "teamId": "TEC",
+    "name": "TITAN ESPORTS CLUB",
+    "short": "TEC",
     "score": 0,
     "lineup": [
       {
         "role": "EXP LANER",
-        "ign": "Kairo",
-        "id": "local1797323977619170"
+        "ign": "Alpho",
+        "id": "local1797322815711554"
       },
       {
         "role": "JUNGLER",
-        "ign": "Xerross",
-        "id": "local1797323978236172"
+        "ign": "Throwboy",
+        "id": "local1797322817155694"
       },
       {
         "role": "MID LANER",
-        "ign": "Karnnz",
-        "id": "local1797323979447177"
+        "ign": "Quanok",
+        "id": "local1797322817862557"
       },
       {
         "role": "ROAMER",
-        "ign": "Sylvie",
-        "id": "local1797323980093575"
+        "ign": "boro",
+        "id": "local1797322818827862"
       },
       {
         "role": "GOLD LANER",
-        "ign": "Lrizz",
-        "id": "local1797323980723114"
+        "ign": "Carvi",
+        "id": "local1797322819327557"
       }
     ],
-    "coach": "Shadow"
+    "coach": "Youngin"
   },
   "series": "BO5",
   "game": 1,
-  "match": 1,
+  "match": 2,
   "swapped": false,
   "official": true,
   "week": 8,
@@ -91,12 +91,12 @@
     "Naisou",
     "Renmar"
   ],
-  "countdownLabel": "SHOW STARTS IN",
+  "countdownLabel": "SHOW RESUMES IN",
   "goodbyeLabel": "SEE YOU TOMORROW",
   "timer": {
     "running": true,
-    "endAt": 1797606602851,
-    "remaining": 595
+    "endAt": 1797682322520,
+    "remaining": 6966
   },
   "todayMatches": [
     {
@@ -106,11 +106,11 @@
       "team2Id": "LEON",
       "team2Name": "LEON ESPORTS TH",
       "team2Short": "LEON",
-      "score1": 0,
+      "score1": 3,
       "score2": 0,
-      "vsDisplay": "VS",
+      "vsDisplay": "3 - 0",
       "time": "4:15 PM",
-      "matchLabel": "Match 21",
+      "matchLabel": "cross-group semifinal 1",
       "series": "BO5",
       "group": "",
       "stageLabel": "",
@@ -130,8 +130,8 @@
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
-      "time": "7:25 PM",
-      "matchLabel": "match 22",
+      "time": "8:25 PM",
+      "matchLabel": "cross-group semifinal 2",
       "series": "BO5",
       "group": "",
       "groupOn": false,
