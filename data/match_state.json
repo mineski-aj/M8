@@ -1,79 +1,79 @@
 {
   "home": {
-    "teamId": "TEN",
-    "name": "TENACITY",
-    "short": "TEN",
+    "teamId": "SGP",
+    "name": "SAIGON PANTHOM",
+    "short": "SGP",
     "score": 0,
     "lineup": [
       {
         "role": "EXP LANER",
-        "ign": "Songjinwoo",
-        "id": "local1797321828874679"
+        "ign": "Meow",
+        "id": "local1797321768029227"
       },
       {
         "role": "JUNGLER",
-        "ign": "Water",
-        "id": "local1797321829756438"
+        "ign": "Joww",
+        "id": "local1797321772657422"
       },
       {
         "role": "MID LANER",
-        "ign": "LordGuyz",
-        "id": "local1797321830247875"
+        "ign": "HeHeHeHeHe",
+        "id": "local1797321773472245"
       },
       {
         "role": "ROAMER",
-        "ign": "J4zBin",
-        "id": "local1797321830707303"
+        "ign": "Gnart",
+        "id": "local1797321774053739"
       },
       {
         "role": "GOLD LANER",
-        "ign": "Gunnz",
-        "id": "local1797321831237803"
+        "ign": "Daylight",
+        "id": "local1797321774545364"
       }
     ],
-    "coach": "Disdai"
+    "coach": "Bear"
   },
   "away": {
-    "teamId": "FUT",
-    "name": "FUT ESPORTS",
-    "short": "FUT",
+    "teamId": "LEON",
+    "name": "LEON ESPORTS TH",
+    "short": "LEON",
     "score": 0,
     "lineup": [
       {
         "role": "EXP LANER",
-        "ign": "Eksi",
-        "id": "local1797322916234175"
+        "ign": "Kairo",
+        "id": "local1797323977619170"
       },
       {
         "role": "JUNGLER",
-        "ign": "Kazue",
-        "id": "local1797322917579171"
+        "ign": "Xerross",
+        "id": "local1797323978236172"
       },
       {
         "role": "MID LANER",
-        "ign": "Saiki",
-        "id": "local1797322918224896"
+        "ign": "Karnnz",
+        "id": "local1797323979447177"
       },
       {
         "role": "ROAMER",
-        "ign": "Blotzfet",
-        "id": "local1797322918669435"
+        "ign": "Sylvie",
+        "id": "local1797323980093575"
       },
       {
         "role": "GOLD LANER",
-        "ign": "Rx",
-        "id": "local1797322919115716"
+        "ign": "Lrizz",
+        "id": "local1797323980723114"
       }
     ],
-    "coach": "TEZET"
+    "coach": "Shadow"
   },
-  "series": "BO1",
+  "series": "BO5",
   "game": 1,
   "match": 1,
   "swapped": false,
   "official": true,
   "week": 8,
-  "day": 2,
+  "day": 3,
   "patch": "Starward Decade 1202",
   "map": "Golden Turret",
   "hosts": [
@@ -82,9 +82,9 @@
     "Thea"
   ],
   "casters": [
-    "Wolf",
-    "Uomi",
-    "Burrito"
+    "None",
+    "Athena",
+    "Santie"
   ],
   "enCasters": [
     "Leo",
@@ -94,24 +94,24 @@
   "countdownLabel": "SHOW STARTS IN",
   "goodbyeLabel": "SEE YOU TOMORROW",
   "timer": {
-    "running": false,
-    "endAt": null,
-    "remaining": 0
+    "running": true,
+    "endAt": 1797606602851,
+    "remaining": 595
   },
   "todayMatches": [
     {
-      "team1Id": "TEN",
-      "team1Name": "TENACITY",
-      "team1Short": "TEN",
-      "team2Id": "FUT",
-      "team2Name": "FUT ESPORTS",
-      "team2Short": "FUT",
+      "team1Id": "SGP",
+      "team1Name": "SAIGON PANTHOM",
+      "team1Short": "SGP",
+      "team2Id": "LEON",
+      "team2Name": "LEON ESPORTS TH",
+      "team2Short": "LEON",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
-      "time": "2:10 PM",
-      "matchLabel": "Match 1",
-      "series": "BO1",
+      "time": "4:15 PM",
+      "matchLabel": "Match 21",
+      "series": "BO5",
       "group": "",
       "stageLabel": "",
       "groupOn": false,
@@ -121,18 +121,18 @@
       "narrativeText": "Test narative"
     },
     {
-      "team1Id": "LEON",
-      "team1Name": "LEON ESPORTS TH",
-      "team1Short": "LEON",
-      "team2Id": "ARV",
-      "team2Name": "AUREVIA TEAM",
-      "team2Short": "ARV",
+      "team1Id": "FUT",
+      "team1Name": "FUT ESPORTS",
+      "team1Short": "FUT",
+      "team2Id": "TEC",
+      "team2Name": "TITAN ESPORTS CLUB",
+      "team2Short": "TEC",
       "score1": 0,
       "score2": 0,
       "vsDisplay": "VS",
-      "time": "3:10 PM",
-      "matchLabel": "match 2",
-      "series": "BO1",
+      "time": "7:25 PM",
+      "matchLabel": "match 22",
+      "series": "BO5",
       "group": "",
       "groupOn": false,
       "labelManual": true,
@@ -148,12 +148,13 @@
       "team2Name": "DIANFENGYAOGUAI",
       "team2Short": "DFYG",
       "score1": 0,
-      "score2": 0,
-      "vsDisplay": "VS",
+      "score2": 1,
+      "vsDisplay": "0 - 1",
       "time": "4:10 PM",
-      "matchLabel": "MATCH 3",
+      "matchLabel": "MATCH 13",
       "series": "BO1",
-      "group": ""
+      "group": "",
+      "labelManual": true
     },
     {
       "team1Id": "FUT",
@@ -162,16 +163,17 @@
       "team2Id": "LEON",
       "team2Name": "LEON ESPORTS TH",
       "team2Short": "LEON",
-      "score1": 0,
+      "score1": 1,
       "score2": 0,
-      "vsDisplay": "VS",
+      "vsDisplay": "1 - 0",
       "time": "5:10 PM",
-      "matchLabel": "MATCH 4",
+      "matchLabel": "MATCH 14",
       "series": "BO1",
       "group": "",
       "narrativeOn": false,
       "narrativeType": "Royal Derby",
-      "narrativeText": "Test1234"
+      "narrativeText": "Test1234",
+      "labelManual": true
     },
     {
       "team1Id": "ARV",
@@ -181,11 +183,12 @@
       "team2Name": "DIANFENGYAOGUAI",
       "team2Short": "DFYG",
       "score1": 0,
-      "score2": 0,
-      "vsDisplay": "VS",
+      "score2": 1,
+      "vsDisplay": "0 - 1",
       "time": "6:10 PM",
-      "matchLabel": "MATCH 5",
-      "series": "BO1"
+      "matchLabel": "MATCH 15",
+      "series": "BO1",
+      "labelManual": true
     },
     {
       "team1Id": "TEN",
@@ -195,11 +198,12 @@
       "team2Name": "LEON ESPORTS TH",
       "team2Short": "LEON",
       "score1": 0,
-      "score2": 0,
-      "vsDisplay": "VS",
+      "score2": 1,
+      "vsDisplay": "0 - 1",
       "time": "7:10 PM",
-      "matchLabel": "MATCH 6",
-      "series": "BO1"
+      "matchLabel": "MATCH 16",
+      "series": "BO1",
+      "labelManual": true
     },
     {
       "team1Id": "FUT",
@@ -208,12 +212,13 @@
       "team2Id": "DFYG",
       "team2Name": "DIANFENGYAOGUAI",
       "team2Short": "DFYG",
-      "score1": 0,
+      "score1": 1,
       "score2": 0,
-      "vsDisplay": "VS",
+      "vsDisplay": "1 - 0",
       "time": "8:10 PM",
-      "matchLabel": "MATCH 7",
-      "series": "BO1"
+      "matchLabel": "MATCH 17",
+      "series": "BO1",
+      "labelManual": true
     },
     {
       "team1Id": "TEN",
@@ -223,14 +228,15 @@
       "team2Name": "AUREVIA TEAM",
       "team2Short": "ARV",
       "score1": 0,
-      "score2": 0,
-      "vsDisplay": "VS",
+      "score2": 1,
+      "vsDisplay": "0 - 1",
       "time": "9:10 PM",
-      "matchLabel": "MATCH 8",
+      "matchLabel": "MATCH 18",
       "narrativeOn": false,
       "narrativeType": "Royal Derby",
       "narrativeText": "psppspsps",
-      "series": "BO1"
+      "series": "BO1",
+      "labelManual": true
     },
     {
       "team1Id": "LEON",
@@ -239,12 +245,13 @@
       "team2Id": "DFYG",
       "team2Name": "DIANFENGYAOGUAI",
       "team2Short": "DFYG",
-      "score1": 0,
+      "score1": 1,
       "score2": 0,
-      "vsDisplay": "VS",
+      "vsDisplay": "1 - 0",
       "time": "10:10 PM",
-      "matchLabel": "MATCH 9",
-      "series": "BO1"
+      "matchLabel": "MATCH 19",
+      "series": "BO1",
+      "labelManual": true
     },
     {
       "team1Id": "FUT",
@@ -254,11 +261,12 @@
       "team2Name": "AUREVIA TEAM",
       "team2Short": "ARV",
       "score1": 0,
-      "score2": 0,
-      "vsDisplay": "VS",
+      "score2": 1,
+      "vsDisplay": "0 - 1",
       "time": "11:10 PM",
-      "matchLabel": "MATCH 10",
-      "series": "BO1"
+      "matchLabel": "MATCH 20",
+      "series": "BO1",
+      "labelManual": true
     }
   ],
   "tomorrowMatches": [
@@ -392,11 +400,11 @@
     "Midnight"
   ],
   "stage": "WILD CARD",
-  "todayMatchCount": 10,
+  "todayMatchCount": 2,
   "tomorrowMatchCount": 3,
   "timezone": "GMT+8",
   "predictions": [
-    "2-1",
+    "",
     "1-0",
     "1-0"
   ],
@@ -586,9 +594,9 @@
     ]
   },
   "casterHandles": [
-    "Test",
-    "uomiph",
-    "burritocastph"
+    "",
+    "athenarikaph",
+    "santiemagcalas"
   ],
-  "dayText": "DAY 2"
+  "dayText": "DAY 3"
 }
