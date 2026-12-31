@@ -231,105 +231,91 @@
        10 matches = the guide's grid (4 / 4 / 2 centred); fewer than 10 = 3 TVC-sized boxes on the right, paged 3 at a time. Background = the FLAT loop (it carries the HUD row). */
     .m8s-only { display: none; }
     [data-theme-name="playoffs"] .m8s-only { display: block; }
-    [data-theme-name="playoffs"] #schedule .sc-title-img { left: 69px; top: 20px; width: 1782px; height: 309px; }
-    [data-theme-name="playoffs"] #schedule .sc-title-txt { left: 1462px; top: 233px; width: 300px; height: 30px; justify-content: flex-end; text-align: right; font: 700 15px/30px 'Panchang', sans-serif; color: #e3001b; letter-spacing: .5px; }
-    #sch-gleam { left: 69px; top: 20px; width: 1782px; height: 309px; pointer-events: none;   /* a light stripe sweeps across the title art (masked to it) every 5 s; box is kept in sync with #sch-title-img */
-      -webkit-mask: url('/assets/overlay/M8/Today%20Sched/M8_TODAYSCHED_TITLE.png') center / 100% 100% no-repeat; mask: url('/assets/overlay/M8/Today%20Sched/M8_TODAYSCHED_TITLE.png') center / 100% 100% no-repeat;
-      background: linear-gradient(105deg, rgba(255,255,255,0) 40%, rgba(255,255,255,.95) 50%, rgba(255,255,255,0) 60%) 100% 0 / 300% 100% no-repeat; animation: m8gleam 5s linear infinite; }
-    #schedule .sc-m.m8 .sc-box { background: url('/assets/overlay/M8/Today%20Sched/M8_TodaySched_MatchBox.png') center / 100% 100% no-repeat; transition: filter 350ms ease; }
-    #schedule .sc-m.m8.big .sc-box { background-image: url('/assets/overlay/M8/Today%20Sched/M8_TodaySched_MatchBox2.png'); }   /* exactly 2 matches: the big layout */
-    #schedule .sc-m.m8.hl .sc-box { filter: brightness(1.18) drop-shadow(0 0 16px rgba(255,208,120,.85)); }
-    #schedule .sc-m.m8 img.sc-mlogo { object-fit: contain; }
-    #schedule .sc-m.m8 .sc-mtri, #schedule .sc-m.m8 .sc-mtime, #schedule .sc-m.m8 .sc-mlab { font-family: 'Panchang', sans-serif; font-weight: 500; color: #fff; text-align: center; white-space: pre; display: flex; align-items: center; justify-content: center; text-transform: uppercase; }
-    #schedule .sc-m.m8 .sc-mlab { color: #f3d98c; display: none; }
-    /* Narrative banner above a match (Match Board: Narrative checkbox + details) — sits BEHIND the match box */
-    #schedule .sc-m.m8 .sc-mnar { position: absolute; display: none; background: url('/assets/overlay/M8/Today%20Sched/NARATIVE_v2.png') 0 0 / 100% 100% no-repeat; clip-path: polygon(0 0, 100% 0, 100% 100%, 95% 100%, 95% 70%, 5% 70%, 5% 100%, 0 100%); pointer-events: none; }
-    #schedule .sc-m.m8 .sc-mnart { position: absolute; display: none; font-family: 'Panchang', sans-serif; font-weight: 700; color: #f3d98c; text-align: center; white-space: nowrap; text-transform: uppercase; align-items: center; justify-content: center; pointer-events: none; text-shadow: 0 1px 3px rgba(0,0,0,.8); }
-    #schedule.m8-title .sc-m.m8 .sc-mlab { display: flex; }   /* Control card checkbox "Show match title" */
     /* ───────── M8 TOMORROW'S SCHEDULE (theme M8; guide assets/overlay/M8/Tomorrow Schedule/M8_TOMORROW-SCHEDULE_guide.png) ─────────
        Bottom strip: M8_TOMORROW_SCHEDULE.png = full-frame shadow + title (0,0 1920x1080), red stage / day texts under it, up to 4 match boxes per page. */
     .m8t-only { display: none; }
     [data-theme-name="playoffs"] .m8t-only { display: block; }
     [data-theme-name="playoffs"] #tomorrow .sc-title-img { left: 0; top: 0; width: 1920px; height: 1080px; }
     [data-theme-name="playoffs"] #tomorrow .sc-title-txt { display: none; }
-    #tmr-stage-txt, #tmr-day-txt { height: 30px; font: 700 14px/30px 'Panchang', sans-serif; color: #e3001b; letter-spacing: .4px; white-space: nowrap; pointer-events: none; text-transform: uppercase; }
-    #tmr-stage-txt { left: 53px; top: 1006px; width: 240px; text-align: left; }
-    #tmr-day-txt { left: 303px; top: 1006px; width: 230px; text-align: right; }
-    #tomorrow .sc-m.m8 .sc-box { background: url('/assets/overlay/M8/Tomorrow%20Schedule/M8_Tomorrow_Sched_Matchbox.png') center / 100% 100% no-repeat; }
-    #tomorrow .sc-m.m8 img.sc-mlogo { object-fit: contain; }
-    #tomorrow .sc-m.m8 .sc-mlab { font-family: 'Panchang', sans-serif; font-weight: 500; color: #f3d98c; text-align: center; white-space: pre; display: none; align-items: center; justify-content: center; text-transform: uppercase; }
-    #tomorrow.m8-title .sc-m.m8 .sc-mlab { display: flex; }   /* Control card checkbox "Show match title" */
-    #tomorrow .sc-m.m8 .sc-mtri, #tomorrow .sc-m.m8 .sc-mtime { font-family: 'Panchang', sans-serif; font-weight: 500; color: #fff; text-align: center; white-space: pre; display: flex; align-items: center; justify-content: center; text-transform: uppercase; }
-    #tomorrow .sc-m.m8 .sc-mnar { position: absolute; display: none; background: url('/assets/overlay/M8/Tomorrow%20Schedule/M8_Tomorrow_Sched_Matchbox_Narrative.png') 0 0 / 100% 100% no-repeat; pointer-events: none; }
-    #tomorrow .sc-m.m8 .sc-mnart { position: absolute; display: none; font-family: 'Panchang', sans-serif; font-weight: 700; color: #f3d98c; text-align: center; white-space: nowrap; text-transform: uppercase; align-items: center; justify-content: center; pointer-events: none; text-shadow: 0 1px 3px rgba(0,0,0,.8); }
-    /* ───────── M8 TODAY'S SCHEDULE V2 (#schedule.v2; guide /assets/overlay/M8/Today%20Sched/m8_todayschedv2_guide.png) ─────────
-       Same bottom-strip layout as the M8 Tomorrow's Schedule (4 per page), with TodaySchedShadow + the header text; the match picked by Show swaps its box to the
-       UPCOMING content (score / tricodes / time) + a gold glow. Match title ("MATCH n - BOn") is always on in V2. */
-    .m8v2-only { display: none; }
-    #schedule.v2 .m8v2-only { display: block; }
-    #schedule.v2 #sch-title-img, #schedule.v2 #sch-gleam, #schedule.v2 #sch-title-txt { display: none !important; }
-    #sch-v2-shadow { left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
-    #sch-v2-title { left: 35px; top: 831px; width: 499px; height: 201px; pointer-events: none; }
-    #sch-stage-txt, #sch-day-txt { height: 30px; font: 700 14px/30px 'Panchang', sans-serif; color: #e3001b; letter-spacing: .4px; white-space: nowrap; pointer-events: none; text-transform: uppercase; }
-    #sch-stage-txt { left: 53px; top: 1006px; width: 240px; text-align: left; } #sch-day-txt { left: 303px; top: 1006px; width: 230px; text-align: right; }
-    #schedule.v2 .sc-m.m8 .sc-box { background: url('/assets/overlay/M8/Tomorrow%20Schedule/M8_Tomorrow_Sched_Matchbox.png') center / 100% 100% no-repeat; }
-    #schedule.v2 .sc-m.m8.hl .sc-box { background-image: url('/assets/overlay/M8/Tomorrow%20Schedule/m8_todaysched_highlightbox.png'); }   /* highlighted match = its own box art (the glow is baked in) */
-    #schedule.v2 .sc-m.m8 .sc-mnar { background: url('/assets/overlay/M8/Tomorrow%20Schedule/M8_Tomorrow_Sched_Matchbox_Narrative.png') 0 0 / 100% 100% no-repeat; clip-path: none; }
-    #schedule.v2 .sc-m.m8 .sc-mlab { display: flex; color: #fff; }
-    #schedule.v2 .sc-m.m8 .sc-mu { position: absolute; display: none; text-align: center; white-space: pre; align-items: center; justify-content: center; font-family: 'Panchang', sans-serif; text-transform: uppercase; color: #fff; pointer-events: none; }
-    #schedule.v2 .sc-m.m8 .sc-mul { color: #f3d98c; font-weight: 500; } #schedule.v2 .sc-m.m8 .sc-mus { font-weight: 700; } #schedule.v2 .sc-m.m8 .sc-mut { font-weight: 500; }
-    #schedule.v2 .sc-m.m8 img.sc-mured { display: none; }
-    #schedule.v2 .sc-m.m8.hl .sc-mu { display: flex; } #schedule.v2 .sc-m.m8.hl img.sc-mured { display: block; }
-    #schedule.v2 .sc-m.m8.hl .nu { display: none; }
-    #schedule.v2 .sc-m.m8.hl img.sc-mlogo { width: 80px !important; height: 80px !important; top: 17px !important; }
-    #schedule.v2 .sc-m.m8.hl img.sc-mlogo:nth-of-type(1) { left: 11.5px !important; } #schedule.v2 .sc-m.m8.hl img.sc-mlogo:nth-of-type(2) { left: 218.5px !important; }
+    /* M8 Tomorrow's Schedule = vMix titles "TITLE TOMORROW SCHEDULE" + "SCHEDULE ONLY": live Kalnia title bottom-left + the Waiting Screen's match boxes (no scores) */
+    #tomorrow .m8tg { display: none; }
+    [data-theme-name="playoffs"] #tomorrow .m8tg { display: block; }
+    [data-theme-name="playoffs"] #tomorrow .sc-title-img, [data-theme-name="playoffs"] #tmr-stage-txt, [data-theme-name="playoffs"] #tmr-day-txt { display: none; }
+    :is(#tmr-g-shadow, #sch-g-shadow) { left: 0; top: 808px; width: 1920px; height: 272px; pointer-events: none; }
+    :is(#tmr-g-acc, #sch-g-acc) { left: 0; top: 931px; width: 83px; height: 150px; pointer-events: none; }
+    :is(#tmr-g-word1, #sch-g-word1), :is(#tmr-g-word2, #sch-g-word2) { font-family: 'Kalnia', serif; font-weight: 600; white-space: nowrap; text-align: center; pointer-events: none;
+      background: linear-gradient(180deg, #aa7438 0%, #ffe8b4 10%, #a9844d 35%, #ffe8b4 51%, #d0a35f 64%, #8d5d2e 77%, #aa7438 89%, #ffe8b4 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    :is(#tmr-g-word1, #sch-g-word1) { scale: .947 1; left: 16px; top: 857px; width: 513px; height: 104px; font-size: 71px; line-height: 104px; letter-spacing: -1px; }
+    :is(#tmr-g-word2, #sch-g-word2) { scale: 1.025 1; left: 8px; top: 923px; width: 527px; height: 107px; font-size: 76px; line-height: 107px; letter-spacing: .5px; }
+    :is(#tmr-g-stage, #sch-g-stage), :is(#tmr-g-day, #sch-g-day) { height: 29px; font: 600 16px/29px 'Panchang', sans-serif; color: #ed0617; white-space: nowrap; pointer-events: none; text-transform: uppercase; }
+    :is(#tmr-g-stage, #sch-g-stage) { left: 21px; top: 1008px; width: 218px; text-align: center; }
+    :is(#tmr-g-day, #sch-g-day) { left: 250px; top: 1008px; width: 240px; text-align: right; }
+    /* Narrative (only when ticked on the Match Board): "Royal Derby" + details cross-fade with the tricode / BO / tricode row */
+    :is(#tomorrow, #schedule) .sc-derby { left: 0; top: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 600ms ease; pointer-events: none; }
+    :is(#tomorrow, #schedule) .sc-dt, :is(#tomorrow, #schedule) .sc-dd { position: absolute; left: 0; width: 403px; text-align: center; white-space: nowrap; text-transform: uppercase; }
+    :is(#tomorrow, #schedule) .sc-dt { top: 113px; height: 36px; font: 600 32px/36px 'Kalnia', serif; background: linear-gradient(180deg, #aa7438 0%, #cfa15c 30%, #ffe8b4 58%, #cfa15c 78%, #aa7438 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    :is(#tomorrow, #schedule) .sc-dd { top: 150px; height: 18px; font: 600 13px/18px 'Panchang', sans-serif; letter-spacing: -.3px; color: #f5dea5; scale: .77 1; }   /* narrower than the font, as in the design */
+    :is(#tomorrow, #schedule) .sc-m.derby .sc-mtri, :is(#tomorrow, #schedule) .sc-m.derby .sc-mbo { transition: opacity 600ms ease; }
+    :is(#tomorrow, #schedule).derby-on .sc-m.derby .sc-derby, :is(#tomorrow, #schedule) .sc-m.ed-derby .sc-derby { opacity: 1; }
+    :is(#tomorrow, #schedule).derby-on .sc-m.derby .sc-mtri, :is(#tomorrow, #schedule).derby-on .sc-m.derby .sc-mbo, :is(#tomorrow, #schedule) .sc-m.ed-derby .sc-mtri, :is(#tomorrow, #schedule) .sc-m.ed-derby .sc-mbo { opacity: 0; }
+    :is(#tomorrow, #schedule) .sc-m.m8.tq { scale: .82; transform-origin: 0 100% !important; }   /* exactly 4 matches: smaller so they clear the title */
+    /* ───────── M8 TODAY'S SCHEDULE = the Tomorrow design. V1 = "TODAY'S SCHEDULE" title; V2 (#schedule.v2) = the Bug Timer (MM:SS) in the title's place ───────── */
+    #schedule .m8tg { display: none; }
+    [data-theme-name="playoffs"] #schedule .m8tg { display: block; }
+    [data-theme-name="playoffs"] #schedule .sc-title-img, [data-theme-name="playoffs"] #schedule .sc-title-txt, [data-theme-name="playoffs"] #sch-gleam { display: none; }
+    [data-theme-name="playoffs"] #schedule.v2 #sch-g-word1, [data-theme-name="playoffs"] #schedule.v2 #sch-g-word2 { display: none; }
+    [data-theme-name="playoffs"] #schedule:not(.v2) #sch-g-timer, [data-theme-name="playoffs"] #schedule:not(.v2) #sch-g-comingup { display: none; }
+    [data-theme-name="playoffs"] #schedule.v2 #sch-g-timer { display: flex; }   /* .m8tg above sets block: the digit cells need the flex row */
+    #sch-g-comingup { left: 53px; top: 891px; height: 29px; font: 600 18px/29px 'Panchang', sans-serif; color: #fff; white-space: nowrap; text-transform: uppercase; }
+    #sch-g-comingup:not(:empty)::after { content: '......'; }
+    #sch-g-timer { left: 40px; top: 893px; width: 530px; height: 142px; display: flex; align-items: center; font: 600 103px/1 'Kalnia', serif; white-space: nowrap; }
+    #sch-g-timer span { display: block; text-align: center; width: var(--digit-w-k, .66em); box-sizing: content-box; padding: 0 .1em; margin: 0 -.1em;
+      background: linear-gradient(180deg, #ffe8b4 0%, #aa7438 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    #sch-g-timer span.c { width: var(--colon-w-k, .34em); }
+    #schedule.v2 #sch-g-day { left: 248px; width: 98px; }   /* right edge lines up with the MM:SS timer */
     .sc-mlab .ml, .wm-label .ml { display: block; white-space: pre; line-height: 1.15em; transform-origin: 50% 50%; }
     .sc-m.m8 .sc-mlab { flex-direction: column; text-align: center; }
     [data-theme-name="playoffs"] #tvc-list .wm-label { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
     /* ───────── M8 WAITING SCREEN (waiting mode under M8; guide /assets/overlay/M8/Waiting Screen/m8_waiting_screen_guide.png) ─────────
-       Same bottom strip as Today's V2 / Tomorrow (#wsstrip = its own makeSchedule instance, starts at the live Match Board match = UPCOMING, 4 boxes),
+       Same bottom strip as Today's V2 / Tomorrow (#wsstrip = its own makeSchedule instance, all of Today's Matches, 3 boxes per page),
        with a gold Kalnia timer + COMING UP + separator + red stage/day instead of a header, and the sponsor loop in its own container. */
     .m8ws-only { display: none; }
     #waiting.m8ws .m8ws-only { display: block; }
-    #waiting.m8ws #wf-hud, #waiting.m8ws .gl, #waiting.m8ws #m8-logo, #waiting.m8ws #m8-gleam, #waiting.m8ws .m8-top, #waiting.m8ws #wm-current, #waiting.m8ws #wm-next, #waiting.m8ws #wm-divider, #waiting.m8ws #tvc-list, #waiting.m8ws #wt-stage, #waiting.m8ws .tvc-only, #waiting.m8ws #sp-cat { display: none !important; }
-    #ws-shadow { left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
-    #ws-sep { left: 35px; top: 991px; width: 499px; height: 41px; pointer-events: none; }
-    #ws-spbox { left: 1636px; top: 48px; width: 249px; height: 129px; pointer-events: none; }
-    #waiting.m8ws { --grad-text: linear-gradient(180deg, #f7e8b4 0%, #dcbb68 48%, #b88a3a 100%); }
-    #waiting.m8ws #wt-timer { left: 35px; top: 848px; width: 499px; height: 140px; justify-content: center; font-family: 'Kalnia', serif; font-weight: 700; font-size: 142px; }
+    #waiting.m8ws #wf-hud, #waiting.m8ws .gl, #waiting.m8ws #m8-logo, #waiting.m8ws #m8-gleam, #waiting.m8ws .m8-top, #waiting.m8ws #wm-current, #waiting.m8ws #wm-next, #waiting.m8ws #wm-divider, #waiting.m8ws #tvc-list, #waiting.m8ws #wt-stage, #waiting.m8ws .tvc-only, #waiting.m8ws #sp-cat, #waiting.m8ws #sp-logo { display: none !important; }
+    #ws-shadow { left: 0; top: 808px; width: 1920px; height: 272px; pointer-events: none; }
+    #ws-acc { left: 0; top: 931px; width: 83px; height: 150px; pointer-events: none; }
+    #waiting.m8ws { --grad-text: linear-gradient(180deg, #ffe8b4 0%, #aa7438 100%); }
+    #waiting.m8ws #wt-timer { left: 40px; top: 893px; width: 530px; height: 142px; justify-content: flex-start; font-family: 'Kalnia', serif; font-weight: 600; font-size: 103px; }
     #waiting.m8ws #wt-timer .d { width: var(--digit-w-k, .66em); } #waiting.m8ws #wt-timer .c { width: var(--colon-w-k, .34em); }
-    #waiting.m8ws #wt-comingup { left: 53px; top: 818px; font-family: 'Panchang', sans-serif; font-weight: 700; font-size: 20px; color: #fff; text-transform: uppercase; }
-    #waiting.m8ws #sp-logo { left: 1652px; top: 62px; width: 217px; height: 100px; }
-    #wsc-stage-txt, #wsc-day-txt { height: 30px; font: 700 14px/30px 'Panchang', sans-serif; color: #e3001b; letter-spacing: .4px; white-space: nowrap; pointer-events: none; text-transform: uppercase; }
-    #wsc-stage-txt { left: 53px; top: 1006px; width: 240px; text-align: left; } #wsc-day-txt { left: 303px; top: 1006px; width: 230px; text-align: right; }
+    #waiting.m8ws #wt-timer span { box-sizing: content-box; padding: 0 .1em; margin: 0 -.1em; }   /* a glyph wider than its average-width cell must still get painted (background-clip:text cuts at the box) */
+    #waiting.m8ws #wt-comingup { left: 53px; top: 891px; height: 29px; line-height: 29px; font-family: 'Panchang', sans-serif; font-weight: 600; font-size: 18px; color: #fff; text-transform: uppercase; white-space: nowrap; }
+    #waiting.m8ws #wt-comingup:not(:empty)::after { content: '......'; }
+    #wsc-stage-txt, #wsc-day-txt { height: 29px; font: 600 16px/29px 'Panchang', sans-serif; color: #ed0617; white-space: nowrap; pointer-events: none; text-transform: uppercase; text-align: center; }
+    #wsc-stage-txt { left: 21px; top: 1008px; width: 218px; } #wsc-day-txt { left: 248px; top: 1008px; width: 98px; text-align: right; }   /* right edge lines up with the MM:SS timer */
     #wsstrip { left: 0; top: 0; width: 1920px; height: 1080px; } #wsstrip.off { visibility: hidden; pointer-events: none; }
     #wsstrip > *, #wsstrip .sc-m > * { position: absolute; }
     #wsstrip .sc-m { pointer-events: none; transition: opacity 350ms ease, transform 450ms cubic-bezier(.16,.84,.24,1); }
     #wsstrip .sc-title-img, #wsstrip .sc-title-txt { display: none; }
-    #wsstrip .sc-m.m8 img.sc-mlogo { object-fit: contain; }
-    #wsstrip .sc-m.m8 .sc-mlab { font-family: 'Panchang', sans-serif; font-weight: 500; color: #f3d98c; text-align: center; white-space: pre; display: none; align-items: center; justify-content: center; text-transform: uppercase; }
-    #wsstrip .sc-m.m8 .sc-mtri, #wsstrip .sc-m.m8 .sc-mtime { font-family: 'Panchang', sans-serif; font-weight: 500; color: #fff; text-align: center; white-space: pre; display: flex; align-items: center; justify-content: center; text-transform: uppercase; }
+    /* 3 boxes 403x143 (vMix "SCHEDULE ONLY" title): every box looks the same, a finished match only greys the loser. Logo fade = the title art's own alpha ramp. */
+    #wsstrip .sc-m.m8.q4 { transform: scale(.9) !important; transform-origin: 0 100% !important; }   /* exactly 4 matches: all on one page, 90% so they fit beside the timer */
+    :is(#wsstrip, #tomorrow, #schedule) .sc-m.m8 .sc-box { background: url('/assets/overlay/M8/Waiting%20Screen/m8_waiting_matchbox.png') 0 0 / 100% 100% no-repeat; }
+    :is(#wsstrip, #tomorrow, #schedule) .sc-m.m8 .sc-mln { left: -6px; top: 102px; width: 412px; height: 6px; background: url('/assets/overlay/M8/Waiting%20Screen/m8_waiting_matchline.png') 0 0 / 100% 100% no-repeat; }
+    :is(#wsstrip, #tomorrow, #schedule) .sc-m.m8 img.sc-mlogo { object-fit: contain; -webkit-mask-image: linear-gradient(180deg, #000 56%, transparent 91%); mask-image: linear-gradient(180deg, #000 56%, transparent 91%); }
+    :is(#wsstrip, #tomorrow, #schedule) .sc-m.m8 .sc-mlab, :is(#wsstrip, #tomorrow, #schedule) .sc-m.m8 .sc-mtri, :is(#wsstrip, #tomorrow, #schedule) .sc-m.m8 .sc-mtime, :is(#wsstrip, #tomorrow, #schedule) .sc-m.m8 .sc-msc, :is(#wsstrip, #tomorrow, #schedule) .sc-m.m8 .sc-mbo { display: flex; align-items: center; justify-content: center; text-align: center; white-space: pre; text-transform: uppercase; font-family: 'Panchang', sans-serif; font-weight: 600; color: #fff; }
+    :is(#wsstrip, #tomorrow, #schedule) .sc-m.m8 .sc-mlab { color: #fce5b1; }
+    :is(#wsstrip, #tomorrow, #schedule) .sc-m.m8 .sc-msc { font-weight: 700; }
+    :is(#wsstrip, #tomorrow, #schedule) .sc-m.m8 .sc-mbo { color: #b3b3b3; }
+    :is(#wsstrip, #tomorrow, #schedule) .sc-m.m8 .sc-mtime { font-family: 'Kalnia', serif; font-weight: 500; letter-spacing: -.5px; }
+    :is(#wsstrip, #tomorrow, #schedule) .sc-m.m8 .sc-mtime span { background: linear-gradient(180deg, #ffe8b4 0%, #cfa15c 33%, #aa7438 63%, #cfa15c 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
     #wsstrip .sc-m.m8 .sc-mnar { position: absolute; display: none; background: url('/assets/overlay/M8/Tomorrow%20Schedule/M8_Tomorrow_Sched_Matchbox_Narrative.png') 0 0 / 100% 100% no-repeat; pointer-events: none; }
     #wsstrip .sc-m.m8 .sc-mnart { position: absolute; display: none; font-family: 'Panchang', sans-serif; font-weight: 700; color: #f3d98c; text-align: center; white-space: nowrap; text-transform: uppercase; align-items: center; justify-content: center; pointer-events: none; text-shadow: 0 1px 3px rgba(0,0,0,.8); }
-    #wsstrip .sc-m.m8 .sc-box { background: url('/assets/overlay/M8/Tomorrow%20Schedule/M8_Tomorrow_Sched_Matchbox.png') center / 100% 100% no-repeat; }
-    #wsstrip .sc-m.m8.hl .sc-box { background-image: url('/assets/overlay/M8/Tomorrow%20Schedule/m8_todaysched_highlightbox.png'); }   /* highlighted match = its own box art (the glow is baked in) */
-    #wsstrip .sc-m.m8 .sc-mnar { background: url('/assets/overlay/M8/Tomorrow%20Schedule/M8_Tomorrow_Sched_Matchbox_Narrative.png') 0 0 / 100% 100% no-repeat; clip-path: none; }
-    #wsstrip .sc-m.m8 .sc-mlab { display: flex; color: #fff; }
-    #wsstrip .sc-m.m8 .sc-mu { position: absolute; display: none; text-align: center; white-space: pre; align-items: center; justify-content: center; font-family: 'Panchang', sans-serif; text-transform: uppercase; color: #fff; pointer-events: none; }
-    #wsstrip .sc-m.m8 .sc-mul { color: #f3d98c; font-weight: 500; } #wsstrip .sc-m.m8 .sc-mus { font-weight: 700; } #wsstrip .sc-m.m8 .sc-mut { font-weight: 500; }
-    #wsstrip .sc-m.m8 img.sc-mured { display: none; }
-    #wsstrip .sc-m.m8.hl .sc-mu { display: flex; } #wsstrip .sc-m.m8.hl img.sc-mured { display: block; }
-    #wsstrip .sc-m.m8.hl .nu { display: none; }
-    #wsstrip .sc-m.m8.hl img.sc-mlogo { width: 80px !important; height: 80px !important; top: 17px !important; }
-    #wsstrip .sc-m.m8.hl img.sc-mlogo:nth-of-type(1) { left: 11.5px !important; } #wsstrip .sc-m.m8.hl img.sc-mlogo:nth-of-type(2) { left: 218.5px !important; }
-    /* finished match (a team reached the series win count): the score / result layout of the highlighted box, without the UPCOMING label and the glow box */
-    #wsstrip .sc-m.m8.fin .sc-mu { display: flex; } #wsstrip .sc-m.m8.fin img.sc-mured { display: block; } #wsstrip .sc-m.m8.fin .nu { display: none; }
-    #wsstrip .sc-m.m8.fin img.sc-mlogo { width: 80px !important; height: 80px !important; top: 17px !important; }
-    #wsstrip .sc-m.m8.fin img.sc-mlogo:nth-of-type(1) { left: 11.5px !important; } #wsstrip .sc-m.m8.fin img.sc-mlogo:nth-of-type(2) { left: 218.5px !important; }
     /* ───────── END CREDITS (Fullscreen → End Credits; guide: the MPLS18 credit reel, MCT look) ─────────
        Background = the shared FsBg loop. Top line + "2026 SEA" are crops of the MCT HUD sprite (mvp_hud.png footer pieces) laid out along the top;
        title / location bottom-left; MCT logo + the scrolling reel in the right-hand panel. Reel: text from the Dynamic tab (End Credits box),
        sponsors = the PH set (/api/sponsors-config?set=PH, white logo else plain). */
+    @font-face { font-family: 'Spline Sans'; font-weight: 500; src: url('/assets/fonts/SplineSans/SplineSans-Medium.otf'); }
+    @font-face { font-family: 'Spline Sans'; font-weight: 400; src: url('/assets/fonts/SplineSans/SplineSans-Regular.otf'); }
+    @font-face { font-family: 'Spline Sans'; font-weight: 700; src: url('/assets/fonts/SplineSans/SplineSans-Bold.otf'); }
     #credits { left: 0; top: 0; width: 1920px; height: 1080px; }
     #credits.off { visibility: hidden; pointer-events: none; }
     #credits > * { position: absolute; }
@@ -356,23 +342,35 @@
     #cr-scroll .cr-gap { height: 1.143em; flex: none; }
     #cr-scroll .cr-spl { margin-top: 6px; }
     #cr-scroll .cr-slogo { display: block; max-width: 200px; max-height: 66px; object-fit: contain; margin: 8px 0 8px; }
-    /* ───────── M8 END CREDITS (theme M8; guide assets/overlay/M8/End Credit/M8_WC-B20-END-CREDIT_Guide.png) ─────────
-       Frame + "One Last Stand" title + M8 logo (with WILD CARD baked in) replace the MCT top line / title / location / logo; the reel keeps its
-       logic, centred at x 1640. Sponsors under M8 = the fixed PH End_Credits list (sponsorHtml). Background = the shared REV loop. */
+    /* ───────── M8 END CREDITS = vMix title "END CREDIT.gtzip" (reference M8_KO-G002 END CREDIT.jpg) ─────────
+       Transparent: full-frame decor (WORLD CHAMPIONSHIP rows + marks), dark panel on the right, M8 logo, the reel centred at x 1735. The reel keeps its logic
+       (Dynamic tab text). Sponsors under M8 = the fixed PH End_Credits list (sponsorHtml), trimmed copies in End Credit/Sponsors/. */
     .m8cr { display: none; }
     [data-theme-name="playoffs"] .m8cr { display: block; pointer-events: none; }
     [data-theme-name="playoffs"] #cr-sw-l, [data-theme-name="playoffs"] #cr-line-l, [data-theme-name="playoffs"] #cr-hs-text, [data-theme-name="playoffs"] #cr-line-r,
     [data-theme-name="playoffs"] #cr-sw-r, [data-theme-name="playoffs"] #cr-title, [data-theme-name="playoffs"] #cr-loc, [data-theme-name="playoffs"] #cr-logo { display: none; }
-    #cr-frame { left: 32px; top: 73px; width: 1378px; height: 763px; }
-    #cr-ols { left: 49px; top: 875px; width: 995px; height: 110px; }
-    #cr-m8logo { left: 1535px; top: 50px; width: 215px; height: 268px; }
-    /* gleam stripes (masked to their art; boxes mirrored from the art by a 300 ms interval so Edit-tab moves are followed) — logo first, then "One Last Stand" */
-    #cr-m8logo-glow, #cr-ols-glow { pointer-events: none; background: linear-gradient(105deg, rgba(255,255,255,0) 40%, rgba(255,255,255,.95) 50%, rgba(255,255,255,0) 60%) 100% 0 / 300% 100% no-repeat; }
-    #cr-m8logo-glow { left: 1535px; top: 50px; width: 215px; height: 268px; -webkit-mask: url('/assets/overlay/M8/Role/M8_LOGO_GOLD_WHITETEXT.webp') center / 100% 100% no-repeat; mask: url('/assets/overlay/M8/Role/M8_LOGO_GOLD_WHITETEXT.webp') center / 100% 100% no-repeat; }
-    #cr-ols-glow { left: 49px; top: 875px; width: 995px; height: 110px; -webkit-mask: url('/assets/overlay/M8/End%20Credit/One%20Last%20Stand.png') center / 100% 100% no-repeat; mask: url('/assets/overlay/M8/End%20Credit/One%20Last%20Stand.png') center / 100% 100% no-repeat; }
-    [data-theme-name="playoffs"] #cr-viewport { left: 1440px; width: 400px; }
-    [data-theme-name="playoffs"] #cr-scroll .cr-spl { margin-top: 14px; font-weight: 400; }
-    [data-theme-name="playoffs"] #cr-scroll .cr-slogo { width: 190px; height: 70px; max-width: none; max-height: none; margin: 6px 0 10px; }   /* one rule for every sponsor logo: the Edit tab row sets width/height for all */
+    #cr-g-decor { left: 0; top: 0; width: 1920px; height: 1080px; }
+    #cr-g-shadow { left: 1244px; top: 0; width: 676px; height: 1080px; }
+    #cr-g-logo, #cr-g-logo-glow { left: 1627.5px; top: 34px; width: 217px; height: 227px; }
+    /* gleam stripe masked to the logo (box mirrored from the art by a 300 ms interval so Edit-tab moves are followed) */
+    #cr-g-logo-glow { pointer-events: none; background: linear-gradient(105deg, rgba(255,255,255,0) 40%, rgba(255,255,255,.95) 50%, rgba(255,255,255,0) 60%) 100% 0 / 300% 100% no-repeat;
+      -webkit-mask: url('/assets/overlay/M8/End%20Credit/m8_credits_logo.png') center / 100% 100% no-repeat; mask: url('/assets/overlay/M8/End%20Credit/m8_credits_logo.png') center / 100% 100% no-repeat; }
+    #cr-g-panel { position: absolute; left: 1535px; top: 271px; width: 400px; height: 809px; overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 36px); mask-image: linear-gradient(to bottom, transparent 0, #000 36px); }
+    #cr-g-panel #cr-scroll { font: 400 14px/17px 'Spline Sans', 'General Sans', sans-serif; }
+    #cr-g-panel #cr-scroll .cr-l { min-height: 17px; }
+    #cr-g-panel #cr-scroll .cr-gap { height: 17px; }
+    #cr-g-panel #cr-scroll .cr-h { font-weight: 400; }
+    #cr-scroll .cr-gl { font-weight: 700; text-transform: uppercase; white-space: pre; flex: none; }
+    #cr-scroll .cr-gs { display: block; width: auto; flex: none; }
+    #cr-scroll .cr-gs-moonton { filter: grayscale(1) brightness(1.9); }   /* the guide shows the Moonton mark in white */
+    #cr-scroll .cr-gs-reservations { margin-bottom: 21px; }   /* guide: extra air under the last sponsor */
+    #cr-scroll .cr-gl-moonton { margin-top: 8px; } #cr-scroll .cr-gs-moonton { height: 30px; margin-top: 14px; }
+    #cr-scroll .cr-gl-realme { margin-top: 19px; } #cr-scroll .cr-gs-realme { height: 45px; margin-top: 5px; }
+    #cr-scroll .cr-gl-visa { margin-top: 19px; } #cr-scroll .cr-gs-visa { height: 30px; margin-top: 10px; }
+    #cr-scroll .cr-gl-1play { margin-top: 20px; } #cr-scroll .cr-gs-1play { height: 42px; margin-top: 10px; }
+    #cr-scroll .cr-gl-todak { margin-top: 18px; } #cr-scroll .cr-gs-todak { height: 32px; margin-top: 11px; }
+    #cr-scroll .cr-gl-reservations { margin-top: 21px; } #cr-scroll .cr-gs-reservations { height: 28px; margin-top: 5px; }
     /* ───────── M8 WAITING TVC (theme M8 only; guide assets/overlay/M8/Waiting TVC/M8_Waiting_TVC_Guide.png) ─────────
        Same data / animation / v2 match list as the MCT TVC, re-skinned: M8 matchbox art per row (+ the Select2 glow on the live/checked match,
        whose label reads UPCOMING), gold timer, M8 logo, "WORLD CHAMPIONSHIP" top texts, REV loop + BG SHADOW with the video window punched out. */
@@ -400,7 +398,12 @@
     [data-theme-name="playoffs"] #waiting.tvc.v2 #tvc-list .wm-label { left: 261px; width: 200px; top: 22px; height: 20px; line-height: 20px; font-family: 'Panchang', sans-serif; font-weight: 500; font-size: 10.5px; color: #ecd49a; }
     [data-theme-name="playoffs"] #waiting.tvc.v2 #tvc-list .tvc-row.sel .wm-label { font-family: 'Panchang', sans-serif; font-weight: 500; color: #f3d98c; }
     [data-theme-name="playoffs"] #waiting.tvc.v2 #tvc-list .wm-score { left: 261px; width: 200px; top: 51px; font-size: 44px; font-family: 'Panchang', sans-serif; font-weight: 700; }
-    [data-theme-name="playoffs"] #waiting.tvc.v2 #tvc-list .wm-score .wm-dash { width: 40px; height: 1px; margin: 0; background: none; }
+    [data-theme-name="playoffs"] #waiting.tvc.v2 #tvc-list .wm-score .wm-dash { display: none; }
+    /* each score sits in its own box centred on its tricode (x 316 / 407), so a narrow "1" never pushes the other digit off centre */
+    [data-theme-name="playoffs"] #waiting.tvc.v2 #tvc-list .wm-score { height: 44px; }
+    [data-theme-name="playoffs"] #waiting.tvc.v2 #tvc-list .wm-score > span { position: absolute; top: 0; width: 90px; text-align: center; }
+    [data-theme-name="playoffs"] #waiting.tvc.v2 #tvc-list .wm-score > span:first-child { left: 10px; } [data-theme-name="playoffs"] #waiting.tvc.v2 #tvc-list .wm-score > span:last-child { left: 101px; }
+    [data-theme-name="playoffs"] #waiting.tvc.v2 #tvc-list .tvc-row.q4 { scale: .9; transform-origin: 364.5px 0; }   /* exactly 4 matches: 90% boxes on one page (`scale`, so the rise animations keep it) */
     [data-theme-name="playoffs"] #waiting.tvc.v2 #tvc-list .wm-bo { display: none; }
     [data-theme-name="playoffs"] #waiting.tvc.v2 #tvc-list .wm-tri { width: 90px; top: 110px; font-family: 'Panchang', sans-serif; font-weight: 500; font-size: 12.5px; }
     [data-theme-name="playoffs"] #waiting.tvc.v2 #tvc-list .wm-tri.t-l { left: 271px; } [data-theme-name="playoffs"] #waiting.tvc.v2 #tvc-list .wm-tri.t-r { left: 362px; }
@@ -412,7 +415,7 @@
     [data-theme-name="playoffs"] #waiting.tvc.v2 #sp-cat { left: 1491px; top: 812px; width: 300px; font-family: 'Source Han Sans', sans-serif; font-weight: 500; font-size: 25px; }
     [data-theme-name="playoffs"] #waiting.tvc.v2 #sp-logo { left: 1491px; top: 853px; width: 300px; height: 74px; }
     /* ───────── M8 WAITING LOBBY (theme M8; guide assets/overlay/M8/Waiting lobby/M8_WAITING_LOBBY_GUIDE.png) ─────────
-       Own scene (#m8lobby, ids m8l-*) so the MCT lobby is untouched. Background = M8_WC-BG LOOP FLAT.webm (FsBg swaps the loop while it is on air). */
+       Own scene (#m8lobby, ids m8l-*) so the MCT lobby is untouched. Background = M8_BG3.webm (FsBg swaps the loop while it is on air). */
     @font-face { font-family: 'Kalnia'; font-weight: 700; font-display: block; src: url('/assets/fonts/Kalnia/Kalnia-Bold.ttf') format('truetype'); }
     #m8lobby { left: 0; top: 0; width: 1920px; height: 1080px; }
     #m8lobby.off { visibility: hidden; pointer-events: none; }
@@ -452,7 +455,7 @@
 <div id="stage">
   <img id="fs-bg" src="/assets/overlay/MCT/postgame/mvp/mvp_background.png" alt="">
   <video id="fs-bg-video" src="/assets/webm/MCT-FHD-BG%20LOOP.webm" loop muted playsinline preload="auto"></video>
-  <script>if (document.documentElement.getAttribute('data-theme-name') === 'playoffs') document.getElementById('fs-bg-video').src = '/assets/webm/M8_WC-BG%20LOOP%20REV.webm';</script>   <!-- M8 theme: its own loop -->
+  <script>if (document.documentElement.getAttribute('data-theme-name') === 'playoffs') document.getElementById('fs-bg-video').src = '/assets/webm/M8_BG1.webm';</script>   <!-- M8 theme: its own loop -->
   <img id="fs-shadow" src="/assets/overlay/M8/Waiting%20TVC/BG%20SHADOW.png" alt="">
   <div id="lobby" class="off">
     <img id="lb-photo1" class="lb-photo" alt=""><img id="lb-photo2" class="lb-photo" alt="">
@@ -493,18 +496,18 @@
     <div id="cr-title"><div class="cr-tl"><span>2026 MLBB SEA</span></div><div class="cr-tl"><span>CHAMPIONSHIP TOUR</span></div></div>
     <div id="cr-loc"><svg viewBox="0 0 13 15"><path d="M6.5 1C3.7 1 1.5 3.2 1.5 6c0 3.6 5 8 5 8s5-4.4 5-8c0-2.8-2.2-5-5-5zm0 7a2 2 0 110-4 2 2 0 010 4z" fill="none" stroke="#43fff0" stroke-width="1.6"/></svg>THAILAND BANGKOK 12.09–12.13</div>
     <img id="cr-logo" src="/assets/overlay/MCT/waiting%20lobby/mctlobby_logo.png" alt="">
-    <img id="cr-frame" class="m8cr" src="/assets/overlay/M8/End%20Credit/M8_TVC_Frame.png" alt=""><img id="cr-ols" class="m8cr" src="/assets/overlay/M8/End%20Credit/One%20Last%20Stand.png" alt=""><img id="cr-m8logo" class="m8cr" src="/assets/overlay/M8/Role/M8_LOGO_GOLD_WHITETEXT.webp" alt=""><div id="cr-m8logo-glow" class="m8cr"></div><div id="cr-ols-glow" class="m8cr"></div>
+    <img id="cr-g-decor" class="m8cr" src="/assets/overlay/M8/End%20Credit/m8_credits_decor.png" alt=""><img id="cr-g-shadow" class="m8cr" src="/assets/overlay/M8/End%20Credit/m8_credits_shadow.png" alt=""><img id="cr-g-logo" class="m8cr" src="/assets/overlay/M8/End%20Credit/m8_credits_logo.png" alt=""><div id="cr-g-logo-glow" class="m8cr"></div>
     <div id="cr-viewport"><div id="cr-scroll"></div></div>
   </div>
   <div id="schedule" class="off">
     <img id="sch-title-img" class="sc-title-img" src="/assets/overlay/MCT/Today's Schedule/Today's Sched Title.png" alt=""><div id="sch-gleam" class="m8s-only"></div><div id="sch-title-txt" class="sc-title-txt"></div>
-    <img id="sch-v2-shadow" class="m8v2-only" src="/assets/overlay/M8/Today%20Sched/TodaySchedShadow.png" alt=""><img id="sch-v2-title" class="m8v2-only" src="/assets/overlay/M8/Today%20Sched/M8_Todaysched_HeaderText.png" alt=""><div id="sch-stage-txt" class="m8v2-only"></div><div id="sch-day-txt" class="m8v2-only"></div>
+    <img id="sch-g-shadow" class="m8tg" src="/assets/overlay/M8/Waiting%20Screen/m8_waiting_shadow.png" alt=""><img id="sch-g-acc" class="m8tg" src="/assets/overlay/M8/Waiting%20Screen/m8_waiting_accent.png" alt=""><div id="sch-g-word1" class="m8tg">TODAY'S</div><div id="sch-g-word2" class="m8tg">SCHEDULE</div><div id="sch-g-comingup" class="m8tg">Coming up</div><div id="sch-g-timer" class="m8tg"></div><div id="sch-g-stage" class="m8tg"></div><div id="sch-g-day" class="m8tg"></div>
   </div>
   <div id="tomorrow" class="off">
-    <img id="tmr-title-img" class="sc-title-img" src="/assets/overlay/MCT/Today's Schedule/Today's Sched Title.png" alt=""><div id="tmr-title-txt" class="sc-title-txt"></div><div id="tmr-stage-txt" class="m8t-only"></div><div id="tmr-day-txt" class="m8t-only"></div>
+    <img id="tmr-g-shadow" class="m8tg" src="/assets/overlay/M8/Waiting%20Screen/m8_waiting_shadow.png" alt=""><img id="tmr-g-acc" class="m8tg" src="/assets/overlay/M8/Waiting%20Screen/m8_waiting_accent.png" alt=""><div id="tmr-g-word1" class="m8tg">TOMORROW</div><div id="tmr-g-word2" class="m8tg">SCHEDULE</div><div id="tmr-g-stage" class="m8tg"></div><div id="tmr-g-day" class="m8tg"></div><img id="tmr-title-img" class="sc-title-img" src="/assets/overlay/MCT/Today's Schedule/Today's Sched Title.png" alt=""><div id="tmr-title-txt" class="sc-title-txt"></div><div id="tmr-stage-txt" class="m8t-only"></div><div id="tmr-day-txt" class="m8t-only"></div>
   </div>
   <div id="waiting" class="off">
-    <img id="ws-shadow" class="m8ws-only" src="/assets/overlay/M8/Today%20Sched/TodaySchedShadow.png" alt=""><img id="ws-sep" class="m8ws-only" src="/assets/overlay/M8/Waiting%20Screen/m8_waitingscreen_separator.png" alt=""><img id="ws-spbox" class="m8ws-only" src="/assets/overlay/M8/Waiting%20Screen/m8_waitingscreen_sponsor_cont.png" alt="">
+    <img id="ws-shadow" class="m8ws-only" src="/assets/overlay/M8/Waiting%20Screen/m8_waiting_shadow.png" alt=""><img id="ws-acc" class="m8ws-only" src="/assets/overlay/M8/Waiting%20Screen/m8_waiting_accent.png" alt="">
     <div id="wt-timer"></div>
 
     <div id="wm-current">
@@ -577,7 +580,7 @@
     lastTxt = txt;
     while (cells.length < txt.length) { var nd = document.createElement('span'); nd.className = 'd'; timerEl.insertBefore(nd, timerEl.firstChild); cells.unshift(nd); }
     while (cells.length > txt.length) { cells.shift().remove(); }
-    for (var i = 0; i < cells.length; i++) cells[i].textContent = txt.charAt(i);
+    for (var i = 0; i < cells.length; i++) { cells[i].textContent = txt.charAt(i); cells[i].className = txt.charAt(i) === ':' ? 'c' : 'd'; }
   }
   /* widest digit advance in the loaded font -> every digit cell is that wide */
   function measureDigits() {
@@ -594,12 +597,12 @@
     var w = 0; '0123456789'.split('').forEach(function (d) { w = Math.max(w, cv.measureText(d).width); });
     if (w > 0) { timerEl.style.setProperty('--digit-w-p', (w / 146 + 0.02) + 'em'); timerEl.style.setProperty('--colon-w-p', (cv.measureText(':').width / 146 + 0.04) + 'em'); }
   }
-  function measureDigitsK() {   /* M8 Waiting Screen timer is Kalnia Bold */
-    var cv = document.createElement('canvas').getContext('2d'); cv.font = '700 150px "Kalnia"';
-    var w = 0; '0123456789'.split('').forEach(function (d) { w = Math.max(w, cv.measureText(d).width); });
-    if (w > 0) { timerEl.style.setProperty('--digit-w-k', (w / 150 + 0.02) + 'em'); timerEl.style.setProperty('--colon-w-k', (cv.measureText(':').width / 150 + 0.04) + 'em'); }
+  function measureDigitsK() {   /* M8 Waiting Screen timer is Kalnia SemiBold */
+    var cv = document.createElement('canvas').getContext('2d'); cv.font = '600 150px "Kalnia"';
+    var w = cv.measureText('0123456789').width / 10;   /* AVERAGE digit, not the widest: keeps the timer as narrow as the title font sets it */
+    if (w > 0) { timerEl.style.setProperty('--digit-w-k', (w / 150) + 'em'); timerEl.style.setProperty('--colon-w-k', (cv.measureText(':').width / 150) + 'em'); }
   }
-  if (document.fonts && document.fonts.load) { document.fonts.load('700 150px "Kalnia"').then(measureDigitsK, measureDigitsK); document.fonts.load('800 146px "Monument Extended"').then(measureDigits, measureDigits); document.fonts.load('800 146px "Panchang"').then(measureDigitsP, measureDigitsP); }
+  if (document.fonts && document.fonts.load) { document.fonts.load('600 150px "Kalnia"').then(measureDigitsK, measureDigitsK); document.fonts.load('800 146px "Monument Extended"').then(measureDigits, measureDigits); document.fonts.load('800 146px "Panchang"').then(measureDigitsP, measureDigitsP); }
   setInterval(renderTimer, 100);
 
   /* ── matches ── */
@@ -721,7 +724,7 @@
 
   /* ── Waiting TVC match list: every Today match (all slides), 3 per page, flips page every CYCLE_MS when there are more than 3 ── */
   var TvcList = (function () {
-    var M8 = document.documentElement.getAttribute('data-theme-name') === 'playoffs', box = $('tvc-list'), TOPS = M8 ? [112, 330, 548] : [150, 361, 572], rows = [], lines = [], page = 0, built = false, flipping = false, sig = '';
+    var M8 = document.documentElement.getAttribute('data-theme-name') === 'playoffs', box = $('tvc-list'), TOPS = M8 ? [112, 330, 548, 766] : [150, 361, 572], rows = [], lines = [], page = 0, built = false, flipping = false, sig = '';
     var cv = document.createElement('canvas').getContext('2d');
     function el(tag, cls, parent) { var e = document.createElement(tag); if (cls) e.className = cls; parent.appendChild(e); return e; }
     function build() {
@@ -738,16 +741,17 @@
         rows.push(o);
       });
     }
-    function pages() { return Math.max(1, Math.ceil(teamsOf(state).length / 3)); }
+    function per() { return M8 && teamsOf(state).length === 4 ? 4 : 3; }   /* M8: exactly 4 matches share one page; 5+ page by 3 */
+    function pages() { return Math.max(1, Math.ceil(teamsOf(state).length / per())); }
     function paint() {
       if (!built) build();
       var list = teamsOf(state), n = pages(), liveIdx = (parseInt(state.match, 10) || 1) - 1; if (page >= n) page = 0;
-      var slice = list.slice(page * 3, page * 3 + 3);
+      var size = per(), slice = list.slice(page * size, page * size + size), four = slice.length === 4;
       var t0 = M8 ? 424 - (slice.length * 188 + (slice.length - 1) * 30) / 2 : 0;   /* M8: fewer than 3 matches sit centred in the left column (block centre y 424) */
       rows.forEach(function (o, k) {
-        var m = slice[k], i = page * 3 + k;
+        var m = slice[k], i = page * size + k;
         o.r.style.display = m ? '' : 'none'; if (!m) return;
-        if (M8) o.r.style.top = (t0 + k * 218) + 'px';
+        if (M8) { o.r.classList.toggle('q4', four); o.r.style.top = (four ? 56 + k * 178 : t0 + k * 218) + 'px'; }
         logo(o.il, m.team1Short); logo(o.ir, m.team2Short);
         var lt = matchLabelText(m, i + 1), px = 10;
         if (M8) {   /* M8: "<label> - BO3", the checked (live) match reads UPCOMING + glow */
@@ -954,7 +958,7 @@
     function build(dirIn) {
       var P = [], d = dirIn ? 1 : -1;
       if (IS_M8 && mode === 'waiting') {   /* M8 Waiting Screen extras (hidden elsewhere) */
-        var ex = [['ws-shadow', 0, 0], ['ws-sep', 10, 360], ['ws-spbox', -22, 200], ['wsc-stage-txt', 10, 520], ['wsc-day-txt', 10, 560]];
+        var ex = [['ws-shadow', 0, 0], ['ws-acc', 14, 360], ['wsc-stage-txt', 10, 520], ['wsc-day-txt', 10, 560]];
         ex.forEach(function (e) { P.push(A($(e[0]), dirIn ? [{ opacity: 0, transform: 'translateY(' + e[1] + 'px)' }, { opacity: 1, transform: 'translateY(0)' }] : [{ opacity: 1 }, { opacity: 0 }], { duration: dirIn ? 600 : 300, delay: dirIn ? e[2] : 120, easing: dirIn ? OUT : EXIT })); });
       }
       if (dirIn) {
@@ -1387,24 +1391,25 @@
   function makeSchedule(cfg) {   /* cfg: {id, global, list(state), highlight, auto} — one factory for Today's Schedule (highlight) and Tomorrow's (auto-paging) */
     var OUT = 'cubic-bezier(.16,.84,.24,1)', BACK = 'cubic-bezier(.34,1.4,.64,1)', EXIT = 'cubic-bezier(.5,0,.75,0)';
     var builtLay = '';
-    var M8S = IS_M8 && cfg.id === 'schedule';   /* M8 Today's Schedule: own layouts + art (Tomorrow's keeps the MCT look) */
+    var M8D = IS_M8 && cfg.id === 'schedule';   /* M8 Today's Schedule (same design as Tomorrow's) */
     var M8LAY = { v: { bw: 307, bh: 126, cols: [573, 903, 1232, 1562], top: 907, logo: 70, lx: 59, rx: 253, ly: 53, tri: 11, triY: 99, tm: 14, tmY: 59, narTop: -69, ntTop: -28, narH: 106, tom: true, lab: 9, labY: 19, labW: 200, up: true },
     m: { bw: 307, bh: 126, cols: [573, 903, 1232, 1562], top: 907, logo: 70, lx: 59, rx: 253, ly: 53, tri: 11, triY: 99, tm: 14, tmY: 59, narTop: -69, ntTop: -28, narH: 106, tom: true, lab: 9, labY: 36, labW: 100, short: true },
+    w: { bw: 403, bh: 143, cols: [556, 1012, 1466], top: 899, logo: 130, lx: 70.5, rx: 331.5, ly: 48, tri: 16, triY: 123, tm: 17.45, tmY: 84.5, narTop: -91, ntTop: -37, narH: 139, tom: true, lab: 11, labY: 13.5, labW: 130, ws3: true },
     b: { bw: 765, bh: 315, cols: [128, 1021], top: 457, logo: 193, lx: 152, rx: 604, ly: 138, tri: 32, triY: 262, tm: 38, tmY: 160, lab: 22, labY: 70, labW: 560, narTop: -172, ntTop: -54, big: true },
     x: { bw: 397, bh: 163, cols: [102, 541, 979, 1418], tops: [350, 590, 833], rowN: [4, 4, 2], logo: 100, lx: 79, rx: 313, ly: 69, tri: 15, triY: 134, tm: 19, tmY: 80, lab: 11, labY: 40, labW: 130, short: true },
                   y: { bw: 455, bh: 189, left: 1328, tops: [340, 565, 790], logo: 115, lx: 90, rx: 364, ly: 80, tri: 17, triY: 155, tm: 22, tmY: 96, lab: 12, labY: 28, labW: 300 } };
-    var M8T = IS_M8 && cfg.id === 'tomorrow', M8W = IS_M8 && cfg.id === 'wsstrip', M8X = M8S || M8T || M8W;   /* M8W = the M8 Waiting Screen's match strip (starts at the live match) */
+    M8LAY.q = Object.assign({}, M8LAY.w, { cols: [409, 782, 1155, 1528] });   /* Waiting Screen, 4 matches */
+    M8LAY.g = Object.assign({}, M8LAY.w, { noScore: true, tlx: 72.5, trx: 324 });   /* Tomorrow's: same boxes, no scores */
+    M8LAY.gq = Object.assign({}, M8LAY.g, { cols: [530, 874, 1218, 1562] });
+    var M8T = IS_M8 && cfg.id === 'tomorrow', M8W = IS_M8 && cfg.id === 'wsstrip', M8G = M8T || M8D, M8X = M8G || M8W;   /* M8W = the M8 Waiting Screen's match strip (starts at the live match) */
     function liveIdx() { var n = parseInt(state && state.match, 10); return n >= 1 ? n - 1 : 0; }
     var schV2 = false;   /* M8 Today's Schedule V2 = the Tomorrow bottom-strip design (server setting /overlay/schedule-version) */
-    function m8t() { return M8T || M8W || (M8S && schV2); }
-    function pp() { return m8t() ? 4 : 3; }   /* M8T: Tomorrow's bottom-strip layout, 4 boxes per page */
+    function m8t() { return M8G || M8W; }
+    /* M8 Waiting Screen: up to 3 = full size, exactly 4 = one page of smaller boxes, 5+ = pages of 3 */
+    function pp() { return (M8W || M8G) ? (four(allItems().length) ? 4 : 3) : m8t() ? 4 : 3; }
+    function four(total) { return total > 0 && total % 4 === 0; }   /* Waiting Screen + Tomorrow: 4 or 8 matches use the 4-box layout */   /* M8T: Tomorrow's bottom-strip layout, 4 boxes per page */
     var scene = $(cfg.id), visible = false, live = [], seq = 0, hl = 0, builtN = -1, M = [], page = 0, flipping = false, pendingHl = null, pendingPos = null;   /* pendingHl = {i, s} (cursor + slide) */
     var titleImg = scene.querySelector('.sc-title-img'), titleTxt = scene.querySelector('.sc-title-txt'), autoT = null, autoOn = false;
-    if (M8S) {
-      titleImg.src = '/assets/overlay/M8/Today%20Sched/M8_TODAYSCHED_TITLE.png';
-      setInterval(function () { var g = $('sch-gleam'), cs = getComputedStyle(titleImg); if (!g) return; ['left', 'top', 'width', 'height'].forEach(function (p) { if (g.style[p] !== cs[p]) g.style[p] = cs[p]; }); }, 300);   /* gleam follows the title art (Edit tab moves one) */
-    }
-    if (M8T) titleImg.src = '/assets/overlay/M8/Tomorrow%20Schedule/M8_TOMORROW_SCHEDULE.png';
     function autoMs() { var v = cfg.ms ? parseFloat(cfg.ms(state || {})) : 5; return (v >= 2 && v <= 120 ? v : 5) * 1000; }   /* Tomorrow's: Match Board "Seconds per page" */
     /* positions measured from the two guides (tile boxes + text rows); *Y values are offsets from the tile's top, centres of the text rows */
     var LAY = {
@@ -1422,13 +1427,13 @@
       return all.slice(0, M8X ? 10 : 9);   /* every match up to the count — an unpicked team shows the MCT logo + TBD */
     }
     /* exactly 9 matches = the 9-match guide on one page; fewer = the 3-match guide, paged 3 at a time (page 1 = matches 1-3, page 2 = 4-6, page 3 = 7-8…) */
-    function isPaged(total) { return m8t() ? total > 4 : M8S ? total < 10 : (total < 9 && total !== 4); }   // 4 matches = the 4-match guide on one page
+    function isPaged(total) { return (M8W || M8G) ? total > (four(total) ? 4 : 3) : (total < 9 && total !== 4); }   // 4 matches = the 4-match guide on one page
     function pageOf(i, total) { return (isPaged(total) && i > 0) ? Math.floor((i - 1) / pp()) : 0; }   // which page the highlight cursor i (1-based, 0 = none) lives on
     function items() {
       var all = allItems();
       return isPaged(all.length) ? all.slice(page * pp(), page * pp() + pp()) : all;
     }
-    function layoutName(total) { if (M8W) return 'v'; if (M8T) return 'm'; if (M8S && schV2) return 'v'; if (M8S) return total === 10 ? 'x' : total === 2 ? 'b' : 'y'; return total === 9 ? 'nine' : total === 4 ? 'four' : 'three'; }
+    function layoutName(total) { if (M8W) return four(total) ? 'q' : 'w'; if (M8G) return four(total) ? 'gq' : 'g'; return total === 9 ? 'nine' : total === 4 ? 'four' : 'three'; }
     /* (re)build the match DOM for n matches */
     function build(n) {
       cancelAll();
@@ -1470,6 +1475,31 @@
     var NAR_ART_BIG = { 'Royal Derby': '/assets/overlay/M8/Today%20Sched/NARATIVE_BIG_v2.png' };
     var NAR_ART_T = { 'Royal Derby': '/assets/overlay/M8/Tomorrow%20Schedule/M8_Tomorrow_Sched_Matchbox_Narrative.png' };
     var NAR_ART = { 'Royal Derby': '/assets/overlay/M8/Today%20Sched/NARATIVE_v2.png' };
+    /* Tomorrow's: titles sit on a black / dark logo's white (_3) copy so it can be seen on the dark box */
+    function darkSafe(im) {
+      im.addEventListener('load', function () {
+        var tag = im.dataset.tag; if (!tag || tag === '__tbd' || /_3\.png/.test(im.src)) return;
+        var c = document.createElement('canvas'); c.width = c.height = 32; var x = c.getContext('2d'); x.drawImage(im, 0, 0, 32, 32);
+        var d = x.getImageData(0, 0, 32, 32).data, max = 0;
+        for (var i = 0; i < d.length; i += 4) if (d[i + 3] > 128) max = Math.max(max, d[i], d[i + 1], d[i + 2]);
+        if (max < 60) im.src = '/assets/team/logos/' + encodeURIComponent(tag) + '_3.png';
+      });
+    }
+    var derbyT0 = 0;
+    function derbyFit(el, text) {
+      if (el.textContent === text && el.dataset.fit) return;
+      el.textContent = text; el.style.fontSize = ''; var cs = getComputedStyle(el), base = parseFloat(cs.fontSize) || 16, c = document.createElement('canvas').getContext('2d');
+      c.font = cs.fontWeight + ' ' + base + 'px ' + cs.fontFamily;
+      var w = c.measureText(text).width, max = ((parseFloat(cs.width) || 403) - 12) / (parseFloat(cs.scale) || 1); if (w > max) el.style.fontSize = (base * max / w) + 'px';
+      el.dataset.fit = document.fonts && document.fonts.status === 'loaded' ? '1' : '';
+    }
+    function derbyApply(o, m) {
+      var txt = String((m && m.narrativeText) || '').replace(/\s+/g, ' ').trim().toUpperCase(), on = !!(m && m.narrativeOn && txt);
+      if (edSampleN) { on = true; txt = txt || 'LOREM IPSUM DOLOR'; }
+      o.w.classList.toggle('derby', on);
+      if (on) { derbyFit(o.dt, String((m && m.narrativeType) || 'Royal Derby').toUpperCase()); derbyFit(o.dd, txt); }
+    }
+    if (M8G) setInterval(function () { scene.classList.toggle('derby-on', visible && !edSampleN && Math.floor((Date.now() - derbyT0) / 4000) % 2 === 1); }, 200);   /* 4 s tags, 4 s narrative */
     function narFit(el, text) {
       var c = document.createElement('canvas').getContext('2d'); c.font = '700 100px "Panchang"';
       var wpx = parseFloat(el.style.width) || 300, base = parseFloat(el.dataset.fs || el.style.fontSize) || 17; el.dataset.fs = base;
@@ -1496,21 +1526,27 @@
       var L = M8LAY[lname], sc = L.bw / 397;
       for (var k = 0; k < n; k++) {
         var left, top;
-        if (lname === 'b' || lname === 'm' || lname === 'v') { left = L.cols[k]; top = L.top; } else if (lname === 'x') { var r = k < 4 ? 0 : k < 8 ? 1 : 2, c = r === 2 ? (k - 8) + 1 : k % 4; left = L.cols[c]; top = L.tops[r]; } else { left = L.left; top = L.tops[k]; }
+        if (lname === 'b' || lname === 'm' || lname === 'v' || lname === 'w' || lname === 'q' || lname === 'g' || lname === 'gq') { left = L.cols[k]; top = L.top; } else if (lname === 'x') { var r = k < 4 ? 0 : k < 8 ? 1 : 2, c = r === 2 ? (k - 8) + 1 : k % 4; left = L.cols[c]; top = L.tops[r]; } else { left = L.left; top = L.tops[k]; }
         var w = mk('sc-m m8', scene, 'left:' + left + 'px;top:' + top + 'px;width:' + L.bw + 'px;height:' + L.bh + 'px;transform-origin:50% 50%;');
         w.id = cfg.pfx + '-' + lname + (k + 1);
         var o = { w: w };
         var ns = L.bw / 397;   /* narrative banner (397x137 art) tucks 85px (scaled) behind the box top */
-        o.big = !!L.big; o.tom = !!L.tom; w.classList.toggle('big', o.big);
+        o.big = !!L.big; o.tom = !!L.tom; w.classList.toggle('big', o.big); w.classList.toggle('q4', lname === 'q'); w.classList.toggle('tq', lname === 'gq'); if (L.noScore) { w.classList.toggle('ed-derby', !!edSampleN && k === 0); derbyT0 = Date.now(); }
         o.nar = mk('sc-mnar', w, 'left:0;top:' + (L.narTop !== undefined ? L.narTop : -85 * ns) + 'px;width:' + L.bw + 'px;height:' + (L.narH || 137 * ns) + 'px;');
         o.nart = mk('sc-mnart', w, 'left:' + (18 * ns) + 'px;top:' + (L.ntTop !== undefined ? L.ntTop : (64 - 10 - 85) * ns) + 'px;width:' + (361 * ns) + 'px;height:' + (40 * ns) + 'px;font-size:' + (15 * ns) + 'px;');
         o.tl = mk('sc-box', w, 'left:0;top:0;width:' + L.bw + 'px;height:' + L.bh + 'px;');
         function lg(cx) { var im = document.createElement('img'); im.className = 'sc-mlogo'; im.alt = ''; im.style.cssText = 'position:absolute;left:' + (cx - L.logo / 2) + 'px;top:' + (L.ly - L.logo / 2) + 'px;width:' + L.logo + 'px;height:' + L.logo + 'px;'; w.appendChild(im); return im; }
         function tx(cls, cx, cy, wd, fs) { var h = Math.ceil(fs * 2.7); return mk(cls, w, 'left:' + (cx - wd / 2) + 'px;top:' + (cy - h / 2) + 'px;width:' + wd + 'px;height:' + h + 'px;font-size:' + fs + 'px;line-height:1.3;'); }
         o.il = lg(L.lx); o.ir = lg(L.rx);
-        o.nl = tx('sc-mtri', L.lx, L.triY, 130, L.tri); o.nr = tx('sc-mtri', L.rx, L.triY, 130, L.tri);
+        o.nl = tx('sc-mtri', L.tlx || L.lx, L.triY, 130, L.tri); o.nr = tx('sc-mtri', L.trx || L.rx, L.triY, 130, L.tri);
         o.time = tx('sc-mtime', L.bw / 2, L.tmY, 130, L.tm);
         if (L.lab) { o.lab = mk('sc-mlab', w, 'left:' + (L.bw / 2 - L.labW / 2) + 'px;top:' + (L.labY - 10) + 'px;width:' + L.labW + 'px;height:20px;font-size:' + L.lab + 'px;line-height:20px;'); }
+        if (L.ws3) {   /* Waiting Screen: gold line, both scores (the red M is part of the box art), BO n */
+          o.ln = mk('sc-mln', w);
+          if (!L.noScore) { o.s1 = tx('sc-msc', 167.5, 47, 46, 30); o.s2 = tx('sc-msc', 231.5, 47, 46, 30); }
+          else { o.dr = mk('sc-derby', w); o.dt = mk('sc-dt', o.dr); o.dd = mk('sc-dd', o.dr); darkSafe(o.il); darkSafe(o.ir); }
+          o.bo = tx('sc-mbo', L.bw / 2, L.triY, 90, 10.69);
+        }
         if (L.up) {   /* V2: the highlighted match shows the "UPCOMING" content (label, score, tricodes, time) instead of the plain one */
           [o.nl, o.nr, o.time, o.lab].forEach(function (e) { if (e) e.classList.add('nu'); });
           o.ul = mk('sc-mu sc-mul', w, 'left:95.5px;top:10px;width:120px;height:16px;font-size:12px;line-height:16px;');
@@ -1533,9 +1569,8 @@
         var stg = String(state.stage || '').replace(/\s+/g, ' ').trim().toUpperCase(), dd = t;
         if (!M8T) dd = (typeof state.dayText === 'string') ? state.dayText.replace(/\s+/g, ' ').trim().toUpperCase() : (state.day ? 'DAY ' + state.day : '');
         if (M8T && !dd) { var base = (typeof state.dayText === 'string') ? state.dayText : (state.day ? 'DAY ' + state.day : ''); dd = /\d+/.test(base) ? base.replace(/\d+/, function (n) { return String(parseInt(n, 10) + 1); }).replace(/\s+/g, ' ').trim().toUpperCase() : base.trim().toUpperCase(); }
-        [[cfg.pfx + '-stage-txt', stg], [cfg.pfx + '-day-txt', dd]].forEach(function (p) { var e = $(p[0]); e.textContent = p[1]; var cv = document.createElement('canvas').getContext('2d'); cv.font = '700 100px "Panchang"'; var w = cv.measureText(p[1]).width || 1, mw = parseFloat(getComputedStyle(e).width) || 230; e.style.fontSize = Math.max(8, Math.min(14, 100 * (mw - 4) / w)) + 'px'; }); return;
+        [[cfg.pfx + (M8W ? '-stage-txt' : '-g-stage'), stg], [cfg.pfx + (M8W ? '-day-txt' : '-g-day'), dd]].forEach(function (p) { var e = $(p[0]); e.textContent = p[1]; var cv = document.createElement('canvas').getContext('2d'); cv.font = '700 100px "Panchang"'; var w = cv.measureText(p[1]).width || 1, mw = parseFloat(getComputedStyle(e).width) || 230; e.style.fontSize = Math.max(8, Math.min(16, 100 * (mw - 4) / w)) + 'px'; }); return;
       }
-      if (M8S) { t = (typeof state.dayText === 'string') ? state.dayText.replace(/\s+/g, ' ').trim().toUpperCase() : (state.day ? 'DAY ' + state.day : ''); if (t === titleShown) return; titleShown = t; titleTxt.textContent = t; return; }   /* M8: the red day text on the divider (the stage is baked into the title art) */
       if (t === titleShown) return; titleShown = t;
       titleTxt.textContent = t;
       var c = document.createElement('canvas').getContext('2d'); c.font = '700 100px "Source Han Sans"';
@@ -1558,7 +1593,17 @@
           o.nl.textContent = m.team1Short || 'TBD'; o.nr.textContent = m.team2Short || 'TBD';
           var tt = timeText(m, cfg.tz ? cfg.tz(state) : undefined), mm = tt.match(/^(\S+(?:\s?[AP]M)?)\s+(.*)$/i);
           o.time.textContent = mm ? mm[1] + '\n' + mm[2].replace(/(GMT|UTC)\s*([+-])/i, '$1 $2') : tt;
-          narApply(o, m, !fresh);
+          if (o.dr) derbyApply(o, m); else if (!M8W) narApply(o, m, !fresh);   /* the Waiting Screen has no narrative banner */
+          if (o.ln) {
+            var w1 = parseInt(m.score1, 10) || 0, w2 = parseInt(m.score2, 10) || 0, bon = parseInt(String((m && m.series) || state.series || 'BO3').replace(/\D/g, ''), 10) || 3, need = Math.ceil(bon / 2);
+            var lost1 = w2 >= need && w2 > w1, lost2 = w1 >= need && w1 > w2;   /* defeated team: score + tag go grey */
+            o.bo.textContent = 'BO ' + bon;
+            if (o.s1) { o.s1.textContent = w1; o.s2.textContent = w2; o.s1.style.color = o.nl.style.color = lost1 ? '#8c8c8c' : ''; o.s2.style.color = o.nr.style.color = lost2 ? '#8c8c8c' : ''; }
+            var one = tt.replace(/\s+/g, ' '), cx = narFit.cv || (narFit.cv = document.createElement('canvas').getContext('2d')); cx.font = '500 100px "Kalnia"';
+            o.time.innerHTML = '<span></span>'; o.time.firstChild.textContent = one; o.time.style.fontSize = Math.min(17.45, 100 * 121 / ((cx.measureText(one).width - one.length * 2.9) || 1)) + 'px';
+            labSet(o.lab, matchLabelText(m, x.i + 1), '#' + cfg.id + ' .sc-mlab');
+            return;
+          }
           if (o.ul) {
             o.ul.textContent = M8W ? 'UPCOMING' : 'BO' + String((m && m.series) || state.series || 'BO3').toUpperCase().replace(/\D/g, '');   /* V2 highlighted box: the series (BO3) where UPCOMING used to be */ o.us1.textContent = String(m.score1 || 0); o.us2.textContent = String(m.score2 || 0);
             o.utl.textContent = o.nl.textContent; o.utr.textContent = o.nr.textContent; o.ut.textContent = tt.replace(/\s+/g, ' ').replace(/(GMT|UTC)\s+([+-])/i, '$1$2');
@@ -1577,12 +1622,12 @@
       if (M8W) paintHl();
     }
     function paintHl() {
+      if (!state) return;   /* scene restored on page load before /match/state arrived: must not throw, or the strip stays hidden */
       var base = isPaged(allItems().length) ? page * pp() : 0;   // M[k] is match number base + k + 1
       M.forEach(function (o, k) {
         var on = M8W ? o.mi === liveIdx() : hl === base + k + 1;
         o.w.classList.toggle('hl', on);
-        if (M8W) { o.w.style.opacity = '1'; o.w.style.transform = 'none'; return; }
-        if (M8S && schV2) { o.w.style.opacity = '1'; o.w.style.transform = 'none'; return; }   // V2: the highlighted box just swaps to its UPCOMING content + glow
+        if (M8W) { o.w.style.opacity = '1'; o.w.style.transform = ''; return; }
         o.w.style.opacity = (hl && !on) ? '.4' : '1';
         o.w.style.transform = on ? 'scale(1.07)' : 'none';
       });
@@ -1654,7 +1699,7 @@
     /* Tomorrow's Schedule: with fewer than 9 matches (more than one page) stay AUTO_MS on a page, flip to the next, loop back to the first */
     function autoSchedule() {
       clearTimeout(autoT); autoOn = false;
-      if (!cfg.auto || !visible) return;
+      if (!cfg.auto || !visible || !state) return;
       var total = allItems().length, pages = isPaged(total) ? Math.ceil(total / pp()) : 1, slides = cfg.slides ? cfg.slides(state || {}) : 1;
       if (pages < 2 && slides < 2) return;
       autoOn = true;
@@ -1674,26 +1719,25 @@
       var P = [], gl = $('sch-gleam');
       if (M8X) {
         if (dirIn) {
-          if (M8W) { /* header animated by the Waiting module */ } else if (!matchesOnly && M8T) P.push(A(titleImg, [{ opacity: 0 }, { opacity: 1 }], { duration: 700, easing: OUT }), A($('tmr-stage-txt'), fadeUp(10), { duration: 520, delay: 250, easing: OUT }), A($('tmr-day-txt'), fadeUp(10), { duration: 520, delay: 300, easing: OUT }));
-          else if (!matchesOnly && m8t()) P.push(A($('sch-v2-shadow'), [{ opacity: 0 }, { opacity: 1 }], { duration: 700, easing: OUT }), A($('sch-v2-title'), fadeUp(16), { duration: 620, delay: 120, easing: OUT }), A($('sch-stage-txt'), fadeUp(10), { duration: 520, delay: 300, easing: OUT }), A($('sch-day-txt'), fadeUp(10), { duration: 520, delay: 340, easing: OUT }));
+          if (M8W) { /* header animated by the Waiting module */ } else if (!matchesOnly && M8G) { var hd = function (n) { return $(cfg.pfx + '-g-' + n); }; [['shadow', 0, 0], ['acc', 10, 200], ['word1', 18, 120], ['word2', 18, 200], ['comingup', 14, 120], ['timer', 24, 200], ['stage', 10, 320], ['day', 10, 360]].forEach(function (p) { P.push(A(hd(p[0]), fadeUp(p[1]), { duration: 600, delay: p[2], easing: OUT })); }); }
           else if (!matchesOnly) P.push(A(titleImg, fadeUp(16), { duration: 600, easing: OUT }), A(gl, fadeUp(16), { duration: 600, easing: OUT }), A(titleTxt, fadeUp(12), { duration: 520, delay: 200, easing: OUT }));
           M.forEach(function (o, k) {
             var s = k * 70;
             if (o.narOn) { P.push(A(o.nar, fadeUp(30), { duration: 560, delay: 460 + s, easing: OUT })); P.push(A(o.nart, fadeUp(14), { duration: 460, delay: 620 + s, easing: OUT })); }
             P.push(A(o.tl, fadeUp(26), { duration: 560, delay: 220 + s, easing: OUT }));
             [o.il, o.ir].forEach(function (e) { P.push(A(e, [{ opacity: 0, transform: 'scale(.8)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 520, delay: 320 + s, easing: BACK })); });
-            [o.lab, o.time, o.nl, o.nr].forEach(function (e, i) { P.push(A(e, fadeUp(12), { duration: 440, delay: 400 + s + i * 40, easing: OUT })); });
+            P.push(A(o.ln, [{ opacity: 0, transform: 'scaleX(0)' }, { opacity: 1, transform: 'scaleX(1)' }], { duration: 500, delay: 320 + s, easing: OUT }));
+            [o.lab, o.time, o.nl, o.nr, o.s1, o.s2, o.bo].forEach(function (e, i) { P.push(A(e, fadeUp(12), { duration: 440, delay: 400 + s + i * 40, easing: OUT })); });
           });
         } else {
           var nn = M.length;
           M.forEach(function (o, k) {
             var s = (nn - 1 - k) * 22;
-            [o.time, o.nr, o.nl, o.lab, o.il, o.ir].forEach(function (e, i) { P.push(A(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 240, delay: s + i * 14, easing: EXIT })); });
+            [o.time, o.nr, o.nl, o.lab, o.il, o.ir, o.s1, o.s2, o.bo, o.ln, o.dr].forEach(function (e, i) { P.push(A(e, [{ opacity: e ? getComputedStyle(e).opacity : 1 }, { opacity: 0 }], { duration: 240, delay: s + i * 14, easing: EXIT })); });
             if (o.narOn) { [o.nart, o.nar].forEach(function (e, i) { P.push(A(e, [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(14px)' }], { duration: 260, delay: s + i * 30, easing: EXIT })); }); }
             P.push(A(o.tl, [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(14px)' }], { duration: 300, delay: 90 + s, easing: EXIT }));
           });
-          if (M8W) { /* header animated by the Waiting module */ } else if (!matchesOnly && M8T) { [$('tmr-stage-txt'), $('tmr-day-txt'), titleImg].forEach(function (e) { P.push(A(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 320, delay: 140, easing: EXIT })); }); }
-          else if (!matchesOnly && m8t()) { [$('sch-stage-txt'), $('sch-day-txt'), $('sch-v2-title'), $('sch-v2-shadow')].forEach(function (e) { P.push(A(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 320, delay: 140, easing: EXIT })); }); }
+          if (M8W) { /* header animated by the Waiting module */ } else if (!matchesOnly && M8G) { ['stage', 'day', 'word1', 'word2', 'comingup', 'timer', 'acc', 'shadow'].forEach(function (n) { P.push(A($(cfg.pfx + '-g-' + n), [{ opacity: 1 }, { opacity: 0 }], { duration: 320, delay: 140, easing: EXIT })); }); }
           else if (!matchesOnly) { [titleTxt, titleImg, gl].forEach(function (e) { P.push(A(e, [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(12px)' }], { duration: 320, delay: 140, easing: EXIT })); }); }
         }
         return Promise.all(P);
@@ -1736,10 +1780,9 @@
     /* M8 Today's Schedule V1 / V2 (server setting, polled like the Waiting TVC's): V2 re-lays the same data out as the Tomorrow-style bottom strip */
     function applyVer(v) {
       v = !!v; if (v === schV2) return;
-      schV2 = v; scene.classList.toggle('v2', v); builtN = -1; builtLay = ''; titleShown = null;
-      if (state) fill(); paintHl();
+      schV2 = v; scene.classList.toggle('v2', v);
     }
-    if (M8S) {
+    if (M8D) {
       var pollVer = function () { if (edSampleN) return; fetch('/overlay/schedule-version', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (o) { applyVer(o && o.version === 2); }).catch(function () {}); };
       pollVer(); setInterval(pollVer, 1500);
     }
@@ -1750,26 +1793,40 @@
   /* Match Board count + list helpers: today = todayMatches / todayMatchCount (default 2), tomorrow = tomorrowMatches / tomorrowMatchCount (default 3) */
   function listOf(arr, cnt, dflt) { var n = parseInt(cnt, 10); n = (n >= 1 && n <= 10) ? n : dflt; return (arr || []).slice(0, n); }
   /* Today's Schedule slides: slide 0 = the Match Board's normal Today's Matches, slide n = state.todaySlides[n-1] { count, timezone, title, matches } */
-  var schedSlide = 0;
+  var schedSlide = 0, edSchCount = 0;
+  /* M8 Today's Schedule V2: the Match Board's Bug Timer (state.bugTimer), MM:SS in fixed-width cells */
+  if (IS_M8) {
+    var sgEl = $('sch-g-timer'), sgLast = '';
+    var sgTick = function () {
+      var t = (state && state.bugTimer) || {}, sec = (t.running && t.endAt) ? Math.max(0, Math.round((t.endAt - (Date.now() + clockOffset)) / 1000)) : Math.max(0, t.remaining || 0);
+      var p = function (n) { return (n < 10 ? '0' : '') + n; }, txt = p(Math.floor(sec / 60)) + ':' + p(sec % 60);
+      if (txt !== sgLast) { sgLast = txt; while (sgEl.children.length < txt.length) sgEl.appendChild(document.createElement('span')); while (sgEl.children.length > txt.length) sgEl.lastChild.remove();
+        for (var i = 0; i < txt.length; i++) { sgEl.children[i].textContent = txt.charAt(i); sgEl.children[i].className = txt.charAt(i) === ':' ? 'c' : 'd'; } }
+      ['--digit-w-k', '--colon-w-k'].forEach(function (k) { var v = timerEl.style.getPropertyValue(k); if (v && sgEl.style.getPropertyValue(k) !== v) sgEl.style.setProperty(k, v); });
+      var cu = $('sch-g-comingup'), cut = state && typeof state.comingUpText === 'string' ? state.comingUpText : 'Coming up'; if (cu.textContent !== cut) cu.textContent = cut;
+    };
+    setInterval(sgTick, 100); sgTick();
+  }
   function slideData(s) { return (schedSlide > 0 && !edSampleN) ? ((s.todaySlides || [])[schedSlide - 1] || {}) : null; }
   var Schedule = makeSchedule({ id: 'schedule', global: '__schedule', pfx: 'sch', titleKey: 'todayTitle', highlight: true, auto: false,
     getSlide: function () { return schedSlide; }, setSlide: function (n) { schedSlide = n; },
     title: function (s) { var d = slideData(s); return d ? d.title : s.todayTitle; },
     tz: function (s) { var d = slideData(s); return d && typeof d.timezone === 'string' ? d.timezone : undefined; },
-    list: function (s) { var d = slideData(s); if (!d) { var c0 = parseInt(s.todayMatchCount, 10); return padTo(s.todayMatches, (c0 >= 1 && c0 <= 10) ? c0 : 2); } var n = parseInt(d.count, 10); n = (n >= 1 && n <= 10) ? n : 3; return padTo(d.matches, n); } });
+    list: function (s) { var d = slideData(s); if (!d) { var c0 = edSchCount || parseInt(s.todayMatchCount, 10); return padTo(s.todayMatches, (c0 >= 1 && c0 <= 10) ? c0 : 2); } var n = parseInt(d.count, 10); n = (n >= 1 && n <= 10) ? n : 3; return padTo(d.matches, n); } });
   /* Tomorrow's Schedule slides: slide 0 = Tomorrow's Matches, slide n = state.tomorrowSlides[n-1]; auto-advances every "Seconds per page" */
-  var tmrSlide = 0;
+  var tmrSlide = 0, edTmrCount = 0;
   function tmrData(s) { return (tmrSlide > 0 && !edSampleN) ? ((s.tomorrowSlides || [])[tmrSlide - 1] || {}) : null; }
   var Tomorrow = makeSchedule({ id: 'tomorrow', global: '__tomorrow', pfx: 'tmr', titleKey: 'tomorrowTitle', highlight: false, auto: false,   /* manual: the Control tab's Next button steps pages / slides (server cursor) */
     getSlide: function () { return tmrSlide; }, setSlide: function (n) { tmrSlide = n; },
     slides: function (s) { var n = parseInt(s.tomorrowSlideCount, 10); return (n >= 1 && n <= 5) ? n : 1; },
     title: function (s) { var d = tmrData(s); return d ? d.title : s.tomorrowTitle; },
     tz: function (s) { var d = tmrData(s); return d && typeof d.timezone === 'string' ? d.timezone : undefined; },
-    list: function (s) { var d = tmrData(s), arr = d ? d.matches : s.tomorrowMatches, c = parseInt(d ? d.count : s.tomorrowMatchCount, 10); c = (c >= 1 && c <= 10) ? c : 3; return padTo(arr, c); } });
+    list: function (s) { var d = tmrData(s), arr = d ? d.matches : s.tomorrowMatches, c = edTmrCount || parseInt(d ? d.count : s.tomorrowMatchCount, 10); c = (c >= 1 && c <= 10) ? c : 3; return padTo(arr, c); } });
 
+  var edWsCount = 0;   /* Edit tab: forces 3 or 4 boxes so every row of the chosen config exists */
   /* M8 Waiting Screen strip: Today's Matches from the live match on (no title/highlight cursor of its own) */
   var WsStrip = makeSchedule({ id: 'wsstrip', global: '__wsstrip', pfx: 'wsc', titleKey: '', highlight: false, auto: true, ms: function () { return 5; },   /* more than 4 matches left: next 4 every 5 s */
-    list: function (s) { var c0 = parseInt(s.todayMatchCount, 10); return padTo(s.todayMatches, (c0 >= 1 && c0 <= 10) ? c0 : 2); } });
+    list: function (s) { var c0 = edWsCount || parseInt(s.todayMatchCount, 10); return padTo(s.todayMatches, (c0 >= 1 && c0 <= 10) ? c0 : 2); } });
 
   window.__labRepaint = function () { ['__schedule', '__tomorrow', '__wsstrip'].forEach(function (k) { if (window[k]) window[k].refresh(); }); TvcList.repaint(); };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { Array.prototype.forEach.call(document.querySelectorAll('.sc-mlab, .wm-label'), function (e) { e._lk = ''; }); window.__labRepaint(); });
@@ -1779,14 +1836,15 @@
      (or at the end). The reel starts below the panel and scrolls up at CR_SPEED px/s; every fresh show restarts it. */
   var Credits = (function () {
     var scene = $('credits'), vp = $('cr-viewport'), sc = $('cr-scroll'), visible = false, my = 0, live = [];
+    if (IS_M8) vp.id = 'cr-g-panel';   /* its own id: the old layout's saved Edit positions must not apply */
     var CR_SPEED = 55, OUT = 'cubic-bezier(.16,.84,.24,1)', EXIT = 'cubic-bezier(.5,0,.75,0)';
     function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
     function A(el, frames, o) { if (!el) return null; var a = el.animate(frames, Object.assign({ fill: 'both' }, o)); live.push(a); return a; }
     function cancelAll() { live.forEach(function (a) { try { a.cancel(); } catch (e) {} }); live = []; }
     /* M8 (Rebroadcast = PH set): fixed order, label + logo from assets/sponsor/PH/End_Credits */
-    var M8_CR_SPONSORS = [['Powered by', 'Moonton.png'], ['Official Gaming Phone', 'REALME.png'], ['Official Payment Partner', 'VISA.png'], ['Official Trading Card Partner', '1PLAY.png'], ['Official Chair Partner', 'TODAK-WHITE.png'], ['Official Accommodations Partner', 'RESERVATIONAI.png']];
+    var M8_CR_SPONSORS = [['moonton', 'Powered by', 'Moonton.png'], ['realme', 'Official\nGaming Phone', 'REALME.png'], ['visa', 'Official\nPayment Partner', 'VISA.png'], ['1play', 'Official\nTrading Card Partner', '1PLAY.png'], ['todak', 'Official\nChair Partner', 'TODAK-WHITE.png'], ['reservations', 'Official\nAccommodations Partner', 'RESERVATIONAI.png']];
     function sponsorHtml(cfg) {
-      if (IS_M8) return M8_CR_SPONSORS.map(function (s) { return '<div class="cr-l cr-spl">' + esc(s[0]) + '</div><img class="cr-slogo" src="/assets/sponsor/PH/End_Credits/' + encodeURIComponent(s[1]) + '" alt="">'; }).join('');
+      if (IS_M8) return M8_CR_SPONSORS.map(function (s) { return '<div class="cr-gl cr-gl-' + s[0] + '">' + esc(s[1]) + '</div><img class="cr-gs cr-gs-' + s[0] + '" src="/assets/overlay/M8/End%20Credit/Sponsors/' + encodeURIComponent(s[2]) + '" alt="">'; }).join('');
       var base = (cfg && cfg.base) || '/assets/sponsor/PH/', out = '';
       ((cfg && cfg.categories) || []).forEach(function (cat) {
         if (!cat.logos || !cat.logos.length) return;
@@ -1821,7 +1879,7 @@
     /* M8: gleam the logo, then "One Last Stand", repeat while the credits are up */
     var gleamT = null;
     if (IS_M8) setInterval(function () {
-      [['cr-m8logo', 'cr-m8logo-glow'], ['cr-ols', 'cr-ols-glow']].forEach(function (p) {
+      [['cr-g-logo', 'cr-g-logo-glow']].forEach(function (p) {
         var a = $(p[0]), g = $(p[1]); if (!a || !g) return; var cs = getComputedStyle(a);
         ['left', 'top', 'width', 'height'].forEach(function (k) { if (g.style[k] !== cs[k]) g.style[k] = cs[k]; });
       });
@@ -1830,7 +1888,7 @@
       clearTimeout(gleamT);
       if (!IS_M8 || !visible) return;
       var sweep = function (el) { return el.animate([{ backgroundPosition: '100% 0' }, { backgroundPosition: '0% 0' }], { duration: 1300, easing: 'ease-in-out' }).finished; };
-      sweep($('cr-m8logo-glow')).then(function () { if (!visible) return; return sweep($('cr-ols-glow')); })
+      sweep($('cr-g-logo-glow'))
         .then(function () { gleamT = setTimeout(gleamSeq, 5000); }).catch(function () { gleamT = setTimeout(gleamSeq, 5000); });
     }
     function intro() {
@@ -1845,9 +1903,9 @@
       });
       A(q('cr-loc'), [{ opacity: 0, transform: 'translateX(-30px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 650, easing: OUT });
       A(q('cr-logo'), [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 400, easing: OUT });
-      A(q('cr-frame'), [{ opacity: 0 }, { opacity: 1 }], { duration: 800, delay: 150, easing: OUT });
-      A(q('cr-ols'), [{ opacity: 0, transform: 'translateY(22px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 450, easing: OUT });
-      A(q('cr-m8logo'), [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 400, easing: OUT });
+      A(q('cr-g-decor'), [{ opacity: 0 }, { opacity: 1 }], { duration: 800, delay: 150, easing: OUT });
+      A(q('cr-g-shadow'), [{ opacity: 0, transform: 'translateX(140px)' }, { opacity: 1, transform: 'none' }], { duration: 800, easing: OUT });
+      A(q('cr-g-logo'), [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 400, easing: OUT });
       A(vp, [{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: 700 });
     }
     function go(show) {
@@ -1876,14 +1934,14 @@
     return api;
   })();
   /* ── looping background: shown while Waiting Screen or Waiting Lobby is on air and Scene Background is on ── */
-  var M8_LOOPS = { rev: '/assets/webm/M8_WC-BG%20LOOP%20REV.webm', flat: '/assets/webm/M8_WC-BG%20LOOP%20FLAT.webm' }, M8Bg = document.documentElement.getAttribute('data-theme-name') === 'playoffs';
+  var M8_LOOPS = { main: '/assets/webm/M8_BG1.webm', lobby: '/assets/webm/M8_BG3.webm' }, M8Bg = document.documentElement.getAttribute('data-theme-name') === 'playoffs';
   var FsBg = (function () {
     var bgOn = true, on = { waiting: false, waitingtvc: false, lobby: false, credits: false, schedule: false, tomorrow: false }, pauseT = null, img = $('fs-bg'), vid = $('fs-bg-video'), shadow = $('fs-shadow');
     function sync() {
       var show = bgOn && (on.waiting || on.waitingtvc || on.lobby || on.credits || on.schedule || on.tomorrow);
       document.body.classList.toggle('tvc-bg', on.waitingtvc);   /* TVC: punch the video window out of the background so the feed shows through */
       img.classList.toggle('on', show); vid.classList.toggle('on', show);
-      if (M8Bg) { var want = on.lobby ? M8_LOOPS.flat : M8_LOOPS.rev; if (vid.dataset.loop !== want) { vid.dataset.loop = want; vid.src = want; if (show) { var pp = vid.play(); if (pp && pp.catch) pp.catch(function () {}); } } }   /* M8: the Waiting Lobby has its own loop (FLAT), everything else REV */
+      if (M8Bg) { var want = on.lobby ? M8_LOOPS.lobby : M8_LOOPS.main; if (vid.dataset.loop !== want) { vid.dataset.loop = want; vid.src = want; if (show) { var pp = vid.play(); if (pp && pp.catch) pp.catch(function () {}); } } }   /* M8: the Waiting Lobby has its own loop (M8_BG3), everything else M8_BG1 */
       shadow.classList.toggle('on', show && on.waitingtvc);   /* BG SHADOW art (M8 TVC); the image is harmless/invisible elsewhere because it only shows on the TVC */
       clearTimeout(pauseT);
       if (show) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
@@ -1900,17 +1958,34 @@
   [['__edWaiting', 'waiting'], ['__edWaitingTvc', 'tvc']].forEach(function (d) {   /* Edit tab showFn/preFn for the Waiting Screen / Waiting TVC (sets the .tvc class synchronously) */
     window[d[0]] = function () { Waiting.show(d[1]); FsBg.scene(d[1] === 'tvc' ? 'waitingtvc' : 'waiting', true); };
   });
-  window.__edWaitingM8 = function () {   /* Edit tab showFn/preFn for the M8 Waiting Screen: sample matches + the scene up */
-    if (window.__edDone === '__edWaitingM8') return; window.__edDone = '__edWaitingM8';   /* 2nd call (showFn) must not rebuild the strip */
-    edLive = true; edSampleN = 4; schedSlide = 0; tmrSlide = 0; Schedule.hide(); Tomorrow.hide();
+  function edWaitingM8(name, count) {   /* Edit tab showFn/preFn for the M8 Waiting Screen: matches + the scene up */
+    if (window.__edDone === name) return; window.__edDone = name;   /* 2nd call (showFn) must not rebuild the strip */
+    edWsCount = count; edLive = true; edSampleN = count; schedSlide = 0; tmrSlide = 0; Schedule.hide(); Tomorrow.hide();
     edLoadState(); state = edSample(state || {}); apply(state);
     Waiting.show('waiting'); FsBg.scene('waiting', true);
-  };
-  [['__edScheduleV2', 8, 'schedule'], ['__edSchedule10', 10, 'schedule'], ['__edSchedule2', 2, 'schedule'], ['__edSchedule9', 9, 'schedule'], ['__edSchedule4', 4, 'schedule'], ['__edSchedule3', 3, 'schedule'], ['__edTomorrow9', 9, 'tomorrow'], ['__edTomorrow4', 4, 'tomorrow'], ['__edTomorrow3', 3, 'tomorrow']].forEach(function (d) {
+  }
+  function edTomorrowM8(name, count) {   /* Edit tab showFn/preFn for the M8 Tomorrow's Schedule (3 or 4 boxes) */
+    if (window.__edDone === name) return; window.__edDone = name;
+    edTmrCount = count; edLive = true; edSampleN = count; schedSlide = 0; tmrSlide = 0; Schedule.hide();
+    edLoadState(); state = edSample(state || {}); apply(state); Tomorrow.show();
+    FsBg.scene('schedule', false); FsBg.scene('tomorrow', true);
+  }
+  window.__edTomorrowM8 = function () { edTomorrowM8('__edTomorrowM8', 3); };
+  window.__edTomorrowM8Four = function () { edTomorrowM8('__edTomorrowM8Four', 4); };
+  function edScheduleM8(name, count, v2) {   /* Edit tab showFn/preFn for the M8 Today's Schedule (V1 / V2, 3 or 4 boxes) */
+    if (window.__edDone === name) return; window.__edDone = name;
+    edSchCount = count; edLive = true; edSampleN = count; schedSlide = 0; tmrSlide = 0; Tomorrow.hide(); Schedule.setV2(v2);
+    edLoadState(); state = edSample(state || {}); apply(state); Schedule.show();
+    FsBg.scene('tomorrow', false); FsBg.scene('schedule', true);
+  }
+  [['__edToday3', 3, false], ['__edToday4', 4, false], ['__edTodayTimer3', 3, true], ['__edTodayTimer4', 4, true]].forEach(function (d) { window[d[0]] = function () { edScheduleM8(d[0], d[1], d[2]); }; });
+  window.__edWaitingM8 = function () { edWaitingM8('__edWaitingM8', 3); };
+  window.__edWaitingM8Four = function () { edWaitingM8('__edWaitingM8Four', 4); };
+  [['__edSchedule9', 9, 'schedule'], ['__edSchedule4', 4, 'schedule'], ['__edSchedule3', 3, 'schedule'], ['__edTomorrow9', 9, 'tomorrow'], ['__edTomorrow4', 4, 'tomorrow'], ['__edTomorrow3', 3, 'tomorrow']].forEach(function (d) {
     window[d[0]] = function () {   /* Edit tab showFn: sample matches + the scene up (and the other scene down) */
       if (window.__edDone === d[0]) return;   /* preFn + showFn both call this: the 2nd call must not rebuild the boxes (that dropped the Edit tab's drag handlers / outlines) */
       window.__edDone = d[0];
-      edLive = (d[0] === '__edScheduleV2' || d[0] === '__edTomorrow4'); edSampleN = d[1]; schedSlide = 0; tmrSlide = 0; if (d[2] === 'schedule') Schedule.setV2(d[0] === '__edScheduleV2');   /* Edit always shows slide 1 (the live on-air slide must not swap the layout being edited) */
+      edLive = (d[0] === '__edTomorrow4'); edSampleN = d[1]; schedSlide = 0; tmrSlide = 0;    /* Edit always shows slide 1 (the live on-air slide must not swap the layout being edited) */
       (d[2] === 'schedule' ? Tomorrow : Schedule).hide();
       edLoadState(); state = edSample(state || {}); apply(state);   /* synchronous: the slots must exist before the Edit tab attaches its drag handlers (preFn) */
       (d[2] === 'schedule' ? Schedule : Tomorrow).show();
@@ -1923,8 +1998,8 @@
     if (!styles || document.getElementById('sb-live-edit')) return;
     Object.keys(styles).forEach(function (k) { if (styles[k] && styles[k].twoLine !== undefined) LabTwo[k] = !!styles[k].twoLine; });   /* "Two lines" checkbox of the MATCH + BO labels */
     if (window.__labRepaint) window.__labRepaint();
-    var css = Object.keys(styles).filter(function (sel) { return /^#(sch|tmr|cr|lb|m8l|ws|wsc)-/.test(sel) || /^#(schedule|tomorrow|wsstrip|tvc-list) /.test(sel) || /^#waiting[: .]/.test(sel); }).map(function (sel) {
-      var okp = ['left', 'top', 'width', 'height'].concat(/\.sc-mlab$|\.wm-label$/.test(sel) ? ['fontFamily', 'fontWeight'] : []).concat(/#sp-cat$|\.wm-label$|\.sc-mlab$|\.sc-mnart$|\.cr-spl$|^#m8l-(label|sc\d|tri\d|name\d|fshadow-op)$/.test(sel) ? ['fontSize'] : []);   /* the sponsor title also takes a font size */
+    var css = Object.keys(styles).filter(function (sel) { return /^#(sch|tmr|cr|lb|m8l|ws|wsc)-/.test(sel) || /^#(schedule(\.v2)?|tomorrow|wsstrip|tvc-list) /.test(sel) || /^#waiting[: .]/.test(sel); }).map(function (sel) {
+      var okp = ['left', 'top', 'width', 'height'].concat(/\.sc-mlab$|\.wm-label$/.test(sel) ? ['fontFamily', 'fontWeight'] : []).concat(/#sp-cat$|\.wm-label$|\.sc-mlab$|\.sc-dt$|\.sc-dd$|\.sc-mnart$|\.cr-spl$|\.cr-gl$|^#m8l-(label|sc\d|tri\d|name\d|fshadow-op)$/.test(sel) ? ['fontSize'] : []);   /* the sponsor title also takes a font size */
       var d = Object.keys(styles[sel]).filter(function (p) { return okp.indexOf(p) !== -1; }).map(function (p) { if (p === 'fontFamily') return "font-family:'" + styles[sel][p] + "', sans-serif !important"; if (p === 'fontWeight') return 'font-weight:' + styles[sel][p] + ' !important'; return (p === 'fontSize' ? 'font-size' : p) + ':' + styles[sel][p] + (p === 'fontSize' && !/px$/.test(String(styles[sel][p])) ? 'px' : '') + ' !important'; });
       return sel + '{' + d.join(';') + '}';
     }).join('\n');

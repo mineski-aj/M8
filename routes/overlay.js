@@ -170,7 +170,7 @@ function tomorrowInfo() {
   const sl = state.tomorrowPos.slide;
   const src = sl <= 0 ? { count: ms.tomorrowMatchCount } : ((ms.tomorrowSlides || [])[sl - 1] || {});
   let n = parseInt(src.count, 10); n = (n >= 1 && n <= 10) ? n : 3; n = Math.min(require('../lib/theme').getTheme() === 'playoffs' ? 10 : 9, n);
-  const pages = require('../lib/theme').getTheme() === 'playoffs' ? Math.ceil(n / 4) : (n < 9 ? Math.ceil(n / 3) : 1);   // M8: 4 boxes per page; MCT: fewer than 9 matches = 3 per page
+  const pages = require('../lib/theme').getTheme() === 'playoffs' ? (n % 4 === 0 ? n / 4 : Math.ceil(n / 3)) : (n < 9 ? Math.ceil(n / 3) : 1);   // M8: 4 or 8 matches = 4 per page, otherwise 3 per page; MCT: fewer than 9 matches = 3 per page
   return { slide: sl, slides, page: state.tomorrowPos.page, pages };
 }
 function tomorrowBroadcast() {

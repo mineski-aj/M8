@@ -846,6 +846,7 @@
     renderRoster('home');
     renderRoster('away');
     updatePreview();
+    cardToPreview();
     if (document.getElementById('tab-content-today').style.display    !== 'none') renderTodayMatches();
     if (document.getElementById('tab-content-tomorrow').style.display !== 'none') renderTomorrowMatches();
     updateShowLabel();
@@ -1154,7 +1155,46 @@
       if (tm.team2Id) { awaySel.value = tm.team2Id; onTeamSelect('away'); }
     }
     if (newMatch) { var lp = resetLineupsToDefault(); if (lp.home || lp.away) push(lp); }   // new match = default roster players
+    cardToPreview();   // the preview shows the newly picked match's own score
   });
+
+  /* ── LIVE MATCH SCORE <-> SERIES SCORE ──
+     The checked (live) Today's match and the series score (home / away: Live Preview + every overlay) are one number. A card's score1 / score2
+     belong to ITS team1 / team2, so they are matched to home / away by team id. Nothing happens until the saved state has loaded, or when the
+     live match's teams are not the two on the preview. */
+  function liveScoreRef() {
+    if (!Array.isArray(localState.todayMatches) || !localState.home || !localState.away || !localState.home.teamId) return null;
+    var x = liveMatchList()[(localState.match || 1) - 1]; if (!x) return null;
+    var m = x.m || {}, h = localState.home.teamId, a = localState.away.teamId;
+    var homeFirst = m.team1Id === h && m.team2Id === a, awayFirst = m.team1Id === a && m.team2Id === h;
+    return (homeFirst || awayFirst) ? { x: x, m: m, homeFirst: homeFirst } : null;
+  }
+  function cardToPreview() {   /* the live card is shown on the preview */
+    var r = liveScoreRef(); if (!r) return;
+    var h = (r.homeFirst ? r.m.score1 : r.m.score2) || 0, a = (r.homeFirst ? r.m.score2 : r.m.score1) || 0;
+    if (h === (localState.home.score || 0) && a === (localState.away.score || 0)) return;
+    localState.home.score = h; localState.away.score = a; localState.game = computeGame();
+    document.getElementById('home-score-val').textContent = h; document.getElementById('away-score-val').textContent = a;
+    document.getElementById('game-display').textContent = 'Game ' + localState.game;
+    updatePreview();
+    push({ home: { score: h }, away: { score: a }, game: localState.game });
+  }
+  /* preview +/- or reset -> the live card. Returns the patch to send in the SAME request as the series score (two requests would let another open
+     dashboard see them disagree and put the old score back). */
+  function previewToCard() {
+    var r = liveScoreRef(); if (!r) return {};
+    var s1 = (r.homeFirst ? localState.home.score : localState.away.score) || 0, s2 = (r.homeFirst ? localState.away.score : localState.home.score) || 0;
+    var upd = { score1: s1, score2: s2 }; upd.vsDisplay = computeVsStr(upd);
+    var p = {};
+    if (r.x.slide === 0) {
+      var tm = getMatches().slice(); tm[r.x.j] = Object.assign({}, tm[r.x.j], upd); localState.todayMatches = tm; p.todayMatches = tm;
+    } else {
+      var sl = extraSlides('today'), ms = (sl[r.x.slide - 1].matches || []).slice(); ms[r.x.j] = Object.assign({}, ms[r.x.j], upd); sl[r.x.slide - 1].matches = ms;
+      localState.todaySlides = sl; p.todaySlides = sl;
+    }
+    return p;
+  }
+  function redrawScoreCards() { if (document.getElementById('tab-content-today').style.display !== 'none') { renderTodayMatches(); renderExtraSlides(); } }
 
   /* ── SCORE BUTTONS ── */
   function maxScore(series) { return Math.ceil(parseInt((series || 'BO5').replace('BO', '')) / 2) || 1; }
@@ -1180,7 +1220,9 @@
     document.getElementById('game-display').textContent       = 'Game ' + game;
     updatePreview();
     var patch = { game: game }; patch[side] = { score: next };
+    Object.assign(patch, previewToCard());
     push(patch);
+    redrawScoreCards();
   }
 
   document.getElementById('home-plus').addEventListener('click',  function () { changeScore('home',  1); });
@@ -1365,7 +1407,8 @@
     document.getElementById('away-score-val').textContent = 0;
     document.getElementById('game-display').textContent = 'Game 1';
     updatePreview();
-    push({ home: { score: 0 }, away: { score: 0 }, game: 1 });
+    push(Object.assign({ home: { score: 0 }, away: { score: 0 }, game: 1 }, previewToCard()));
+    redrawScoreCards();
   }
   /* safety: resetting wipes the series score — always ask first */
   function confirmResetScores() {
@@ -1668,6 +1711,7 @@
   function saveMatches(tm) {
     localState.todayMatches = tm;
     push({ todayMatches: tm });
+    cardToPreview();
   }
 
   function renderTodayMatches() {
@@ -1904,7 +1948,7 @@
     while (a.length < slideCountOf(kind) - 1) a.push({ count: 3, timezone: tzValue(), title: '', matches: [] });
     return a;
   }
-  function saveExtraSlides(a, kind) { kind = kind || 'today'; localState[kind + 'Slides'] = a; var p = {}; p[kind + 'Slides'] = a; p[kind + 'SlideCount'] = slideCountOf(kind); push(p); }
+  function saveExtraSlides(a, kind) { kind = kind || 'today'; localState[kind + 'Slides'] = a; var p = {}; p[kind + 'Slides'] = a; p[kind + 'SlideCount'] = slideCountOf(kind); push(p); if (kind === 'today') cardToPreview(); }
   function renderExtraSlides() { renderSlidesFor('today'); renderSlidesFor('tomorrow'); updateMatchPicker(); }
   function renderSlidesFor(kind) {
     var host = document.getElementById(kind + '-slides-extra'); if (!host) return;

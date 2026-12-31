@@ -44,6 +44,10 @@
     }
     header h1 { font-size: 17px; font-weight: 600; color: #fff; }
     #save-status { font-size: 12px; color: #555; }
+    #team-count { font-size: 12px; color: #889; white-space: nowrap; }
+    #team-search { width: 300px; }
+    #teams-list .search-hit { border-color: #ffbb44; }
+    #no-match { display: none; font-size: 13px; color: #667; padding: 6px 0 14px; }
 
     #teams-scroll { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
 
@@ -52,7 +56,7 @@
     .panel-title { font-size: 10px; text-transform: uppercase; letter-spacing: .12em; color: #444; margin-bottom: 14px; }
 
     /* ── Inputs / selects ── */
-    input[type="text"], select {
+    input[type="text"], input[type="search"], select {
       background: #0f0f18; border: 1px solid #2a2a3a; border-radius: 6px;
       color: #e0e0f0; font-size: 13px; padding: 7px 10px; outline: none; transition: border-color .2s;
     }
@@ -141,6 +145,8 @@
     <h1>Roster Dashboard</h1>
     <div style="display:flex;align-items:center;gap:10px;">
       <span id="save-status"></span>
+      <span id="team-count"></span>
+      <input type="search" id="team-search" placeholder="Search team, tricode or player" autocomplete="off" spellcheck="false">
       <button class="btn btn-logout" id="logout-btn">Logout</button>
     </div>
   </header>
@@ -149,6 +155,7 @@
     <div class="panel">
       <div class="panel-title">Team Rosters — edited here, read by Match Board's team pickers and lineup defaults</div>
       <div id="teams-list"></div>
+      <div id="no-match">No team or player matches your search.</div>
       <button class="btn btn-add-team" id="add-team-btn" style="margin-top:4px;">+ Add Team</button>
     </div>
   </div>
@@ -209,6 +216,16 @@
       .catch(function () { console.warn('Could not load mainroster.json'); });
   }
 
+  /* Called by the theme watcher below. Unsaved edits belong to the previous
+     roster file, and saving them now would overwrite the new one — drop them. */
+  window.reloadRosterForTheme = function () {
+    var lost = dirty;
+    loadRoster().then(function () {
+      setDirty(false);
+      document.getElementById('save-status').textContent = lost ? 'Roster switched — unsaved edits discarded' : '';
+    });
+  };
+
   /* ── DIRTY / SAVE ── */
   function setDirty(v) {
     dirty = v;
@@ -255,7 +272,34 @@
       return (roster.teams[a].name || '').localeCompare(roster.teams[b].name || '');
     });
     ids.forEach(function (teamId) { root.appendChild(renderTeamCard(teamId)); });
+    applySearch();
   }
+
+  /* ── SEARCH ── hides non-matching team cards (never re-renders, so typed edits are kept) */
+  var searchInput = document.getElementById('team-search');
+  function applySearch() {
+    var q = searchInput.value.trim().toLowerCase();
+    var cards = document.querySelectorAll('#teams-list .team-card');
+    var shown = 0;
+    cards.forEach(function (card) {
+      var match = false;
+      card.querySelectorAll('.team-name-input, .team-tag-input, .player-ign-input').forEach(function (input) {
+        var hit = !!q && input.value.toLowerCase().indexOf(q) !== -1;
+        input.classList.toggle('search-hit', hit);
+        if (hit) match = true;
+      });
+      var visible = !q || match;
+      card.style.display = visible ? '' : 'none';
+      if (visible) shown++;
+    });
+    var noun = cards.length === 1 ? ' team' : ' teams';
+    document.getElementById('team-count').textContent = (q ? shown + ' of ' : '') + cards.length + noun;
+    document.getElementById('no-match').style.display = q && !shown ? 'block' : 'none';
+  }
+  searchInput.addEventListener('input', function () {
+    applySearch();
+    document.getElementById('teams-scroll').scrollTop = 0;
+  });
 
   function renderTeamCard(teamId) {
     var team = roster.teams[teamId];
@@ -434,6 +478,7 @@
     if (roster.teams[id]) { alert('A team with that ID already exists.'); return; }
     roster.teams[id] = { name: 'New Team', tag: 'NEW', coach: '' };
     setDirty(true);
+    searchInput.value = '';   /* or the new team would be filtered out */
     renderTeams();
   });
 })();
@@ -444,7 +489,7 @@
     function chk() {
       fetch('/api/theme', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (t) {
         var th = (t && t.theme === 'mct' ? 'mct' : 'm8') + ':' + (t && t.m8roster || '');   /* theme + which M8 roster file */
-        if (last !== null && th !== last && typeof loadRoster === 'function') loadRoster();
+        if (last !== null && th !== last) window.reloadRosterForTheme();
         last = th;
       }).catch(function () {});
     }

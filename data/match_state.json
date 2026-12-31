@@ -1,75 +1,75 @@
 {
   "home": {
-    "teamId": "FUT",
-    "name": "FUT ESPORTS",
-    "short": "FUT",
-    "score": 0,
+    "teamId": "ARV",
+    "name": "AUREVIA TEAM",
+    "short": "ARV",
+    "score": 3,
     "lineup": [
       {
         "role": "EXP LANER",
-        "ign": "Eksi",
-        "id": "local1797322916234175"
+        "ign": "BadKot",
+        "id": "local1797322114466850"
       },
       {
         "role": "JUNGLER",
-        "ign": "Kazue",
-        "id": "local1797322917579171"
+        "ign": "Magistor",
+        "id": "local1797322115304664"
       },
       {
         "role": "MID LANER",
-        "ign": "Saiki",
-        "id": "local1797322918224896"
+        "ign": "Bober",
+        "id": "local1797322115784682"
       },
       {
         "role": "ROAMER",
-        "ign": "Blotzfet",
-        "id": "local1797322918669435"
+        "ign": "Fangor",
+        "id": "local1797322116340796"
       },
       {
         "role": "GOLD LANER",
-        "ign": "Rx",
-        "id": "local1797322919115716"
+        "ign": "superegorka",
+        "id": "local1797322116756554"
       }
     ],
-    "coach": "TEZET"
+    "coach": "Pluto"
   },
   "away": {
-    "teamId": "TEC",
-    "name": "TITAN ESPORTS CLUB",
-    "short": "TEC",
+    "teamId": "BTR",
+    "name": "BIGETRON BY VITALITY",
+    "short": "BTR",
     "score": 0,
     "lineup": [
       {
         "role": "EXP LANER",
-        "ign": "Alpho",
-        "id": "local1797322815711554"
+        "ign": "Shogun",
+        "id": "local1798684390862578"
       },
       {
         "role": "JUNGLER",
-        "ign": "Throwboy",
-        "id": "local1797322817155694"
+        "ign": "Nnael",
+        "id": "local1798684391393397"
       },
       {
         "role": "MID LANER",
-        "ign": "Quanok",
-        "id": "local1797322817862557"
+        "ign": "Morenooo",
+        "id": "local1798684391925946"
       },
       {
         "role": "ROAMER",
-        "ign": "boro",
-        "id": "local1797322818827862"
+        "ign": "Finn",
+        "id": "local1798684392465823"
       },
       {
         "role": "GOLD LANER",
-        "ign": "Carvi",
-        "id": "local1797322819327557"
+        "ign": "EMANN",
+        "id": "local1798684393009715"
       }
     ],
-    "coach": "Youngin"
+    "coach": "K dot"
   },
   "series": "BO5",
-  "game": 1,
-  "match": 2,
+  "game": 4,
+  "match": 1,
   "swapped": false,
   "official": true,
   "week": 8,
@@ -82,7 +82,7 @@
     "Thea"
   ],
   "casters": [
-    "None",
+    "Qwerty",
     "Athena",
     "Santie"
   ],
@@ -91,26 +91,26 @@
     "Naisou",
     "Renmar"
   ],
-  "countdownLabel": "SHOW RESUMES IN",
+  "countdownLabel": "SHOW STARTS IN",
   "goodbyeLabel": "SEE YOU TOMORROW",
   "timer": {
     "running": true,
-    "endAt": 1797682322520,
-    "remaining": 6966
+    "endAt": 1798705131530,
+    "remaining": 9600
   },
   "todayMatches": [
     {
-      "team1Id": "SGP",
-      "team1Name": "SAIGON PANTHOM",
-      "team1Short": "SGP",
-      "team2Id": "LEON",
-      "team2Name": "LEON ESPORTS TH",
-      "team2Short": "LEON",
+      "team1Id": "ARV",
+      "team1Name": "AUREVIA TEAM",
+      "team1Short": "ARV",
+      "team2Id": "BTR",
+      "team2Name": "BIGETRON BY VITALITY",
+      "team2Short": "BTR",
       "score1": 3,
       "score2": 0,
       "vsDisplay": "3 - 0",
       "time": "4:15 PM",
-      "matchLabel": "cross-group semifinal 1",
+      "matchLabel": "Match 1",
       "series": "BO5",
       "group": "",
       "stageLabel": "",
@@ -121,17 +121,17 @@
       "narrativeText": "Test narative"
     },
     {
-      "team1Id": "FUT",
-      "team1Name": "FUT ESPORTS",
-      "team1Short": "FUT",
-      "team2Id": "TEC",
-      "team2Name": "TITAN ESPORTS CLUB",
-      "team2Short": "TEC",
-      "score1": 0,
+      "team1Id": "10973",
+      "team1Name": "Team Falcons",
+      "team1Short": "FLCN",
+      "team2Id": "TS",
+      "team2Name": "TEAM SPIRIT",
+      "team2Short": "TS",
+      "score1": 1,
       "score2": 0,
-      "vsDisplay": "VS",
+      "vsDisplay": "1 - 0",
       "time": "8:25 PM",
-      "matchLabel": "cross-group semifinal 2",
+      "matchLabel": "Match 2",
       "series": "BO5",
       "group": "",
       "groupOn": false,
@@ -141,33 +141,33 @@
       "narrativeText": "test"
     },
     {
-      "team1Id": "TEN",
-      "team1Name": "TENACITY",
-      "team1Short": "TEN",
-      "team2Id": "DFYG",
-      "team2Name": "DIANFENGYAOGUAI",
-      "team2Short": "DFYG",
+      "team1Id": "VGR",
+      "team1Name": "VIGOR APEX",
+      "team1Short": "VGR",
+      "team2Id": "MGLZ",
+      "team2Name": "THE MONGOLZ",
+      "team2Short": "MGLZ",
       "score1": 0,
       "score2": 1,
       "vsDisplay": "0 - 1",
       "time": "4:10 PM",
-      "matchLabel": "MATCH 13",
+      "matchLabel": "Match 3",
       "series": "BO1",
       "group": "",
       "labelManual": true
     },
     {
-      "team1Id": "FUT",
-      "team1Name": "FUT ESPORTS",
-      "team1Short": "FUT",
-      "team2Id": "LEON",
-      "team2Name": "LEON ESPORTS TH",
-      "team2Short": "LEON",
+      "team1Id": "10845",
+      "team1Name": "Aurora Gaming PH",
+      "team1Short": "RORA",
+      "team2Id": "FLCM",
+      "team2Name": "TEAM FALCONS MENA",
+      "team2Short": "FLCM",
       "score1": 1,
       "score2": 0,
       "vsDisplay": "1 - 0",
       "time": "5:10 PM",
-      "matchLabel": "MATCH 14",
+      "matchLabel": "Match 4",
       "series": "BO1",
       "group": "",
       "narrativeOn": false,
@@ -271,15 +271,15 @@
   ],
   "tomorrowMatches": [
     {
-      "team1Id": "",
-      "team1Name": "",
-      "team1Short": "",
-      "team2Id": "",
-      "team2Name": "",
-      "team2Short": "",
+      "team1Id": "10845",
+      "team1Name": "Aurora Gaming PH",
+      "team1Short": "RORA",
+      "team2Id": "AUR",
+      "team2Name": "AURORA GAMING TR",
+      "team2Short": "AUR",
       "vsDisplay": "VS",
       "time": "2:10 PM",
-      "matchLabel": "KOL SHowmatch",
+      "matchLabel": "MATCH 1",
       "stageLabel": "",
       "series": "BO3",
       "labelManual": true,
@@ -288,15 +288,15 @@
       "narrativeText": ""
     },
     {
-      "team1Id": "",
-      "team1Name": "",
-      "team1Short": "",
-      "team2Id": "",
-      "team2Name": "",
-      "team2Short": "",
+      "team1Id": "BTR",
+      "team1Name": "BIGETRON BY VITALITY",
+      "team1Short": "BTR",
+      "team2Id": "DMX",
+      "team2Name": "DREAMMAX ESPORTS",
+      "team2Short": "DMX",
       "vsDisplay": "VS",
       "time": "6:20 PM",
-      "matchLabel": "match 1",
+      "matchLabel": "match 2",
       "series": "BO5",
       "labelManual": true,
       "narrativeOn": false,
@@ -304,17 +304,31 @@
       "narrativeText": "test"
     },
     {
-      "team1Id": "",
-      "team1Name": "",
-      "team1Short": "",
-      "team2Id": "",
-      "team2Name": "",
-      "team2Short": "",
+      "team1Id": "FCON",
+      "team1Name": "FALCON ESPORTS",
+      "team1Short": "FCON",
+      "team2Id": "FUT",
+      "team2Name": "FUT ESPORTS",
+      "team2Short": "FUT",
       "vsDisplay": "VS",
-      "time": "",
-      "matchLabel": "match 2",
+      "time": "7:30 PM",
+      "matchLabel": "match 3",
       "labelManual": true,
-      "series": "BO5"
+      "series": "BO5",
+      "narrativeOn": false,
+      "narrativeType": "Royal Derby",
+      "narrativeText": ""
+    },
+    {
+      "team1Id": "NAVI",
+      "team1Name": "NAVI",
+      "team1Short": "NAVI",
+      "team2Id": "SRG",
+      "team2Name": "SELANGOR RED GIANTS",
+      "team2Short": "SRG",
+      "vsDisplay": "VS",
+      "time": "9:30 PM",
+      "matchLabel": "MATCH 28"
     },
     {
       "team1Id": "",
@@ -325,7 +339,7 @@
       "team2Short": "",
       "vsDisplay": "VS",
       "time": "",
-      "matchLabel": "MATCH 4"
+      "matchLabel": "MATCH 29"
     },
     {
       "team1Id": "",
@@ -336,7 +350,7 @@
       "team2Short": "",
       "vsDisplay": "VS",
       "time": "",
-      "matchLabel": "MATCH 5"
+      "matchLabel": "MATCH 30"
     },
     {
       "team1Id": "",
@@ -347,7 +361,7 @@
       "team2Short": "",
       "vsDisplay": "VS",
       "time": "",
-      "matchLabel": "MATCH 6"
+      "matchLabel": "MATCH 31"
     },
     {
       "team1Id": "",
@@ -358,40 +372,7 @@
       "team2Short": "",
       "vsDisplay": "VS",
       "time": "",
-      "matchLabel": "MATCH 7"
-    },
-    {
-      "team1Id": "",
-      "team1Name": "",
-      "team1Short": "",
-      "team2Id": "",
-      "team2Name": "",
-      "team2Short": "",
-      "vsDisplay": "VS",
-      "time": "",
-      "matchLabel": "MATCH 8"
-    },
-    {
-      "team1Id": "",
-      "team1Name": "",
-      "team1Short": "",
-      "team2Id": "",
-      "team2Name": "",
-      "team2Short": "",
-      "vsDisplay": "VS",
-      "time": "",
-      "matchLabel": "MATCH 9"
-    },
-    {
-      "team1Id": "",
-      "team1Name": "",
-      "team1Short": "",
-      "team2Id": "",
-      "team2Name": "",
-      "team2Short": "",
-      "vsDisplay": "VS",
-      "time": "",
-      "matchLabel": "MATCH 10"
+      "matchLabel": "MATCH 32"
     }
   ],
   "panel": [
@@ -399,23 +380,23 @@
     "Brigida",
     "Midnight"
   ],
-  "stage": "WILD CARD",
-  "todayMatchCount": 2,
-  "tomorrowMatchCount": 3,
+  "stage": "SWISS STAGE",
+  "todayMatchCount": 8,
+  "tomorrowMatchCount": 8,
   "timezone": "GMT+8",
   "predictions": [
-    "",
     "1-0",
-    "1-0"
+    "0-1",
+    "0-1"
   ],
   "bugTimer": {
     "running": true,
-    "endAt": 1797487235246,
-    "remaining": 9600
+    "endAt": 1798711922592,
+    "remaining": 900
   },
   "tomorrowSeries": "BO1",
   "todayTitle": "GROUP B",
-  "tomorrowTitle": "CROSS-GROUP SEMIFINAL",
+  "tomorrowTitle": "DAY 2",
   "comingUpText": "COMING UP",
   "todaySlides": [
     {
@@ -594,7 +575,7 @@
     ]
   },
   "casterHandles": [
-    "",
+    "casterqwerty",
     "athenarikaph",
     "santiemagcalas"
   ],
