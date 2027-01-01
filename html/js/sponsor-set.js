@@ -1,5 +1,5 @@
-/* html/js/sponsor-set.js — which sponsor set (country feed) this page shows: MAIN | ID | MY | PH | TH.
-   Taken from the page URL (?set=ID). With no ?set the default follows the Server Mode (Settings -> Server Mode):
+/* html/js/sponsor-set.js — which sponsor set (country feed) this page shows: MAIN | TR | MY | PH | TH.
+   Taken from the page URL (?set=TR). With no ?set the default follows the Server Mode (Settings -> Server Mode):
    MAIN mode -> MAIN, REBROADCAST mode -> PH (the one set the Sponsors tab edits in REBROADCAST, so rebroadcast overlays never show the
    main broadcast's sponsors). Anything unknown falls back to the default. The mode is read once on page load (synchronous, like theme-apply.js,
    so every later script already knows the set) — a mode switch applies on the next page load.
@@ -7,9 +7,10 @@
    One browser source per country, e.g.  /html/postgame.html?set=MY  and  /html/ingame.html?set=MY
    (each set has its own logos in assets/sponsor/<SET>/ and its own categories/order edited in the dashboard's Sponsors tab). */
 (function () {
-  var SETS = ['MAIN', 'ID', 'MY', 'PH', 'TH'];
+  var SETS = ['MAIN', 'TR', 'MY', 'PH', 'TH'];
   var q = '';
   try { q = (new URLSearchParams(location.search).get('set') || '').toUpperCase(); } catch (e) {}
+  if (q === 'ID') q = 'TR';   /* the TR set used to be called ID — old browser-source URLs keep working */
   var name = SETS.indexOf(q) !== -1 ? q : '';
   /* Rebroadcast-only pages (Fullscreen, Lower Thirds, Heatmap 1/2, Live Comments) ALWAYS use PH — whatever the server mode or ?set says. */
   if (/\/(Fullscreen|LowerThirds|heatmap2?|livecomments)\.html$/i.test(location.pathname)) name = 'PH';
@@ -25,7 +26,7 @@
   window.SponsorSet = {
     sets: SETS,
     name: name,
-    /* "?set=ID" for a URL with no query yet, "&set=ID" when appended (pass true) */
+    /* "?set=TR" for a URL with no query yet, "&set=TR" when appended (pass true) */
     qs: function (append) { return (append ? '&' : '?') + 'set=' + name; },
   };
 })();

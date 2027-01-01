@@ -1,11 +1,53 @@
-/* ── First item priority "eventer" overlay — M8 art ──
-   assets/overlay/M8/Ingame/m8_firstitem_left.png (home: flat edge on the screen's left, circle on the right) and
-   m8_firstitem_right.png (away: mirror-drawn, flat edge on the right, circle on the left). 377x106 each; the opaque band
-   is y 6..98, so the art sits 7px above the player card so its top/bottom edges line up with the card's.
-   It covers the card and slides in from the outer screen edge. The item icon goes in the art's grey ring. */
-const FIP_W = 377, FIP_H = 106, FIP_TOP_OFFSET = 7;
-const FIP_CIRCLE = { home: { cx: 320, cy: 56.5 }, away: { cx: 57, cy: 56.5 } };   /* ring centres, measured off the art */
-const FIP_ICON_D = 68;
+/* ── First item priority "eventer" overlay ──
+   M8 card: laid out from the PSD "M8_KO-FIRST ITEM" (L = home, R = away): 520x90 on the player-card slot (top 345 + 90n), outer edge flush with the
+   screen: gold role glyph, "FIRST ITEM / PRIORITY", the item. Same backing, item tile, animation and timing as the M8 Trinity card, so it uses that
+   card's files (M8 Ingame/TRINITY/) and its .tr8-* CSS + tr8Paint() from overlay-trinity.js; own art: M8 Ingame/FIRST ITEM/. */
+const FI8_DIR = 'assets/overlay/M8/Ingame/M8%20Ingame/FIRST%20ITEM/M8_FIRSTITEM_';
+const FI8 = { home: { clip: 0, role: 7, title: 86, text: 87, tile: 383 }, away: { clip: 1400, role: 450, title: 153, text: 237, tile: 33 } };
+function buildItemM8(i) {
+  const side = i <= 5 ? 'home' : 'away', g = FI8[side], pos = (i - 1) % 5;
+  const clip = document.createElement('div');
+  clip.className = 'tr8-clip ' + side;
+  clip.id = `fip-evt-${i}`;
+  clip.style.left = g.clip + 'px';
+  clip.style.top = (345 + pos * 90) + 'px';
+  const put = (el, cls, x, y, d, xd) => { el.className = 'tr8-e ' + cls; el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.setProperty('--d', d + 'ms'); el.style.setProperty('--xd', xd + 'ms'); clip.appendChild(el); return el; };
+  put(icM8Img('', TR8_DIR + 'BG.png'), 'tr8-bg', 0, 0, 0, 130);
+  const role = put(document.createElement('div'), 'fi8-role', g.role, 14, 130, 80);
+  role.style.backgroundImage = 'url(' + FI8_DIR + 'ROLES.png)';
+  role.style.backgroundPosition = '0 ' + (-63 * pos) + 'px';
+  put(icM8Img('', FI8_DIR + 'TITLE.png'), 'fi8-title', g.title, 14, 200, 50);
+  put(icM8Img('', FI8_DIR + 'TEXT.png'), 'fi8-text', g.text, 55, 260, 50);
+  const tile = put(document.createElement('div'), 'tr8-tile', g.tile, 0, 340, 0);
+  const cv = ib8Canvas('', 105, 90, 0, 0); tile.appendChild(cv);
+  const shine = document.createElement('div'); shine.className = 'tr8-shine';
+  const sheen = document.createElement('div'); sheen.className = 'evt-sheen'; shine.appendChild(sheen); tile.appendChild(shine);
+  document.getElementById('scene').insertBefore(clip, document.getElementById('player-ui-overlay'));
+  itemRefs[i] = { clip, cv, sheen };
+  tr8Art();
+}
+function triggerItemM8(i, itemId) {
+  const btn = document.querySelector(`.item-debug-btn[data-player="${i}"]`);
+  if (btn) btn.disabled = true;
+  const { clip, cv, sheen } = itemRefs[i];
+  let done = false, guard;
+  const cleanup = () => {
+    if (done) return; done = true;
+    clearTimeout(guard);
+    clip.classList.remove('tr8-in'); clip.style.display = 'none'; sheen.classList.remove('sweep');
+    isPlayingItem[i] = false;
+    if (btn) btn.disabled = false;
+    playNextQueued(i);
+  };
+  guard = setTimeout(cleanup, 5000);
+  Promise.race([tr8Paint(cv, itemId), new Promise(r => setTimeout(r, 600))]).then(() => {     /* item painted before the first frame */
+    if (done) return;
+    clip.style.display = 'block';
+    requestAnimationFrame(() => requestAnimationFrame(() => clip.classList.add('tr8-in')));
+    setTimeout(() => { if (!done) sheen.classList.add('sweep'); }, 850);
+    setTimeout(() => { if (done) return; clip.classList.remove('tr8-in'); setTimeout(cleanup, 430); }, 2800);
+  });
+}
 /* MCT (data-theme-name="mct"): FIRST_ITEM_PRIORITY_LEFT.png (388x90, the user's container — navy role block left, wave middle, navy item disc at the
    rounded end) = HOME art; away = the same image flipped horizontally and every box mirrored (x' = 388 - x - w). Placements are the user's design
    boxes: role 0,0 95x90 · "FIRST ITEM PRIORITY" 96,5 204x35 · player IGN 96,44 204x45 · item 302,2 85x84. Sits exactly on the player-card slot. */
@@ -83,43 +125,8 @@ function fipFitName(sp, max, top) {
 }
 
 function buildItemOverlay(i) {
-  if (FIP_MCT) { buildItemOverlayMct(i); return; }
-  const side = i <= 5 ? 'home' : 'away';
-  const pos  = i <= 5 ? i - 1 : i - 6;
-
-  const clip = document.createElement('div');
-  clip.className = 'fip2-clip ' + side;
-  clip.id = `fip-evt-${i}`;
-  clip.style.left = (side === 'home' ? 0 : 1920 - FIP_W) + 'px';
-  clip.style.top  = (346 + pos * 90 - FIP_TOP_OFFSET) + 'px';
-
-  const card = document.createElement('div');
-  card.className = 'fip2-card';
-
-  const bg = document.createElement('img');
-  bg.className = 'fip2-bg';
-  bg.src = 'assets/overlay/M8/Ingame/m8_firstitem_' + (side === 'home' ? 'left' : 'right') + '.png';
-  bg.alt = '';
-
-  const c = FIP_CIRCLE[side];
-  const itemBox = document.createElement('div');
-  itemBox.className = 'fip2-item';
-  itemBox.style.left = (c.cx - FIP_ICON_D / 2) + 'px';
-  itemBox.style.top  = (c.cy - FIP_ICON_D / 2) + 'px';
-  const itemIcon = document.createElement('img');
-  itemIcon.className = 'fip2-icon';
-  itemIcon.alt = '';
-  const sheen = document.createElement('div');
-  sheen.className = 'evt-sheen';
-  itemBox.appendChild(itemIcon);
-  itemBox.appendChild(sheen);
-
-  card.appendChild(bg);
-  card.appendChild(itemBox);
-  clip.appendChild(card);
-  document.getElementById('scene').insertBefore(clip, document.getElementById('player-ui-overlay'));
-
-  itemRefs[i] = { clip, itemIcon, sheen };
+  if (FIP_MCT) buildItemOverlayMct(i);
+  else buildItemM8(i);
 }
 
 function resetItem(i) {
@@ -143,6 +150,7 @@ function getFirstItemData(player) {
 function triggerItem(i, itemId, timeStr, core) {
   if (isPlayingItem[i]) return;
   isPlayingItem[i] = true;
+  if (!FIP_MCT) { triggerItemM8(i, itemId); return; }
   const btn = document.querySelector(`.item-debug-btn[data-player="${i}"]`);
   if (btn) btn.disabled = true;
   const { clip, itemIcon, sheen, nameTxt, labelTxt } = itemRefs[i];

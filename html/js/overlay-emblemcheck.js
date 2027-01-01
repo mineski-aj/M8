@@ -196,87 +196,111 @@ function eccMctUpdate(data) {
   }
 }
 
-/* ── M8 theme: Emblem panel (assets/overlay/M8/Ingame/M8 Ingame/EMBLEM BUILD/ + ITEM BUILD/ shared bits) ─────────
-   Same data as MCT; design laid out from M8_EMBLEM_BUILD_GUIDE.png (panel box x 629..1289, y 727..1080; coordinates are
-   guide minus 629,727). Reuses the Item Build helpers/classes (.ic8-*) from overlay-itemcheck.js. */
-const ECC_M8     = IC_M8;
-const ECC_M8_DIR = '/assets/overlay/M8/Ingame/M8%20Ingame/EMBLEM%20BUILD/';
-/* circle lefts, home side (outer→inner: talents 1,2,3 then the main emblem); away = 660 - left - 41 */
-const ECC_M8_HOME_X = { sub: [34, 79, 123], main: 197 };
-const ECC_M8_HERO_X = { home: 253, away: 364 };
-const ECC_M8_SEP_X  = { home: 182, away: 471 };
+/* ── M8 theme: Emblem strip (assets/overlay/M8/Ingame/M8 Ingame/EMBLEM BUILD/) ─────────
+   Laid out from m8_ingame_emblem_guide.png (PSD "M8_KO-C003 IN GAME EMBLEM"): ten 174px cards along the bottom of the screen, each side in
+   lane order EXP → GOLD, over a full-width fade. y values below are guide y minus 810. Per card: role glyph, IGN, hero, and four icons:
+   big = core talent (tier 3), small = tier 1, tier 2, emblem set (tier = 2nd-last digit of the talent id: 7[3]1, 12[3]1).
+   Heroes / icons are painted once into canvases (mask, disc and ring baked in), so only opacity / transform move. CSS: ".eb8-*". */
+const ECC_M8   = IC_M8;
+const EB8_DIR  = '/assets/overlay/M8/Ingame/M8%20Ingame/EMBLEM%20BUILD/M8_EMBLEM_';
+const EB8_X    = { home: [19, 203, 386, 570, 753], away: [994, 1178, 1361, 1545, 1728] };
+const EB8_NAME_W = 138, EB8_NAME_PX = 17, EB8_NAME_SX = 0.71;   /* guide: Panchang Semibold 17px squeezed to 71% */
+const eb8Art = ECC_M8 ? Promise.all(['HERO_MASK', 'SLOT_BIG', 'RING_BIG', 'SLOT_SMALL', 'RING_SMALL'].map(f => ib8Load(EB8_DIR + f + '.png'))) : null;
 
-function eccM8BuildRow(r) {
-  const row = document.createElement('div');
-  row.className = 'ic8-row';
-  row.style.top = (IC_M8_ROW_TOP + r * IC_M8_PITCH) + 'px';
-  row.style.setProperty('--d',  (200 + r * 80) + 'ms');
-  row.style.setProperty('--xd', (r * 40) + 'ms');
-  const refs = { home: {}, away: {} };
-  ['home', 'away'].forEach(side => {
-    const sep = icM8Img('ic8-sep ic8-' + side, IC_M8_DIR + 'SEPARATOR.png');
-    sep.style.left = ECC_M8_SEP_X[side] + 'px';
-    row.appendChild(sep);
-    const hero = icM8Img('ic8-hero ic8-' + side);
-    hero.style.left = ECC_M8_HERO_X[side] + 'px';
-    hero.onerror = () => { hero.onerror = null; hero.removeAttribute('src'); };
-    row.appendChild(hero);
-    refs[side].hero = hero;
-    const mir = x => side === 'home' ? x : 660 - x - 41;
-    const mk = (x, delay) => {
-      const slot = icM8Img('ic8-slot', IC_M8_DIR + 'EMPTY_ITEMSLOT.png');
-      slot.style.left = mir(x) + 'px'; slot.style.top = IC_M8_ITEM_DY + 'px'; slot.style.setProperty('--id', delay + 'ms');
-      row.appendChild(slot);
-      const im = icM8Img('ic8-item');
-      im.style.left = mir(x) + 'px'; im.style.top = IC_M8_ITEM_DY + 'px'; im.style.setProperty('--id', delay + 'ms');
-      im.onerror = () => { im.onerror = null; im.removeAttribute('src'); im.style.visibility = 'hidden'; };
-      row.appendChild(im);
-      return im;
-    };
-    refs[side].main = mk(ECC_M8_HOME_X.main, 260);                 /* nearest the hero first, then outward */
-    refs[side].subs = [mk(ECC_M8_HOME_X.sub[0], 380), mk(ECC_M8_HOME_X.sub[1], 340), mk(ECC_M8_HOME_X.sub[2], 300)];
-  });
-  return { row, refs };
+/* where the face sits in assets/hero/post/<id>_POST_HERO.webp, % of the picture width (index 0 = hero 1; a newer hero = 50, add it here) */
+const EB8_FACE_X = [
+  44,50,51,52,45,53,56,53,47,49,50,50,47,47,50,55,54,48,52,46,50,44,40,44,40,53,46,46,57,52,46,51,59,
+  55,56,46,50,55,55,53,55,46,50,46,55,55,41,50,51,47,51,51,52,47,51,43,49,56,49,51,47,46,58,49,47,56,
+  52,44,50,45,48,45,51,45,58,54,46,52,55,57,50,54,52,55,46,49,39,54,52,48,52,45,48,48,48,44,47,47,52,
+  46,52,46,51,50,54,45,52,44,51,51,55,57,52,42,52,54,48,42,47,49,49,54,46,49,57,47,52,44,40,46,52,44,
+  61];
+
+/* paint a hero / icon canvas; for a hero the last argument is its face position (%); same rules as ib8Paint: newest request wins, a change while on air eases in */
+function eb8Paint(cv, kind, url, zoom) {
+  const key = url || 'empty';
+  if (cv.dataset.u === key) return cv._job || null;
+  cv.dataset.u = key;
+  const live = cv._painted && document.getElementById('emblem-check-overlay').classList.contains('ecc-in');
+  return (cv._job = Promise.all([eb8Art, url ? ib8Load(url) : null]).then(([art, pic]) => {
+    if (cv.dataset.u !== key) return;
+    const g = cv.getContext('2d'), w = cv.width, h = cv.height;
+    g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, w, h); g.imageSmoothingQuality = 'high';
+    if (kind === 'hero') {
+      if (pic) {
+        /* 226x130 photo scaled to 305x175: fills the window, face centred left-right, lifted so the icons stay below it */
+        const pw = 305, ph = 175, x = Math.min(0, Math.max(w - pw, w / 2 - pw * (zoom || 50) / 100));
+        g.drawImage(pic, x, -17, pw, ph);
+        g.globalCompositeOperation = 'destination-in'; if (art[0]) g.drawImage(art[0], 0, 0);
+      }
+    } else {
+      const big = kind === 'big', disc = art[big ? 1 : 3], ring = art[big ? 2 : 4];
+      if (disc) g.drawImage(disc, 0, 0);
+      if (pic) {
+        const s = (big ? 64 : 34) * (zoom || 1);
+        g.save(); g.beginPath(); g.arc(w / 2, h / 2, big ? 31 : 16.5, 0, Math.PI * 2); g.clip();
+        g.drawImage(pic, (w - s) / 2, (h - s) / 2, s, s); g.restore();
+      }
+      if (ring) g.drawImage(ring, 0, 0);
+    }
+    cv._painted = true;
+    if (live && cv.animate) cv.animate([{ opacity: .15, transform: 'scale(.9)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.22,1,.36,1)' });
+  }));
+}
+
+/* IGN: a long one shrinks to 13px, then squeezes further sideways; measured on a canvas (the panel may still be display:none) */
+const eb8Ctx = document.createElement('canvas').getContext('2d');
+function eb8FitName(el, name) {
+  const key = name + '|' + (document.fonts && document.fonts.check("600 16px 'Panchang'") ? 1 : 0);
+  if (el.dataset.k === key) return;
+  el.dataset.k = key; el.textContent = name;
+  eb8Ctx.font = "600 100px 'Panchang'";
+  const w1 = eb8Ctx.measureText(name).width / 100;
+  const px = w1 ? Math.max(13, Math.min(EB8_NAME_PX, EB8_NAME_W / (w1 * EB8_NAME_SX))) : EB8_NAME_PX;
+  el.style.fontSize = px + 'px';
+  el.style.transform = 'scaleX(' + (w1 ? Math.min(EB8_NAME_SX, EB8_NAME_W / (w1 * px)) : EB8_NAME_SX) + ')';
 }
 
 function eccM8BuildPanel(overlay) {
-  const add = (cls, file, x, y, dir) => {
-    const im = icM8Img(cls, (dir || ECC_M8_DIR) + file);
-    im.style.left = x + 'px'; im.style.top = y + 'px';
-    overlay.appendChild(im); return im;
-  };
-  add('ic8-container', 'M8_EMBLEM_CONTAINER.png', 0, 53);
-  add('ic8-header', 'M8_INGAME_EMBLEM_HEADERBOX.png', 145, 0);
-  add('ic8-headtext', 'M8_INGAME_EMBLEMTEXT.png', 179, 23);
-  icM8AddGleam(overlay, 'M8_INGAME_EMBLEMTEXT.png', 179, 23, 303, 30);
-  const g = overlay.querySelector('.ic8-gleam'); g.style.webkitMaskImage = g.style.maskImage = 'url(' + ECC_M8_DIR + 'M8_INGAME_EMBLEMTEXT.png)';
-  for (let r = 0; r < 5; r++) {
-    const b = eccM8BuildRow(r);
-    overlay.appendChild(b.row);
-    eccRefs['m' + r] = b.refs;
-  }
-  add('ic8-roles', 'M8_ITEMBUILD_ROLES.png', 299, 67, IC_M8_DIR);
+  const add = (el, x, y, d, xd) => { el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.setProperty('--d', d + 'ms'); el.style.setProperty('--xd', xd + 'ms'); overlay.appendChild(el); return el; };
+  add(icM8Img('eb8-e eb8-base', EB8_DIR + 'BASE.png'), 0, 0, 0, 190);
+  add(icM8Img('eb8-e eb8-mark', EB8_DIR + 'MARK.png'), 942, 133, 120, 150);
+  ['home', 'away'].forEach(side => EB8_X[side].forEach((x, k) => {
+    const c = side === 'home' ? 4 - k : k;                 /* 0 = next to the centre: in = centre outwards, out = back towards the centre */
+    const d = 120 + c * 50, xd = (4 - c) * 24;
+    const R = eccRefs[side + k] = {};
+    R.hero = add(ib8Canvas('eb8-e eb8-card', 174, 162, 0, 0), x, 74, d, xd);
+    add(icM8Img('eb8-e eb8-card', EB8_DIR + 'NAMEBAR.png'), x, 50, d, xd);
+    const role = document.createElement('div'); role.className = 'eb8-e eb8-card eb8-role';
+    role.style.backgroundImage = 'url(' + EB8_DIR + 'ROLES.png)'; role.style.backgroundPosition = '0 ' + (-20 * k) + 'px';
+    add(role, x + 6, 51, d + 60, xd);
+    const nm = document.createElement('div'); nm.className = 'eb8-e eb8-card eb8-name';
+    R.name = document.createElement('span'); nm.appendChild(R.name); add(nm, x + 32, 49, d + 90, xd);
+    R.big = add(ib8Canvas('eb8-e eb8-pop', 66, 66, 0, 0), x - 1, 180, d + 200, xd);
+    R.small = [66, 103, 139].map((dx, i) => add(ib8Canvas('eb8-e eb8-pop', 36, 36, 0, 0), x + dx, 206, d + 245 + i * 45, xd));
+  }));
 }
 
+/* returns a promise once every picture of this update is painted (used before the entrance) */
 function eccM8Update(data) {
+  const jobs = [];
   for (let i = 1; i <= 10; i++) {
-    const campId = i <= 5 ? 1 : 2, slotIdx = i <= 5 ? i : i - 5;
-    const side = i <= 5 ? 'home' : 'away';
-    const seat = getPlayerByRole(data, campId, slotIdx);
-    const ref = eccRefs['m' + (slotIdx - 1)];
-    if (!seat || !ref) continue;
-    const set = (img, url) => {
-      if (url) { if (img.dataset.u !== url) { img.dataset.u = url; img.src = url; } img.style.visibility = ''; }
-      else { img.removeAttribute('src'); delete img.dataset.u; img.style.visibility = 'hidden'; }
-    };
-    const hero = ref[side].hero;
-    const hu = seat.heroid ? 'assets/hero/post/' + seat.heroid + '_POST_HERO.webp' : null;
-    if (hu) { if (hero.dataset.u !== hu) { hero.dataset.u = hu; hero.src = hu; } } else { hero.removeAttribute('src'); delete hero.dataset.u; }
-    set(ref[side].main, eccRuneUrl(seat.rune_id));
+    const side = i <= 5 ? 'home' : 'away', k = (i - 1) % 5;
+    const seat = getPlayerByRole(data, i <= 5 ? 1 : 2, k + 1), R = eccRefs[side + k];
+    if (!seat || !R) continue;
+    eb8FitName(R.name, String(seat.name || '').toUpperCase());
+    jobs.push(eb8Paint(R.hero, 'hero', seat.heroid ? 'assets/hero/post/' + seat.heroid + '_POST_HERO.webp' : null, EB8_FACE_X[seat.heroid - 1]));
     const rm = seat.rune_map || {};
-    [seat.rune_map_1 || rm['1'], seat.rune_map_2 || rm['2'], seat.rune_map_3 || rm['3']]
-      .forEach((id, k) => set(ref[side].subs[k], eccRuneUrl(id)));
+    const ids = [seat.rune_map_1 || rm['1'], seat.rune_map_2 || rm['2'], seat.rune_map_3 || rm['3']].filter(Boolean).map(String);
+    /* place by tier; an id whose tier is unknown or already taken fills the first free place, so none is ever lost */
+    const t = [null, null, null], rest = [];
+    ids.forEach(id => { const n = Number(id.slice(-2, -1)) - 1; if (n >= 0 && n < 3 && !t[n]) t[n] = id; else rest.push(id); });
+    rest.forEach(id => { const n = t.indexOf(null); if (n >= 0) t[n] = id; });
+    jobs.push(eb8Paint(R.big, 'big', eccRuneUrl(t[2])));
+    jobs.push(eb8Paint(R.small[0], 'small', eccRuneUrl(t[0])));
+    jobs.push(eb8Paint(R.small[1], 'small', eccRuneUrl(t[1])));
+    jobs.push(eb8Paint(R.small[2], 'small', eccRuneUrl(seat.rune_id), 1.45));   /* the set pictures have a wide margin */
   }
+  return Promise.all(jobs);
 }
 
 function eccBuildPanel() {
@@ -354,6 +378,7 @@ async function eccAnimateIn() {
   const overlay = document.getElementById('emblem-check-overlay');
   if (ECC_MCT || ECC_M8) {   /* fill + decode every image first so nothing hitches mid-animation (same as icAnimateIn) */
     if (lastData) eccUpdate(lastData);
+    if (ECC_M8 && lastData) await Promise.race([eccM8Update(lastData), new Promise(r => setTimeout(r, 900))]);   /* every card painted before the first frame */
     await icPreloadImages(overlay, 900);
     if (!eccShouldShow) return;
   }
@@ -362,7 +387,6 @@ async function eccAnimateIn() {
     overlay.classList.add('ecc-in');
   }));
 
-  if (ECC_M8) setTimeout(() => { if (eccShouldShow) icM8PlayGleam(overlay); }, 900);   /* header text gleam, once */
   if (ECC_MCT || ECC_M8) return;   /* MCT's centre emblems are part of the backer art — no bounce */
   if (lastData) eccUpdate(lastData);
 
@@ -382,7 +406,7 @@ function eccAnimateOut() {
   clearTimeout(eccOutTimer);
   eccOutTimer = setTimeout(() => {
     clip.style.display = 'none';
-  }, (ECC_MCT || ECC_M8) ? 750 : 350);
+  }, ECC_M8 ? 520 : ECC_MCT ? 750 : 350);
   /* Resume any kill events that queued up while this panel was blocking
      them (see killEventsBlocked() in overlay-killevents.js). */
   playNextKillEvent();

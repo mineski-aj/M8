@@ -1297,6 +1297,7 @@ const KILL_EVENT_PRIORITIES = {
   'lordslain.webm': 1, 'turtleslain.webm': 1, 'wipedout.webm': 3,
   'lordspawn.webm': 1, 'turtlespawn.webm': 1, 'lordevolve.webm': 1,
   'lordsteal.webm': 1, 'turtlesteal.webm': 1, 'perfectturtle.webm': 1, 'perfectlord.webm': 1,
+  'turtletimer': 1, 'lordtimer': 1,   // test only: 10 s countdown on the M8 Turtle / Lord timer bug (overlay-objbug.js)
 };
 router.get('/overlay/killevent', (req, res) => {
   const video = req.query.video;

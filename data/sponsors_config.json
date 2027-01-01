@@ -46,14 +46,17 @@
           "id": "cat_mxob763h953",
           "name": "Supported by",
           "duration": 5,
-          "logos": [
-            "SAT-White.png",
-            "TEST-White.png"
-          ]
+          "logos": []
         }
       ],
       "hiddenInIngame": [],
       "hiddenInSponsorsPage": [
+        "JOYTIFY.png",
+        "RESERVATIONAI.png",
+        "TODAK-WHITE.png",
+        "1PLAY.png"
+      ],
+      "hiddenInFullscreen": [
         "JOYTIFY.png"
       ],
       "events": {
@@ -78,7 +81,7 @@
       },
       "eventsEnabled": false
     },
-    "ID": {
+    "TR": {
       "categories": [
         {
           "id": "cat_mxoblwh8271",
@@ -119,10 +122,24 @@
           "logos": [
             "RESERVATIONAI.png"
           ]
+        },
+        {
+          "id": "cat_mydbjpdq75",
+          "name": "Turkiye Esports Federation",
+          "duration": 5,
+          "logos": [
+            "TESFED.png"
+          ]
         }
       ],
       "hiddenInIngame": [],
-      "hiddenInSponsorsPage": [],
+      "hiddenInSponsorsPage": [
+        "TESFED.png",
+        "RESERVATIONAI.png",
+        "TODAK-WHITE.png",
+        "1PLAY.png"
+      ],
+      "hiddenInFullscreen": [],
       "events": {
         "firstblood": "",
         "doublekill": "",
@@ -183,6 +200,7 @@
       ],
       "hiddenInIngame": [],
       "hiddenInSponsorsPage": [],
+      "hiddenInFullscreen": [],
       "events": {
         "firstblood": "",
         "doublekill": "",
@@ -242,7 +260,14 @@
         }
       ],
       "hiddenInIngame": [],
-      "hiddenInSponsorsPage": [],
+      "hiddenInSponsorsPage": [
+        "1PLAY.png",
+        "TODAK-WHITE.png",
+        "RESERVATIONAI.png"
+      ],
+      "hiddenInFullscreen": [
+        "RESERVATIONAI.png"
+      ],
       "events": {
         "firstblood": "",
         "doublekill": "",
@@ -293,14 +318,6 @@
           ]
         },
         {
-          "id": "cat_mxoc2la4595",
-          "name": "Official Home Appliances Partner",
-          "duration": 15,
-          "logos": [
-            "TOSHIBA.png"
-          ]
-        },
-        {
           "id": "cat_mxoc2p92631",
           "name": "Official Accomodations Partner",
           "duration": 5,
@@ -309,17 +326,22 @@
           ]
         },
         {
-          "id": "cat_mxoc2xt3267",
-          "name": "Supported by",
+          "id": "cat_mxoc2la4595",
+          "name": "Official Home Appliances Partner",
           "duration": 5,
           "logos": [
-            "SAT-White.png",
-            "TEST-White.png"
+            "TOSHIBA.png"
           ]
         }
       ],
       "hiddenInIngame": [],
-      "hiddenInSponsorsPage": [],
+      "hiddenInFullscreen": [],
+      "hiddenInSponsorsPage": [
+        "TOSHIBA.png",
+        "RESERVATIONAI.png",
+        "TODAK-WHITE.png",
+        "1PLAY.png"
+      ],
       "events": {
         "firstblood": "",
         "doublekill": "",

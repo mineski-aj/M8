@@ -49,6 +49,27 @@ function sbSetImgWithFallback(imgEl, primarySrc, fallbackSrc) {
 
 /* Top-bar art per theme: MCT (data-theme-name="mct", rendered as data-theme="playoffs") has its own bar; everything else uses the M8 bar. */
 function sbIsMct() { return document.documentElement.getAttribute('data-theme-name') === 'mct'; }
+/* M8 bar (guide M8_Ingame_Overlay_Guide.jpg). Every theme that isn't MCT renders it. */
+var SB_M8 = !sbIsMct();
+/* Big cropped team logos on the M8 bar: <TRI>.webp; a team without one falls back to its normal logo. */
+var SB_CROP_DIR = '/assets/overlay/M8/Ingame/M8 Ingame/Swiss Stage Cropped Team Logo/';
+function sbSetLogo(box, tri) {
+  var img = box && box.querySelector('.sb-logo-img');
+  if (!img || !tri || img.dataset.team === tri) return;
+  img.dataset.team = tri;
+  img.style.display = 'none';
+  img.dataset.crop = SB_M8 ? '1' : '';
+  img.classList.remove('sb-logo-plain');
+  img.src = SB_M8 ? SB_CROP_DIR + tri + '.webp' : '/assets/team/logos/' + tri + '.png';
+}
+/* true = a fallback load was started */
+function sbLogoFallback(img) {
+  if (!img.dataset.crop) return false;
+  img.dataset.crop = '';
+  img.classList.add('sb-logo-plain');
+  img.src = '/assets/team/logos/' + img.dataset.team + '.png';
+  return true;
+}
 function sbTopbarSrc() {
   return sbIsMct()
     ? '/assets/overlay/M8/Ingame/mct_topbar.png'
@@ -190,7 +211,7 @@ function sbTopbarSrc() {
   var miTitle = document.createElement('img');
   miTitle.id = 'sb-mi-title';
   miTitle.alt = '';
-  miTitle.src = sbIsMct() ? '/assets/overlay/M8/Ingame/mct_logo.png' : '/assets/overlay/M8/Ingame/m8_wildcardtitle.png';
+  if (sbIsMct()) miTitle.src = '/assets/overlay/M8/Ingame/mct_logo.png';
   var miWeek = document.createElement('div');
   miWeek.id = 'sb-mi-week';
   var miMatch = document.createElement('div');
@@ -216,10 +237,10 @@ function sbTopbarSrc() {
     '<path d="M19 11a1 1 0 0 0-2 0 5 5 0 0 1-10 0 1 1 0 0 0-2 0 7 7 0 0 0 6 6.92V20H9a1 1 0 0 0 0 2h6a1 1 0 0 0 0-2h-2v-2.08A7 7 0 0 0 19 11z"/>' +
     '</svg><span class="sb-mi-casters-text"></span>';
   overlay.appendChild(miCasters);
-  /* MAIN BROADCAST: no caster names on the scoreboard (hidden unless the server mode is REBROADCAST) */
-  miCasters.style.display = 'none';
+  /* M8: an EMPTY gold plate, always shown (MAIN and REBROADCAST); others overlay the caster names on it, so no text / mic is drawn. MCT: caster names only in REBROADCAST. */
+  if (!SB_M8) miCasters.style.display = 'none';
   /* re-read every 5 s so a mode switch applies without reloading the browser source (both ways) */
-  (function sbServerMode() {
+  if (!SB_M8) (function sbServerMode() {
     fetch('/api/server-mode', { cache: 'no-store' }).then(function (r) { return r.json(); })
       .then(function (d) { miCasters.style.display = (d && d.mode === 'REBROADCAST') ? '' : 'none'; }).catch(function () {});
     setTimeout(sbServerMode, 5000);
@@ -257,7 +278,7 @@ function sbTopbarSrc() {
   var logo1img = document.createElement('img'); logo1img.className = 'sb-logo-img'; logo1img.alt = '';
   logo1img.style.display = 'none';
   logo1img.onload  = function() { this.style.display = 'block'; logo1fb.style.display = 'none'; };
-  logo1img.onerror = function() { this.style.display = 'none';  logo1fb.style.display = ''; };
+  logo1img.onerror = function() { if (sbLogoFallback(this)) return; this.style.display = 'none';  logo1fb.style.display = ''; };
   logo1.appendChild(logo1fb); logo1.appendChild(logo1img);
   overlay.appendChild(logo1);
 
@@ -267,9 +288,26 @@ function sbTopbarSrc() {
   var logo2img = document.createElement('img'); logo2img.className = 'sb-logo-img'; logo2img.alt = '';
   logo2img.style.display = 'none';
   logo2img.onload  = function() { this.style.display = 'block'; logo2fb.style.display = 'none'; };
-  logo2img.onerror = function() { this.style.display = 'none';  logo2fb.style.display = ''; };
+  logo2img.onerror = function() { if (sbLogoFallback(this)) return; this.style.display = 'none';  logo2fb.style.display = ''; };
   logo2.appendChild(logo2fb); logo2.appendChild(logo2img);
   overlay.appendChild(logo2);
+
+  if (SB_M8) {
+    /* logos + their shade sit right on the bar, under every text */
+    var after = bg.nextSibling;
+    [logo1, logo2].forEach(function (l, i) {
+      var shade = document.createElement('img');
+      shade.className = 'sb-logo-shade c' + (i + 1); shade.alt = '';
+      shade.src = '/assets/overlay/M8/Ingame/m8_logoshade.png';
+      overlay.insertBefore(l, after); overlay.insertBefore(shade, after);
+    });
+    /* ranking line under each tricode (Roster tab -> team -> Ranking; blank = nothing) */
+    ['sb-rank-c1', 'sb-rank-c2'].forEach(function (id) { var r = document.createElement('div'); r.id = id; overlay.appendChild(r); });
+    /* "TURTLE ALIVE" / "LORD ALIVE" (only while that objective is on the map; see sbAlive) */
+    var la = document.createElement('div'); la.id = 'sb-lordalive';
+    la.innerHTML = '<img class="sb-al-turtle" src="/assets/overlay/M8/Ingame/m8_turtleicon.png" alt=""><img class="sb-al-lord" src="/assets/overlay/M8/Ingame/m8_lordicon.png" alt=""><span></span>';
+    overlay.appendChild(la);
+  }
 
   /* Insert as first child of scene — always behind every other feature */
   var scene = document.getElementById('scene');
@@ -297,6 +335,7 @@ fetch('/overlay/check-overlays').then(function(r) { return r.json(); }).then(fun
 
 function formatGold(g) {
   if (g < 1000) return String(g);
+  if (SB_M8 && g >= 99950) return Math.round(g / 1000) + 'K';   /* 6 characters would run into the separator */
   return (g / 1000).toFixed(1) + 'K';
 }
 
@@ -387,35 +426,22 @@ registerPollHandler(function(data) {
     t2.style.color = '';
   }
 
-  /* Full team names (M8 top bar) — fall back to the tricode */
+  /* M8 top bar: the big gold text is the tricode */
   [[c1, 'scoreboard-name-c1'], [c2, 'scoreboard-name-c2']].forEach(function(x) {
     var el = document.getElementById(x[1]);
     if (!el || !x[0]) return;
-    var nm = String(x[0].team_name || x[0].team_simple_name || '').toUpperCase();
+    var nm = String((SB_M8 ? x[0].team_simple_name : '') || x[0].team_name || x[0].team_simple_name || '').toUpperCase();
     sbFitTeamName(el, nm);
   });
 
   /* Team logos — only reload when team name changes */
-  var li1 = document.getElementById('sb-logo-c1');
-  var li2 = document.getElementById('sb-logo-c2');
-  if (li1) {
-    var limg1  = li1.querySelector('.sb-logo-img');
-    var lname1 = c1 ? (c1.team_simple_name || '').toUpperCase() : '';
-    if (limg1 && lname1 && limg1.dataset.team !== lname1) {
-      limg1.dataset.team    = lname1;
-      limg1.style.display   = 'none';
-      limg1.src             = '/assets/team/logos/' + lname1 + '.png';
-    }
-  }
-  if (li2) {
-    var limg2  = li2.querySelector('.sb-logo-img');
-    var lname2 = c2 ? (c2.team_simple_name || '').toUpperCase() : '';
-    if (limg2 && lname2 && limg2.dataset.team !== lname2) {
-      limg2.dataset.team    = lname2;
-      limg2.style.display   = 'none';
-      limg2.src             = '/assets/team/logos/' + lname2 + '.png';
-    }
-  }
+  [[c1, 'c1'], [c2, 'c2']].forEach(function (x) {
+    var tri = x[0] ? (x[0].team_simple_name || '').toUpperCase() : '';
+    sbSetLogo(document.getElementById('sb-logo-' + x[1]), tri);
+    var rk = document.getElementById('sb-rank-' + x[1]);
+    if (rk) { var rt = _sbRanks[tri] || ''; if (rk.textContent !== rt) rk.textContent = rt; }
+  });
+  if (SB_M8) sbAliveFeed(data, c1, c2);
 
   var tw1 = document.getElementById('scoreboard-tower-c1');
   var lo1 = document.getElementById('scoreboard-lord-c1');
@@ -446,6 +472,57 @@ registerPollHandler(function(data) {
   if (g2) g2.textContent = c2 ? formatGold(total2) : '';
   sbUpdateGoldLead(total1, total2);
 });
+
+/* ── TURTLE ALIVE / LORD ALIVE (M8, #sb-lordalive) ──
+   Same game rules as overlay-objectivespawn.js, but tracked here per battle, so a new game on a page that was never reloaded starts clean.
+   Turtle: its timer ran down to 0 (or the page loaded during 2:00-6:00 with the timer at 0) until it is killed or its timer starts again;
+   killed after 6:00, or 8:00 reached = gone for the match. A kill clears it at once, before the feed restarts the timer.
+   Lord: first one 120 s after a 6:00-8:00 turtle kill, else at 8:05; from then on up whenever lord_left_time is 0.
+   While a "SPAWNED" card is on air (also from the dashboard's test trigger) the label follows that card. */
+var _sbAl = { id: null, turtle: false, lord: false, shown: null };
+function sbAliveFeed(data, c1, c2) {
+  var s = _sbAl, t = data.game_time || 0, left = data.tortoise_left_time;
+  var kills = ((c1 && c1.kill_tortoise) || 0) + ((c2 && c2.kill_tortoise) || 0);
+  if (s.id !== data.battleid || !t || t < s.t - 5) {       /* new game (or the clock jumped back): forget everything */
+    s.id = data.battleid; s.left = s.kills = null; s.turtle = s.wait = s.gone = false; s.lordAt = null;
+    if (t >= 480) { s.gone = true; s.lordAt = 0; }         /* loaded after the turtle -> Lord change: trust lord_left_time */
+  }
+  s.t = t;
+  if (s.kills != null && kills > s.kills) {
+    s.turtle = false; s.wait = true;
+    if (t > 360 && !s.gone) { s.gone = true; s.lordAt = t + 120; }
+  }
+  s.kills = kills;
+  if (t >= 480 && !s.gone) { s.gone = true; s.lordAt = 485; }
+  if (typeof left === 'number') {
+    if (left > 0) s.turtle = s.wait = false;
+    else if (!s.wait && t && (s.left > 0 || (t >= 120 && t <= 360))) s.turtle = true;
+    s.left = left;
+  }
+  if (s.gone) s.turtle = false;
+  s.lord = s.lordAt != null && t >= s.lordAt && t > 0 && data.lord_left_time === 0;
+  sbAliveDraw();
+}
+function sbAliveDraw() {
+  var la = document.getElementById('sb-lordalive'); if (!la) return;
+  var card = typeof obsCur !== 'undefined' ? obsCur : null, k = card || (_sbAl.lord ? 'lord' : _sbAl.turtle ? 'turtle' : null);
+  if (k === _sbAl.shown) return;
+  _sbAl.shown = k;
+  if (k) { la.classList.toggle('turtle', k === 'turtle'); la.querySelector('span').textContent = k === 'turtle' ? 'TURTLE ALIVE' : 'LORD ALIVE'; }
+  la.classList.toggle('on', !!k);
+}
+if (SB_M8) setInterval(sbAliveDraw, 200);
+
+/* ── Ranking line per tricode (M8) — roster "rank" field, re-read every 30 s ── */
+var _sbRanks = {};
+function sbLoadRanks() {
+  fetch('/api/roster', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+    var m = {}, t = (d && d.teams) || {};
+    Object.keys(t).forEach(function (id) { if (t[id].tag) m[String(t[id].tag).toUpperCase()] = t[id].rank || ''; });
+    _sbRanks = m;
+  }).catch(function () {});
+}
+if (SB_M8) { sbLoadRanks(); setInterval(sbLoadRanks, 30000); }
 
 /* ── Kill score flip animation ── */
 var _sbKillVals = {};
@@ -565,14 +642,17 @@ function sbFitTeamName(el, nm) {
 function sbFitText(el, maxWidth, maxPx) {
   maxPx = maxPx || 13;
   el.style.fontSize = maxPx + 'px';
+  if (SB_M8) el.style.transform = '';
   if (el.scrollWidth <= maxWidth) return;
-  var lo = 6, hi = maxPx;
+  var lo = SB_M8 ? 8 : 6, hi = maxPx;
   while (hi - lo > 0.5) {
     var mid = (lo + hi) / 2;
     el.style.fontSize = mid + 'px';
     if (el.scrollWidth <= maxWidth) lo = mid; else hi = mid;
   }
   el.style.fontSize = lo + 'px';
+  /* M8: never below 8px — squeeze the rest sideways instead of running out of the box */
+  if (SB_M8 && el.scrollWidth > maxWidth) el.style.transform = 'scaleX(' + (maxWidth / el.scrollWidth) + ')';
 }
 
 /* Playoffs match-title line (#sb-mi-week): one line up to 38px; if it won't
@@ -589,6 +669,31 @@ function sbFitStage(el) {
   }
 }
 
+/* M8 stage title: two lines (one word group each), Panchang squeezed to 70% like the PSD; a long stage shrinks as a whole. */
+function sbM8Stage(el, stage) {
+  var w = stage.split(/\s+/).filter(Boolean), best = [stage], bl = 1e9;
+  for (var i = 1; i < w.length; i++) { var a = w.slice(0, i).join(' '), b = w.slice(i).join(' '), L = Math.max(a.length, b.length); if (L < bl) { bl = L; best = [a, b]; } }
+  var key = best.join('|') + '|' + sbNameFontEpoch;
+  if (el.dataset.stg === key) return;
+  el.dataset.stg = key;
+  el.textContent = ''; el.style.fontSize = '';
+  var max = 0;
+  best.forEach(function (t) {
+    var line = document.createElement('div'); line.className = 'sb-stg';
+    var s = document.createElement('span'); s.textContent = t; line.appendChild(s); el.appendChild(line);
+    max = Math.max(max, sbTextW(s));
+  });
+  if (max > 160) el.style.fontSize = (33 * 160 / max) + 'px';
+}
+function sbM8Match(el, text) {
+  var key = text + '|' + sbNameFontEpoch;
+  if (el.dataset.txt === key) return;
+  el.dataset.txt = key;
+  el.innerHTML = '<span></span>'; el.firstChild.textContent = text;
+  var w = sbTextW(el.firstChild);
+  if (w > 165) el.firstChild.style.transform = 'scaleX(' + (0.7 * 165 / w) + ')';
+}
+
 /* Patch/caster box text-fit budget — NOT a plain CSS font-size, because
    sbFitText() above sets an inline font-size on the text span every poll
    tick, and an inline style always beats an inherited value no matter how
@@ -603,7 +708,7 @@ function sbFitStage(el) {
    default 133/279 box widths, then scale proportionally from there. */
 var SB_MI_WIDTH_OFFSET = { patch: 10, casters: 12 };
 var SB_MI_FIT_CONFIG = {
-  patch:   { maxWidth: 98,  maxPx: 11 },
+  patch:   { maxWidth: SB_M8 ? 111 : 98,  maxPx: SB_M8 ? 10 : 11 },
   casters: { maxWidth: 170, maxPx: 11 },
 };
 function sbMiTextBudget(which, containerWidth) {
@@ -639,7 +744,7 @@ function sbRenderBars(container, total, scored, fromRight) {
     if (filled) bar.classList.add('filled');
     bar.src = sbIsMct()
       ? '/assets/overlay/M8/Ingame/mct_score' + (filled ? 'YES' : 'NO') + '.png'
-      : '/assets/overlay/M8/Ingame/m8_score' + (filled ? 'YES' : 'EMPTY') + '.png';
+      : '/assets/overlay/M8/Ingame/m8_pip' + (filled ? 'YES' : 'EMPTY') + '.png';
     container.appendChild(bar);
   }
 }
@@ -668,20 +773,23 @@ function sbPollMatchState() {
       var miLabelEl = document.getElementById('sb-mi-label');
       var miWeek  = document.getElementById('sb-mi-week');
       var miMatch = document.getElementById('sb-mi-match');
-      /* Title line: the current match's stage from the Match Board. "Wild Card" has its
-         own art (m8_wildcardtitle.png); any other stage is set as gold text. */
+      /* Title line: the current match's stage from the Match Board. M8 sets every stage as
+         a two-line silver title (sbM8Stage). */
       var stage  = String(s.stage || 'Wild Card').toUpperCase();
-      var isWild = /WILD\s*CARD/.test(stage);
+      var isWild = !SB_M8 && /WILD\s*CARD/.test(stage);
       var miTitleEl = document.getElementById('sb-mi-title');
       if (miTitleEl) miTitleEl.classList.toggle('on', isWild);
-      if (miWeek) {
+      if (miWeek && SB_M8) sbM8Stage(miWeek, stage);
+      else if (miWeek) {
         miWeek.classList.toggle('hide', isWild);
         if (!isWild) {
           miWeek.textContent = stage || ('WEEK ' + (s.week != null ? s.week : 1) + ' - DAY ' + (s.day != null ? s.day : 1));
           sbFitStage(miWeek);
         }
       }
-      if (miMatch) miMatch.textContent = matchLabelFor(s.match != null ? s.match : 1, s) + ' GAME ' + (s.game  != null ? s.game  : 1);
+      var miMatchText = matchLabelFor(s.match != null ? s.match : 1, s) + ' GAME ' + (s.game  != null ? s.game  : 1);
+      if (miMatch && SB_M8) sbM8Match(miMatch, miMatchText.toUpperCase());
+      else if (miMatch) miMatch.textContent = miMatchText;
 
       /* maxWidth/maxPx come from SB_MI_FIT_CONFIG (see sbFitText above) —
          driven by the saved Patch Box/Caster Box width+fontSize, not
@@ -712,7 +820,7 @@ function sbPollMatchState() {
         var mapLogoImg = document.getElementById('sb-map-logo-img');
         if (mapNameTxt) {
           mapNameTxt.textContent = mapVal.toUpperCase();
-          sbFitText(mapNameTxt, 92, 11);
+          sbFitText(mapNameTxt, 92, SB_M8 ? 10.2 : 11);
         }
         if (mapLogoImg && mapLogoImg.dataset.map !== mapVal) {
           mapLogoImg.dataset.map = mapVal;

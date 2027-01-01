@@ -8,6 +8,7 @@
   <script src="/html/js/event-log-client.js"></script>
   <script src="/html/js/overlay-sse-shim.js"></script>
   <script src="/html/js/m8-post-layout.js"></script>
+  <script src="/html/js/m8-post-rows.js"></script>
   <title>Overlay Dashboard</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -1000,7 +1001,7 @@
         <span id="control-panel-title"></span>
         <div id="ingame-set-btns" style="display:none">
           <button type="button" class="set-btn" data-set="MAIN">Global</button>
-          <button type="button" class="set-btn" data-set="ID">ID</button>
+          <button type="button" class="set-btn" data-set="TR">TR</button>
           <button type="button" class="set-btn" data-set="MY">MY</button>
           <button type="button" class="set-btn" data-set="PH">PH</button>
           <button type="button" class="set-btn" data-set="TH">TH</button>
@@ -3337,10 +3338,10 @@
     previewIframe.style.top  = Math.round((wrap.clientHeight - scaledH) / 2) + 'px';
   }
 
-  /* Ingame country set (Global (key MAIN) / ID / MY / PH): the preview + Open link load ingame.html?set=<SET>, so sponsors etc. match that feed */
+  /* Ingame country set (Global (key MAIN) / TR / MY / PH): the preview + Open link load ingame.html?set=<SET>, so sponsors etc. match that feed */
   var ingameSetBtns = document.getElementById('ingame-set-btns');
   var ingameSet = 'MAIN';
-  try { var _s = (localStorage.getItem('ingameSet') || '').toUpperCase(); if (['MAIN','ID','MY','PH','TH'].indexOf(_s) !== -1) ingameSet = _s; } catch (e) {}
+  try { var _s = (localStorage.getItem('ingameSet') || '').toUpperCase(); if (['MAIN','TR','MY','PH','TH'].indexOf(_s) !== -1) ingameSet = _s; } catch (e) {}
   function ingameSetQs(lead) { return ingameSet === 'MAIN' ? '' : lead + 'set=' + ingameSet; }
   function paintIngameSetBtns() {
     Array.prototype.forEach.call(ingameSetBtns.querySelectorAll('.set-btn'), function (b) { b.classList.toggle('active', b.dataset.set === ingameSet); });
@@ -3543,7 +3544,7 @@
   }
 
 
-  function buildHeatmapControls(body) {
+  function buildHeatmapControls(body, isPost) {
     if (body.children.length) body.appendChild(el('div', 'divider'));
     body.appendChild(el('div', 'features-label', 'Post Heatmap Controls'));
 
@@ -3615,7 +3616,9 @@
     /* MCT: the same Hero / Photo nudge tools as the MVP Scene card (they move #hmm-hero / #hmm-photo in the Edit-tab
        styles, like MVP's #mvm-*); the old cfg.photoOffsetX row is only for the other themes. */
     if (postMct()) {
-      [{ label: 'Hero', selector: '#hmm-hero', fallback: 0, topFallback: 0, file: 'Heatmap' }, { label: 'Photo', selector: '#hmm-photo', fallback: 903, topFallback: 39, file: 'Heatmap' }].forEach(function (n) {
+      (isPost && currentTheme === 'playoffs'   /* M8 Postgame scene: its own positions, its own style bucket */
+        ? [{ label: 'Hero', selector: '#hmm-hero', fallback: -998, topFallback: -54, file: 'mplfs' }, { label: 'Photo', selector: '#hmm-photo', fallback: 0, topFallback: 60, file: 'mplfs' }]
+        : [{ label: 'Hero', selector: '#hmm-hero', fallback: 0, topFallback: 0, file: 'Heatmap' }, { label: 'Photo', selector: '#hmm-photo', fallback: 903, topFallback: 39, file: 'Heatmap' }]).forEach(function (n) {
         var r = el('div', 'pdebug-row');
         r.appendChild(buildNudgeControl(n));
         body.appendChild(r);
@@ -4214,7 +4217,7 @@
   function postMct() { return currentTheme === 'mct' || currentTheme === 'playoffs'; }
   function ingameTrimmed() { return currentTheme === 'mct' || currentTheme === 'playoffs'; }
   function mctFilter(ov, list, keyName, hidden) {
-    return (ingameTrimmed() && ov.id === 'mploverlay7') ? list.filter(function (x) { return hidden.indexOf(x[keyName]) === -1; }) : list;
+    return (ingameTrimmed() && ov.id === 'mploverlay7') ? list.filter(function (x) { return hidden.indexOf(x[keyName]) === -1 || (x[keyName] === 'skypiercer' && currentTheme === 'playoffs'); }) : list;   /* Sky Piercer has an M8 card */
   }
   function buildControlBody(ov) {
     if (_hrmSwapTimer)  { clearInterval(_hrmSwapTimer);  _hrmSwapTimer  = null; }
@@ -4497,7 +4500,8 @@
         if (ct.timerBoxControls && currentTheme === 'playoffs') fr.appendChild(buildTimerBoxControls());
         if (ct.heatmapNudge) {   /* heatmap.html: nudge the hero art and the player photo (◀ ▶ ▲ ▼) — moves #hmm-hero / #hmm-photo in the theme's Heatmap style bucket, live */
           var nd = el('div', 'features-label', 'Heatmap Hero / Photo Nudge'); nd.style.marginTop = '8px'; fr.appendChild(nd);
-          [{ label: 'Hero', selector: '#hmm-hero', fallback: 0, topFallback: 0, file: 'Heatmap' }, { label: 'Photo', selector: '#hmm-photo', fallback: 903, topFallback: 39, file: 'Heatmap' }].forEach(function (n) {
+          var hm8 = currentTheme === 'playoffs';
+          [{ label: 'Hero', selector: '#hmm-hero', fallback: hm8 ? -998 : 0, topFallback: hm8 ? -54 : 0, file: 'Heatmap' }, { label: 'Photo', selector: '#hmm-photo', fallback: hm8 ? 0 : 903, topFallback: hm8 ? 60 : 39, file: 'Heatmap' }].forEach(function (n) {
             var r = el('div', 'pdebug-row'); r.appendChild(buildNudgeControl(n)); fr.appendChild(r);
           });
         }
@@ -4546,13 +4550,14 @@
         ['lvl15',   'Level 15'],
         ['lvl4',    'Level 4'],
         ['item',    'Item Pickup'],
-        ['skypiercer', 'Sky Piercer Stacks'],
-        ['trinity', 'Trinity'],
+        ['skypiercer:10', 'Sky Piercer · 10'], ['skypiercer:40', 'Sky Piercer · 40'], ['skypiercer:80', 'Sky Piercer · 80 MAX'],
+        ['trinity:swift', 'Trinity · Swift'], ['trinity:magic', 'Trinity · Magic'], ['trinity:physical', 'Trinity · Physical'],
+        ['trinity:lifesteal', 'Trinity · Lifesteal'], ['trinity:critical', 'Trinity · Critical'], ['trinity:hybrid', 'Trinity · Hybrid'],
         ['swap',    'Quick Swap'],
         ['conceal', 'Conceal'],
       ].filter(function(opt) {
         /* MCT theme: only the effects that have an MCT look (Level 4, Trinity) */
-        return !ingameTrimmed() || opt[0] === 'lvl4' || opt[0] === 'lvl15' || opt[0] === 'item' || opt[0] === 'swap' || opt[0] === 'trinity';
+        return !ingameTrimmed() || opt[0] === 'lvl4' || opt[0] === 'lvl15' || opt[0] === 'item' || opt[0] === 'swap' || /^trinity/.test(opt[0]) || (/^skypiercer/.test(opt[0]) && currentTheme === 'playoffs');
       }).forEach(function(opt) {
         var o = document.createElement('option');
         o.value = opt[0]; o.textContent = opt[1];
@@ -4598,18 +4603,20 @@
         ['savage.webm',      'Savage'],
         ['lordslain.webm',   'Lord Slain'],
         ['turtleslain.webm', 'Turtle Slain'],
+        ['lordsteal.webm',   'Lord Steal'],
+        ['turtlesteal.webm', 'Turtle Steal'],
+        ['perfectturtle.webm', 'Perfect Turtle'],
         ['wipedout.webm',    'Wipe Out'],
         ['lordspawn.webm',   'Lord Spawn'],
         ['turtlespawn.webm', 'Turtle Spawn'],
-        ['lordsteal.webm',   'Lord Steal (MCT)'],
-        ['turtlesteal.webm', 'Turtle Steal (MCT)'],
-        ['perfectturtle.webm', 'Perfect Turtle (MCT)'],
+        ['turtletimer',      'Turtle Timer (10 s)'],
+        ['lordtimer',        'Lord Timer (10 s)'],
         ['perfectlord.webm', 'Perfect Lord (MCT · no video yet)'],
         ['lordevolve.webm', 'Lord Evolve (MCT · 18:00)'],
       ].filter(function(opt) {
-        /* the steal / perfect events only exist for the MCT theme; Double Kill has no MCT video */
-        if (/steal|perfect|evolve/.test(opt[0])) return currentTheme === 'mct';
-        if (opt[0] === 'doublekill.webm') return currentTheme !== 'mct';
+        /* Perfect Lord / Lord Evolve have no M8 video; Double Kill has no MCT video */
+        if (/perfectlord|evolve/.test(opt[0])) return currentTheme === 'mct';
+        if (opt[0] === 'doublekill.webm' || /timer$/.test(opt[0])) return currentTheme !== 'mct';   /* the timer bugs are M8 only */
         return true;
       }).forEach(function(opt) {
         var o = document.createElement('option');
@@ -4773,7 +4780,7 @@
        buildHeatmapControls below and /api/heatmap-config in
        routes/devapi.js. */
     if (ov.heatmapControls) {
-      buildHeatmapControls(body);
+      buildHeatmapControls(body, ov.id === 'mplfs');
     }
     /* heatmap.html / heatmap2.html live look controls — see buildHeatmapStyleControls. */
     if (ov.heatmapStyleControls) {
@@ -4923,31 +4930,36 @@
 
   /* ── Edit page ─────────────────────────────────────────────── */
   var SB_DEFAULTS = {
-    '#scoreboard-gametime':    { left: 960,  top: 112,  fontSize: 15 },
-    '#scoreboard-kills-c1':   { left: 835,     top: 7,       fontSize: 34 },
-    '#scoreboard-kills-c2':   { left: 1085,    top: 7,       fontSize: 34 },
-    '#scoreboard-tricode-c1': { left: 383,     top: 111,     fontSize: 15 },
-    '#scoreboard-tricode-c2': { left: 1537,    top: 111,     fontSize: 15 },
-    '#scoreboard-name-c1':    { left: 452,     top: 33,      width: 350, fontSize: 25 },
-    '#scoreboard-name-c2':    { left: 1119,    top: 33,      width: 344, fontSize: 25 },
-    '#scoreboard-turtle-c1':  { left: 617,     top: 85,      fontSize: 19 },
-    '#scoreboard-lord-c1':    { left: 697,     top: 85,      fontSize: 19 },
-    '#scoreboard-tower-c1':   { left: 771,     top: 85,      fontSize: 19 },
-    '#scoreboard-gold-c1':    { left: 499,     top: 85,      fontSize: 19 },
-    '#sb-goldlead-c1':        { left: 516,     top: 115,     fontSize: 15 },
-    '#scoreboard-turtle-c2':  { left: 1302,    top: 85,      fontSize: 19 },
-    '#scoreboard-lord-c2':    { left: 1221,    top: 85,      fontSize: 19 },
-    '#scoreboard-tower-c2':   { left: 1146,    top: 85,      fontSize: 19 },
-    '#scoreboard-gold-c2':    { left: 1418,    top: 85,      fontSize: 19 },
-    '#sb-goldlead-c2':        { left: 1400,    top: 115,     fontSize: 15 },
-    '#sb-score-c1':           { left: 825,     top: 73 },
-    '#sb-score-c2':           { left: 1040,    top: 73 },
-    '#sb-sponsor-loop':       { left: 1590,    top: 6  },
-    '#sb-map':                { left: 1786,    top: 101 },
-    '#sb-logo-c1':            { left: 349,     top: 16 },
-    '#sb-logo-c2':            { left: 1500,    top: 18 },
-    '#sb-mi-patch':           { left: 1808,    top: 101, width: 108, height: 24, fontSize: 11 },
-    '#sb-mi-casters':         { left: 1603,    top: 101, width: 182, height: 24, fontSize: 11 },
+    '#scoreboard-gametime':    { left: 960,     top: 103,     fontSize: 18.4 },
+    '#scoreboard-kills-c1':   { left: 824,     top: 5,       fontSize: 45.5 },
+    '#scoreboard-kills-c2':   { left: 1096.5,  top: 5,       fontSize: 45.5 },
+    '#scoreboard-tricode-c1': { left: 419,     top: 90.5,    fontSize: 17.2 },
+    '#scoreboard-tricode-c2': { left: 1502,    top: 90.5,    fontSize: 17.2 },
+    '#sb-rank-c1':            { left: 416.5,   top: 111.5,   fontSize: 9.8 },
+    '#sb-rank-c2':            { left: 1503.5,  top: 111.5,   fontSize: 9.8 },
+    '#scoreboard-name-c1':    { left: 498.5,   top: 30.5,    width: 184, fontSize: 45.5 },
+    '#scoreboard-name-c2':    { left: 1238,    top: 30.5,     width: 184, fontSize: 45.5 },
+    '#scoreboard-turtle-c1':  { left: 644,     top: 87,      fontSize: 18.2 },
+    '#scoreboard-lord-c1':    { left: 720,     top: 87,      fontSize: 18.2 },
+    '#scoreboard-tower-c1':   { left: 786,     top: 87,      fontSize: 18.2 },
+    '#scoreboard-gold-c1':    { left: 533,     top: 87,      fontSize: 18.2 },
+    '#sb-goldlead-c1':        { left: 549,     top: 113.5,   fontSize: 13.6 },
+    '#scoreboard-turtle-c2':  { left: 1275,    top: 87,      fontSize: 18.2 },
+    '#scoreboard-lord-c2':    { left: 1199,    top: 87,      fontSize: 18.2 },
+    '#scoreboard-tower-c2':   { left: 1133,    top: 87,      fontSize: 18.2 },
+    '#scoreboard-gold-c2':    { left: 1388,    top: 87,      fontSize: 18.2 },
+    '#sb-goldlead-c2':        { left: 1370,    top: 113.5,   fontSize: 13.6 },
+    '#sb-score-c1':           { left: 817,     top: 80 },
+    '#sb-score-c2':           { left: 1042,    top: 80 },
+    '#sb-sponsor-loop':       { left: 1797.5,  top: 15 },
+    '#sb-map':                { left: 1786,    top: 91 },
+    '#sb-logo-c1':            { left: 340,     top: 0 },
+    '#sb-logo-c2':            { left: 1418,    top: 0 },
+    '#sb-mi-week':            { left: 1684,    top: 9 },
+    '#sb-mi-match':           { left: 1684,    top: 75 },
+    '#sb-lordalive':          { left: 1704,    top: 118,     fontSize: 10.2 },
+    '#sb-mi-patch':           { left: 1790,    top: 119, width: 121, height: 21, fontSize: 10 },
+    '#sb-mi-casters':         { left: 1569,    top: 91,  width: 225, height: 22 },
   };
   /* MCT scoreboard (data-theme-name="mct"): the real rendered positions of the same elements, measured off ingame.html. The plain
      SB_DEFAULTS above are the M8 layout. Name boxes and the Patch box are hidden under MCT, so they are not editable there. */
@@ -4983,8 +4995,10 @@
     { group: 'Kills',      id: '#scoreboard-kills-c2',   name: 'Kills (Team 2)'   },
     { group: 'Team Codes', id: '#scoreboard-tricode-c1', name: 'Tricode (Team 1)' },
     { group: 'Team Codes', id: '#scoreboard-tricode-c2', name: 'Tricode (Team 2)' },
-    { group: 'Team Names', id: '#scoreboard-name-c1',    name: 'Team Name (Team 1)' },
-    { group: 'Team Names', id: '#scoreboard-name-c2',    name: 'Team Name (Team 2)' },
+    { group: 'Team Names', id: '#scoreboard-name-c1',    name: 'Big Tricode (Team 1)' },
+    { group: 'Team Names', id: '#scoreboard-name-c2',    name: 'Big Tricode (Team 2)' },
+    { group: 'Ranking',    id: '#sb-rank-c1',            name: 'Ranking Line (Team 1)' },
+    { group: 'Ranking',    id: '#sb-rank-c2',            name: 'Ranking Line (Team 2)' },
     { group: 'Team 1',     id: '#scoreboard-turtle-c1',  name: 'Turtle'           },
     { group: 'Team 1',     id: '#scoreboard-lord-c1',    name: 'Lord'             },
     { group: 'Team 1',     id: '#scoreboard-tower-c1',   name: 'Tower'            },
@@ -5001,6 +5015,9 @@
     { group: 'Map Box',    id: '#sb-map',                name: 'Map Box'          },
     { group: 'Logos',      id: '#sb-logo-c1',            name: 'Logo (Team 1)'    },
     { group: 'Logos',      id: '#sb-logo-c2',            name: 'Logo (Team 2)'    },
+    { group: 'Stage',      id: '#sb-mi-week',            name: 'Stage Title'      },
+    { group: 'Match Line', id: '#sb-mi-match',           name: 'Match / Game Line' },
+    { group: 'Lord Status', id: '#sb-lordalive',         name: 'Turtle / Lord Alive' },
     { group: 'Patch Box',   id: '#sb-mi-patch',          name: 'Patch Box'        },
     { group: 'Caster Box',  id: '#sb-mi-casters',        name: 'Caster Box'       },
   ];
@@ -5103,14 +5120,14 @@
 
   /* ── M8 Gold Graph Check (ingame.html, gg8Panel in overlay-goldgraphmct.js) — header plate (art + gleam move together) and the two team logos ── */
   var GG8_DEFAULTS = {
-    '#gg8-title':  { left: 604,  top: 724, width: 578, height: 82 },
-    '#gg8-logo1':  { left: 1206, top: 804, width: 100, height: 100 },
-    '#gg8-logo2':  { left: 1206, top: 940, width: 100, height: 100 },
+    '#gg8-title':  { left: 594,  top: 732, width: 612, height: 51 },
+    '#gg8-logo1':  { left: 1176, top: 768, width: 138, height: 153 },
+    '#gg8-logo2':  { left: 1176, top: 904, width: 138, height: 153 },
   };
   var GG8_ELEMENTS = [
-    { group: 'Header',  id: '#gg8-title', name: 'Header (REAL TIME GOLD GRAPH)' },
-    { group: 'Logo 1',  id: '#gg8-logo1', name: 'Team 1 Logo (top)' },
-    { group: 'Logo 2',  id: '#gg8-logo2', name: 'Team 2 Logo (bottom)' },
+    { group: 'Header',  id: '#gg8-title', name: 'Title (REAL TIME GOLD GRAPH)' },
+    { group: 'Logo 1',  id: '#gg8-logo1', name: 'Team 1 Tile (top)' },
+    { group: 'Logo 2',  id: '#gg8-logo2', name: 'Team 2 Tile (bottom)' },
   ];
 
   /* ── Live Win Rate (ingame.html, overlay-livewinrate.js) ─────
@@ -7335,7 +7352,7 @@
       label:       'Gold Graph Check (M8) · Ingame',
       file:        'ingame.html',
       styleFile:   'mploverlay_v7',
-      defaultsKey: 'sb_edit_defaults_mploverlay_v7_goldgraph_m8',
+      defaultsKey: 'sb_edit_defaults_mploverlay_v7_goldgraph_m8b',
       elements:    GG8_ELEMENTS,
       defaults:    GG8_DEFAULTS,
       showFn:      'ggcAnimateIn',
@@ -7804,14 +7821,24 @@
   EDIT_CONFIGS.rb_heatmap1.themeOnly = 'mct';
   /* M8 Heatmap (heatmap.html under theme M8; same #hmm-* ids, its own 'Heatmap::playoffs' bucket) */
   (function () {
-    var rows = [['#hmm-hero', 'Hero Image', 0, 0, 1920, 1080], ['#hmm-photo', 'Player Photo', 903, 39, 1550, 1550], ['#hmm-title', 'HEAT MAP Title (logo + text; gleam follows)', 53, 47, 117, 976],
-      ['#m8hm-line', 'Lines (full-frame art)', 0, 0, 1920, 1080],
-      ['#hmm-dur-label', 'Game Duration Label', 221, 814, 400, 16], ['#hmm-dur', 'Game Duration', 221, 836, 470, 60], ['#hmm-stat-label', 'Role Stat Label', 736, 814, 220, 16], ['#hmm-stat', 'Role Stat Value', 736, 836, 200, 60],
-      ['#hmm-kp-label', 'KP% Label', 970, 814, 120, 16], ['#hmm-kp', 'KP% Value', 970, 836, 160, 60],
-      ['#hmm-teamlogo', 'Team Logo', 306, 925, 80, 78], ['#hmm-role', 'Role Container + Icon', 421, 936, 58, 57], ['#hmm-name', 'Player Name (auto-shrinks to this width)', 512, 930, 570, 70]];
+    var rows = [   /* same numbers as the M8 CSS in heatmap.html */
+      ['#hmm-hero', 'Hero', -998, -54, 1786, 1004],
+      ['#hmm-photo', 'Player Photo', 0, 60, 860, 1020],
+      ['#m8hm-shadow', 'Player Shadow', 0, 164, 1426, 916],
+      ['#m8hm-footer', 'Footer Shade', 0, 808, 1040, 272],
+      ['#m8hm-mark', 'Red Mark (bottom left)', 0, 859, 265, 221],
+      ['#hmm-title', 'HEAT MAP Title (gleam follows)', 915, 83, 766, 133],
+      ['#hmm-dur-label', 'Game Duration Label', 780, 952, 480, 20],
+      ['#hmm-dur', 'Game Duration', 780, 972, 480, 60],
+      ['#hmm-stat-label', 'Role Stat Label', 1300, 951, 315, 20],
+      ['#hmm-stat', 'Role Stat Value', 1300, 972, 315, 60],
+      ['#hmm-kp-label', 'KP% Label', 1640, 951, 188, 20],
+      ['#hmm-kp', 'KP% Value', 1640, 972, 188, 60],
+      ['#hmm-role', 'Role Tile + Icon', 139, 958, 68, 68],
+      ['#hmm-name', 'Player Name (auto-shrinks to this width)', 235, 963, 530, 60]];
     var els = [], defs = {};
     rows.forEach(function (r) { els.push({ group: r[1], id: r[0], name: r[1] }); defs[r[0]] = { left: r[2], top: r[3], width: r[4], height: r[5] }; });
-    EDIT_CONFIGS.rb_heatmap1_m8 = { label: 'Rebroadcast Mode - Heatmap 1 (M8) · Heatmap', themeOnly: 'playoffs', file: 'heatmap.html', styleFile: 'Heatmap', defaultsKey: 'sb_edit_defaults_rb_heatmap1_m8', elements: els, defaults: defs };
+    EDIT_CONFIGS.rb_heatmap1_m8 = { label: 'Rebroadcast Mode - Heatmap 1 (M8) · Heatmap', themeOnly: 'playoffs', file: 'heatmap.html', styleFile: 'Heatmap', defaultsKey: 'sb_edit_defaults_rb_heatmap1_m8b', elements: els, defaults: defs };
   })();
 
   /* Waiting Lobby (Fullscreen.html #lobby): the two IGN text boxes — the Edit preview shows ThePiscesOwl on both sides; the name auto-shrinks to fit its box width */
@@ -7908,7 +7935,7 @@
 
   /* Ingame Kill Events (M8): per event the player photo box, role icon, IGN box and team logo are each their own Edit row (#ket-root[data-ke="<event>"] <id>); boxes measured from assets/webm/motion/M8/Preview. Geometry = mploverlay_v7.css "M8 KILL EVENTS". */
   (function () {
-    var G = {"firstblood":{"role":[826,961,22,24],"name":[872,960,183,26],"logo":[1083,948,50,50],"photo":[856,760,215,194]},"doublekill":{"role":[643,961,22,24],"name":[689,960,183,26],"logo":[901,947,50,50],"photo":[634,757,215,194]},"triplekill":{"role":[676,961,22,24],"name":[722,960,183,26],"logo":[933,947,50,50],"photo":[687,760,215,194]},"maniac":{"role":[703,961,22,24],"name":[749,960,183,26],"logo":[960,943,50,50],"photo":[680,757,215,194]},"savage":{"role":[817,961,22,24],"name":[863,960,183,26],"logo":[1075,945,50,50],"photo":[854,757,215,194]},"lordslain":{"role":[610,972,26,24],"name":[660,968,190,28],"logo":[866,957,50,50],"photo":[582,788,185,177]},"lordsteal":{"role":[610,972,26,24],"name":[660,968,190,28],"logo":[866,956,50,50],"photo":[565,789,185,177]},"turtleslain":{"role":[610,972,26,24],"name":[660,968,190,28],"logo":[865,956,50,50],"photo":[590,773,202,193.3]},"wipedout":{"name":[865,960,184,26],"logo":[960,818,150,150]},"perfectturtle":{"name":[820,950,230,34],"logo":[868,815,150,150]},"turtlesteal":{"name":[652,963,176,32],"logo":[568,793,200,200]}};
+    var G = {"firstblood":{"role":[556,1001,24,24],"name":[585,1000,196,24],"logo":[502,793,239,205],"photo":[567,740,268,259]},"doublekill":{"role":[556,1001,24,24],"name":[585,1000,196,24],"logo":[502,793,239,205],"photo":[567,740,268,259]},"triplekill":{"role":[1162,1001,24,24],"name":[1191,1000,196,24],"logo":[1108,793,239,205],"photo":[1173,740,268,259]},"maniac":{"role":[580,1001,24,24],"name":[609,1000,196,24],"logo":[526,793,239,205],"photo":[591,740,268,259]},"savage":{"role":[577,1001,24,24],"name":[606,1000,196,24],"logo":[523,793,239,205],"photo":[588,740,268,259]},"lordslain":{"role":[641,1001,24,24],"name":[670,1000,196,24],"logo":[587,793,239,205],"photo":[652,740,268,259]},"lordsteal":{"role":[648,1001,24,24],"name":[677,1000,196,24],"logo":[594,793,239,205],"photo":[659,740,268,259]},"turtleslain":{"role":[564,1000,24,24],"name":[593,999,196,24],"logo":[510,792,239,205],"photo":[575,739,268,259]},"turtlesteal":{"role":[572,1000,24,24],"name":[601,999,196,24],"logo":[518,792,239,205],"photo":[583,739,268,259]},"wipedout":{"name":[800,1000,319,24],"logo":[892,817,194,166]},"perfectturtle":{"name":[794,1000,318,24],"logo":[859,817,194,166]}};
     var NAMES = {"firstblood":"First Blood","doublekill":"Double Kill","triplekill":"Triple Kill","maniac":"Maniac","savage":"Savage","lordslain":"Lord Slain","lordsteal":"Lord Steal","turtleslain":"Turtle Slain","wipedout":"Wiped Out","perfectturtle":"Perfect Turtle","turtlesteal":"Turtle Steal"};
     var NM = {"photo":["Player Photo","#ket-photo-clip"],"role":["Player Role Icon","#ket-plate-role"],"name":["Player IGN","#ket-plate-name"],"logo":["Team Logo","#ket-plate-logo"]};
     Object.keys(G).forEach(function (ev) {
@@ -7926,32 +7953,34 @@
           return;
         }
         var sel = k === 'photo' ? '#ket-photo-clip[data-ke="' + ev + '"]' : '#ket-root[data-ke="' + ev + '"] ' + NM[k][1];
-        var nmTxt = (k === 'name' && /^(wipedout|perfectturtle|turtlesteal)$/.test(ev)) ? 'Team Tricode' : NM[k][0];
+        var nmTxt = (k === 'name' && /^(wipedout|perfectturtle)$/.test(ev)) ? 'Team Name' : NM[k][0];
         els.push({ group: nmTxt, id: sel, name: nmTxt });
         defs[sel] = { left: b[0], top: b[1], width: b[2], height: b[3] };
-        if (k === 'name') defs[sel].fontSize = 17;
+        if (k === 'name') defs[sel].fontSize = 16.8;
       });
       EDIT_CONFIGS['ke8_' + ev] = { label: NAMES[ev] + ' · Ingame Kill Events (M8)', themeOnly: 'playoffs', file: 'ingame.html', styleFile: 'mploverlay_v7',
-        defaultsKey: 'sb_edit_defaults_ke8_' + ev, elements: els, defaults: defs, showFn: 'previewKe_' + ev };
+        defaultsKey: 'sb_edit_defaults_ke8b_' + ev, elements: els, defaults: defs, showFn: 'previewKe_' + ev };
     });
     Object.keys(EDIT_CONFIGS).forEach(function (k) { if (/^ke_/.test(k)) EDIT_CONFIGS[k].themeOnly = 'mct'; });
   })();
 
-  /* Ingame Objective Timer Bug (M8): TURTLE / LORD TIME bug, every element its own row (overlay-objbug.js; geometry = mploverlay_v7.css "M8 OBJECTIVE TIMER BUG") */
+  /* Ingame Objective Timer Bugs (M8): every element its own row (overlay-objbug.js; geometry = mploverlay_v7.css "M8 TURTLE / LORD TIMER") */
   (function () {
-    var els = [{ group: 'Container', id: '#obb-cont', name: 'Container' }, { group: 'Icon', id: '#obb-icon', name: 'Turtle / Lord Icon' },
-               { group: 'Title', id: '#obb-title', name: 'Title (TURTLE TIME / LORD TIME)' }, { group: 'Timer', id: '#obb-timer', name: 'Timer (00:20)' }];
-    var defs = { '#obb-cont': { left: 1664, top: 165, width: 256, height: 122 }, '#obb-icon': { left: 1712, top: 216, width: 43, height: 43 },
-                 '#obb-title': { left: 1770, top: 184, width: 141, height: 18, fontSize: 12.5 }, '#obb-timer': { left: 1760, top: 213, width: 147, height: 44, fontSize: 40 } };
-    [['turtle', 'Turtle'], ['lord', 'Lord']].forEach(function (k) {
+    var COMMON = [['bar', 'Sponsor Strip', 1661, 166, 259, 40], ['sponsor', 'Sponsor Logo', 1824, 171, 92, 31], ['body', 'Timer Background', 1677, 232, 243, 67], ['timer', 'Timer (00:20)', 1764, 245, 140, 40]];
+    var OWN = {
+      turtle: [['partner', 'PRESENTING PARTNER Text', 1721, 172, 94, 26], ['gold', 'Gold Strip', 1743, 206, 177, 27], ['title', 'Title (TURTLE TIME)', 1776, 213, 134, 12], ['icon', 'Turtle Icon', 1707, 244, 44, 43]],
+      lord:   [['partner', 'PRESENTING PARTNER Text', 1719, 172, 95, 26], ['gold', 'Gold Strip', 1758, 206, 162, 26], ['title', 'Title (LORD TIME)', 1800, 213, 110, 12], ['icon', 'Lord Icon', 1706, 242, 45, 45]] };
+    [['turtle', 'Turtle', 'obt'], ['lord', 'Lord', 'obl']].forEach(function (k) {
+      var els = [], defs = {};
+      COMMON.concat(OWN[k[0]]).forEach(function (t) { var id = '#' + k[2] + '-' + t[0]; els.push({ group: t[1], id: id, name: t[1] }); defs[id] = { left: t[2], top: t[3], width: t[4], height: t[5] }; if (t[0] === 'timer') defs[id].fontSize = 40; });
       EDIT_CONFIGS['obb_' + k[0]] = { label: k[1] + ' Timer Bug (M8) · Ingame', themeOnly: 'playoffs', file: 'ingame.html', styleFile: 'mploverlay_v7',
-        defaultsKey: 'sb_edit_defaults_obb', elements: els, defaults: defs, showFn: 'previewObb_' + k[0] };
+        defaultsKey: 'sb_edit_defaults_' + k[2], elements: els, defaults: defs, showFn: 'previewObb_' + k[0] };
     });
   })();
 
   /* Ingame LORD / TURTLE SPAWNED card (M8, overlay-objbug.js obs*): the art is one finished image per objective (the gleam follows it) */
-  [['lord', 'Lord', 114], ['turtle', 'Turtle', 111]].forEach(function (k) {
-    var sel = '#obs-' + k[0], d = {}; d[sel] = { left: 1664, top: k[2], width: 256, height: 243 };
+  [['lord', 'Lord'], ['turtle', 'Turtle']].forEach(function (k) {
+    var sel = '#obs-' + k[0], d = {}; d[sel] = { left: 1661, top: 166, width: 259, height: 135 };
     EDIT_CONFIGS['obs_' + k[0]] = { label: k[1] + ' Spawned Card (M8) · Ingame', themeOnly: 'playoffs', file: 'ingame.html', styleFile: 'mploverlay_v7',
       defaultsKey: 'sb_edit_defaults_obs_' + k[0], elements: [{ group: k[1] + ' Spawned', id: sel, name: k[1] + ' Spawned Card (art + gleam)' }], defaults: d, showFn: 'previewObs_' + k[0] };
   });
@@ -8956,10 +8985,10 @@
       var d8 = {}; Object.keys(SB_DEFAULTS).forEach(function (k) { if (!MCH_DEFAULTS[k]) d8[k] = SB_DEFAULTS[k]; });
       SB_DEFAULTS = Object.assign(d8, MCH_DEFAULTS_M8);
     }
-    if (window.__dashTheme === 'playoffs' && SB_DEFAULTS && SB_DEFAULTS['#mcp-bg-1'] && config.styleFile === 'mplfs' && window.M8PostLayout) {   /* Post Game Items / Emblem / Stats: M8 geometry (js/m8-post-layout.js) */
-      var dm = M8PostLayout.defaults(), d9 = Object.assign({}, SB_DEFAULTS);
-      Object.keys(dm).forEach(function (k) { if (k in d9) d9[k] = Object.assign({}, d9[k], dm[k]); });
-      SB_DEFAULTS = d9;
+    if (window.__dashTheme === 'playoffs' && SB_DEFAULTS && SB_DEFAULTS['#mcp-bg-1'] && config.styleFile === 'mplfs' && window.M8PostRows) {   /* Post Game Items / Emblem / Stats: the M8 page (js/m8-post-rows.js) */
+      var pgrMode = { mplfs_emblem_mct: 'emblems', mplfs_stats_mct: 'stats' }[key] || 'items';
+      SB_DEFAULTS = M8PostRows.defaults();
+      SB_ELEMENTS = M8PostRows.elements(pgrMode);
     }
     if (window.__dashTheme === 'playoffs' && SB_DEFAULTS && SB_DEFAULTS['#pgg-hero-1-1'] && config.styleFile === 'mplfs' && window.M8GgLayout) {   /* Post Gold Graph: M8 geometry (js/m8-post-layout.js) */
       var dg = M8GgLayout.defaults(), dg2 = Object.assign({}, SB_DEFAULTS);
@@ -8976,17 +9005,27 @@
       SB_DEFAULTS = dq;
       SB_ELEMENTS = SB_ELEMENTS.filter(function (e) { return !/^#p2m-plate/.test(e.id) && e.id !== '#p2m-title2'; }).concat([{ group: 'H2H M8 Left Container', id: '#p2m-cont1', name: 'Left Player Container' }, { group: 'H2H M8 Right Container', id: '#p2m-cont2', name: 'Right Player Container' }]).map(function (e) { return e.id === '#p2m-title1' ? { group: e.group, id: e.id, name: 'Gold Distribution Header' } : e; });
     }
-    if (window.__dashTheme === 'playoffs' && SB_DEFAULTS && SB_DEFAULTS['#hmm-map'] && config.styleFile === 'mplfs') {   /* Post Heatmap: M8 geometry (guide M8_WC-D08-HEAT-MAP_Guide.png) */
+    if (window.__dashTheme === 'playoffs' && SB_DEFAULTS && SB_DEFAULTS['#hmm-map'] && config.styleFile === 'mplfs') {   /* Post Heatmap: M8 geometry (PSD D010 HEAT MAP) = the M8 POST HEATMAP CSS in postgame.html */
       var dh = Object.assign({}, SB_DEFAULTS), m8h = {
-        '#hmm-title': { left: 53, top: 47, width: 117, height: 976 }, '#hmm-map': { left: 195, top: 138, width: 934, height: 656 },
-        '#hmm-dur-label': { left: 221, top: 814, width: 400, height: 16, fontSize: 12 }, '#hmm-dur': { left: 221, top: 836, width: 470, height: 60, fontSize: 44 },
-        '#hmm-stat-label': { left: 736, top: 814, width: 220, height: 16, fontSize: 12 }, '#hmm-stat': { left: 736, top: 836, width: 200, height: 60, fontSize: 44 },
-        '#hmm-kp-label': { left: 970, top: 814, width: 120, height: 16, fontSize: 12 }, '#hmm-kp': { left: 970, top: 836, width: 160, height: 60, fontSize: 44 },
-        '#hmm-teamlogo': { left: 306, top: 925, width: 80, height: 78 }, '#hmm-role': { left: 421, top: 936, width: 58, height: 57 },
-        '#hmm-name': { left: 512, top: 930, width: 570, height: 70, fontSize: 52 } };
+        '#hmm-hero': { left: -998, top: -54, width: 1786, height: 1004 },
+        '#hmm-photo': { left: 0, top: 60, width: 860, height: 1020 },
+        '#m8hm-shadow': { left: 0, top: 164, width: 1426, height: 916 },
+        '#hmm-map': { left: 760, top: 181, width: 1074, height: 739 },
+        '#m8hm-footer': { left: 0, top: 808, width: 1040, height: 272 },
+        '#m8hm-mark': { left: 0, top: 859, width: 265, height: 221 },
+        '#hmm-title': { left: 915, top: 83, width: 766, height: 133 },
+        '#hmm-dur-label': { left: 780, top: 952, width: 480, height: 20, fontSize: 16.2 },
+        '#hmm-dur': { left: 780, top: 972, width: 480, height: 60, fontSize: 42 },
+        '#hmm-stat-label': { left: 1300, top: 951, width: 315, height: 20, fontSize: 16.2 },
+        '#hmm-stat': { left: 1300, top: 972, width: 315, height: 60, fontSize: 42 },
+        '#hmm-kp-label': { left: 1640, top: 951, width: 188, height: 20, fontSize: 16.2 },
+        '#hmm-kp': { left: 1640, top: 972, width: 188, height: 60, fontSize: 42 },
+        '#hmm-role': { left: 139, top: 958, width: 68, height: 68 },
+        '#hmm-name': { left: 235, top: 963, width: 530, height: 60, fontSize: 41.7 } };
       Object.keys(m8h).forEach(function (k) { dh[k] = Object.assign({}, dh[k] || {}, m8h[k]); });
       SB_DEFAULTS = dh;
-      SB_ELEMENTS = SB_ELEMENTS.filter(function (e) { return ['#hmm-hud', '#hmm-logo', '#hmm-container', '#hmm-water', '#hmm-line'].indexOf(e.id) < 0; });
+      SB_ELEMENTS = SB_ELEMENTS.filter(function (e) { return ['#hmm-hud', '#hmm-logo', '#hmm-container', '#hmm-water', '#hmm-line', '#hmm-teamlogo'].indexOf(e.id) < 0; })
+        .concat([['#hmm-hero', 'Hero'], ['#m8hm-shadow', 'Player Shadow'], ['#m8hm-footer', 'Footer Shade'], ['#m8hm-mark', 'Red Mark (bottom left)']].map(function (p) { return { group: 'M8 Heatmap ' + p[1], id: p[0], name: p[1] }; }));
     }
     if (window.__dashTheme === 'playoffs' && SB_DEFAULTS && SB_DEFAULTS['#mvm-container'] && config.styleFile === 'mplfs' && window.M8MvpLayout) {   /* MVP / POTM scene: M8 geometry (js/m8-post-layout.js) */
       var dv = M8MvpLayout.defaults(), dm9 = Object.assign({}, SB_DEFAULTS);

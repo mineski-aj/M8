@@ -112,14 +112,17 @@
     .chip-ingame-toggle.active {
       background: #3a2a10; border-color: #7a5a20; color: #ffbb44;
     }
-    .chip-sponsorspage-toggle {
+    .chip-full-toggle, .chip-post-toggle {
       position: absolute; bottom: -6px; left: -6px; width: 18px; height: 18px;
       border-radius: 50%; font-size: 10px; line-height: 16px; text-align: center;
       cursor: pointer; padding: 0;
       background: #14141e; border: 1px solid #2a2a3a; color: #444;
     }
-    .chip-sponsorspage-toggle.active {
-      background: #1a2a3a; border-color: #205a7a; color: #44bbff;
+    .chip-post-toggle { left: auto; right: -6px; }
+    .chip-post-toggle:not(.active) { filter: grayscale(1) brightness(.6); }   /* the trophy is yellow by itself: colour only when hidden */
+    .chip-full-toggle[disabled] { opacity: .35; cursor: default; }
+    .chip-full-toggle.active, .chip-post-toggle.active {
+      background: #3a2a10; border-color: #7a5a20; color: #ffbb44;
     }
     .chip-drop-marker { width: 3px; align-self: stretch; background: #5566cc; border-radius: 2px; }
 
@@ -148,7 +151,7 @@
     }
     #dirty-hint { font-size: 12px; color: #ffbb44; }
 
-    /* ── Sponsor set tabs (MAIN / ID / MY / PH) ── */
+    /* ── Sponsor set tabs (MAIN / TR / MY / PH) ── */
     #set-tabs { display: flex; gap: 6px; flex-shrink: 0; }
     .set-tab {
       background: #12121c; border: 1px solid #222232; color: #8a8aa0; border-radius: 8px 8px 0 0;
@@ -248,7 +251,7 @@
 
   <div id="set-tabs">
     <button class="set-tab" data-set="MAIN">GLOBAL<span class="set-count"></span></button>
-    <button class="set-tab" data-set="ID">ID<span class="set-count"></span></button>
+    <button class="set-tab" data-set="TR">TR<span class="set-count"></span></button>
     <button class="set-tab" data-set="MY">MY<span class="set-count"></span></button>
     <button class="set-tab" data-set="PH">PH<span class="set-count"></span></button>
     <button class="set-tab" data-set="TH">TH<span class="set-count"></span></button>
@@ -265,7 +268,7 @@
 
     <div class="panel">
       <div class="panel-title">Categories — shown in this order, each looping at its own duration</div>
-      <div class="panel-hint">Drag logos between categories or back up to Unassigned. Use ▲▼ to reorder categories — this is the order every overlay's sponsor loop plays in. The 🎮 badge toggles whether a logo is hidden from the always-on in-game scoreboard's sponsor loop only. The 📺 badge toggles whether it's hidden from sponsors.html's own loop only. Each is independent — every other loop (Waiting Lobby, Waiting Screen TVC, Schedule, Draft, Credit Reel) always shows everything.</div>
+      <div class="panel-hint">Drag logos between categories or back up to Unassigned. Use ▲▼ to reorder categories — this is the order every overlay's sponsor loop plays in. 🎮 hides a logo from the Ingame loop, 🏆 from the Postgame loops, 🖥️ from the Fullscreen loops (PH tab only, Fullscreen always uses PH). Orange = hidden. Draft always shows every logo.</div>
       <div id="categories-list"></div>
       <button class="btn btn-add-cat" id="add-cat-btn" style="margin-top:12px;">+ Add Category</button>
     </div>
@@ -320,11 +323,11 @@
   ];
   var dirty   = false;
   var dragFile = null; /* filename currently being dragged, or null */
-  var SETS = ['MAIN', 'ID', 'MY', 'PH', 'TH'];
+  var SETS = ['MAIN', 'TR', 'MY', 'PH', 'TH'];
   var currentSet = (function () { var v = sessionStorage.getItem('sponsor_set'); return SETS.indexOf(v) !== -1 ? v : 'MAIN'; })();
   var configLoaded = false;
-  var ALL_SETS = ['MAIN', 'ID', 'MY', 'PH', 'TH'], rebroadcastMode = false;
-  /* REBROADCAST server mode: PH is the only set — hide MAIN / ID / MY. Re-checked every 3 s so a Settings switch applies live. */
+  var ALL_SETS = ['MAIN', 'TR', 'MY', 'PH', 'TH'], rebroadcastMode = false;
+  /* REBROADCAST server mode: PH is the only set — hide MAIN / TR / MY. Re-checked every 3 s so a Settings switch applies live. */
   function applyServerMode() {
     fetch('/api/server-mode', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       var rb = !!(d && String(d.mode).toUpperCase() === 'REBROADCAST');
@@ -374,7 +377,7 @@
     return fetch('/api/sponsors-config?set=' + currentSet, { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (data) {
-        config = { categories: data.categories || [], hiddenInIngame: data.hiddenInIngame || [], hiddenInSponsorsPage: data.hiddenInSponsorsPage || [], events: data.events || {}, placement: data.placement || {}, eventsEnabled: data.eventsEnabled === true };
+        config = { categories: data.categories || [], hiddenInIngame: data.hiddenInIngame || [], hiddenInSponsorsPage: data.hiddenInSponsorsPage || [], hiddenInFullscreen: data.hiddenInFullscreen, events: data.events || {}, placement: data.placement || {}, eventsEnabled: data.eventsEnabled === true };
         files  = data.availableFiles || [];
         eventFiles = data.availableEventFiles || [];
         if (data.base) sponsorBase = data.base;
@@ -452,14 +455,29 @@
     render();
   }
 
-  function isHiddenInSponsorsPage(file) { return config.hiddenInSponsorsPage.indexOf(file) !== -1; }
-  function toggleSponsorsPage(file) {
-    var i = config.hiddenInSponsorsPage.indexOf(file);
-    if (i === -1) config.hiddenInSponsorsPage.push(file);
-    else config.hiddenInSponsorsPage.splice(i, 1);
+  /* 🖥️ = not in the Fullscreen loops (hiddenInFullscreen, /api/sponsors?fullscreen=1), PH tab only: Fullscreen always uses the PH set.
+     🏆 = not in the Postgame loops (hiddenInSponsorsPage, ?sponsorspage=1 — the names of a page that is gone).
+     hiddenInFullscreen undefined = the server has not been restarted since the two were split: the 🖥️ icon waits. */
+  function toggleIn(key, file) {
+    var i = config[key].indexOf(file);
+    if (i === -1) config[key].push(file);
+    else config[key].splice(i, 1);
     setDirty(true);
     render();
   }
+
+  /* Short hover text of the mini icons: where the logo is hidden / shown and what a click does. Keep in step with the pages: ?ingame=1 =
+     overlay-scoreboard.js; ?fullscreen=1 = Fullscreen.html; ?sponsorspage=1 = postgame.html; no filter = Draft. */
+  function isAssigned(file) { return config.categories.some(function (k) { return (k.logos || []).indexOf(file) !== -1; }); }
+  function loopTip(file, hidden, scenes) {
+    if (!isAssigned(file)) return 'Unassigned: not in any sponsor loop';
+    return (hidden ? '❌ HIDDEN in:' : '✅ SHOWN in:') + '\n' + scenes.map(function (x) { return '• ' + x; }).join('\n') + '\nClick to ' + (hidden ? 'show' : 'hide') + ', then Save';
+  }
+  function ingameTip(file) { return loopTip(file, isHiddenInIngame(file), ['Ingame (scoreboard)']); }
+  function fullTip(file) {
+    return config.hiddenInFullscreen ? loopTip(file, config.hiddenInFullscreen.indexOf(file) !== -1, ['Fullscreen (Waiting TVC)']) : 'Fullscreen: restart the server to use this icon';
+  }
+  function postTip(file) { return loopTip(file, config.hiddenInSponsorsPage.indexOf(file) !== -1, ['Postgame (MVP, POTM, Items, Emblem, Stats)']); }
 
   /* ── DRAG HELPERS ── */
   function makeChip(file) {
@@ -493,27 +511,22 @@
     var ingameBtn = document.createElement('button');
     ingameBtn.className = 'chip-ingame-toggle' + (hiddenInIngame ? ' active' : '');
     ingameBtn.textContent = '🎮';
-    ingameBtn.title = hiddenInIngame
-      ? 'Hidden from the in-game scoreboard loop — click to show it there again'
-      : 'Shown in the in-game scoreboard loop — click to hide it from that loop only';
+    ingameBtn.title = ingameTip(file);
     ingameBtn.addEventListener('click', function (e) {
       e.stopPropagation();
       toggleIngame(file);
     });
     chip.appendChild(ingameBtn);
 
-    var hiddenInSponsorsPage = isHiddenInSponsorsPage(file);
-    var sponsorsPageBtn = document.createElement('button');
-    sponsorsPageBtn.className = 'chip-sponsorspage-toggle' + (hiddenInSponsorsPage ? ' active' : '');
-    sponsorsPageBtn.textContent = '📺';
-    sponsorsPageBtn.title = hiddenInSponsorsPage
-      ? 'Hidden from the sponsors.html page loop — click to show it there again'
-      : 'Shown in the sponsors.html page loop — click to hide it from that page only';
-    sponsorsPageBtn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      toggleSponsorsPage(file);
-    });
-    chip.appendChild(sponsorsPageBtn);
+    function addLoopBtn(cls, icon, key, tip) {
+      var b = document.createElement('button');
+      b.className = cls + (config[key] && config[key].indexOf(file) !== -1 ? ' active' : '');
+      b.textContent = icon; b.title = tip(file); b.disabled = !config[key];
+      b.addEventListener('click', function (e) { e.stopPropagation(); toggleIn(key, file); });
+      chip.appendChild(b);
+    }
+    if (currentSet === 'PH') addLoopBtn('chip-full-toggle', '🖥️', 'hiddenInFullscreen', fullTip);
+    addLoopBtn('chip-post-toggle', '🏆', 'hiddenInSponsorsPage', postTip);
 
     chip.addEventListener('dragstart', function (e) {
       dragFile = file;

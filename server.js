@@ -137,13 +137,14 @@ app.post('/match/team-lineups', function (req, res) {
   res.json({ ok: true });
 });
 
-// Short per-country links for browser sources: /ingame/ID -> the Ingame page for the ID sponsor set (same for /postgame/<SET>).
+// Short per-country links for browser sources: /ingame/TR -> the Ingame page for the TR sponsor set (same for /postgame/<SET>).
 // Plain /ingame and /postgame mean the MAIN set. The page itself reads ?set= (html/js/sponsor-set.js).
 ['ingame', 'postgame', 'draft'].forEach(function (page) {
   const file = page === 'ingame' ? 'ingame.html' : page === 'draft' ? 'Draft.html' : 'postgame.html';
   app.get(['/' + page, '/' + page + '/:set'], function (req, res) {
-    const set = String(req.params.set || 'MAIN').toUpperCase().replace(/[^A-Z]/g, '');
-    res.redirect('/html/' + file + '?set=' + (['MAIN', 'ID', 'MY', 'PH', 'TH'].includes(set) ? set : 'MAIN'));
+    let set = String(req.params.set || 'MAIN').toUpperCase().replace(/[^A-Z]/g, '');
+    if (set === 'ID') set = 'TR';   // old name of the TR set
+    res.redirect('/html/' + file + '?set=' + (['MAIN', 'TR', 'MY', 'PH', 'TH'].includes(set) ? set : 'MAIN'));
   });
 });
 

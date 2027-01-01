@@ -82,6 +82,7 @@
     .team-hdr { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
     .team-logo { width: 32px; height: 32px; object-fit: contain; flex-shrink: 0; }
     .team-name-input { flex: 1; font-weight: 600; font-size: 14px; }
+    .team-rank-input { width: 140px; text-align: center; font-weight: 600; }
     .team-tag-input  { width: 90px; text-transform: uppercase; text-align: center; font-weight: 700; }
     .team-id-badge   { font-size: 10px; color: #444; padding: 0 6px; white-space: nowrap; }
 
@@ -320,6 +321,14 @@
     nameInput.value = team.name || '';
     nameInput.addEventListener('change', function () { team.name = nameInput.value.trim(); setDirty(true); });
     hdr.appendChild(nameInput);
+
+    /* Rank = the gold line under the tricode on the M8 Ingame top bar, e.g. "#1 MPL PH" (blank = nothing shown) */
+    var rankInput = document.createElement('input');
+    rankInput.type = 'text'; rankInput.className = 'team-rank-input'; rankInput.maxLength = 16;
+    rankInput.placeholder = 'Rank'; rankInput.title = 'Rank: the gold line under the tricode on the Ingame top bar, e.g. #1 MPL PH. Blank = nothing shown.';
+    rankInput.value = team.rank || '';
+    rankInput.addEventListener('change', function () { team.rank = rankInput.value.trim(); setDirty(true); });
+    hdr.appendChild(rankInput);
 
     var tagInput = document.createElement('input');
     tagInput.type = 'text'; tagInput.className = 'team-tag-input'; tagInput.maxLength = 6;

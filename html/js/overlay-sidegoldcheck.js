@@ -17,6 +17,6 @@ const sgcPanel = createSideCheck({
 /* MCT: same "Players" list as Players Damage (createMctPlayersPanel, overlay-sidedamagecheck.js — loads first), only the header art differs. */
 const sgmPanel = createMctPlayersPanel({ rootId: 'sgm-root', titleFile: 'titlegold', statField: 'gold' });
 let sgcActive = null;
-function sgcPick() { return sdcIsMct() ? sgmPanel : sdcIsM8() ? sg8Panel : sgcPanel; }   /* M8: createM8PlayersPanel from overlay-sidedamagecheck.js */
+function sgcPick() { return sdcIsMct() ? sgmPanel : sdcIsM8() ? sg8Panel : sgcPanel; }   /* M8: createM8RankPanel from overlay-sidedamagecheck.js */
 function sgcAnimateIn()  { sgcActive = sgcPick(); sgcActive.animateIn(); }
 function sgcAnimateOut() { (sgcActive || sgcPick()).animateOut(); }

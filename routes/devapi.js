@@ -70,14 +70,15 @@ router.get('/api/battledata-m8', (req, res) => {
 // Sponsor logos + categorization — logos live in /assets/sponsor/<SET>/, categorization
 // (grouping, per-category loop duration, display order) is edited from the
 // dashboard's Sponsors tab and persisted to sponsors_config.json.
-// Four independent sponsor sets (MAIN, ID, MY, PH, TH — one per country/feed), each with its OWN logo folder
+// Four independent sponsor sets (MAIN, TR, MY, PH, TH — one per country/feed), each with its OWN logo folder
 // (assets/sponsor/<SET>/, + white/) and its OWN categories / order / durations (data/sponsors_config.json -> sets.<SET>).
-// Every sponsor route takes ?set=MAIN|ID|MY|PH|TH (default MAIN); overlay pages pass it from their own ?set= URL parameter.
-const SPONSOR_SETS         = ['MAIN', 'ID', 'MY', 'PH', 'TH'];
+// Every sponsor route takes ?set=MAIN|TR|MY|PH|TH (default MAIN); overlay pages pass it from their own ?set= URL parameter.
+const SPONSOR_SETS         = ['MAIN', 'TR', 'MY', 'PH', 'TH'];
 const DEFAULT_SPONSOR_SET  = 'MAIN';
 const SPONSORS_ROOT        = path.join(__dirname, '..', 'assets', 'sponsor');
 function sponsorSet(req) {
-  const s = String((req && req.query && req.query.set) || '').toUpperCase();
+  let s = String((req && req.query && req.query.set) || '').toUpperCase();
+  if (s === 'ID') s = 'TR';   // the TR set used to be called ID — old browser-source URLs keep working
   return SPONSOR_SETS.includes(s) ? s : DEFAULT_SPONSOR_SET;
 }
 const SPONSORS_CONFIG_FILE = path.join(__dirname, '..', 'data', 'sponsors_config.json');
@@ -99,7 +100,7 @@ function readSponsorFiles(set) {
   }
 }
 
-// sponsors_config.json = { sets: { MAIN: {categories, hiddenInIngame, hiddenInSponsorsPage}, ID: {...}, MY: {...}, PH: {...} } }
+// sponsors_config.json = { sets: { MAIN: {categories, hiddenInIngame, hiddenInFullscreen, hiddenInSponsorsPage}, TR: {...}, MY: {...}, PH: {...} } }
 // — one independent category/order/duration setup per country set. A legacy flat file ({categories,...}) is read as MAIN.
 // Event sponsors = the custom sponsor shown on specific Ingame events, per country set. slot -> '' (none) | 'builtin' (golddiff only:
 // the themed chip that ships with the overlay) | 'assets/sponsor/<SET>/events/<file>'.
@@ -143,7 +144,9 @@ function readSponsorsConfig(set) {
   return {
     categories: Array.isArray(c.categories) ? c.categories : [],
     hiddenInIngame: Array.isArray(c.hiddenInIngame) ? c.hiddenInIngame : [],
-    hiddenInSponsorsPage: Array.isArray(c.hiddenInSponsorsPage) ? c.hiddenInSponsorsPage : [],
+    hiddenInSponsorsPage: Array.isArray(c.hiddenInSponsorsPage) ? c.hiddenInSponsorsPage : [],   // = Postgame
+    /* split off from hiddenInSponsorsPage (one icon used to cover both): a set saved before that starts with the same logos */
+    hiddenInFullscreen: Array.isArray(c.hiddenInFullscreen) ? c.hiddenInFullscreen : Array.isArray(c.hiddenInSponsorsPage) ? c.hiddenInSponsorsPage : [],
     events: cleanEvents(set || DEFAULT_SPONSOR_SET, c.events),
     placement: cleanPlacement(c.placement),
     eventsEnabled: c.eventsEnabled === true,   // master switch for the kill / spawn event sponsors (default OFF); the Gold Diff chip is not affected
@@ -156,21 +159,18 @@ function writeSponsorsConfig(set, cfg) {
 }
 
 // Public — overlays read this for the ordered, timed play list
-// (category order → each category's logo order, dur in ms). Two independent
-// opt-in filters, each its own query flag + config list, so hiding a logo
-// from one loop never affects the other:
-//   ?ingame=1       — the always-on scoreboard overlay (overlay-scoreboard.js),
-//                     filtered against hiddenInIngame.
-//   ?sponsorspage=1 — sponsors.html's own boxed + transparent in-game-style
-//                     loops, filtered against hiddenInSponsorsPage.
-// Every other loop (Waiting Lobby, Waiting Screen TVC, Today's/Tomorrow's
-// Schedule, Draft, Credit Reel) passes neither flag and always shows everything.
+// (category order → each category's logo order, dur in ms). One opt-in filter per mini icon of the Sponsors tab, so hiding a
+// logo from one loop never affects the others:
+//   ?ingame=1       — Ingame scoreboard (overlay-scoreboard.js): hiddenInIngame.
+//   ?fullscreen=1   — Fullscreen.html: hiddenInFullscreen.
+//   ?sponsorspage=1 — postgame.html (old name, its page is gone): hiddenInSponsorsPage. Ignored together with ?fullscreen=1.
+// Draft passes no flag and always shows everything.
 router.get('/api/sponsors', (req, res) => {
   const set    = sponsorSet(req);
   const files  = new Set(readSponsorFiles(set));
   const config = readSponsorsConfig(set);
   const hiddenIngame = req.query.ingame ? new Set(config.hiddenInIngame) : null;
-  const hiddenSponsorsPage = req.query.sponsorspage ? new Set(config.hiddenInSponsorsPage) : null;
+  const hiddenSponsorsPage = req.query.fullscreen ? new Set(config.hiddenInFullscreen) : req.query.sponsorspage ? new Set(config.hiddenInSponsorsPage) : null;
   const sponsors = [];
   config.categories.forEach(cat => {
     const dur = Math.max(0.5, Number(cat.duration) || 3) * 1000;
@@ -196,6 +196,7 @@ router.get('/api/sponsors-config', (req, res) => {
     categories: config.categories,
     hiddenInIngame: config.hiddenInIngame,
     hiddenInSponsorsPage: config.hiddenInSponsorsPage,
+    hiddenInFullscreen: config.hiddenInFullscreen,
     events: config.events,
     placement: config.placement,
     eventsEnabled: config.eventsEnabled,
@@ -228,8 +229,10 @@ router.post('/api/sponsors-config', (req, res) => {
   }
   const hiddenInIngame = Array.isArray(data.hiddenInIngame) ? data.hiddenInIngame.filter(f => typeof f === 'string') : [];
   const hiddenInSponsorsPage = Array.isArray(data.hiddenInSponsorsPage) ? data.hiddenInSponsorsPage.filter(f => typeof f === 'string') : [];
+  /* a dashboard opened before the split doesn't send this one: keep what is stored */
+  const hiddenInFullscreen = Array.isArray(data.hiddenInFullscreen) ? data.hiddenInFullscreen.filter(f => typeof f === 'string') : readSponsorsConfig(set).hiddenInFullscreen;
   try {
-    writeSponsorsConfig(set, { categories: data.categories, hiddenInIngame, hiddenInSponsorsPage, events: cleanEvents(set, data.events), placement: cleanPlacement(data.placement), eventsEnabled: data.eventsEnabled === true });
+    writeSponsorsConfig(set, { categories: data.categories, hiddenInIngame, hiddenInFullscreen, hiddenInSponsorsPage, events: cleanEvents(set, data.events), placement: cleanPlacement(data.placement), eventsEnabled: data.eventsEnabled === true });
     res.json({ ok: true, set });
   } catch (e) {
     res.status(500).json({ error: 'Could not write sponsors_config.json' });

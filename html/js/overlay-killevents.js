@@ -48,7 +48,7 @@ function killEventTeamLogoSrc(camp, tricodeOverride) {
 
 /* Kill events sponsored by a specific brand — the sponsor logo only
    shows for these videos, popping in alongside the photo. */
-/* Which logo (if any) goes with which video comes from the COUNTRY set this page was opened with (?set=ID …) — see
+/* Which logo (if any) goes with which video comes from the COUNTRY set this page was opened with (?set=TR …) — see
    overlay-eventsponsors.js; configured per set in the dashboard's Sponsors tab. No logo configured = the event runs unsponsored. */
 var KILL_EVENT_SPONSOR_SLOT = { 'firstblood.webm': 'firstblood', 'doublekill.webm': 'doublekill', 'triplekill.webm': 'triplekill', 'maniac.webm': 'maniac', 'savage.webm': 'savage', 'lordslain.webm': 'lordslain', 'turtleslain.webm': 'turtleslain' };
 /* Saved placement (Sponsors tab ⚙) for the event now playing: applied to the logo box, cleared when the event has none */
@@ -558,12 +558,12 @@ function ketRoleGlyph(roleNum) {
     im.src = '/assets/overlay/M8/Ingame/mct_item' + lane + '.png';
   }));
 }
-/* role glyph (M8: the GOLD lane glyph used as a mask on a red fill; MCT: cut from the Item Check art) */
+/* role glyph (M8: the lane glyph as a mask on a black fill; MCT: cut from the Item Check art) */
 var KET_M8_LANE = ['EXP LANE', 'JUNGLER', 'MID LANE', 'ROAMER', 'GOLD LANE'];
 function ketApplyRole(e, role) {
   if (killEventIsM8()) {
     var ln = KET_M8_LANE[(role || 0) - 1], g = e.roleGlyph;
-    var u = ln ? 'url("/assets/overlay/M8/Role/GOLD/' + encodeURIComponent(ln) + '.webp")' : 'none';
+    var u = ln ? 'url("/assets/overlay/M8/Role/BLACK/' + encodeURIComponent(ln) + '.webp")' : 'none';
     g.style.webkitMaskImage = g.style.maskImage = u;
     return;
   }
@@ -675,38 +675,159 @@ function ketShowPlayer(playerName, role, camp, sponsorLogo, extraHoldMs) {
   }, KILL_POP_DELAY_MS);
   killPopCycleEndsAt = Date.now() + KILL_POP_DELAY_MS + KILL_POP_HOLD_MS + extraHoldMs + KILL_POP_EXIT_MS;
 }
-/* M8 kill-event player photo = the RIGHT pose (assets/photo/hires/RIGHT_web/<ign>_RIGHT.webp); a player without one falls back to FRONT, then nothing */
-function ketSetM8Photo(img, name) {
-  var n = encodeURIComponent(name), srcs = ['assets/photo/hires/RIGHT_web/' + n + '_RIGHT.webp', 'assets/photo/hires/FRONT_web/' + n + '_FRONT.webp'], i = 0;
-  img.style.visibility = '';
-  img.onerror = function() { i++; if (i < srcs.length) img.src = srcs[i]; else img.style.visibility = 'hidden'; };
-  img.src = srcs[0];
+/* ── M8 kill events (videos C07..C14, placement + timing from the "_Guide" clips = assets/webm/motion/M8/Preview) ──
+   Player events: cropped team logo behind the player's photo, role glyph + IGN on the gold plate. Team events (Wiped Out, Perfect Turtle): cropped logo + team name.
+   Logo and photo are normalised once into transparent pictures (every logo fills the same box; every player's HEAD gets the guide's size and place), cached as blob URLs. */
+var KET_M8_TEAM = /^(wipedout|perfectturtle)$/;
+var ketM8Cache = {}, ketM8Anims = [], ketM8Token = 0, ketM8Roster = null;
+function ketM8Load(src) { return new Promise(function(r) { var i = new Image(); i.onload = function() { r(i); }; i.onerror = function() { r(null); }; i.src = src; }); }
+function ketM8Blob(cv) { return new Promise(function(r) { cv.toBlob(function(b) { r(b ? URL.createObjectURL(b) : null); }); }); }
+function ketM8Once(key, make) {
+  if (!ketM8Cache[key]) ketM8Cache[key] = make().then(function(u) { if (!u) delete ketM8Cache[key]; return u; });
+  return ketM8Cache[key];
 }
-/* M8 popup: photo + role + IGN + team logo (Wiped Out: no photo; Perfect Turtle / Turtle Steal: team tricode only) */
-function ketShowM8(entry, extraHoldMs) {
-  var e = ketInit(); extraHoldMs = extraHoldMs || 0;
-  var ev = String(killEventCurrent || '').replace(/\.webm$/, '');
-  var teamOnly = ev === 'wipedout' || ev === 'perfectturtle' || ev === 'turtlesteal';
-  var tri = entry.teamTricode ? String(entry.teamTricode).toUpperCase() : ketTricodeOf(entry.camp);
-  var label = teamOnly ? tri : (entry.playerName || tri);
-  if (!label) { hideKillEventPlayer(); return; }
-  var withPhoto = !teamOnly && ev !== 'wipedout' && !!entry.playerName;
-  var withRole = !teamOnly && !!entry.playerName && !!entry.role;
-  clearKillTimers(); ketSnapHide(); ketApplyMask(killEventCurrent);
-  killShowTimer = setTimeout(function() {
-    killShowTimer = null;
-    ketSetKe(ev);
-    var nodes = [e.logoBox, e.name];
-    ketSetName(e.name, label, 6);
-    ketSetTeamLogo(e.logo, tri);
-    if (withPhoto) { ketSetM8Photo(e.photo, entry.playerName); nodes.push(e.photoClip); }
-    if (withRole) { ketApplyRole(e, entry.role); nodes.push(e.role); }
-    nodes.forEach(function(n) { n.classList.add('ket-in'); });
-    if (withPhoto) killBounceTimer = setTimeout(function() { killBounceTimer = null; e.photo.classList.remove('ke-bounce'); void e.photo.offsetWidth; e.photo.classList.add('ke-bounce'); }, KILL_POP_ENTER_MS);
-    killHoldTimer = setTimeout(function() { killHoldTimer = null; ketAllIn(false); }, KILL_POP_HOLD_MS + extraHoldMs);
-  }, KILL_POP_DELAY_MS);
-  killPopCycleEndsAt = Date.now() + KILL_POP_DELAY_MS + KILL_POP_HOLD_MS + extraHoldMs + KILL_POP_EXIT_MS;
+/* alpha rows of a picture at w = 200: [left, right, filled pixels] per row */
+function ketM8Rows(img, min) {
+  var c = document.createElement('canvas'), W = c.width = 200, H = c.height = Math.round(200 * img.naturalHeight / img.naturalWidth), g = c.getContext('2d', { willReadFrequently: true });
+  g.drawImage(img, 0, 0, W, H);
+  var d = g.getImageData(0, 0, W, H).data, rows = [];
+  for (var y = 0; y < H; y++) { var l = W, r = -1, n = 0; for (var x = 0; x < W; x++) if (d[(y * W + x) * 4 + 3] > (min || 40)) { if (x < l) l = x; r = x; n++; } rows.push([l, r, n]); }
+  return rows;
 }
+/* team logo -> 478x410 (2x of the guide's 239x205 box), content fitted and standing on the bottom edge */
+function ketM8Logo(tri) {
+  return ketM8Once('logo:' + tri, async function() {
+    var t = encodeURIComponent(tri), img = await ketM8Load('/assets/overlay/M8/Ingame/M8 Ingame/Swiss Stage Cropped Team Logo/' + t + '.webp'), crop = !!img;
+    if (!img) img = await ketM8Load('/assets/team/logos/' + t + '.png');
+    if (!img) return null;
+    var rows = ketM8Rows(img, 8), x0 = 200, x1 = 0, y0 = -1, y1 = 0;
+    rows.forEach(function(r, y) { if (r[2]) { x0 = Math.min(x0, r[0]); x1 = Math.max(x1, r[1]); if (y0 < 0) y0 = y; y1 = y; } });
+    if (y0 < 0) return null;
+    var k = Math.min(478 / (x1 - x0 + 1), 410 / (y1 - y0 + 1)) * (crop ? 1 : .86), c = document.createElement('canvas'), g = c.getContext('2d');
+    c.width = 478; c.height = 410; g.imageSmoothingQuality = 'high';
+    g.drawImage(img, 239 - (x0 + x1 + 1) / 2 * k, 410 - (y1 + 1) * k, 200 * k, rows.length * k);
+    if (!crop) { var f = g.createLinearGradient(0, 210, 0, 410); f.addColorStop(0, '#000'); f.addColorStop(1, 'transparent'); g.globalCompositeOperation = 'destination-in'; g.fillStyle = f; g.fillRect(0, 0, 478, 410); }
+    return ketM8Blob(c);
+  });
+}
+/* head box of a portrait: top of the hair, neck (narrowest row under the widest part of the head), widest part */
+function ketM8Head(img) {
+  var rows = ketM8Rows(img), H = rows.length, top = rows.findIndex(function(r) { return r[2] > 3; });
+  if (top < 0) return null;
+  var w = function(y) { var s = 0, n = 0; for (var i = y - 1; i <= y + 1; i++) if (rows[i]) { s += rows[i][2]; n++; } return s / n; };
+  var best = null, peak = 0, py = top;
+  for (var y = top + 4; y < Math.min(H - 2, top + 130); y++) {
+    var v = w(y);
+    if (v > peak && (!best || v < best.v * 1.12)) { peak = v; py = y; best = null; }
+    else if (y > py + 6 && v < peak * .86 && (!best || v < best.v)) best = { y: y, v: v };
+    else if (best && v > peak * 1.25) break;      /* the shoulders */
+  }
+  /* long hair hides the neck: the widest row is then the shoulders, so the head is taken as the usual share of the body */
+  var body = Math.max.apply(null, rows.map(function(r) { return r[2]; }));
+  if (peak > body * .8) { peak = body * .42; best = null; }
+  var neck = best ? best.y : top + peak * 1.25, l = 0, r = 0, n = 0;
+  for (var q = top + 3; q < neck; q++) if (w(q) > peak * .8) { l += rows[q][0]; r += rows[q][1]; n++; }
+  return { top: top, h: neck - top, w: peak, cx: n ? (l + r) / n / 2 : 100 };
+}
+/* player photo -> 536x520 (2x of the 268x260 box): head centre x 165, hair top y 12, head 140 x 175 as in the guide; the shoulders fade out before the title */
+function ketM8Photo(name) {
+  return ketM8Once('photo:' + name, async function() {
+    var n = encodeURIComponent(name), img = await ketM8Load('assets/photo/hires/RIGHT_web/' + n + '_RIGHT.webp') || await ketM8Load('assets/photo/hires/FRONT_web/' + n + '_FRONT.webp');
+    var h = img && ketM8Head(img);
+    if (!h) return null;
+    var k = Math.sqrt(350 / h.h * (280 / h.w)), c = document.createElement('canvas'), g = c.getContext('2d');
+    c.width = 536; c.height = 520; g.imageSmoothingQuality = 'high';
+    g.drawImage(img, 330 - h.cx * k, 24 - h.top * k, 200 * k, 200 * k * img.naturalHeight / img.naturalWidth);
+    /* side fades, only below the chin */
+    g.globalCompositeOperation = 'destination-out';
+    [[536, 440], [0, 90]].forEach(function(e) {
+      for (var y = 300; y < 520; y += 2) { var s = Math.min(1, (y - 300) / 70), f = g.createLinearGradient(e[0], 0, e[1], 0); f.addColorStop(0, 'rgba(0,0,0,' + s + ')'); f.addColorStop(.25, 'rgba(0,0,0,' + s * .8 + ')'); f.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = f; g.fillRect(Math.min(e[0], e[1]), y, Math.abs(e[0] - e[1]), 2); }
+    });
+    return ketM8Blob(c);
+  });
+}
+/* roster (team names for the team events; a player's team when the live feed does not know them, e.g. a dashboard test) */
+function ketM8LoadRoster() { return fetch('/api/roster', { cache: 'no-store' }).then(function(r) { return r.json(); }).then(function(d) { if (d && d.teams) ketM8Roster = d; }).catch(function() {}); }
+function ketM8TeamName(tri) {
+  var t = ketM8Roster ? Object.values(ketM8Roster.teams).find(function(x) { return String(x.tag || '').toUpperCase() === tri; }) : null;
+  return (t && t.name) || tri;
+}
+function ketM8Tri(entry) {
+  if (entry.teamTricode) return String(entry.teamTricode).toUpperCase();
+  var n = entry.playerName, live = n && lastData && (lastData.camp_list || []).some(function(c) { return [1, 2, 3, 4, 5].some(function(i) { return c['seat_' + i] && c['seat_' + i].name === n; }); });
+  if (n && !live && ketM8Roster) { var p = Object.values(ketM8Roster.players || {}).find(function(x) { return x.ign === n; }); if (p && p.tag) return String(p.tag).toUpperCase(); }
+  return ketTricodeOf(entry.camp);
+}
+/* IGN / team name in its box; the role glyph keeps its distance to a short name (role + name stay centred on the plate together) */
+function ketM8Name(text) {
+  var e = ketInit(); ketSetName(e.name, text, 6);
+  var w = e.name.firstChild ? e.name.firstChild.offsetWidth : 0;
+  e.roleGlyph.style.transform = 'translateX(' + Math.max(0, (e.name.clientWidth - 10 - w) / 2).toFixed(1) + 'px)';
+}
+function ketM8SetImg(img, url) { img.onerror = null; if (url) { img.src = url; img.style.visibility = ''; } else { img.removeAttribute('src'); img.style.visibility = 'hidden'; } }
+function ketM8Stop() { ketM8Token++; ketM8Anims.forEach(function(a) { a.cancel(); }); ketM8Anims = []; }
+/* one 4 s animation per piece on the video's own clock: in while the plate assembles, out as it breaks up */
+function ketM8Animate(el, inA, inB, outA, outB, from) {
+  var D = 4000, ease = 'cubic-bezier(.16,1,.3,1)';
+  var a = el.animate([
+    { offset: 0, opacity: 0, transform: from }, { offset: inA / D, opacity: 0, transform: from, easing: ease },
+    { offset: inB / D, opacity: 1, transform: 'none' }, { offset: outA / D, opacity: 1, transform: 'none', easing: 'ease-in' },
+    { offset: outB / D, opacity: 0, transform: 'none' }, { offset: 1, opacity: 0, transform: 'none' }], { duration: D, fill: 'both' });
+  a.pause(); ketM8Anims.push(a);
+}
+function ketM8Sync() {
+  if (!ketM8Anims.length) return;
+  var t = killVideoEl.currentTime * 1000;
+  ketM8Anims.forEach(function(a) {
+    if (Math.abs((a.currentTime || 0) - t) > 50) a.currentTime = t;
+    if (!killVideoEl.paused && a.playState === 'paused') a.play();
+  });
+}
+killVideoEl.addEventListener('playing', ketM8Sync);
+killVideoEl.addEventListener('timeupdate', ketM8Sync);
+function ketShowM8(entry) {
+  var e = ketInit(), ev = String(entry.video || '').replace(/\.webm$/, ''), team = KET_M8_TEAM.test(ev);
+  clearKillTimers(); ketM8Stop(); ketSnapHide(); ketApplyMask();
+  killPopCycleEndsAt = 0;   /* everything is gone before the clip ends */
+  var tri = ketM8Tri(entry), withPhoto = !team && !!entry.playerName, tok = ketM8Token;
+  if (!tri && !withPhoto) return;
+  ketSetKe(ev);
+  ketM8Name(withPhoto ? entry.playerName : ketM8TeamName(tri));
+  ketM8SetImg(e.logo, null); ketM8SetImg(e.photo, null);
+  if (tri) ketM8Logo(tri).then(function(u) { if (tok === ketM8Token) ketM8SetImg(e.logo, u); });
+  if (withPhoto) ketM8Photo(entry.playerName).then(function(u) { if (tok === ketM8Token) ketM8SetImg(e.photo, u); });
+  ketM8Animate(e.logoBox, 360, 800, 3360, 3640, 'translateY(14px) scale(.94)');
+  ketM8Animate(e.name, 560, 860, 3400, 3580, 'translateY(5px)');
+  if (withPhoto) {
+    ketM8Animate(e.photoClip, 460, 900, 3300, 3540, 'translateY(18px)');
+    if (entry.role) { ketApplyRole(e, entry.role); ketM8Animate(e.role, 560, 860, 3400, 3580, 'translateY(5px)'); }
+  }
+}
+/* both teams' logos and all ten photos are prepared in the background, one at a time, so an event never waits for them */
+var ketM8Warm = '';
+if (killEventIsM8()) ketM8LoadRoster();
+registerPollHandler(function(data) {
+  if (!killEventIsM8()) return;
+  var names = [], tags = [];
+  (data.camp_list || []).forEach(function(c) {
+    if (c.campid !== 1 && c.campid !== 2) return;
+    if (c.team_simple_name) tags.push(String(c.team_simple_name).toUpperCase().trim());
+    for (var i = 1; i <= 5; i++) if (c['seat_' + i] && c['seat_' + i].name) names.push(c['seat_' + i].name);
+  });
+  var key = tags.concat(names).join('|');
+  if (!key || key === ketM8Warm) return;
+  ketM8Warm = key;
+  ketM8LoadRoster();
+  (async function() {
+    var keep = {}; tags.forEach(function(t) { keep['logo:' + t] = 1; }); names.forEach(function(n) { keep['photo:' + n] = 1; });
+    if (!killEventPlaying) Object.keys(ketM8Cache).forEach(function(k) { if (!keep[k]) { var p = ketM8Cache[k]; delete ketM8Cache[k]; p.then(function(u) { if (u) setTimeout(function() { URL.revokeObjectURL(u); }, 10000); }); } });
+    for (var j = 0; j < tags.length + names.length; j++) {
+      if (ketM8Warm !== key) return;
+      await (j < tags.length ? ketM8Logo(tags[j]) : ketM8Photo(names[j - tags.length]));
+      await new Promise(function(r) { setTimeout(r, 400); });
+    }
+  })();
+});
 /* team tricode on the Wipe Out / Perfect Turtle plate: shrinks to the space left beside the logo inside the plate box */
 function ketSetTri(tri) {
   var e = ketInit();
@@ -730,7 +851,7 @@ function ketShowTeam(camp, extraHoldMs, tricodeOverride) {
   }, KILL_POP_DELAY_MS);
   killPopCycleEndsAt = Date.now() + KILL_POP_DELAY_MS + KILL_POP_HOLD_MS + extraHoldMs + KILL_POP_EXIT_MS;
 }
-function ketHide() { if (ketEls) ketAllIn(false); }
+function ketHide() { ketM8Stop(); if (ketEls) ketAllIn(false); }
 
 function hideKillEventPlayer() {
   clearKillTimers();
@@ -808,7 +929,7 @@ function playNextKillEvent() {
      generic playerName branch below. */
   var isAnniversaryTheme = document.documentElement.getAttribute('data-theme') === '10th_anniversary' || killEventIsPlayoffs(); /* team-logo Wipe Out: anniversary + playoffs */
   if (killEventIsM8()) {
-    ketShowM8(entry, killEventHoldExtensionMs(entry.video));
+    ketShowM8(entry);
   } else if (killEventIsMct()) {
     if (entry.video === 'perfectturtle.webm' && (entry.camp || entry.teamTricode)) ketShowTeam(entry.camp, killEventHoldExtensionMs(entry.video), entry.teamTricode);   /* Perfect Turtle: team logo + tricode on the Wipe Out plate */
     else if (/^perfect(turtle|lord)\.webm$/.test(entry.video)) hideKillEventPlayer();   /* Perfect Lord (no plate yet): just the webm, no player popup */
@@ -921,7 +1042,7 @@ function ketPreviewToggle() {
   if (!b) {
     b = document.createElement('button'); b.id = 'ket-name-toggle';
     b.style.cssText = 'position:fixed;left:12px;top:12px;z-index:99999;padding:8px 14px;font:700 14px sans-serif;color:#fff;background:#1d4ed8;border:2px solid #93c5fd;border-radius:8px;cursor:pointer;pointer-events:auto';
-    b.onclick = function() { ketPreviewMode = ketPreviewMode === 'long' ? 'short' : 'long'; b.textContent = 'IGN: ' + ketPreviewMode.toUpperCase() + ' (' + KET_PREVIEW_NAMES[ketPreviewMode] + ')'; ketSetName(ketInit().name, KET_PREVIEW_NAMES[ketPreviewMode], 6); };
+    b.onclick = function() { ketPreviewMode = ketPreviewMode === 'long' ? 'short' : 'long'; b.textContent = 'IGN: ' + ketPreviewMode.toUpperCase() + ' (' + KET_PREVIEW_NAMES[ketPreviewMode] + ')'; (killEventIsM8() ? ketM8Name : ketSetName.bind(null, ketInit().name))(KET_PREVIEW_NAMES[ketPreviewMode], 6); };
     document.body.appendChild(b);
   }
   b.textContent = 'IGN: ' + ketPreviewMode.toUpperCase() + ' (' + KET_PREVIEW_NAMES[ketPreviewMode] + ')';
@@ -936,10 +1057,13 @@ function ketPickPreviewPhoto() {
     for (var i = names.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = names[i]; names[i] = names[j]; names[j] = t; }
     (function next(i) {
       if (i >= names.length || ketPreviewPhotoUrl) return;
-      var u = 'assets/photo/hires/RIGHT_web/' + encodeURIComponent(names[i]) + '_RIGHT.webp', im = new Image();
-      im.onload = function() { if (!ketPreviewPhotoUrl) { ketPreviewPhotoUrl = u; var p = document.getElementById('ket-photo'); if (p && document.getElementById('ket-root').classList.contains('ket-edit')) p.src = u; } };
-      im.onerror = function() { next(i + 1); };
-      im.src = u;
+      var u = names[i];
+      ketM8Photo(u).then(function(url) {
+        if (!url) return next(i + 1);
+        if (ketPreviewPhotoUrl) return;
+        ketPreviewPhotoUrl = url;
+        if (document.getElementById('ket-root').classList.contains('ket-edit')) ketM8SetImg(document.getElementById('ket-photo'), url);
+      });
     })(0);
   }).catch(function() {});
 }
@@ -949,7 +1073,7 @@ function previewKetEvent(video) {
   clearKillTimers(); killEventToken++; killClearPause(); killPauseArmed = false;
   killEventQueue.length = 0; killEventPlaying = false;
   killEventCurrent = video;
-  ketSnapHide();
+  ketM8Stop(); ketSnapHide();
   killOverlayEl.style.display = 'block';
   document.getElementById('ket-root').classList.add('ket-edit'); document.getElementById('ket-photo-clip').classList.add('ket-edit');   /* Edit tab only: shows the IGN text box outline */
   ketSetKe(video.replace(/.webm$/, ''));
@@ -960,14 +1084,21 @@ function previewKetEvent(video) {
   function hold() {
     if (done || killVideoEl.currentTime < KET_FREEZE_S) return;
     done = true; killVideoEl.pause(); killVideoEl.removeEventListener('timeupdate', hold);
-    if (killEventIsM8()) { e.photo.style.visibility = ''; e.photo.src = ketPreviewPhotoUrl || 'assets/photo/hires/RIGHT_web/AEON_RIGHT.webp'; }   /* M8: a current roster player's real FRONT photo, so the container / photo can be placed against what goes on air */
-    else e.photo.style.visibility = 'hidden';   /* no real player behind the preview name */
     var pvTri = ketTricodeOf('blue') || 'RORA';
-    ketSetName(e.name, (killEventIsM8() && /^(wipedout|perfectturtle|turtlesteal)\.webm$/.test(video)) ? pvTri : KET_PREVIEW_NAMES[ketPreviewMode], 6);   /* M8 team events: the box holds the team tricode */
+    if (killEventIsM8()) {
+      var team = KET_M8_TEAM.test(video.replace(/\.webm$/, ''));
+      ketM8SetImg(e.photo, ketPreviewPhotoUrl);
+      ketM8Logo(pvTri).then(function(u) { ketM8SetImg(e.logo, u); });
+      ketApplyRole(e, 2);
+      ketM8Name(team ? ketM8TeamName(pvTri) : KET_PREVIEW_NAMES[ketPreviewMode]);
+      (team ? [e.logoBox, e.name] : [e.photoClip, e.logoBox, e.role, e.name]).forEach(function(n) { n.classList.add('ket-in'); });
+      return;
+    }
+    e.photo.style.visibility = 'hidden';   /* no real player behind the preview name */
+    ketSetName(e.name, KET_PREVIEW_NAMES[ketPreviewMode], 6);
     ketSetTeamLogo(e.logo, pvTri);
     ketApplyRole(e, 3);
-    var m8team = killEventIsM8() && /^(wipedout|perfectturtle|turtlesteal)\.webm$/.test(video), m8wo = false;
-    (m8team ? [e.logoBox, e.name] : m8wo ? [e.logoBox, e.role, e.name] : [e.photoClip, e.logoBox, e.role, e.name]).forEach(function(n) { n.classList.add('ket-in'); });
+    [e.photoClip, e.logoBox, e.role, e.name].forEach(function(n) { n.classList.add('ket-in'); });
   }
   killVideoEl.addEventListener('timeupdate', hold);
   killVideoEl.src = killEventVideoPath(video);

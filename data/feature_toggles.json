@@ -1,7 +1,7 @@
 {
   "killevents": true,
   "items": true,
-  "skypiercer": false,
+  "skypiercer": true,
   "lordadv": false,
   "trinity": true,
   "swap": true,

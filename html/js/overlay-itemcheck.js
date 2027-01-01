@@ -273,18 +273,21 @@ function icMctUpdate(data) {
 }
 
 /* ── M8 theme: Item Build panel (assets/overlay/M8/Ingame/M8 Ingame/ITEM BUILD/) ─────────────
-   Same data as MCT (hero art, 6 equip slots, lane gold lead) — only the design differs. Laid out from
-   M8_INGAME_ITEMBUILDE_GUIDE.png (1920x1080): panel box x 496..1425, y 727..1080, so every coordinate below is
-   guide position minus (496, 727). Scoped to M8 = data-theme "playoffs" without data-theme-name "mct". */
+   Laid out from m8_Ingame_Item_Guide.png (PSD "M8_KO-C002 IN GAME ITEM"): panel box x 418..1502, y 724..1062, so every coordinate
+   below is guide position minus (418, 724). Same data as before: hero art, 6 equip slots, lane gold lead. M8 = data-theme "playoffs"
+   without data-theme-name "mct".
+   Item tiles and heroes have soft edges + a frame, so each one is painted ONCE into a small canvas (icon + mask + frame) when its
+   icon changes; on air only opacity / transform of finished pictures move (no live masks). CSS: ".ib8-*" in mploverlay_v7.css. */
 const IC_M8        = document.documentElement.getAttribute('data-theme') === 'playoffs' && !IC_MCT;
 const IC_NEW       = IC_MCT || IC_M8;   /* themes using the leaf-animated panels (longer exit) */
-const IC_M8_DIR    = '/assets/overlay/M8/Ingame/M8%20Ingame/ITEM%20BUILD/';
-const IC_M8_ROW_TOP = 74, IC_M8_PITCH = 54;
-const IC_M8_ITEM = 41, IC_M8_ITEM_DY = 5, IC_M8_ITEM_STEP = 44;
-const IC_M8_ITEM_X0 = { home: 251, away: 637 };   /* slot 0 = nearest the hero; home steps left, away steps right */
-const IC_M8_HERO = { home: { x: 317 }, away: { x: 566 } }, IC_M8_HERO_W = 46, IC_M8_HERO_H = 51;
-const IC_M8_CHIP = { home: 363, away: 497 };       /* GOLD.png 69x51, away mirrored */
-const IC_M8_SEP  = { home: 306, away: 613 };       /* SEPARATOR.png 10x43 */
+const IB8_DIR   = '/assets/overlay/M8/Ingame/M8%20Ingame/ITEM%20BUILD/';
+const IB8_TOP   = 84, IB8_PITCH = 51;
+const IB8_ITEM_X = { home: [319, 261.5, 204, 146, 88, 30], away: [695, 753, 811, 869, 927, 984] };   /* slot 0 = nearest the hero */
+const IB8_HERO_X = { home: 377, away: 635 };
+const IB8_SEP_X  = { home: 383, away: 689 };
+const IB8_TILE_X = { home: 448, away: 570 };
+const IB8_COIN_X = { home: 473, away: 594 };
+const IB8_ROLE_X = 527;
 
 function icM8Img(cls, src) {
   const im = document.createElement('img');
@@ -292,58 +295,89 @@ function icM8Img(cls, src) {
   return im;
 }
 
-function icM8BuildRow(r) {
-  const row = document.createElement('div');
-  row.className = 'ic8-row';
-  row.style.top = (IC_M8_ROW_TOP + r * IC_M8_PITCH) + 'px';
-  row.style.setProperty('--d',  (200 + r * 80) + 'ms');   /* entrance delay: top row first */
-  row.style.setProperty('--xd', (r * 40) + 'ms');         /* exit delay: top row first */
-  const refs = { home: { items: [] }, away: { items: [] } };
-  ['home', 'away'].forEach(side => {
-    const sep = icM8Img('ic8-sep ic8-' + side, IC_M8_DIR + 'SEPARATOR.png');
-    sep.style.left = IC_M8_SEP[side] + 'px';
-    row.appendChild(sep);
+/* (ib8Load / ib8Canvas / icM8Img are shared with the M8 Emblem strip, overlay-emblemcheck.js)
+   decoded image by URL, kept for the life of the page; null = missing file */
+const ib8Cache = {};
+function ib8Load(url) {
+  return ib8Cache[url] || (ib8Cache[url] = new Promise(res => {
+    const im = new Image();
+    im.onload = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => res(im));
+    im.onerror = () => { delete ib8Cache[url]; res(null); };
+    im.src = url;
+  }));
+}
+const ib8Art = IC_M8 ? Promise.all(['SLOT_EMPTY', 'SLOT_MASK', 'SLOT_FRAME', 'HERO_MASK'].map(f => ib8Load(IB8_DIR + 'M8_ITEM_' + f + '.png'))) : null;
 
-    const hero = icM8Img('ic8-hero ic8-' + side);
-    hero.style.left = IC_M8_HERO[side].x + 'px';
-    hero.onerror = () => { hero.onerror = null; hero.removeAttribute('src'); };
-    row.appendChild(hero);
-    refs[side].hero = hero;
-
-    const gold = document.createElement('div');          /* chip art + value, gold when ahead / grey when behind */
-    gold.className = 'ic8-gold ic8-' + side;
-    gold.style.left = IC_M8_CHIP[side] + 'px';
-    gold.appendChild(icM8Img('ic8-chip', IC_M8_DIR + 'GOLD.png'));
-    const val = document.createElement('span');
-    val.className = 'ic8-goldval';
-    gold.appendChild(val);
-    row.appendChild(gold);
-    refs[side].gold = gold; refs[side].goldVal = val;
-
-    for (let k = 0; k < 6; k++) {
-      const x = IC_M8_ITEM_X0[side] + (side === 'home' ? -k : k) * IC_M8_ITEM_STEP;
-      const slot = icM8Img('ic8-slot', IC_M8_DIR + 'EMPTY_ITEMSLOT.png');
-      slot.style.left = x + 'px'; slot.style.top = IC_M8_ITEM_DY + 'px';
-      slot.style.setProperty('--id', (260 + k * 40) + 'ms');
-      row.appendChild(slot);
-      const it = icM8Img('ic8-item');
-      it.style.left = x + 'px'; it.style.top = IC_M8_ITEM_DY + 'px';
-      it.style.setProperty('--id', (260 + k * 40) + 'ms');
-      it.onerror = () => { it.onerror = null; it.removeAttribute('src'); it.style.visibility = 'hidden'; };
-      row.appendChild(it);
-      refs[side].items.push(it);
+/* paint one tile; `url` null = the empty slot. A newer request for the same tile wins. `live` = the panel is already up: the new icon eases in. */
+function ib8Paint(cv, kind, url) {
+  const key = url || 'empty';
+  if (cv.dataset.u === key) return cv._job || null;
+  cv.dataset.u = key;
+  const live = cv._painted && document.getElementById('item-check-overlay').classList.contains('ic-in');
+  return (cv._job = Promise.all([ib8Art, url ? ib8Load(url) : null]).then(([art, icon]) => {
+    if (cv.dataset.u !== key) return;
+    const [empty, mask, frame, heroMask] = art, g = cv.getContext('2d'), w = cv.width, h = cv.height;
+    g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, w, h);
+    g.imageSmoothingQuality = 'high';
+    if (kind === 'item') {
+      if (!icon) { if (empty) g.drawImage(empty, 0, 0); }
+      else {
+        g.drawImage(icon, 3, 1, 57, 49);   /* the WHOLE icon squeezed into the visible tile — never cropped (user) */
+        g.globalCompositeOperation = 'destination-in'; if (mask) g.drawImage(mask, 0, 0);
+        g.globalCompositeOperation = 'source-over'; if (frame) g.drawImage(frame, 0, 0);
+      }
+    } else if (icon) {
+      const hh = 76, hw = icon.naturalWidth / icon.naturalHeight * hh;      /* face large in the window, centred on its solid part */
+      g.drawImage(icon, (kind === 'away' ? 33 : 38) - hw / 2, -12, hw, hh);
+      g.globalCompositeOperation = 'destination-in';
+      if (kind === 'away') { g.translate(w, 0); g.scale(-1, 1); }
+      if (heroMask) g.drawImage(heroMask, 0, 0);
     }
+    cv._painted = true;
+    if (live && cv.animate) cv.animate([{ opacity: .15, transform: 'scale(.9)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.22,1,.36,1)' });
+  }));
+}
+
+function ib8Canvas(cls, w, h, x, y) {
+  const c = document.createElement('canvas');
+  c.className = cls; c.width = w; c.height = h; c.style.left = x + 'px'; c.style.top = y + 'px';
+  return c;
+}
+
+function icM8BuildRow(overlay, r) {
+  const top = IB8_TOP + r * IB8_PITCH, refs = { home: { items: [] }, away: { items: [] } };
+  /* --d = entrance delay, --xd = exit delay. In: centre → out, rows top → bottom. Out: the outer tiles fold back first. */
+  const put = (el, d, xd) => { el.style.setProperty('--d', (d + r * 55) + 'ms'); el.style.setProperty('--xd', (xd + r * 14) + 'ms'); overlay.appendChild(el); return el; };
+  const at = (el, x, y) => { el.style.left = x + 'px'; el.style.top = y + 'px'; return el; };
+  ['home', 'away'].forEach(side => {
+    const A = refs[side];
+    put(at(icM8Img('ib8-e ib8-sep ib8-' + side, IB8_DIR + 'M8_ITEM_SEPARATOR.png'), IB8_SEP_X[side], top + 4), 300, 90);
+    A.hero = put(ib8Canvas('ib8-e ib8-slide ib8-' + side, 71, 51, IB8_HERO_X[side], top), 240, 100);
+    IB8_ITEM_X[side].forEach((x, k) => A.items.push(put(ib8Canvas('ib8-e ib8-slide ib8-' + side, 62, 51, x, top), 300 + k * 45, (5 - k) * 16)));
+    const gold = document.createElement('div');
+    gold.className = 'ib8-e ib8-gold';
+    at(gold, IB8_TILE_X[side], top);
+    gold.style.backgroundImage = 'url(' + IB8_DIR + 'M8_ITEM_GOLDTILE_' + (side === 'home' ? 'L' : 'R') + '.png)';
+    const coin = (c) => { const im = icM8Img('ib8-coin ' + c, IB8_DIR + 'M8_ITEM_COIN.png'); im.style.left = (IB8_COIN_X[side] - IB8_TILE_X[side]) + 'px'; gold.appendChild(im); };
+    coin('ib8-coin-off'); coin('ib8-coin-on');
+    A.goldVal = document.createElement('span'); A.goldVal.className = 'ib8-goldval'; gold.appendChild(A.goldVal);
+    A.gold = put(gold, 190, 110);
   });
-  return { row, refs };
+  const role = document.createElement('div');
+  role.className = 'ib8-e ib8-role';
+  at(role, IB8_ROLE_X, 93 + r * IB8_PITCH);
+  role.style.backgroundImage = 'url(' + IB8_DIR + 'M8_ITEM_ROLES.png)';
+  role.style.backgroundPosition = '0 ' + (-r * IB8_PITCH) + 'px';
+  put(role, 150, 120);
+  return refs;
 }
 
 /* one-off light sweep across the header text, played after the panel is in (text PNG alpha is the mask) */
-function icM8AddGleam(overlay, file, x, y, w, h) {
+function icM8AddGleam(overlay, url, x, y, w, h) {
   const g = document.createElement('div');
   g.className = 'ic8-gleam';
   g.style.left = x + 'px'; g.style.top = y + 'px'; g.style.width = w + 'px'; g.style.height = h + 'px';
-  const m = 'url(' + IC_M8_DIR + file + ')';
-  g.style.webkitMaskImage = g.style.maskImage = m;
+  g.style.webkitMaskImage = g.style.maskImage = 'url(' + url + ')';
   g.style.webkitMaskSize = g.style.maskSize = '100% 100%';
   const bar = document.createElement('div');
   bar.className = 'ic8-gleam-bar';
@@ -358,48 +392,39 @@ function icM8PlayGleam(overlay) {
 
 function icM8BuildPanel(overlay) {
   const add = (cls, file, x, y) => {
-    const im = icM8Img(cls, IC_M8_DIR + file);
+    const im = icM8Img('ib8-e ' + cls, IB8_DIR + 'M8_ITEM_' + file + '.png');
     im.style.left = x + 'px'; im.style.top = y + 'px';
     overlay.appendChild(im); return im;
   };
-  add('ic8-container', 'M8_ITEMCONTAINER.png', 0, 53);
-  add('ic8-header', 'M8_ITEMHEADER_BOX.png', 227, 0);
-  add('ic8-headtext', 'M8_ITEMTEXT.png', 273, 23);
-  icM8AddGleam(overlay, 'M8_ITEMTEXT.png', 273, 23, 382, 31);
-  for (let r = 0; r < 5; r++) {
-    const b = icM8BuildRow(r);
-    overlay.appendChild(b.row);
-    icRefs['m' + r] = b.refs;
-  }
-  add('ic8-roles', 'M8_ITEMBUILD_ROLES.png', 432, 67);
+  add('ib8-shade', 'TITLE_SHADE', 254, 0);
+  add('ib8-cont', 'CONTAINER', 0, 84);
+  for (let r = 0; r < 5; r++) icRefs['m' + r] = icM8BuildRow(overlay, r);
+  add('ib8-flame ib8-home', 'FLAME', 302, 8);
+  add('ib8-flame ib8-away', 'FLAME', 726, 8);
+  add('ib8-title', 'TITLE', 362, 26);
+  icM8AddGleam(overlay, IB8_DIR + 'M8_ITEM_TITLE.png', 362, 26, 360, 45);
 }
 
+/* returns a promise once every icon of this update is painted (used before the entrance) */
 function icM8Update(data) {
+  const jobs = [];
   for (let i = 1; i <= 10; i++) {
     const side = i <= 5 ? 'home' : 'away';
-    const r = i <= 5 ? i - 1 : i - 6;
-    const ref = icRefs['m' + r];
+    const ref = icRefs['m' + (i <= 5 ? i - 1 : i - 6)];
     const pl = getPlayer(data, i);
     if (!ref || !pl || !pl.player) continue;
-    const hero = ref[side].hero;
-    if (pl.player.heroid) { const u = 'assets/hero/post/' + pl.player.heroid + '_POST_HERO.webp'; if (hero.dataset.u !== u) { hero.dataset.u = u; hero.src = u; } }
-    else { hero.removeAttribute('src'); delete hero.dataset.u; }
+    const A = ref[side];
+    jobs.push(ib8Paint(A.hero, side, pl.player.heroid ? 'assets/hero/post/' + pl.player.heroid + '_POST_HERO.webp' : null));
     for (let s = 0; s < 6; s++) {
       const id = pl.equipIds[s];
-      const it = ref[side].items[s];
-      if (id && id !== '99999') {
-        const u = 'assets/game/items/' + id + '.png';
-        if (it.dataset.u !== u) { it.dataset.u = u; it.src = u; }
-        it.style.visibility = '';
-      } else { it.removeAttribute('src'); delete it.dataset.u; it.style.visibility = 'hidden'; }
+      jobs.push(ib8Paint(A.items[s], 'item', id && id !== '99999' ? 'assets/game/items/' + id + '.png' : null));
     }
-    /* lane gold lead over the opposing player: gold chip + "+N" on the side that is ahead, grey chip + "-N" on the other */
-    const diff = Math.round(Number(pl.player.goldDiffPlayer) || 0);
-    const opp = getPlayer(data, i <= 5 ? i + 5 : i - 5);   /* the feed only fills goldDiffPlayer on the leading seat */
-    const behind = Math.round(Number(opp && opp.player && opp.player.goldDiffPlayer) || 0);
-    ref[side].goldVal.textContent = diff > 0 ? '+' + diff : behind > 0 ? '-' + behind : '0';
-    ref[side].gold.classList.toggle('ic8-gold-off', diff <= 0);
+    /* lane gold lead: gold coin + "+N" on the side that is ahead, grey coin and no number on the other (as in the guide) */
+    const diff = Math.round(Number(pl.player.goldDiffPlayer) || 0), txt = diff > 0 ? '+' + diff : '';
+    if (txt && A.goldVal.textContent !== txt) A.goldVal.textContent = txt;
+    A.gold.classList.toggle('on', diff > 0);
   }
+  return Promise.all(jobs);
 }
 
 function icBuildPanel() {
@@ -497,6 +522,7 @@ async function icAnimateIn() {
   if (!icShouldShow) return; /* hidden again while we were fetching layout */
 
   if (lastData) icUpdate(lastData);
+  if (IC_M8 && lastData) await Promise.race([icM8Update(lastData), new Promise(r => setTimeout(r, 900))]);   /* every tile painted before the first frame */
   await icPreloadImages(overlay, 900);
   if (!icShouldShow) return; /* hidden again while we were preloading */
 
@@ -512,7 +538,7 @@ async function icAnimateIn() {
 
   /* Bounce + sheen flourish on the label banner once the 350ms slide-in
      finishes — same pattern as golddiff-check's gdcPlaySmartFlourish(). */
-  if (IC_M8) setTimeout(() => { if (icShouldShow) icM8PlayGleam(overlay); }, 900);   /* header text gleam, once, after the slide-in */
+  if (IC_M8) setTimeout(() => { if (icShouldShow) icM8PlayGleam(overlay); }, 1000);   /* header text gleam, once, after the slide-in */
   if (IC_NEW) return;   /* MCT / M8 title has no sheen */
   setTimeout(() => {
     if (!icShouldShow) return;
@@ -530,10 +556,11 @@ function icAnimateOut() {
      animates back to it smoothly instead of snapping instantly with
      nothing left to transition (that was the earlier "stall" bug). */
   overlay.classList.remove('ic-in');
+  if (IC_M8) { const g = overlay.querySelector('.ic8-gleam'); if (g) g.classList.remove('go'); }   /* never leave a shine behind */
   clearTimeout(icOutTimer);
   icOutTimer = setTimeout(() => {
     clip.style.display = 'none';
-  }, IC_NEW ? 750 : 350);
+  }, IC_M8 ? 560 : IC_NEW ? 750 : 350);
   /* Resume any kill events that queued up while this panel was blocking
      them (see killEventsBlocked() in overlay-killevents.js). */
   playNextKillEvent();

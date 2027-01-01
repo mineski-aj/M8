@@ -878,20 +878,21 @@
     }
     function next() {
       if (!list.length) return;
+      idx %= list.length;   /* the list can get shorter while it runs */
       show(idx);
       var dur = Math.max(1500, parseInt(list[idx].dur, 10) || 4000);
       idx = (idx + 1) % list.length;
       timer = setTimeout(next, dur + 420);
     }
     function load() {
-      fetch('/api/sponsors' + SponsorSet.qs(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (l) {
+      fetch('/api/sponsors?fullscreen=1&sponsorspage=1' + SponsorSet.qs(true), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (l) {
         if (!Array.isArray(l) || !l.length) { list = []; clearTimeout(timer); cat.classList.remove('on'); logo.classList.remove('on'); return; }
         var first = !list.length;
         list = l;
         if (first) { idx = SponsorCursor.start(list.length); clearTimeout(timer); next(); }
       }).catch(function () {});
     }
-    load(); setInterval(load, 300000);
+    load(); setInterval(load, 20000);   /* Sponsors tab changes reach a running loop within 20 s */
   })();
 
   /* ── HUD text motion (Valorant-style tracking): each letter of the baked left / right texts is its own layer. A sweep runs
@@ -1106,7 +1107,7 @@
         setTimeout(function () { cat.textContent = it.category || ''; logo.onerror = function () { logo.onerror = null; logo.src = it.src; }; logo.src = it.src.replace(/\/([^\/]+)$/, '/white/$1'); cat.style.opacity = 1; logo.style.opacity = 1; }, 420);
         idx++; t = setTimeout(next, Math.max(1500, parseInt(it.dur, 10) || 4000) + 420);
       }
-      fetch('/api/sponsors' + SponsorSet.qs(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (l) {
+      fetch('/api/sponsors?fullscreen=1&sponsorspage=1' + SponsorSet.qs(true), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (l) {
         if (Array.isArray(l) && l.length) { list = l; idx = SponsorCursor.start(l.length); next(); }
       }).catch(function () {});
     })();

@@ -176,9 +176,6 @@
     letter-spacing: 0.02em; line-height: 1;
   }
   /* Sky Piercer: wider number/word gap, bigger STACKS word (fits the 109px time box) */
-  .skp-label { font-size: 16px; } /* SKY PIERCER is ~122px at 16px, fits the 151px label box */
-  .skp-time { gap: 8px; }
-  .skp-time .fip-time-unit { font-size: 14px; }
   .evt-item-box {
     position: absolute; top: 28px;
     width: 42px; height: 42px;
@@ -2945,8 +2942,8 @@
      class on that one inner span — kills/assists/slashes stay black). */
   .skdc-stat-kda-value .skdc-death-nonzero { color: #fe2626; }
 
-  /* ── [FEATURE: player-ui] — M8 card, 168x90. Art: assets/overlay/M8/Ingame/m8_uiblue_main.png
-     (home; the away card is the same art mirrored). Coordinates measured off m8_uiblue_reference.png.
+  /* ── [FEATURE: player-ui] — base card, 168x90 (the themes' own art + layout: see the MCT / M8 PLAYER UI blocks;
+     the away card is the same art mirrored).
      Every positioned child uses --x: home = left:--x, away = right:--x, so the away card is an exact mirror.
      Layer order: bg art < hero portrait < ultimate dot < text < icon fills < outline rings < HP bar. */
   #player-ui-overlay {
@@ -3256,8 +3253,7 @@
   .trn-p2-notime .trn-p2-arrow { font-size: 15px; }
   .trn-p2-notime .trn-p2-text  { font-size: 17px; }
 
-/* ═══ M8 SCOREBOARD — art: assets/overlay/M8/Ingame/m8_topbar.png (1582x126 at x=338).
-   Coordinates measured off m8_ingameguide.png. Prefixed with #scoreboard-overlay so
+/* ═══ SCOREBOARD BASE (old M8 bar; MCT still builds on it — the current M8 bar is the "M8 SCOREBOARD v2" block below). Prefixed with #scoreboard-overlay so
    these beat the older per-theme rules above; the Edit tab's !important overrides
    (plain #id) still win over these. Text elements are CENTRED on their left/top. ═══ */
 @font-face { font-family: 'Panchang'; font-weight: 600; font-display: block; src: url('/assets/fonts/Panchang/Panchang-Semibold.otf') format('opentype'); }
@@ -3415,6 +3411,100 @@ html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sc
 #scoreboard-overlay #sb-map-name { left: 30px; width: 102px; justify-content: center; }
 #scoreboard-overlay .sb-map-name-text { text-align: center; }
 
+
+/* ═══ M8 SCOREBOARD v2 — guide: assets/overlay/M8/Ingame/M8_Ingame_Overlay_Guide.jpg, exported from the PSD "C001 IN GAME OVERLAY".
+   Art: m8_topbar.png (1580x144 at x=340: bar, icons, separators, M8 emblem, the grey strip bottom-right), m8_casterbar.png, m8_logoshade.png,
+   m8_pipYES/EMPTY.png, m8_lordicon.png. Everything else is live text. Big gold text = the tricode. M8 only: MCT keeps its own block. ═══ */
+@font-face { font-family: 'Kalnia'; font-weight: 600; font-display: block; src: url('/assets/fonts/Kalnia/Kalnia-SemiBold.ttf') format('truetype'); }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay { --m8-cream: #fce5b1; --m8-silver: #b3b3b3; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #scoreboard-bg { left: 340px; top: 0; width: 1580px; height: 144px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #scoreboard-gametime { left: 960px; top: 103px; font: 700 18.4px/1 'Panchang', sans-serif; background: none; color: var(--m8-cream); -webkit-text-fill-color: var(--m8-cream); }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #scoreboard-kills-c1, html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #scoreboard-kills-c2 { top: 5px; font-family: 'Kalnia', serif; font-weight: 600; font-size: 45.5px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #scoreboard-kills-c1 { left: 824px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #scoreboard-kills-c2 { left: 1096.5px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay .sb-kval { background: none; color: var(--m8-silver); -webkit-text-fill-color: var(--m8-silver); }
+
+/* big gold tricode (the old full-name boxes; sbFitTeamName still shrinks a long one to the box) */
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #scoreboard-name-c1, html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #scoreboard-name-c2 {
+  top: 30.5px; width: 184px; height: 50px; line-height: 50px; text-align: center; font-family: 'Kalnia', serif; font-weight: 600; font-size: 45.5px;
+  background: linear-gradient(to bottom, #ffe8b4 17.5px, #cfa15c 34.5px, #aa7438 49.5px);
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+}
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #scoreboard-name-c1 { left: 498.5px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #scoreboard-name-c2 { left: 1238px; }
+
+/* counts: numbers beside the baked icons, all on y 87 */
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #scoreboard-turtle-c1, html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #scoreboard-lord-c1, html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #scoreboard-tower-c1, html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #scoreboard-gold-c1,
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #scoreboard-turtle-c2, html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #scoreboard-lord-c2, html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #scoreboard-tower-c2, html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #scoreboard-gold-c2 { top: 87px; font-size: 18.2px; line-height: 1; color: var(--m8-cream); }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #scoreboard-gold-c1   { left: 533px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #scoreboard-turtle-c1 { left: 644px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #scoreboard-lord-c1   { left: 720px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #scoreboard-tower-c1  { left: 786px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #scoreboard-tower-c2  { left: 1133px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #scoreboard-lord-c2   { left: 1199px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #scoreboard-turtle-c2 { left: 1275px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #scoreboard-gold-c2   { left: 1388px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-goldlead-c1, html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-goldlead-c2 { top: 113.5px; font-size: 13.6px; color: var(--m8-cream); }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-goldlead-c1 { left: 549px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-goldlead-c2 { left: 1370px; }
+
+/* series pips, 13px art on a 16px pitch */
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-score-c1, html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-score-c2 { top: 80px; width: 61px; height: 13px; gap: 3px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-score-c1 { left: 817px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-score-c2 { left: 1042px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay .sb-score-bar, html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-score-c2 .sb-score-bar { width: 13px; height: 13px; transform: none; }
+
+/* cropped team logo: a clip box on the bar; the picture (2160px square, its own bottom fade) is larger than the box. Under the text + shade. */
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-logo-c1, html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-logo-c2 { top: 0; height: 124px; z-index: auto; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 48px, transparent 110px); mask-image: linear-gradient(to bottom, #000 48px, transparent 110px); }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-logo-c1 { left: 340px;  width: 160px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-logo-c2 { left: 1418px; width: 177px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay .sb-logo-img { width: 182px; height: 182px; max-width: none; top: -36px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-logo-c1 .sb-logo-img { left: -22px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-logo-c2 .sb-logo-img { left: -2.5px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay .sb-logo-fallback { display: none; }
+/* no cropped file for this team: the normal logo, whole */
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay .sb-logo-img.sb-logo-plain { width: 96px; height: 96px; top: 2px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-logo-c1 .sb-logo-plain { left: 31px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-logo-c2 .sb-logo-plain { left: 36px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay .sb-logo-shade { position: absolute; top: 80px; width: 100px; height: 42px; pointer-events: none; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay .sb-logo-shade.c1 { left: 340px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay .sb-logo-shade.c2 { left: 1480px; transform: scaleX(-1); }
+
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #scoreboard-tricode-c1, html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #scoreboard-tricode-c2 { top: 90.5px; font-size: 17.2px; line-height: 1; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #scoreboard-tricode-c1 { left: 419px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #scoreboard-tricode-c2 { left: 1502px; }
+#sb-rank-c1, #sb-rank-c2, #sb-lordalive, .sb-logo-shade { display: none; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay .sb-logo-shade { display: block; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-rank-c1, html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-rank-c2 { display: block; position: absolute; top: 111.5px; transform: translate(-50%, -50%); font: 700 9.8px/1 'Panchang', sans-serif; color: var(--m8-cream); white-space: nowrap; text-transform: uppercase; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-rank-c1 { left: 416.5px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-rank-c2 { left: 1503.5px; }
+
+/* right side: stage (one word group per line, silver gradient) + match line, sponsor, caster strip, map, Lord status + patch */
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-matchinfo { left: 0; top: 0; width: 1920px; height: 90px; display: block; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-mi-title { display: none; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-mi-week { position: absolute; left: 1684px; top: 9px; width: max-content; transform: translateX(-50%); font: 700 33px/29px 'Panchang', sans-serif; text-align: center; white-space: nowrap; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-mi-week .sb-stg { display: block; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-mi-week .sb-stg:only-child { padding-top: 14px; }   /* one-word stage: centred on the two lines */
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-mi-week .sb-stg > span { display: inline-block; transform: scaleX(.7);
+  background: linear-gradient(to bottom, #606060 0px, #fff 8.5px, #b3b3b3 19px, #565656 28px); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-mi-match { position: absolute; left: 1684px; top: 75px; transform: translate(-50%, -50%); font: 600 12.8px/1 'Panchang', sans-serif; color: var(--m8-silver); white-space: nowrap; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-mi-match > span { display: inline-block; transform: scaleX(.7); }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-sponsor-loop { left: 1797.5px; top: 15px; width: 106px; height: 64px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-sponsor-img { width: 106px; height: 64px; object-fit: contain; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-mi-casters { left: 1569px; top: 91px; width: 225px; height: 22px; padding: 0; background: url('/assets/overlay/M8/Ingame/m8_casterbar.png') no-repeat 0 0 / 100% 100%; }   /* empty gold plate: the names are overlaid by others downstream */
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay .sb-mi-casters-text { display: none; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-map { left: 1786px; top: 91px; width: 134px; height: 22px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-map-logo { left: 6px; top: 1.5px; width: 20px; height: 20px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-map-name { left: 33px; top: 0; width: 98px; height: 23px; justify-content: flex-start; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay .sb-map-name-text { font-weight: 600; color: var(--m8-cream); text-align: left; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-mi-patch { display: flex; left: 1790px; top: 119px; width: 121px; height: 21px; color: var(--m8-silver); font-size: 10px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-lordalive { position: absolute; left: 1704px; top: 118px; height: 20px; display: flex; align-items: center; gap: 5px; font: 600 10.2px/1 'Spline Sans', sans-serif; color: var(--m8-silver); white-space: nowrap; opacity: 0; transition: opacity 300ms ease; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-lordalive.on { opacity: 1; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-lordalive img { width: 20px; height: 20px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-lordalive.turtle { margin-left: -11px; }   /* longer word: grows to the left, clear of the patch text */
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-lordalive.turtle .sb-al-lord, html[data-theme="playoffs"]:not([data-theme-name="mct"]) #scoreboard-overlay #sb-lordalive:not(.turtle) .sb-al-turtle { display: none; }
+
 @font-face { font-family: 'Source Han Sans SC'; font-weight: 700; font-display: block; src: url('/assets/fonts/MCT/SourceHanSans/SourceHanSansCN-Bold.otf') format('opentype'); }
 @font-face { font-family: 'Monument Extended'; font-weight: 800; font-display: block; src: url('/assets/fonts/MCT/MonumentExtended-Ultrabold.otf') format('opentype'); }
 @font-face { font-family: 'Monument Extended'; font-weight: 400; font-display: block; src: url('/assets/fonts/MCT/MonumentExtended-Regular.ttf') format('truetype'); }
@@ -3527,32 +3617,38 @@ html[data-theme-name="mct"] .pui-ic-level > .pui-ic-fill::before { content: 'LV.
 html[data-theme-name="mct"] .pui-home .pui-hp-fill { background: linear-gradient(to right, #043c23 0%, #2ee090 71%); }
 html[data-theme-name="mct"] .pui-away .pui-hp-fill { background: linear-gradient(to left,  #043c23 0%, #2ee090 71%); }
 
-/* ═══ M8 PLAYER UI (new) — backer m8_uiblue_main_new.png (168x90, same bear hole as MCT), laid out like the MCT card; reference m8_uiblue_reference_new.png,
-   guide M8_SIDE_OVERLAY_NEW_GUIDE.png. Hero / ult / death timer / outline rings are not drawn (the hole shows the game's own portrait). ═══ */
+/* ═══ M8 PLAYER UI — guide M8_Ingame_Overlay_Guide.jpg (PSD "C001 IN GAME OVERLAY", group HERO STAT NEW). Backer m8_uiblue_main_new.png 195x90: header strip,
+   hairline and the bear hole (the game's own portrait shows through), soft inner edge; away = mirrored. Hero / ult / death timer / rings are not drawn. ═══ */
 html[data-theme="playoffs"]:not([data-theme-name="mct"]) .pui-hero, html[data-theme="playoffs"]:not([data-theme-name="mct"]) .pui-rv, html[data-theme="playoffs"]:not([data-theme-name="mct"]) .pui-ulti, html[data-theme="playoffs"]:not([data-theme-name="mct"]) .pui-ic-ring { display: none; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) .pui-gold { --x: 78px; top: 52px; width: 80px; height: 20px; display: flex; align-items: center; justify-content: flex-end; gap: 10px;
-  font-family: 'Spline Sans', sans-serif; font-weight: 700; font-size: 16px; line-height: 1; color: #f3dca8; white-space: nowrap; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .pui-bg { width: 195px; max-width: none; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .pui-away .pui-bg { left: auto; right: 0; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #player-ui-overlay.pui-hidden .pui-card.pui-home { transform: translateX(-196px); }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #player-ui-overlay.pui-hidden .pui-card.pui-away { transform: translateX(196px); }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .pui-gold { --x: 72px; top: 52px; width: 86px; height: 20px; display: flex; align-items: center; justify-content: flex-end; gap: 9.5px;
+  font-family: 'Spline Sans', sans-serif; font-weight: 700; font-size: 16.7px; line-height: 1; color: #fce5b1; white-space: nowrap; }
 html[data-theme="playoffs"]:not([data-theme-name="mct"]) .pui-away .pui-gold { flex-direction: row-reverse; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) .pui-gold-icon { width: 15px; height: 15px; flex: none; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) .pui-name { --x: 12px; width: 96px; height: 18px; font-family: 'Spline Sans', sans-serif; font-weight: 700; font-size: 12px; color: #fff; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) .pui-kda  { --x: 78px; top: 28px; width: 80px; height: 20px; font-family: 'Spline Sans', sans-serif; font-weight: 700; font-size: 16px; color: #fff; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .pui-gold-icon { width: 14px; height: 17px; flex: none; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .pui-name { --x: 12px; top: 0; width: 100px; height: 18px; font-family: 'Spline Sans', sans-serif; font-weight: 700; font-size: 12.5px; color: #b3b3b3; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .pui-away .pui-name { --x: 14px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .pui-kda  { --x: 72px; top: 28px; width: 86px; height: 20px; font-family: 'Spline Sans', sans-serif; font-weight: 700; font-size: 17px; color: #f5edeb; }
 html[data-theme="playoffs"]:not([data-theme-name="mct"]) .pui-home .pui-kda { justify-content: flex-end; }
 html[data-theme="playoffs"]:not([data-theme-name="mct"]) .pui-away .pui-kda { justify-content: flex-start; }
 html[data-theme="playoffs"]:not([data-theme-name="mct"]) .pui-ic { width: 32px; height: 32px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) .pui-ic-spell   { --x: 50px; top: 20.5px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) .pui-ic-emblem  { --x: 10px; top: 54.5px; width: 20px; height: 20px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .pui-ic-spell   { --x: 50px; top: 21px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .pui-ic-emblem  { --x: 10px; top: 54px; width: 20px; height: 20px; }
 html[data-theme="playoffs"]:not([data-theme-name="mct"]) .pui-ic > .pui-ic-fill { left: 0; top: 0; width: 100%; height: 100%; }
 html[data-theme="playoffs"]:not([data-theme-name="mct"]) .pui-ic .pui-cd { left: 0; top: 0; width: 100%; height: 100%; }
 html[data-theme="playoffs"]:not([data-theme-name="mct"]) .pui-ic .pui-cd > span { font-size: 15px; }
-/* level = the "LV.nn" label, top-right (orange) */
+/* level = the "LV.nn" label at the inner end of the header strip */
 html[data-theme="playoffs"]:not([data-theme-name="mct"]) .pui-ic.pui-ic-level { --x: 108px; top: 0; width: 50px; height: 18px; }
 html[data-theme="playoffs"]:not([data-theme-name="mct"]) .pui-ic-level > .pui-ic-fill { inset: 0; width: 100%; height: 100%; border-radius: 0; background: none; display: flex; align-items: center;
-  font-family: 'Spline Sans', sans-serif; font-weight: 700; font-size: 12px; color: #d8803c; white-space: nowrap; }
+  font-family: 'Spline Sans', sans-serif; font-weight: 700; font-size: 12.7px; color: #b3b3b3; white-space: nowrap; }
 html[data-theme="playoffs"]:not([data-theme-name="mct"]) .pui-home .pui-ic-level > .pui-ic-fill { justify-content: flex-end; }
 html[data-theme="playoffs"]:not([data-theme-name="mct"]) .pui-away .pui-ic-level > .pui-ic-fill { justify-content: flex-start; }
 html[data-theme="playoffs"]:not([data-theme-name="mct"]) .pui-ic-level > .pui-ic-fill::before { content: 'LV.'; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) .pui-home .pui-hp-fill { background: linear-gradient(to right, #07591b 0%, #1cff35 71%); }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) .pui-away .pui-hp-fill { background: linear-gradient(to left,  #07591b 0%, #1cff35 71%); }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .pui-hp { background: #030c1e; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .pui-home .pui-hp-fill { background: linear-gradient(to right, #043c22 0%, #035d1d 24%, #01b70d 48%, #00ff00 71%); }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .pui-away .pui-hp-fill { background: linear-gradient(to left,  #043c22 0%, #035d1d 24%, #01b70d 48%, #00ff00 71%); }
 
 /* ── [FEATURE: lvl4] Level 4 eventer — covers the player card, slides in from the outer edge, gold shine ── */
 .lv4-clip { position: absolute; width: 168px; height: 94px; overflow: hidden; display: none; pointer-events: none; z-index: 475; }
@@ -3578,6 +3674,23 @@ html[data-theme="playoffs"]:not([data-theme-name="mct"]) .pui-away .pui-hp-fill 
 .lv4-sheen.sweep { animation: lv4Sheen 0.9s ease-in-out forwards; }
 @keyframes lv4Sheen { 0% { left: -45%; opacity: 1; } 85% { opacity: 1; } 100% { left: 115%; opacity: 0; } }
 
+/* ── M8 Level 4 / Level 15 card (lv4BuildM8 in overlay-lvl4.js) — 214x90, on the player-card slot; near-black name + role icon on the gold band ── */
+.lv8-clip { position: absolute; width: 214px; height: 90px; overflow: hidden; display: none; pointer-events: none; z-index: 475; }
+.lv8-card { position: absolute; left: 0; top: 0; width: 214px; height: 90px; isolation: isolate; transform: translateX(-214px); transition: transform 350ms ease-in; }
+.lv8-clip.away .lv8-card { transform: translateX(214px); }
+.lv8-clip.lv4-in .lv8-card { transition: transform 460ms cubic-bezier(0.16, 1, 0.3, 1); transform: translateX(0); }
+.lv8-bg { position: absolute; left: 0; top: 0; width: 214px; height: 90px; }
+.lv8-role { position: absolute; left: 1.5px; top: 1px; width: 24px; height: 24px; background: #1a1a1a;
+  -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
+.lv8-role.wide { -webkit-mask-size: 22px 22px; mask-size: 22px 22px; }   /* MID / ROAMER glyphs are wider than tall: drawn smaller in the design */
+.lv8-clip.away .lv8-role { left: auto; right: 1.5px; }
+.lv8-name { position: absolute; left: 30px; top: 0; width: 158px; height: 23px; display: flex; align-items: center; overflow: hidden; }
+.lv8-clip.away .lv8-name { left: 24px; justify-content: flex-end; }
+.lv8-name > span { display: inline-block; white-space: nowrap; font: 700 16px/24px 'Panchang', sans-serif; color: #1a1a1a; }
+.pui-card.lv8-under > * { opacity: 0; transition: opacity 120ms linear 200ms; }
+.lv8-shine { position: absolute; left: 0; top: 0; width: 186px; height: 90px; overflow: hidden; }   /* keeps the shine off the soft edge */
+.lv8-clip.away .lv8-shine { left: 28px; }
+
 /* ═══ MCT LEVEL 4 — art mct_level4left.png / mct_level4right.png (168x90, one per side, never mirrored). Just the player name,
    centred on the top band: Source Han Sans SC Bold 9.75pt (x2 = 19.5px), white. No role icon, no gold shine. ═══
 */
@@ -3587,7 +3700,12 @@ html[data-theme-name="mct"] .lv4-name { left: 0; top: 0; width: 168px; height: 2
 html[data-theme-name="mct"] .lv4-name > span { font-family: 'Source Han Sans SC', 'Spline Sans', sans-serif; font-weight: 700; font-size: 19.5px; line-height: 1.25;
   background: none; text-transform: uppercase; -webkit-text-fill-color: #fff; color: #fff; }
 
-/* ── [FEATURE: first-item-priority] M8 art (377x106). Covers the player card, slides in from the outer screen edge. ── */
+/* ── [FEATURE: first-item-priority] M8 card (overlay-items.js buildItemM8): shell, tile and motion = the Trinity card's .tr8-* ── */
+.fi8-role { width: 63px; height: 63px; background-repeat: no-repeat; }
+.fi8-title { width: 282px; height: 34px; }
+.fi8-text { width: 198px; height: 21px; }
+
+/* ── [FEATURE: first-item-priority] base of the MCT card below ── */
 .fip2-clip { position: absolute; width: 377px; height: 106px; overflow: hidden; display: none; pointer-events: none; z-index: 475; }
 .fip2-card { position: absolute; left: 0; top: 0; width: 377px; height: 106px; transform: translateX(-377px); transition: transform 350ms ease-in; }
 .fip2-clip.away .fip2-card { transform: translateX(377px); }
@@ -3596,14 +3714,47 @@ html[data-theme-name="mct"] .lv4-name > span { font-family: 'Source Han Sans SC'
 .fip2-item { position: absolute; width: 68px; height: 68px; border-radius: 50%; overflow: hidden; }
 .fip2-icon { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 
-/* ── [FEATURE: trinity] M8 art (387x106). Covers the player card, slides in from the outer screen edge. ── */
+/* ── [FEATURE: trinity] M8 card (overlay-trinity.js, 520x90) — see the comment there. Only opacity / transform move; --d / --xd set in JS. ── */
+.tr8-clip { position: absolute; width: 520px; height: 90px; overflow: hidden; display: none; pointer-events: none; z-index: 475; --dir: -1; }
+.tr8-clip.away { --dir: 1; }
+.tr8-e { position: absolute; display: block; opacity: 0; transform: translateX(calc(var(--dir) * 60px)); transition: opacity 180ms linear var(--xd), transform 260ms cubic-bezier(.5,0,.75,0) var(--xd); }
+.tr8-clip.tr8-in .tr8-e { opacity: 1; transform: none; transition: opacity 300ms ease-out var(--d), transform 620ms cubic-bezier(.22,1,.36,1) var(--d); }
+/* the backing never fades: it slides the whole way, so the player card underneath is wiped, not seen through */
+.tr8-e.tr8-bg { left: 0; width: 520px; height: 90px; opacity: 1; transform: translateX(-520px); transition: transform 290ms cubic-bezier(.5,0,.75,0) var(--xd); }
+.tr8-clip.tr8-in .tr8-e.tr8-bg { transition: transform 560ms cubic-bezier(.22,1,.36,1); }
+.tr8-clip.away .tr8-e.tr8-bg { transform: translateX(520px) scaleX(-1); }
+.tr8-clip.away.tr8-in .tr8-e.tr8-bg { transform: scaleX(-1); }
+.tr8-kind { width: 0; height: 90px; }
+.tr8-kind > span { position: absolute; left: 0; white-space: nowrap; font-family: 'Kalnia', serif; font-weight: 600; line-height: 1;
+  background: linear-gradient(to bottom, #ffe8b4 .28em, #cfa15c .66em, #aa7438 1.08em); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.tr8-text { width: 170px; height: 21px; }
+.tr8-tile { width: 105px; height: 90px; overflow: hidden; }
+.tr8-tile > canvas { position: absolute; left: 0; top: 0; }
+.tr8-shine { position: absolute; left: 9px; right: 9px; top: 1px; bottom: 2px; overflow: hidden; opacity: .55; }
+
+/* ── [FEATURE: skypiercer] M8 card (overlay-skypiercer.js, 205x90): shell and motion = the Trinity card's .tr8-* ── */
+.sk8-clip { width: 205px; }
+.tr8-e.tr8-bg.sk8-bg { width: 205px; transform: translateX(-205px); }
+.tr8-clip.away .tr8-e.tr8-bg.sk8-bg { transform: translateX(205px) scaleX(-1); }
+.tr8-clip.home.tr8-in .tr8-e.tr8-bg.sk8-bg { transform: none; }
+.tr8-clip.away.tr8-in .tr8-e.tr8-bg.sk8-bg { transform: scaleX(-1); }
+.sk8-title { width: 182px; height: 14px; }
+.sk8-item { width: 84px; height: 66px; }
+.sk8-item > img { position: absolute; left: 0; top: 0; width: 84px; height: 66px; }
+.sk8-shine { position: absolute; left: 8px; right: 8px; top: 2px; bottom: 2px; overflow: hidden; opacity: .55; }
+.sk8-num, .sk8-lab { width: 0; height: 36px; }
+.sk8-num > span, .sk8-lab > span { position: absolute; left: 0; bottom: 0; transform: translateX(-50%); white-space: nowrap; font: 700 36px/1 'Panchang', sans-serif; }
+.sk8-num > span { background: linear-gradient(to bottom, #ffe8b4 .49em, #c6904b .8em); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sk8-lab { height: 14px; }
+.sk8-lab > span { font-size: 14px; color: #fff; }
+
+/* ── [FEATURE: trinity] base of the MCT card below ── */
 .trn2-clip { position: absolute; width: 387px; height: 106px; overflow: hidden; display: none; pointer-events: none; z-index: 475; }
 .trn2-card { position: absolute; left: 0; top: 0; width: 387px; height: 106px; transform: translateX(-387px); transition: transform 350ms ease-in; }
 .trn2-clip.away .trn2-card { transform: translateX(387px); }
 .trn2-clip.trn2-in .trn2-card { transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1); transform: translateX(0); }
 .trn2-bg { position: absolute; left: 0; top: 0; width: 387px; height: 106px; }
 .trn2-bg.flip { transform: scaleX(-1); }
-.trn2-title-img { position: absolute; }
 .trn2-title-ph { position: absolute; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
 .trn2-title-ph span { font-family: 'Panchang', sans-serif; font-weight: 800; line-height: 1.05; text-transform: uppercase; white-space: nowrap;
   background: linear-gradient(100deg, #fbeabd 0%, #e4bf7c 30%, #b98a45 60%, #f1d79c 85%);
@@ -3710,55 +3861,51 @@ html[data-theme-name="mct"] .ic-mgold-icon { width: 16px; height: 18px; margin-t
 html[data-theme-name="mct"] .ic-mgold-val { font-family: 'Source Han Sans SC', sans-serif; font-weight: 700; font-size: 16px; line-height: 20px; color: #ffe100; white-space: nowrap; }
 html[data-theme-name="mct"] .ic-mgold.ic-mgold-off { visibility: hidden; }
 
-/* ═══ M8 ITEM BUILD — assets/overlay/M8/Ingame/M8 Ingame/ITEM BUILD/, laid out from M8_INGAME_ITEMBUILDE_GUIDE.png; panel x 496..1425, y 727..1080
-   (coordinates in overlay-itemcheck.js are guide minus 496,727). Leaf-only opacity/transform animation like the MCT panel; delays --d/--xd/--id set in JS. ═══ */
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #item-check-clip { left: 496px; top: 727px; width: 929px; height: 353px; overflow: visible; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #item-check-overlay { width: 929px; height: 353px; transform: none; transition: none; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ic8-container, html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ic8-roles, html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ic8-header, html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ic8-headtext { position: absolute; display: block; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ic8-container { width: 929px; height: 300px; opacity: 0; transform: translateY(14px); transition: opacity 200ms ease-in, transform 200ms ease-in; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ic8-roles { width: 65px; height: 286px; opacity: 0; transform: translateY(14px); transition: opacity 160ms ease-in, transform 160ms ease-in; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ic8-header { width: 471px; height: 77px; opacity: 0; transform: translateY(14px) scale(.94); transition: opacity 200ms ease-in, transform 200ms ease-in; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ic8-headtext { width: 382px; height: 31px; opacity: 0; transform: translateY(8px); transition: opacity 160ms ease-in, transform 160ms ease-in; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) :is(#item-check-overlay.ic-in, #emblem-check-overlay.ecc-in) .ic8-container { opacity: 1; transform: none; transition: opacity 420ms ease-out 60ms, transform 700ms cubic-bezier(.16,1,.3,1) 60ms; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) :is(#item-check-overlay.ic-in, #emblem-check-overlay.ecc-in) .ic8-roles { opacity: 1; transform: none; transition: opacity 360ms ease-out 260ms, transform 620ms cubic-bezier(.16,1,.3,1) 260ms; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) :is(#item-check-overlay.ic-in, #emblem-check-overlay.ecc-in) .ic8-header { opacity: 1; transform: none; transition: opacity 300ms ease-out, transform 520ms cubic-bezier(.34,1.45,.64,1); }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) :is(#item-check-overlay.ic-in, #emblem-check-overlay.ecc-in) .ic8-headtext { opacity: 1; transform: none; transition: opacity 300ms ease-out 140ms, transform 520ms cubic-bezier(.16,1,.3,1) 140ms; }
+/* ═══ M8 ITEM BUILD — assets/overlay/M8/Ingame/M8 Ingame/ITEM BUILD/, guide m8_Ingame_Item_Guide.png; panel x 418..1502, y 724..1062
+   (coordinates in overlay-itemcheck.js are guide minus 418,724). Only opacity / transform move, one easing for everything; --d / --xd set in JS.
+   In: panel rises, title + flames open, then each row unfolds from the centre outwards. Out: the tiles fold back in, the panel sinks last. ═══ */
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #item-check-clip { left: 418px; top: 724px; width: 1084px; height: 338px; overflow: visible; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #item-check-overlay { width: 1084px; height: 338px; transform: none; transition: none; --ease: cubic-bezier(.22,1,.36,1); --out: cubic-bezier(.5,0,.75,0); }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ib8-e { position: absolute; display: block; opacity: 0; transition: opacity 170ms linear var(--xd, 0ms), transform 220ms var(--out) var(--xd, 0ms); }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #item-check-overlay.ic-in .ib8-e { opacity: 1; transform: none; transition: opacity 380ms ease-out var(--d, 0ms), transform 720ms var(--ease) var(--d, 0ms); }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ib8-cont  { width: 1084px; height: 254px; transform: translateY(26px); --d: 0ms; --xd: 210ms; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ib8-shade { width: 561px; height: 86px; transform: translateY(20px); --d: 40ms; --xd: 210ms; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ib8-title { width: 360px; height: 45px; transform: translateY(16px); --d: 110ms; --xd: 150ms; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ib8-flame { width: 55px; height: 78px; --d: 220ms; --xd: 110ms; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ib8-flame.ib8-home { transform: translateX(34px); }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ib8-flame.ib8-away { transform: translateX(-34px) scaleX(-1); }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #item-check-overlay.ic-in .ib8-flame.ib8-away { transform: scaleX(-1); }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ib8-role  { width: 31px; height: 34px; background-repeat: no-repeat; transform: translateY(12px); }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ib8-gold  { width: 65px; height: 50px; background-repeat: no-repeat; transform: translateY(12px); }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ib8-sep   { width: 11px; height: 44px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ib8-sep.ib8-away, html[data-theme="playoffs"]:not([data-theme-name="mct"]) #item-check-overlay.ic-in .ib8-sep.ib8-away { transform: scaleX(-1); }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ib8-slide.ib8-home { transform: translateX(30px); }    /* starts nearer the centre, unfolds outwards */
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ib8-slide.ib8-away { transform: translateX(-30px); }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #item-check-overlay.ic-in .ib8-slide { transform: none; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ib8-coin { position: absolute; top: 7px; width: 17px; height: 20px; transition: opacity 260ms ease; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ib8-coin-on { opacity: 0; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ib8-coin-off { filter: grayscale(1) brightness(.5); }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ib8-gold.on .ib8-coin-on { opacity: 1; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ib8-gold.on .ib8-coin-off { opacity: 0; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ib8-goldval { position: absolute; left: 0; top: 30px; width: 65px; text-align: center; font: 600 12px/16px 'Spline Sans', sans-serif; color: #fff; white-space: nowrap; opacity: 0; transition: opacity 260ms ease; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ib8-gold.on .ib8-goldval { opacity: 1; }
 
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ic8-row { position: absolute; left: 0; width: 929px; height: 52px; }   /* positioning only — never animated */
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ic8-sep, html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ic8-hero, html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ic8-gold, html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ic8-slot, html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ic8-item { position: absolute; display: block; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ic8-sep { top: 4px; width: 10px; height: 43px; opacity: 0; transition: opacity 120ms ease-in var(--xd); }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ic8-sep.ic8-away { transform: scaleX(-1); }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) :is(#item-check-overlay.ic-in, #emblem-check-overlay.ecc-in) .ic8-sep { opacity: 1; transition: opacity 300ms ease-out calc(var(--d) + 120ms); }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ic8-hero { top: 0; width: 46px; height: 51px; object-fit: cover; object-position: 50% 22%;
-  opacity: 0; transition: opacity 150ms ease-in var(--xd), transform 150ms ease-in var(--xd); }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ic8-hero.ic8-home { transform: translateX(-14px); }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ic8-hero.ic8-away { transform: translateX(14px); }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) :is(#item-check-overlay.ic-in, #emblem-check-overlay.ecc-in) .ic8-hero { opacity: 1; transform: none;
-  transition: opacity 360ms ease-out calc(var(--d) + 100ms), transform 620ms cubic-bezier(.16,1,.3,1) calc(var(--d) + 100ms); }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ic8-slot, html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ic8-item { width: 41px; height: 41px; border-radius: 50%; object-fit: cover;
-  opacity: 0; transform: scale(.4); transition: opacity 120ms ease-in var(--xd), transform 120ms ease-in var(--xd); }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) :is(#item-check-overlay.ic-in, #emblem-check-overlay.ecc-in) .ic8-slot, html[data-theme="playoffs"]:not([data-theme-name="mct"]) :is(#item-check-overlay.ic-in, #emblem-check-overlay.ecc-in) .ic8-item { opacity: 1; transform: none;
-  transition: opacity 200ms ease-out calc(var(--d) + var(--id)), transform 420ms cubic-bezier(.34,1.7,.64,1) calc(var(--d) + var(--id)); }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ic8-gold { top: 0; width: 69px; height: 51px;
-  opacity: 0; transform: translateY(10px); transition: opacity 120ms ease-in var(--xd), transform 120ms ease-in var(--xd); }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ic8-gold.ic8-away { transform: translateY(10px); }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) :is(#item-check-overlay.ic-in, #emblem-check-overlay.ecc-in) .ic8-gold { opacity: 1; transform: none;
-  transition: opacity 260ms ease-out calc(var(--d) + 420ms), transform 480ms cubic-bezier(.16,1,.3,1) calc(var(--d) + 420ms); }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ic8-chip { position: absolute; left: 0; top: 0; width: 69px; height: 51px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ic8-gold.ic8-home .ic8-chip { transform: scaleX(-1); }   /* GOLD.png glows on its left edge = away side (next to the role strip); home is mirrored */
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ic8-goldval { position: absolute; left: 0; top: 31px; width: 69px; text-align: center; font-family: 'Spline Sans', sans-serif; font-weight: 700;
-  font-size: 14px; line-height: 18px; color: #f1d98b; white-space: nowrap; }
-/* behind / level: same chip art desaturated and dimmed, grey value */
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ic8-gold.ic8-gold-off .ic8-chip { filter: grayscale(1) brightness(.55); }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ic8-gold.ic8-gold-off .ic8-goldval { color: #7d7d7d; }
+/* ═══ M8 EMBLEM STRIP — assets/overlay/M8/Ingame/M8 Ingame/EMBLEM BUILD/, guide m8_ingame_emblem_guide.png; the strip is y 810..1080, full width
+   (coordinates in overlay-emblemcheck.js). Only opacity / transform move; --d / --xd set in JS. In: the fade rises, cards lift in from the centre
+   outwards, then their icons settle. Out: cards sink from the edges in, the fade leaves last. ═══ */
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #emblem-check-clip { left: 0; top: 810px; width: 1920px; height: 270px; overflow: hidden; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #emblem-check-overlay { width: 1920px; height: 270px; transform: none; transition: none; --ease: cubic-bezier(.22,1,.36,1); --out: cubic-bezier(.5,0,.75,0); }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .eb8-e { position: absolute; display: block; opacity: 0; transition: opacity 180ms linear var(--xd), transform 230ms var(--out) var(--xd); }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #emblem-check-overlay.ecc-in .eb8-e { opacity: 1; transform: none; transition: opacity 360ms ease-out var(--d), transform 680ms var(--ease) var(--d); }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .eb8-base { width: 1920px; height: 270px; transform: translateY(40px); }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .eb8-mark { width: 36px; height: 37px; transform: scale(.7); }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .eb8-card { transform: translateY(44px); }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .eb8-pop  { transform: translateY(44px) scale(.72); }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .eb8-role { width: 20px; height: 20px; background-repeat: no-repeat; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .eb8-name { height: 20px; display: flex; align-items: center; font-family: 'Panchang', sans-serif; font-weight: 600; line-height: 20px; color: #fff; white-space: nowrap; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) .eb8-name > span { display: inline-block; transform-origin: 0 50%; }
 
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #emblem-check-clip { left: 629px; top: 727px; width: 660px; height: 353px; overflow: visible; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #emblem-check-overlay { width: 660px; height: 353px; transform: none; transition: none; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #emblem-check-overlay .ic8-container { width: 660px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #emblem-check-overlay .ic8-header { width: 371px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #emblem-check-overlay .ic8-headtext { width: 303px; height: 30px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #emblem-check-overlay .ic8-row { width: 660px; }
-/* one-off gleam over the header text (mask = the text art itself); armed by the .go class from JS */
+/* one-off gleam over the Item Build header text (mask = the text art itself); armed by the .go class from JS */
 html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ic8-gleam { position: absolute; overflow: hidden; pointer-events: none; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
 html[data-theme="playoffs"]:not([data-theme-name="mct"]) .ic8-gleam-bar { position: absolute; top: -10%; left: -100px; width: 90px; height: 120%; opacity: 0;
   background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.95) 40%, rgba(255,255,255,.95) 60%, rgba(255,255,255,0) 100%); transform: skewX(-18deg); }
@@ -3792,38 +3939,35 @@ html[data-theme-name="mct"] .ecc-mrune { position: absolute; width: 40px; height
 html[data-theme-name="mct"] #emblem-check-overlay.ecc-in .ecc-mrune { opacity: 1; transform: none;
   transition: opacity 200ms ease-out calc(var(--d) + var(--id)), transform 420ms cubic-bezier(.34,1.7,.64,1) calc(var(--d) + var(--id)); }
 
-/* ── M8 "Damage Player's" side check (overlay-sidedamagecheck.js createM8PlayersPanel, #sdm-root) — coordinates from M8_SIDE_DMGCHECK_GUIDE.png ── */
+/* ── M8 "PLAYER'S DAMAGE" (#sdm-root) + "PLAYER'S GOLD" (#sgm-root) side checks (createM8RankPanel in overlay-sidedamagecheck.js) — canvas coordinates from their guides.
+   Only opacity / transform move. In: header and bars glide in from the right, top to bottom, then hero / name / number. Out: bottom to top, header last. ── */
+#sdm-root, #sgm-root { --ease: cubic-bezier(.22,1,.36,1); --out: cubic-bezier(.5,0,.75,0); }
+.pd8-e { position: absolute; display: block; opacity: 0; transform: translateX(70px); transition: opacity 170ms linear var(--xd), transform 240ms var(--out) var(--xd); }
+.pd8-in .pd8-e.pd8-e.pd8-e { opacity: 1; transform: none; transition: opacity 340ms ease-out var(--d), transform 680ms var(--ease) var(--d); }
+.pd8-header { width: 420px; height: 120px; }
+.pd8-title { height: 47px; transform: translateX(44px); }
+.pd8-arrow { transform: translate(34px, 30px) scale(.8); }
+.pd8-bar { width: 366px; height: 52px; }
+.pd8-row { position: absolute; width: 366px; height: 52px; }
+.pd8-hero { transform: translateX(44px); }
+.pd8-name, .pd8-num { white-space: nowrap; color: #fce5b1; transform: translateX(28px); }
+.pd8-name { height: 17px; font: 700 13.8px/17px 'Panchang', sans-serif; }
+@font-face { font-family: 'Kalnia'; font-weight: 500; font-display: block; src: url('/assets/fonts/Kalnia/Kalnia-Medium.ttf') format('truetype'); }
+.pd8-num { height: 26px; font: 500 28px/26px 'Kalnia', serif; color: #fff; }
+.pd8-name > span, .pd8-num > span { display: inline-block; transform-origin: 0 50%; line-height: inherit; }
+.pd8-num > span { transform: scaleX(.945); }
+.pd8-row.pd8-first .pd8-name, .pd8-row.pd8-first .pd8-num { color: #0c0c0c; }
+.pd8-rank { width: 81px; height: 31px; text-align: center; transform: translateX(28px); }
+.pd8-rank > span { display: inline-block; font: 700 30px/31px 'Panchang', sans-serif; transform: scaleX(.675); margin: 0 -30px;
+  background: linear-gradient(to bottom, #ffe8b4 12px, #efd095 17px, #cfa15c 25px); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pd8-rank.pd8-first > span { background-image: linear-gradient(to bottom, #0c0c0c 15.5px, #90612f 24px); }
+
 @font-face { font-family: 'Kalnia'; font-weight: 700; font-display: block; src: url('/assets/fonts/Kalnia/Kalnia-Bold.ttf') format('truetype'); }
-.sd8-container { left: 1569px; top: 163px; width: 351px; height: 648px; }
-.sd8-shape { left: 1615px; top: 197px; width: 58px; height: 91px; }
-.sd8-topbar { left: 1586px; top: 306px; width: 336px; height: 49px; }
-.sd8-title { left: 1680px; width: 205px; height: 52px; display: flex; justify-content: center; white-space: nowrap; font: 700 58px/52px 'Kalnia', serif; color: transparent; }
-.sd8-title > span { display: inline-block; transform: scaleX(.645); transform-origin: 50% 50%; color: transparent;
-  background: linear-gradient(115deg, #94622a 0%, #c99a52 22%, #f2dca0 45%, #f7e8b8 55%, #cf9d52 78%, #96652b 100%); -webkit-background-clip: text; background-clip: text; }
-.sd8-title1 { top: 190px; }
-.sd8-title2 { top: 243px; }
-/* gleam copy of each title line: transparent text whose white highlight band sweeps across once (class .go) */
-.sd8-gleam { pointer-events: none; }
-.sd8-gleam > span { background: linear-gradient(105deg, rgba(255,255,255,0) 40%, rgba(255,255,255,.95) 50%, rgba(255,255,255,0) 60%) 160% 0 / 250% 100% no-repeat; -webkit-background-clip: text; background-clip: text; }
-.sd8-gleam.go > span { animation: sd8gleam 900ms ease-in-out 1 forwards; }
-@keyframes sd8gleam { from { background-position: 160% 0; } to { background-position: -60% 0; } }
-.sd8-himg { }
+/* one white sweep over a title, masked by its art (Damage / Gold checks, Gold Graph) */
 .sd8-himg-gleam { overflow: hidden; pointer-events: none; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
 .sd8-himg-bar { position: absolute; top: -10%; left: -100px; width: 90px; height: 120%; opacity: 0; transform: skewX(-18deg);
   background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.95) 40%, rgba(255,255,255,.95) 60%, rgba(255,255,255,0) 100%); }
 .sd8-himg-gleam.go .sd8-himg-bar { animation: ic8gleam 900ms ease-in-out 1 forwards; }
-.sd8-row { left: 1569px; width: 351px; height: 49px; }
-.sd8-row > * { position: absolute; }
-.sd8-ring { left: 15px; top: 0; width: 48px; height: 48px; }
-.sd8-portrait { left: 16px; top: 1px; width: 46px; height: 46px; border-radius: 50%; object-fit: cover; }
-.sd8-rank { left: 60px; width: 54px; top: 0; text-align: center; font: 800 17px/49px 'Panchang', sans-serif; color: #f4dfa6; }
-.sd8-rank sup { font-size: 10px; vertical-align: top; position: relative; top: -3px; margin-right: 1px; }
-.sd8-num { left: 122px; top: 0; font: 700 21px/49px 'Panchang', sans-serif; color: #fff; white-space: nowrap; transform: scaleX(.7); transform-origin: 0 50%; }   /* Panchang is wider than the guide's digits */
-.sd8-name { left: 214px; width: 120px; top: 0; text-align: right; font: 600 13px/49px 'Panchang', sans-serif; color: #fff; white-space: nowrap; overflow: hidden; }
-/* the container's gold glow sits behind rows 2-4, so the white/cream text gets a dark drop shadow (not on the #1 row, which is black on gold) */
-.sd8-rank, .sd8-num, .sd8-name { text-shadow: 0 1px 2px rgba(0,0,0,.95), 0 0 4px rgba(0,0,0,.85), 0 2px 6px rgba(0,0,0,.7); }
-.sd8-row.sd8-first .sd8-rank, .sd8-row.sd8-first .sd8-num, .sd8-row.sd8-first .sd8-name { color: #0b0b0b; }
-.sd8-row.sd8-first .sd8-rank, .sd8-row.sd8-first .sd8-num, .sd8-row.sd8-first .sd8-name { text-shadow: none; }
 
 /* ── MCT "Players Damage" side check (overlay-sidedamagecheck.js, #sdm-root) — 1920x1080 canvas coordinates from the C20 reference ── */
 @font-face { font-family: 'Built Titling'; font-weight: 700; font-display: block; src: url('/assets/fonts/MCT/BuiltTitling/built-titling-bd-7.ttf') format('truetype'); }
@@ -3846,19 +3990,21 @@ html[data-theme-name="mct"] #emblem-check-overlay.ecc-in .ecc-mrune { opacity: 1
 .sdm-row.sdm-first .sdm-rank, .sdm-row.sdm-first .sdm-num { color: #04101e; }
 .sdm-row.sdm-first .sdm-name { color: #04101e; font-weight: 900; }
 
-/* ── M8 "Real Time Gold Graph" (gg8Panel in overlay-goldgraphmct.js, shared #ggm-root) — coordinates from M8_GOLDGRAPH_GUIDE.png ── */
-#gg8-container { left: 600px; top: 779px; width: 749px; height: 288px; }
-#gg8-patch { left: 624px; top: 1012px; width: 22px; height: 17px; background: url('/assets/overlay/M8/Ingame/M8%20Ingame/GOLD%20GRAPH/M8_GOLDGRAPH_NOHEADERCONT.png') -100px -233px / 749px 288px no-repeat; }   /* hides the container art's baked Y-axis "0" (real labels are symmetric) */
-#gg8-chart { left: 600px; top: 724px; width: 749px; height: 343px; overflow: visible; }
-#gg8-title { left: 604px; top: 724px; width: 578px; height: 82px; }
+/* ── M8 "Real Time Gold Graph" (gg8Panel in overlay-goldgraphmct.js, shared #ggm-root) — canvas coordinates from the PSD "M8_KO-REAL TIME GOLD CURVE" ── */
+#gg8-shadow { left: 527px; top: 714px; width: 738px; height: 157px; }
+#gg8-panel, #gg8-axis { left: 610px; top: 784px; width: 566px; height: 273px; }
+#gg8-title { left: 594px; top: 732px; width: 612px; height: 51px; }
 #gg8-title > img, #gg8-gleam { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 #gg8-gleam .sd8-himg-bar { animation: none; }
-#gg8-gleam.go .sd8-himg-bar { animation: gg8gleam 900ms ease-in-out 1 forwards; }
-@keyframes gg8gleam { 0% { opacity: 0; transform: translateX(0) skewX(-18deg); } 12% { opacity: 1; } 88% { opacity: 1; } 100% { opacity: 0; transform: translateX(700px) skewX(-18deg); } }
-.gg8-logo { left: 1206px; width: 100px; height: 100px; object-fit: contain; }
-#gg8-logo1 { top: 804px; }
-#gg8-logo2 { top: 940px; }
-#gg8-chart text { font: 700 13px 'General Sans', sans-serif; fill: #fff; }
+#gg8-gleam.go .sd8-himg-bar { animation: gg8gleam 1000ms ease-in-out 1 forwards; }
+@keyframes gg8gleam { 0% { opacity: 0; transform: translateX(0) skewX(-18deg); } 12% { opacity: 1; } 88% { opacity: 1; } 100% { opacity: 0; transform: translateX(730px) skewX(-18deg); } }
+#gg8-win { left: 663px; top: 834px; width: 482px; height: 188px; overflow: hidden; }
+#gg8-win-in { position: absolute; left: 0; top: 0; width: 482px; height: 188px; }
+#gg8-win svg { display: block; }
+.gg8-logo { left: 1176px; width: 138px; height: 153px; }
+#gg8-logo1 { top: 768px; }
+#gg8-logo2 { top: 904px; }
+#gg8-axis text { font: 600 14.2px 'Spline Sans', sans-serif; fill: #fff; word-spacing: -.5px; }
 /* ── MCT "Real Time Gold Graph" (overlay-goldgraphmct.js, #ggm-root) — canvas coords from mct_ingamegoldcurve_reference.png ── */
 @font-face { font-family: 'Monument Ext MCT'; font-weight: 800; font-display: block; src: url('/assets/fonts/MCT/MonumentExtended-Ultrabold.otf') format('opentype'); }
 @font-face { font-family: 'Source Han Sans MCT'; font-weight: 700; font-display: block; src: url('/assets/fonts/MCT/SourceHanSans/SourceHanSansCN-Bold.otf') format('opentype'); }
@@ -3920,103 +4066,99 @@ html[data-theme-name="mct"] #kill-event-video { position: relative; z-index: 2; 
 #ket-root.ket-edit #ket-plate-name { outline: 1px dashed #43fff0; background: rgba(67,255,240,.18); }
 #ket-root.ket-edit #ket-wo { outline: 1px dashed #43fff0; background: rgba(67,255,240,.18); }
 
-/* ===== M8 QUICK SWAP (Fast Item Swap) ===== */
-.sw8-clip { position: absolute; width: 534px; height: 111px; overflow: hidden; display: none; pointer-events: none; z-index: 475; }
-.sw8-card { position: absolute; left: 0; top: 0; width: 534px; height: 111px; transform: translateX(-534px); transition: transform 350ms ease-in; }
-.sw8-clip.away .sw8-card { transform: translateX(534px); }
-.sw8-clip.sw8-in .sw8-card { transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1); transform: translateX(0); }
-.sw8-bg { position: absolute; left: 0; top: 0; width: 534px; height: 111px; }
-.sw8-bg.flip { transform: scaleX(-1); }
-.sw8-text { position: absolute; }
-.sw8-text > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.sw8-gleam { position: absolute; inset: 0; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; overflow: hidden; }
-.sw8-gleam-bar { position: absolute; top: -4px; bottom: -4px; left: -60px; width: 40px; background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.95) 50%, rgba(255,255,255,0) 100%); transform: skewX(-20deg); opacity: 0; }
-.sw8-gleam.go .sw8-gleam-bar { animation: sw8gleam 700ms ease-in-out forwards; }
-@keyframes sw8gleam { 0% { left: -60px; opacity: 1; } 100% { left: 260px; opacity: 1; } }
-.sw8-name { position: absolute; display: flex; align-items: center; overflow: hidden; }
-.sw8-name.l { justify-content: flex-start; } .sw8-name.r { justify-content: flex-end; }
-.sw8-name > span { display: inline-block; white-space: nowrap; font-family: 'Panchang', sans-serif; font-weight: 800; font-size: 34px; line-height: 1; color: #fff; }
-.sw8-item { position: absolute; border-radius: 50%; overflow: hidden; }
-.sw8-icon { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 50%; }
-.sw8-item.old .sw8-icon { filter: grayscale(.7) brightness(.6); }
-.sw8-item.new .evt-sheen { border-radius: 50%; overflow: hidden; }
-.sw8-arrow { position: absolute; z-index: 3; }
-.sw8-arrow.flip { transform: scaleX(-1); }
+/* ===== M8 QUICK SWAP (overlay-swap.js buildSwapOverlayM8): shell, big tile and motion = the Trinity card's .tr8-*, role = .fi8-role ===== */
+.sw8-title { width: 122px; height: 34px; }
+.sw8-text { width: 241px; height: 21px; }
+.sw8-sold { width: 70px; height: 57px; }
+.tr8-e.sw8-arrow { width: 29px; height: 28px; transform: rotate(-180deg) scale(.5); }   /* turns into place between the two items */
 
-/* ===== M8 KILL EVENTS (overlay-killevents.js ket*) — same popup pieces as MCT, geometry measured from assets/webm/motion/M8/Preview/*.webm. Per-event boxes: #ket-root[data-ke="<event>"] <id> (Edit tab: Ingame Kill Events (M8)) ===== */
+/* ===== M8 KILL EVENTS (overlay-killevents.js ket*) — same popup pieces as MCT, geometry measured from the guide clips in assets/webm/motion/M8/Preview. Per-event boxes: #ket-root[data-ke="<event>"] <id> (Edit tab: Ingame Kill Events (M8)) ===== */
 html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root { display: block; }
 html[data-theme="playoffs"]:not([data-theme-name="mct"]) #kill-event-photo-clip, html[data-theme="playoffs"]:not([data-theme-name="mct"]) #kill-event-nametag-clip, html[data-theme="playoffs"]:not([data-theme-name="mct"]) #kill-event-sponsor-logo-clip, html[data-theme="playoffs"]:not([data-theme-name="mct"]) #kill-event-teamlogo-clip { display: none !important; }
 html[data-theme="playoffs"]:not([data-theme-name="mct"]) #kill-event-video { position: relative; z-index: 2; }
 html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-photo-clip { display: block; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-photo { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-photo { left: 0; top: 0; width: 100%; height: 100%; object-fit: fill; opacity: 1; transform: none; transition: none; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-photo-clip { opacity: 0; z-index: 56; }   /* in front of the team logo */
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-photo-clip.ket-in { opacity: 1; }
 html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-plate-role { overflow: visible; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-plate-role-glyph { left: 0; top: 0; width: 100%; height: 100%; background: #e3141b; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-plate-name { display: flex; align-items: center; justify-content: center; text-align: center; white-space: nowrap; overflow: hidden; font: 700 17px/1 'Panchang', sans-serif; color: #151a2c; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-plate-role-glyph { left: 0; top: 0; width: 100%; height: 100%; background: #120c04; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-plate-name { display: flex; align-items: center; justify-content: center; text-align: center; white-space: nowrap; overflow: hidden; font: 700 16.8px/1 'Panchang', sans-serif; color: #120c04; text-transform: uppercase; }
 html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root.ket-edit #ket-plate-name { outline: 1px dashed #ffcf5a; background: rgba(255,207,90,.2); }
 html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root.ket-edit #ket-plate-role, html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root.ket-edit #ket-plate-logo, html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root.ket-edit #ket-photo-clip { outline: 1px dashed #ffcf5a; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="firstblood"] #ket-plate-role { left: 826px; top: 961px; width: 22px; height: 24px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="firstblood"] #ket-plate-name { left: 872px; top: 960px; width: 183px; height: 26px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="firstblood"] #ket-logo-box { left: 1083px; top: 948px; width: 50px; height: 50px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-photo-clip[data-ke="firstblood"] { left: 856px; top: 760px; width: 215px; height: 194px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="doublekill"] #ket-plate-role { left: 643px; top: 961px; width: 22px; height: 24px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="doublekill"] #ket-plate-name { left: 689px; top: 960px; width: 183px; height: 26px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="doublekill"] #ket-logo-box { left: 901px; top: 947px; width: 50px; height: 50px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-photo-clip[data-ke="doublekill"] { left: 634px; top: 757px; width: 215px; height: 194px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="triplekill"] #ket-plate-role { left: 676px; top: 961px; width: 22px; height: 24px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="triplekill"] #ket-plate-name { left: 722px; top: 960px; width: 183px; height: 26px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="triplekill"] #ket-logo-box { left: 933px; top: 947px; width: 50px; height: 50px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-photo-clip[data-ke="triplekill"] { left: 687px; top: 760px; width: 215px; height: 194px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="maniac"] #ket-plate-role { left: 703px; top: 961px; width: 22px; height: 24px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="maniac"] #ket-plate-name { left: 749px; top: 960px; width: 183px; height: 26px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="maniac"] #ket-logo-box { left: 960px; top: 943px; width: 50px; height: 50px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-photo-clip[data-ke="maniac"] { left: 680px; top: 757px; width: 215px; height: 194px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="savage"] #ket-plate-role { left: 817px; top: 961px; width: 22px; height: 24px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="savage"] #ket-plate-name { left: 863px; top: 960px; width: 183px; height: 26px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="savage"] #ket-logo-box { left: 1075px; top: 945px; width: 50px; height: 50px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-photo-clip[data-ke="savage"] { left: 854px; top: 757px; width: 215px; height: 194px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="lordslain"] #ket-plate-role { left: 610px; top: 972px; width: 26px; height: 24px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="lordslain"] #ket-plate-name { left: 660px; top: 968px; width: 190px; height: 28px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="lordslain"] #ket-logo-box { left: 866px; top: 957px; width: 50px; height: 50px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-photo-clip[data-ke="lordslain"] { left: 582px; top: 788px; width: 185px; height: 177px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="lordsteal"] #ket-plate-role { left: 610px; top: 972px; width: 26px; height: 24px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="lordsteal"] #ket-plate-name { left: 660px; top: 968px; width: 190px; height: 28px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="lordsteal"] #ket-logo-box { left: 866px; top: 956px; width: 50px; height: 50px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-photo-clip[data-ke="lordsteal"] { left: 565px; top: 789px; width: 185px; height: 177px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="turtleslain"] #ket-plate-role { left: 610px; top: 972px; width: 26px; height: 24px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="turtleslain"] #ket-plate-name { left: 660px; top: 968px; width: 190px; height: 28px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="turtleslain"] #ket-logo-box { left: 865px; top: 956px; width: 50px; height: 50px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-photo-clip[data-ke="turtleslain"] { left: 590px; top: 773px; width: 202px; height: 193.3px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="wipedout"] #ket-plate-name { left: 865px; top: 960px; width: 184px; height: 26px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="wipedout"] #ket-logo-box { left: 960px; top: 818px; width: 150px; height: 150px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="perfectturtle"] #ket-plate-name { left: 820px; top: 950px; width: 230px; height: 34px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="perfectturtle"] #ket-logo-box { left: 868px; top: 815px; width: 150px; height: 150px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="turtlesteal"] #ket-plate-name { left: 652px; top: 963px; width: 176px; height: 32px; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="turtlesteal"] #ket-logo-box { left: 568px; top: 793px; width: 200px; height: 200px; }
 
-/* ===== M8 OBJECTIVE TIMER BUG (overlay-objbug.js) — geometry from m8_ingame_turtlebug_guide.png (container 256x122 at 1664,165) ===== */
-#obb-root { display: none; position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; z-index: 40; opacity: 0; transform: translateX(300px); transition: transform 520ms cubic-bezier(.16,1,.3,1), opacity 360ms ease-out; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #obb-root { display: block; }
-#obb-root.obb-in { opacity: 1; transform: none; }
-#obb-root > * { position: absolute; }
-#obb-cont { left: 1664px; top: 165px; width: 256px; height: 122px; }
-#obb-icon { left: 1712px; top: 216px; width: 43px; height: 43px; object-fit: contain; }
-#obb-title { left: 1770px; top: 184px; width: 141px; height: 18px; line-height: 18px; text-align: right; white-space: nowrap; font: 800 12.5px/18px 'Panchang', sans-serif; color: #0d0d0d; }
-#obb-timer { left: 1760px; top: 213px; width: 147px; height: 44px; text-align: right; white-space: nowrap; font: 800 40px/44px 'Panchang', sans-serif; color: #c5b174; }
-#obb-timer > span { position: absolute; right: 0; top: 0; line-height: 44px; transform: scaleX(.68); transform-origin: right center; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="firstblood"] #ket-plate-role { left: 556px; top: 1001px; width: 24px; height: 24px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="firstblood"] #ket-plate-name { left: 585px; top: 1000px; width: 196px; height: 24px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="firstblood"] #ket-logo-box { left: 502px; top: 793px; width: 239px; height: 205px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-photo-clip[data-ke="firstblood"] { left: 567px; top: 740px; width: 268px; height: 259px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="doublekill"] #ket-plate-role { left: 556px; top: 1001px; width: 24px; height: 24px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="doublekill"] #ket-plate-name { left: 585px; top: 1000px; width: 196px; height: 24px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="doublekill"] #ket-logo-box { left: 502px; top: 793px; width: 239px; height: 205px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-photo-clip[data-ke="doublekill"] { left: 567px; top: 740px; width: 268px; height: 259px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="triplekill"] #ket-plate-role { left: 1162px; top: 1001px; width: 24px; height: 24px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="triplekill"] #ket-plate-name { left: 1191px; top: 1000px; width: 196px; height: 24px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="triplekill"] #ket-logo-box { left: 1108px; top: 793px; width: 239px; height: 205px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-photo-clip[data-ke="triplekill"] { left: 1173px; top: 740px; width: 268px; height: 259px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="maniac"] #ket-plate-role { left: 580px; top: 1001px; width: 24px; height: 24px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="maniac"] #ket-plate-name { left: 609px; top: 1000px; width: 196px; height: 24px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="maniac"] #ket-logo-box { left: 526px; top: 793px; width: 239px; height: 205px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-photo-clip[data-ke="maniac"] { left: 591px; top: 740px; width: 268px; height: 259px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="savage"] #ket-plate-role { left: 577px; top: 1001px; width: 24px; height: 24px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="savage"] #ket-plate-name { left: 606px; top: 1000px; width: 196px; height: 24px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="savage"] #ket-logo-box { left: 523px; top: 793px; width: 239px; height: 205px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-photo-clip[data-ke="savage"] { left: 588px; top: 740px; width: 268px; height: 259px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="lordslain"] #ket-plate-role { left: 641px; top: 1001px; width: 24px; height: 24px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="lordslain"] #ket-plate-name { left: 670px; top: 1000px; width: 196px; height: 24px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="lordslain"] #ket-logo-box { left: 587px; top: 793px; width: 239px; height: 205px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-photo-clip[data-ke="lordslain"] { left: 652px; top: 740px; width: 268px; height: 259px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="lordsteal"] #ket-plate-role { left: 648px; top: 1001px; width: 24px; height: 24px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="lordsteal"] #ket-plate-name { left: 677px; top: 1000px; width: 196px; height: 24px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="lordsteal"] #ket-logo-box { left: 594px; top: 793px; width: 239px; height: 205px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-photo-clip[data-ke="lordsteal"] { left: 659px; top: 740px; width: 268px; height: 259px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="turtleslain"] #ket-plate-role { left: 564px; top: 1000px; width: 24px; height: 24px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="turtleslain"] #ket-plate-name { left: 593px; top: 999px; width: 196px; height: 24px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="turtleslain"] #ket-logo-box { left: 510px; top: 792px; width: 239px; height: 205px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-photo-clip[data-ke="turtleslain"] { left: 575px; top: 739px; width: 268px; height: 259px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="turtlesteal"] #ket-plate-role { left: 572px; top: 1000px; width: 24px; height: 24px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="turtlesteal"] #ket-plate-name { left: 601px; top: 999px; width: 196px; height: 24px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="turtlesteal"] #ket-logo-box { left: 518px; top: 792px; width: 239px; height: 205px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-photo-clip[data-ke="turtlesteal"] { left: 583px; top: 739px; width: 268px; height: 259px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="wipedout"] #ket-plate-name { left: 800px; top: 1000px; width: 319px; height: 24px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="wipedout"] #ket-logo-box { left: 892px; top: 817px; width: 194px; height: 166px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="perfectturtle"] #ket-plate-name { left: 794px; top: 1000px; width: 318px; height: 24px; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root[data-ke="perfectturtle"] #ket-logo-box { left: 859px; top: 817px; width: 194px; height: 166px; }
 
-/* ===== M8 OBJECTIVE SPAWN CARD (overlay-objbug.js obs*) — art 256x243, template-matched on m8_ingame_{lord,turtle}spawn_guide.png ===== */
+/* ===== M8 TURTLE / LORD TIMER (overlay-objbug.js, #obt-root / #obl-root) — geometry from m8_ingame_{turtle,lord}timer_guide.png =====
+   Only opacity / transform move. In: body, gold strip, sponsor strip glide in from the right one after another, then their contents; out: together, quicker. */
+#obt-root, #obl-root { display: none; position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; z-index: 40; overflow: hidden; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #obt-root, html[data-theme="playoffs"]:not([data-theme-name="mct"]) #obl-root { display: block; }
+#obt-root > *, #obl-root > * { position: absolute; display: block; opacity: 0; transform: translateX(90px); transition: opacity 200ms linear, transform 300ms cubic-bezier(.5,0,.75,0); }
+#obt-root.obb-in > *, #obl-root.obb-in > * { opacity: 1; transform: none; transition: opacity 340ms ease-out var(--d, 0ms), transform 680ms cubic-bezier(.22,1,.36,1) var(--d, 0ms); }
+#obt-body, #obl-body { left: 1677px; top: 232px; width: 243px; height: 67px; }
+#obt-gold    { left: 1743px; top: 206px; width: 177px; height: 27px; --d: 90ms; }
+#obt-bar, #obl-bar { left: 1661px; top: 166px; width: 259px; height: 40px; --d: 180ms; }
+#obt-partner { left: 1721px; top: 172px; width: 94px; height: 26px; --d: 280ms; }
+#obt-sponsor, #obl-sponsor { left: 1824px; top: 171px; width: 92px; height: 31px; object-fit: contain; --d: 340ms; }
+#obt-title   { left: 1776px; top: 213px; width: 134px; height: 12px; --d: 210ms; }
+#obt-icon    { left: 1707px; top: 244px; width: 44px; height: 43px; --d: 130ms; }
+#obt-timer, #obl-timer { left: 1764px; top: 245px; width: 140px; height: 40px; --d: 170ms; font: 700 40px/40px 'Panchang', sans-serif; white-space: nowrap; }
+#obt-timer > span, #obl-timer > span { display: inline-block; line-height: inherit; transform: scaleX(.694); transform-origin: 0 50%; background: linear-gradient(to bottom, #9b8853 15%, #f1d990 63%, #c0ab70 88%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#obl-gold    { left: 1758px; top: 206px; width: 162px; height: 26px; --d: 90ms; }
+#obl-partner { left: 1719px; top: 172px; width: 95px; height: 26px; --d: 280ms; }
+#obl-title   { left: 1800px; top: 213px; width: 110px; height: 12px; --d: 210ms; }
+#obl-icon    { left: 1706px; top: 242px; width: 45px; height: 45px; --d: 130ms; }
+
+/* ===== M8 OBJECTIVE SPAWN CARD (overlay-objbug.js obs*) — art 259x135 at 1661,166: its sponsor strip sits exactly where the timer bug's does ===== */
 #obs-root { display: none; position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; z-index: 41; }
 html[data-theme="playoffs"]:not([data-theme-name="mct"]) #obs-root { display: block; }
 #obs-root > * { position: absolute; }
-#obs-lord, #obs-turtle { width: 256px; height: 243px; opacity: 0; transform: translateX(300px); transition: transform 480ms cubic-bezier(.55,0,1,.45), opacity 360ms ease-in; }
-#obs-lord { left: 1664px; top: 114px; } #obs-turtle { left: 1664px; top: 111px; }
+#obs-lord, #obs-turtle { left: 1661px; top: 166px; width: 259px; height: 135px; opacity: 0; transform: translateX(300px); transition: transform 480ms cubic-bezier(.55,0,1,.45), opacity 360ms ease-in; }
 #obs-lord.obs-in, #obs-turtle.obs-in { opacity: 1; transform: none; transition: transform 560ms cubic-bezier(.16,1,.3,1), opacity 360ms ease-out; }
 #obs-lord-gl, #obs-turtle-gl { opacity: 0; -webkit-mask: center / 100% 100% no-repeat; mask: center / 100% 100% no-repeat; background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.9) 50%, transparent 62%) 130% 0 / 260% 100% no-repeat; }
 #obs-lord-gl.obs-in, #obs-turtle-gl.obs-in { opacity: 1; }
 #obs-lord-gl.obs-gl-go, #obs-turtle-gl.obs-gl-go { animation: obsGleam 1000ms ease-in-out 1 both; }
 @keyframes obsGleam { from { background-position: 130% 0; } to { background-position: -30% 0; } }
 html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-logo-box { overflow: hidden; }
-html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-logo-box #ket-plate-logo { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; }
+html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-logo-box #ket-plate-logo { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
 html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-root.ket-edit #ket-logo-box { outline: 1px dashed #ffcf5a; }
 html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-photo-clip.ket-edit.ket-in { outline: 2px dashed #ffcf5a; background: rgba(255,207,90,.16); }   /* Edit tab: the photo container is visible */
 html[data-theme="playoffs"]:not([data-theme-name="mct"]) #ket-photo-clip.ket-edit.ket-in #ket-photo { outline: 1px dotted #43fff0; }

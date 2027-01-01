@@ -4,14 +4,14 @@ let PUI_TOPS         = [346, 436, 526, 616, 706];   /* MCT: reference cards star
 /* MCT (data-theme-name="mct") has its own card layout: no hero / ult / death timer; spell + emblem sit in the backer's two circles,
    level is "LV.nn" top-right, plus a gold row. Layout in the MCT PLAYER UI block of mploverlay_v7.css. */
 const PUI_MCT        = document.documentElement.getAttribute('data-theme-name') === 'mct';
-/* M8 (data-theme "playoffs", not MCT) now uses the same card as MCT with its own backer (m8_uiblue_main_new.png, guide M8_SIDE_OVERLAY_NEW_GUIDE.png):
+/* M8 (data-theme "playoffs", not MCT) uses the same card as MCT with its own backer (m8_uiblue_main_new.png, guide M8_Ingame_Overlay_Guide.jpg):
    the backer's "bear" hole shows the game's own hero portrait, so no hero / ult / death timer; spell + emblem in its two circles, level
-   top-right, gold row. Guide card tops are 345 / 435 / 524 / 614 / 703 (89.5px pitch). Layout in the M8 PLAYER UI block of mploverlay_v7.css. */
+   top-right, gold row. Card tops 345 + 90n. Layout in the M8 PLAYER UI block of mploverlay_v7.css. */
 const PUI_M8         = document.documentElement.getAttribute('data-theme') === 'playoffs' && !PUI_MCT;
 const PUI_NEW        = PUI_MCT || PUI_M8;
 const PUI_NAME_MAX_W = PUI_NEW ? 94 : 76;
 if (PUI_MCT) PUI_TOPS = [345, 435, 525, 615, 705];
-if (PUI_M8)  PUI_TOPS = [345, 435, 524, 614, 703];
+if (PUI_M8)  PUI_TOPS = [345, 435, 525, 615, 705];
 const PUI_ART        = 'assets/overlay/M8/Ingame/';
 const PUI_SPELLS     = { 20020:'Retribution', 20030:'Inspire', 20040:'Sprint', 20050:'Revitalize', 20060:'Aegis', 20070:'Petrify',
                          20080:'Purify', 20100:'Flicker', 20140:'Flameshot', 20150:'Execute', 20160:'Arrival', 20190:'Vengeance' };
@@ -41,15 +41,12 @@ function puiEl(tag, cls, parent) {
   return e;
 }
 
-/* icon circle: fill (image or level text) + the outline ring on top */
+/* icon circle: fill (image or level text) */
 function puiBuildIc(card, kind, fillTag) {
   const wrap = puiEl('div', 'pui-e pui-ic pui-ic-' + kind, card);
   const fill = puiEl(fillTag, 'pui-ic-fill', wrap);
   if (fillTag === 'img') fill.alt = '';
   if (kind === 'spell') puiEl('div', 'pui-cd', wrap).appendChild(document.createElement('span'));   /* cooldown shade + seconds */
-  const ring = puiEl('img', 'pui-ic-ring', wrap);
-  ring.src = PUI_ART + 'm8_uioutline.png';
-  ring.alt = '';
   return fill;
 }
 
@@ -58,6 +55,7 @@ function puiBuildCard(i) {
   const seatIdx = i <= 5 ? i - 1 : i - 6;
 
   const card = puiEl('div', 'pui-card pui-' + side);
+  card.dataset.p = i;
   card.style.top = PUI_TOPS[seatIdx] + 'px';
 
   const bg = puiEl('img', 'pui-bg', card);
@@ -77,9 +75,6 @@ function puiBuildCard(i) {
   const ultiLocked = puiEl('div', 'pui-ulti-locked', ulti);
   const ultiPie    = puiEl('div', 'pui-ulti-pie', ulti);
   const ultiReady  = puiEl('div', 'pui-ulti-ready', ulti);
-  const ultiRing   = puiEl('img', 'pui-ulti-ring', ulti);
-  ultiRing.src = PUI_ART + 'm8_ultioutline.png';
-  ultiRing.alt = '';
 
   const nameOuter = puiEl('div', 'pui-e pui-name', card);
   const nameInner = document.createElement('span');

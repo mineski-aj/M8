@@ -1,16 +1,10 @@
-/* ── Trinity "eventer" overlay — M8 art ──
-   assets/overlay/M8/Ingame/m8_trinitybox.png (387x106): three item rings on the left, title on the right, flat edge on the right.
-   Away players use it as-is (flush with the right screen edge); home players get the box mirrored (flat edge on the left) with the
-   rings and title re-placed so nothing but the backing is flipped. Title art: m8_swift.png (138x61). Kinds that have no art yet
-   show a text placeholder in the same spot — drop in assets/overlay/M8/Ingame/m8_<kind>.png and set `art` below.
-   Opaque band y 6..98, so the card sits 7px above the player card (edges line up), covering it and sliding in from the outer edge. */
-/* MCT (data-theme-name="mct"): mct_trinitybacker.png (388x90, rings baked in) is the HOME art (flat edge left); away = flipped. Title is two lines of
+/* ── Trinity "eventer" overlay ──
+   M8: see "M8 card" below (art in assets/overlay/M8/Ingame/M8 Ingame/TRINITY/).
+   MCT (data-theme-name="mct"): mct_trinitybacker.png (388x90, rings baked in) is the HOME art (flat edge left); away = flipped. Title is two lines of
    text (kind name / "TRINITY") in Tandelle Bold, centred in the left 168px; the card sits exactly on the player-card slot (top 345 + 90n). */
 const TRN_MCT = document.documentElement.getAttribute('data-theme-name') === 'mct';
-const TRN_W = TRN_MCT ? 388 : 387, TRN_H = TRN_MCT ? 90 : 106, TRN_TOP_OFFSET = TRN_MCT ? 0 : 7, TRN_TOP_BASE = TRN_MCT ? 345 : 346;
-const TRN_RING_CX = TRN_MCT ? [200, 269, 337] : [47.5, 115.5, 182.5];   /* the un-flipped art layout, measured off the art */
-const TRN_RING_CY = TRN_MCT ? 44.5 : 56, TRN_ICON_D = 60;
-const TRN_TITLE_LEFT = TRN_MCT ? 0 : 229, TRN_TITLE_W = TRN_MCT ? 168 : 138, TRN_TITLE_H = TRN_MCT ? 86 : 61, TRN_TITLE_TOP = TRN_MCT ? 2 : 22;
+const TRN_W = 388, TRN_RING_CX = [200, 269, 337], TRN_RING_CY = 44.5, TRN_ICON_D = 60;
+const TRN_TITLE_LEFT = 0, TRN_TITLE_W = 168, TRN_TITLE_H = 86, TRN_TITLE_TOP = 2;
 /* fit the two title lines (never measured while hidden — call after the clip is display:block) */
 function trnFitMctTitle(ph) {
   ph.querySelectorAll('span').forEach(function (sp) {
@@ -22,43 +16,117 @@ function trnFitMctTitle(ph) {
 
 /* Trinity kinds. A trinity fires when a player's owned Tier-3 items newly contain ALL THREE items of a kind. Anything else = no event. */
 const TRINITY_KINDS = {
-  swift:     { name: 'SWIFT',     items: ['2008', '2009', '2006'], art: 'm8_swift.png' },
-  magic:     { name: 'MAGIC',     items: ['3110', '3102', '3101'], art: null },
-  physical:  { name: 'PHYSICAL',  items: ['3009', '3001', '3008'], art: null },
-  lifesteal: { name: 'LIFESTEAL', items: ['2013', '3004', '2208'], art: null },
-  critical:  { name: 'CRITICAL',  items: ['3005', '3003', '3002'], art: null },
-  hybrid:    { name: 'HYBRID',    items: ['2013', '2208', '3204'], art: null },
+  swift:     { name: 'SWIFT',     items: ['2008', '2009', '2006'] },
+  magic:     { name: 'MAGIC',     items: ['3110', '3101', '3102'] },
+  physical:  { name: 'PHYSICAL',  items: ['3009', '3001', '3008'] },
+  lifesteal: { name: 'LIFESTEAL', items: ['2013', '3004', '2208'] },
+  critical:  { name: 'CRITICAL',  items: ['3005', '3003', '3002'] },
+  hybrid:    { name: 'HYBRID',    items: ['2013', '2208', '3204'] },
 };
 const TRINITY_KIND_ORDER = Object.keys(TRINITY_KINDS);
 
+/* ── M8 card ──
+   Laid out from the PSD "M8_KO-C022 TRINITY ITEM" (SWIFT = away, MAGIC = home): 520x90 on the player-card slot (top 345 + 90n), outer edge flush with
+   the screen, inner edge soft; away = the backing mirrored. Kind name = live text (so all six kinds work), "TRINITY" = art, items = our own
+   icons, whole, squeezed into the soft-edged tiles and painted once into canvases — only opacity / transform move. CSS: ".tr8-*".
+   In: the backing glides in from the outer edge, the title follows, the tiles unfold one by one. Out: the tiles fold back, the backing leaves last. */
+const TR8_DIR = 'assets/overlay/M8/Ingame/M8%20Ingame/TRINITY/M8_TRINITY_';
+const TR8 = { home: { clip: 0, title: 96.5, text: 12, tiles: 190 }, away: { clip: 1400, title: 424, text: 338, tiles: 14 } };
+const TR8_TITLE_W = 170, TR8_TITLE_PX = 45.5, TR8_BASELINE = 46;
+let tr8ArtP = null;   /* loaded on first use: the shared loader (overlay-itemcheck.js) comes after this file */
+const tr8Art = () => tr8ArtP || (tr8ArtP = Promise.all(['TILE_MASK', 'TILE_FRAME'].map(f => ib8Load(TR8_DIR + f + '.png'))));
+const tr8Ctx = document.createElement('canvas').getContext('2d');
+
+function buildTrinityM8(i) {
+  const side = i <= 5 ? 'home' : 'away', g = TR8[side];
+  const clip = document.createElement('div');
+  clip.className = 'tr8-clip ' + side;
+  clip.id = `trinity-evt-${i}`;
+  clip.style.left = g.clip + 'px';
+  clip.style.top = (345 + (i - 1) % 5 * 90) + 'px';
+  const put = (el, cls, x, y, d, xd) => { el.className = 'tr8-e ' + cls; el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.setProperty('--d', d + 'ms'); el.style.setProperty('--xd', xd + 'ms'); clip.appendChild(el); return el; };
+  put(icM8Img('', TR8_DIR + 'BG.png'), 'tr8-bg', 0, 0, 0, 130);
+  const name = put(document.createElement('div'), 'tr8-kind', g.title, 0, 150, 60);
+  name.appendChild(document.createElement('span'));
+  put(icM8Img('', TR8_DIR + 'TEXT.png'), 'tr8-text', g.text, 53, 220, 60);
+  const tiles = [0, 1, 2].map(k => {
+    const order = side === 'home' ? k : 2 - k;                       /* 0 = next to the title: unfolds away from it */
+    const box = put(document.createElement('div'), 'tr8-tile', g.tiles + k * 106, 0, 260 + order * 90, (2 - order) * 40);
+    const cv = ib8Canvas('', 105, 90, 0, 0); box.appendChild(cv);
+    const sheen = document.createElement('div'); sheen.className = 'evt-sheen';
+    const win = document.createElement('div'); win.className = 'tr8-shine'; win.appendChild(sheen); box.appendChild(win);   /* kept inside the solid part of the tile */
+    return { cv, sheen };
+  });
+  document.getElementById('scene').insertBefore(clip, document.getElementById('player-ui-overlay'));
+  trinityRefs[i] = { clip, tiles, name: name.firstChild };
+  tr8Art();
+}
+/* long kind names squeeze sideways first (to 74%), then shrink; the letters always stand on the same line */
+function tr8Title(el, txt) {
+  tr8Ctx.font = "600 100px 'Kalnia'";
+  const w = tr8Ctx.measureText(txt).width / 100, sx = Math.max(.74, Math.min(1, TR8_TITLE_W / (w * TR8_TITLE_PX)));
+  const px = Math.min(TR8_TITLE_PX, TR8_TITLE_W / (w * sx));
+  el.textContent = txt;
+  el.style.fontSize = px + 'px'; el.style.top = (TR8_BASELINE - .875 * px) + 'px'; el.style.transform = 'translateX(-50%) scaleX(' + sx + ')';
+}
+function tr8Paint(cv, id) {
+  return Promise.all([tr8Art(), id ? ib8Load('assets/game/items/' + id + '.png') : null]).then(([art, icon]) => {
+    const g = cv.getContext('2d');
+    g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, 105, 90); g.imageSmoothingQuality = 'high';
+    if (icon) { g.drawImage(icon, 1, 0, 102, 90); g.globalCompositeOperation = 'destination-in'; }
+    if (art[0]) g.drawImage(art[0], 0, 0);
+    g.globalCompositeOperation = 'source-over'; if (art[1]) g.drawImage(art[1], 0, 0);
+  });
+}
+function triggerTrinityM8(i, ids, def) {
+  const btn = document.querySelector(`.trinity-debug-btn[data-player="${i}"]`);
+  if (btn) btn.disabled = true;
+  const { clip, tiles, name } = trinityRefs[i];
+  let done = false, guard;
+  const cleanup = () => {
+    if (done) return; done = true;
+    clearTimeout(guard);
+    clip.classList.remove('tr8-in'); clip.style.display = 'none';
+    tiles.forEach(t => t.sheen.classList.remove('sweep'));
+    isPlayingTrinity[i] = false;
+    if (btn) btn.disabled = false;
+    playNextQueued(i);
+  };
+  guard = setTimeout(cleanup, 5000);
+  const font = document.fonts && document.fonts.load ? document.fonts.load("600 45px 'Kalnia'").catch(() => {}) : null;
+  /* everything painted before the first frame (never waits longer than 600 ms) */
+  Promise.race([Promise.all([font, ...tiles.map((t, k) => tr8Paint(t.cv, ids[k]))]), new Promise(r => setTimeout(r, 600))]).then(() => {
+    if (done) return;
+    tr8Title(name, def.name);
+    clip.style.display = 'block';
+    requestAnimationFrame(() => requestAnimationFrame(() => clip.classList.add('tr8-in')));
+    tiles.forEach((t, k) => setTimeout(() => { if (!done) t.sheen.classList.add('sweep'); }, 850 + (i <= 5 ? k : 2 - k) * 110));
+    setTimeout(() => { if (done) return; clip.classList.remove('tr8-in'); setTimeout(cleanup, 430); }, 2800);
+  });
+}
+
 function buildTrinityOverlay(i) {
+  if (!TRN_MCT) { buildTrinityM8(i); return; }
   const side = i <= 5 ? 'home' : 'away';
   const pos  = i <= 5 ? i - 1 : i - 6;
-  const flip = TRN_MCT ? side === 'away' : side === 'home';
+  const flip = side === 'away';
 
   const clip = document.createElement('div');
   clip.className = 'trn2-clip ' + side;
   clip.id = `trinity-evt-${i}`;
   clip.style.left = (side === 'home' ? 0 : 1920 - TRN_W) + 'px';
-  clip.style.top  = (TRN_TOP_BASE + pos * 90 - TRN_TOP_OFFSET) + 'px';
+  clip.style.top  = (345 + pos * 90) + 'px';
 
   const card = document.createElement('div');
   card.className = 'trn2-card';
 
   const bg = document.createElement('img');
   bg.className = 'trn2-bg' + (flip ? ' flip' : '');
-  bg.src = 'assets/overlay/M8/Ingame/' + (TRN_MCT ? 'mct_trinitybacker.png' : 'm8_trinitybox.png');
+  bg.src = 'assets/overlay/M8/Ingame/mct_trinitybacker.png';
   bg.alt = '';
   card.appendChild(bg);
 
   const titleLeft = flip ? TRN_W - TRN_TITLE_LEFT - TRN_TITLE_W : TRN_TITLE_LEFT;
-  const titleImg = document.createElement('img');
-  titleImg.className = 'trn2-title-img';
-  titleImg.alt = '';
-  titleImg.style.cssText = `left:${titleLeft}px;top:${TRN_TITLE_TOP}px;width:${TRN_TITLE_W}px;height:${TRN_TITLE_H}px;`;
-  card.appendChild(titleImg);
-
-  /* placeholder for kinds without art */
   const ph = document.createElement('div');
   ph.className = 'trn2-title-ph';
   ph.style.cssText = `left:${titleLeft}px;top:${TRN_TITLE_TOP}px;width:${TRN_TITLE_W}px;height:${TRN_TITLE_H}px;`;
@@ -88,7 +156,7 @@ function buildTrinityOverlay(i) {
   clip.appendChild(card);
   document.getElementById('scene').insertBefore(clip, document.getElementById('player-ui-overlay'));
 
-  trinityRefs[i] = { clip, items, titleImg, ph, phKind };
+  trinityRefs[i] = { clip, items, ph, phKind };
 }
 
 function resetTrinity(i) {
@@ -120,9 +188,10 @@ function triggerTrinity(i, t3ItemIds, kind) {
   if (!def) return;                              /* unknown kind -> never trigger */
   if (isPlayingTrinity[i]) return;
   isPlayingTrinity[i] = true;
+  if (!TRN_MCT) { triggerTrinityM8(i, t3ItemIds, def); return; }
   const btn = document.querySelector(`.trinity-debug-btn[data-player="${i}"]`);
   if (btn) btn.disabled = true;
-  const { clip, items, titleImg, ph, phKind } = trinityRefs[i];
+  const { clip, items, ph, phKind } = trinityRefs[i];
 
   let outerGuard;
   let cleanedUp = false;
@@ -138,15 +207,14 @@ function triggerTrinity(i, t3ItemIds, kind) {
   };
   outerGuard = setTimeout(cleanup, 4500);
 
-  if (def.art && !TRN_MCT) { titleImg.src = 'assets/overlay/M8/Ingame/' + def.art; titleImg.style.display = ''; ph.style.display = 'none'; }
-  else         { titleImg.removeAttribute('src'); titleImg.style.display = 'none'; phKind.textContent = def.name; ph.style.display = 'flex'; }
+  phKind.textContent = def.name; ph.style.display = 'flex';
 
   items.forEach(({ itemIcon }, idx) => {
     itemIcon.src = t3ItemIds[idx] ? `assets/game/items/${t3ItemIds[idx]}.png` : '';
   });
   resetTrinity(i);
   clip.style.display = 'block';
-  if (TRN_MCT) trnFitMctTitle(ph);
+  trnFitMctTitle(ph);
   requestAnimationFrame(() => requestAnimationFrame(() => {
     clip.classList.add('trn2-in');
   }));

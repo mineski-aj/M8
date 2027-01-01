@@ -34,40 +34,40 @@
     "coach": "Pluto"
   },
   "away": {
-    "teamId": "BTR",
-    "name": "BIGETRON BY VITALITY",
-    "short": "BTR",
+    "teamId": "FUT",
+    "name": "FUT ESPORTS",
+    "short": "FUT",
     "score": 0,
     "lineup": [
       {
         "role": "EXP LANER",
-        "ign": "Shogun",
-        "id": "local1798684390862578"
+        "ign": "Eksi",
+        "id": "local1797322916234175"
       },
       {
         "role": "JUNGLER",
-        "ign": "Nnael",
-        "id": "local1798684391393397"
+        "ign": "Kazue",
+        "id": "local1797322917579171"
       },
       {
         "role": "MID LANER",
-        "ign": "Morenooo",
-        "id": "local1798684391925946"
+        "ign": "Saiki",
+        "id": "local1797322918224896"
       },
       {
         "role": "ROAMER",
-        "ign": "Finn",
-        "id": "local1798684392465823"
+        "ign": "Blotzfet",
+        "id": "local1797322918669435"
       },
       {
         "role": "GOLD LANER",
-        "ign": "EMANN",
-        "id": "local1798684393009715"
+        "ign": "Rx",
+        "id": "local1797322919115716"
       }
     ],
-    "coach": "K dot"
+    "coach": "TEZET"
   },
-  "series": "BO5",
+  "series": "BO7",
   "game": 4,
   "match": 1,
   "swapped": false,
@@ -103,9 +103,9 @@
       "team1Id": "ARV",
       "team1Name": "AUREVIA TEAM",
       "team1Short": "ARV",
-      "team2Id": "BTR",
-      "team2Name": "BIGETRON BY VITALITY",
-      "team2Short": "BTR",
+      "team2Id": "FUT",
+      "team2Name": "FUT ESPORTS",
+      "team2Short": "FUT",
       "score1": 3,
       "score2": 0,
       "vsDisplay": "3 - 0",

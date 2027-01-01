@@ -100,7 +100,7 @@ function detectTrinityKind(ownedT3) {   /* first kind whose three items are all 
   const sel = document.getElementById('trinity-dbg-kind');
   if (sel) TRINITY_KIND_ORDER.forEach(k => {
     const o = document.createElement('option');
-    o.value = k; o.textContent = TRINITY_KINDS[k].name + ' TRINITY  (' + TRINITY_KINDS[k].items.join(' · ') + ')' + (TRINITY_KINDS[k].art ? '' : '  — placeholder art');
+    o.value = k; o.textContent = TRINITY_KINDS[k].name + ' TRINITY  (' + TRINITY_KINDS[k].items.join(' · ') + ')';
     sel.appendChild(o);
   });
 })();
@@ -191,10 +191,11 @@ window.iframeTest = async function(playerIdx, feature) {
     } else if (feature === 'item') {
       const itemId = t3s.length > 0 ? t3s[0] : Object.keys(T3_RECIPES)[0];
       triggerItem(playerIdx, itemId, formatTime(data.game_time || 0));
-    } else if (feature === 'skypiercer') {
-      triggerSkyPiercer(playerIdx, getSkyPiercerStack(player) || (skyPiercerCalc[playerIdx] && skyPiercerCalc[playerIdx].stacks) || 3);
-    } else if (feature === 'trinity') {
-      triggerTrinity(playerIdx, TRINITY_KINDS.swift.items, 'swift');
+    } else if (feature === 'skypiercer' || /^skypiercer:/.test(feature)) {     /* 'skypiercer:<stacks>' from the dashboard's Preview Tester */
+      triggerSkyPiercer(playerIdx, parseInt(feature.split(':')[1]) || getSkyPiercerStack(player) || (skyPiercerCalc[playerIdx] && skyPiercerCalc[playerIdx].stacks) || 40);
+    } else if (feature === 'trinity' || /^trinity:/.test(feature)) {     /* 'trinity:<kind>' from the dashboard's Preview Tester */
+      const kind = TRINITY_KINDS[feature.split(':')[1]] ? feature.split(':')[1] : 'swift';
+      triggerTrinity(playerIdx, TRINITY_KINDS[kind].items, kind);
     } else if (feature === 'swap') {
       const soldId = t3s.length > 0 ? t3s[0] : '3001';
       triggerSwap(playerIdx, soldId, SWAP_DEBUG_BOUGHT);
@@ -387,6 +388,7 @@ if (window.GameRefresh) GameRefresh.loop(masterPoll); else { setInterval(masterP
       var d = JSON.parse(e.data);
       /* test triggers from the dashboard's Kill Event Trigger: spawn videos go to the objective-spawn player (works even if the arm toggle is off) */
       if (d.video === 'lordspawn.webm' || d.video === 'turtlespawn.webm') { objSpawnEnqueue(d.video === 'lordspawn.webm' ? 'lord' : 'turtle', true); return; }
+      if (d.video === 'turtletimer' || d.video === 'lordtimer') { obbCountdownTest(d.video === 'lordtimer' ? 'lord' : 'turtle', 10); return; }
       if (d.video) enqueueKillEvent(d.video, d.priority, d.playerIdx, d.playerName, d.role, d.camp, d.teamTricode);
     } catch {}
   });
