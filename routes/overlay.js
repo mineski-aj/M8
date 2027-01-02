@@ -448,6 +448,18 @@ router.get('/api/fs-bg', (req, res) => res.set('Cache-Control', 'no-store').json
     res.set({ 'Cache-Control': 'no-store' }).json({ ok: true, action });
   });
 }));
+// GET /overlay/ledlineup/show|hide — Home and Away together (LEDLineup.html = both pages in one). No state of its own: it sets the two
+// sides and sends each side's normal event; the dashboard shows it as on when both are on.
+['show', 'hide'].forEach(action => {
+  router.get('/overlay/ledlineup/' + action, (req, res) => {
+    ['home', 'away'].forEach(side => {
+      state.checkOverlays[side + 'lineup'] = action === 'show';
+      const line = 'event: ledlineup\ndata: ' + JSON.stringify({ side, action }) + '\n\n';
+      state.overlayClients.forEach(c => { try { c.write(line); } catch {} });
+    });
+    res.set({ 'Cache-Control': 'no-store' }).json({ ok: true, action });
+  });
+});
 
 // GET /overlay/check-overlays — current shown/hidden state of the
 // sliding "check" overlays, so the dashboard toggle can restore its

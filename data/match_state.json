@@ -1,75 +1,75 @@
 {
   "home": {
-    "teamId": "TS",
-    "name": "TEAM SPIRIT",
-    "short": "TS",
-    "score": 3,
+    "teamId": "AUR",
+    "name": "AURORA GAMING TR",
+    "short": "AUR",
+    "score": 1,
     "lineup": [
       {
         "role": "EXP LANER",
-        "ign": "Kidbomba",
-        "id": "local1798688860338133"
+        "ign": "Lunar",
+        "id": "local1798689202284197"
       },
       {
         "role": "JUNGLER",
-        "ign": "zauregoist",
-        "id": "local1798688863238278"
+        "ign": "Tienzy",
+        "id": "local1798689208176448"
       },
       {
         "role": "MID LANER",
-        "ign": "SunsetLover",
-        "id": "local1798688864653420"
+        "ign": "Rosa",
+        "id": "local1798689208837219"
       },
       {
         "role": "ROAMER",
-        "ign": "SAWO",
-        "id": "local1798688865326906"
+        "ign": "Pagu",
+        "id": "local1798689209428954"
       },
       {
         "role": "GOLD LANER",
-        "ign": "Hiko",
-        "id": "local1798688866750798"
+        "ign": "Sigibum",
+        "id": "local1798689210658837"
       }
     ],
-    "coach": "Coldstar"
+    "coach": "Midnight"
   },
   "away": {
-    "teamId": "10845",
-    "name": "Aurora Gaming PH",
-    "short": "RORA",
+    "teamId": "BTR",
+    "name": "BIGETRON BY VITALITY",
+    "short": "BTR",
     "score": 0,
     "lineup": [
       {
         "role": "EXP LANER",
-        "ign": "Nathzz",
-        "id": "2093991492"
+        "ign": "Shogun",
+        "id": "local1798684390862578"
       },
       {
         "role": "JUNGLER",
-        "ign": "Koyl",
-        "id": "1478121246"
+        "ign": "Nnael",
+        "id": "local1798684391393397"
       },
       {
         "role": "MID LANER",
-        "ign": "Yue",
-        "id": "1373200860"
+        "ign": "Morenooo",
+        "id": "local1798684391925946"
       },
       {
         "role": "ROAMER",
-        "ign": "Light",
-        "id": "1478121262"
+        "ign": "Finn",
+        "id": "local1798684392465823"
       },
       {
         "role": "GOLD LANER",
-        "ign": "Domeng",
-        "id": "1373200918"
+        "ign": "EMANN",
+        "id": "local1798684393009715"
       }
     ],
-    "coach": "Master The Basics"
+    "coach": "K dot"
   },
   "series": "BO5",
-  "game": 4,
-  "match": 1,
+  "game": 2,
+  "match": 2,
   "swapped": false,
   "official": true,
   "week": 8,
@@ -91,7 +91,7 @@
     "Naisou",
     "Renmar"
   ],
-  "countdownLabel": "SHOW STARTS IN",
+  "countdownLabel": "SHOW RESUMES IN",
   "goodbyeLabel": "SEE YOU TOMORROW",
   "timer": {
     "running": true,
