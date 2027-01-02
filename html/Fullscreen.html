@@ -300,6 +300,7 @@
     #wsstrip .sc-m.m8.q4 { transform: scale(.9) !important; transform-origin: 0 100% !important; }   /* exactly 4 matches: all on one page, 90% so they fit beside the timer */
     :is(#wsstrip, #tomorrow, #schedule) .sc-m.m8 .sc-box { background: url('/assets/overlay/M8/Waiting%20Screen/m8_waiting_matchbox.png') 0 0 / 100% 100% no-repeat; }
     :is(#wsstrip, #tomorrow, #schedule) .sc-m.m8 .sc-mln { left: -6px; top: 102px; width: 412px; height: 6px; background: url('/assets/overlay/M8/Waiting%20Screen/m8_waiting_matchline.png') 0 0 / 100% 100% no-repeat; }
+    :is(#wsstrip, #tomorrow, #schedule) .sc-m.m8 img.sc-mlogo.crop { -webkit-mask-image: none !important; mask-image: none !important; }   /* the cropped art has its own fade */
     :is(#wsstrip, #tomorrow, #schedule) .sc-m.m8 img.sc-mlogo { object-fit: contain; -webkit-mask-image: linear-gradient(180deg, #000 56%, transparent 91%); mask-image: linear-gradient(180deg, #000 56%, transparent 91%); }
     :is(#wsstrip, #tomorrow, #schedule) .sc-m.m8 .sc-mlab, :is(#wsstrip, #tomorrow, #schedule) .sc-m.m8 .sc-mtri, :is(#wsstrip, #tomorrow, #schedule) .sc-m.m8 .sc-mtime, :is(#wsstrip, #tomorrow, #schedule) .sc-m.m8 .sc-msc, :is(#wsstrip, #tomorrow, #schedule) .sc-m.m8 .sc-mbo { display: flex; align-items: center; justify-content: center; text-align: center; white-space: pre; text-transform: uppercase; font-family: 'Panchang', sans-serif; font-weight: 600; color: #fff; }
     :is(#wsstrip, #tomorrow, #schedule) .sc-m.m8 .sc-mlab { color: #fce5b1; }
@@ -374,6 +375,25 @@
     /* ───────── M8 WAITING TVC (theme M8 only; guide assets/overlay/M8/Waiting TVC/M8_Waiting_TVC_Guide.png) ─────────
        Same data / animation / v2 match list as the MCT TVC, re-skinned: M8 matchbox art per row (+ the Select2 glow on the live/checked match,
        whose label reads UPCOMING), gold timer, M8 logo, "WORLD CHAMPIONSHIP" top texts, REV loop + BG SHADOW with the video window punched out. */
+    /* ───────── M8 WAITING TVC V1 = vMix title "WAITING SCREEN AND SPONSOR.gtzip" ─────────
+       A countdown in the top-right corner over the full-screen TVC: transparent page, no background loop. Layout = the user's picture: M, title and stage on the left,
+       day on the right, the MM:SS timer centred between them. V2 = the match list (#waiting.tvc.v2). */
+    @font-face { font-family: 'Kalnia SB'; font-weight: 600; font-display: block; src: url('/assets/fonts/Kalnia/Kalnia-SemiBold.ttf') format('truetype'); }   /* own name: this page's plain 'Kalnia' only has the Bold file */
+    #m8tvc { left: 0; top: 0; width: 1920px; height: 1080px; }
+    #m8tvc.off { visibility: hidden; pointer-events: none; }
+    #m8tvc > * { position: absolute; }
+    #tvg-shadow { left: 1086px; top: 0; width: 835px; height: 463px; }
+    #tvg-mark { left: 1386px; top: 33px; width: 113px; height: 120px; }
+    #tvg-title, #tvg-stage, #tvg-day { height: 33px; white-space: pre; text-transform: uppercase; font: 700 16px/33px 'Panchang', sans-serif; }
+    #tvg-title { left: 1524px; top: 24px; width: 380px; font-size: 20px; color: #fff; }
+    #tvg-title i { font-style: normal; animation: tvgdot 1.2s steps(1) infinite; } @keyframes tvgdot { 50% { opacity: 0; } }
+    #tvg-stage, #tvg-day { color: #ed0617; }
+    #tvg-stage { left: 1524px; top: 125px; width: 300px; }
+    #tvg-day { left: 1748px; top: 125px; width: 151px; text-align: right; }
+    #tvg-timer { left: 1524px; top: 30px; width: 400px; height: 117px; display: flex; justify-content: center; font: 600 89px/117px 'Kalnia SB', serif; }
+    #tvg-timer span { display: block; text-align: center; width: var(--tvg-d, .55em); padding: 0 .1em; margin: 0 -.1em; box-sizing: content-box;
+      background: linear-gradient(180deg, #ffe8b4 22%, #d9b57a 55%, #aa7438 82%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    #tvg-timer span.c { width: var(--tvg-c, .26em); }
     .m8-only, .tvc-box, .tvc-glow { display: none; }
     #fs-shadow { left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0; transition: opacity 500ms ease; pointer-events: none; }
     #fs-shadow.on { opacity: 1; }
@@ -506,6 +526,7 @@
   <div id="tomorrow" class="off">
     <img id="tmr-g-shadow" class="m8tg" src="/assets/overlay/M8/Waiting%20Screen/m8_waiting_shadow.png" alt=""><img id="tmr-g-acc" class="m8tg" src="/assets/overlay/M8/Waiting%20Screen/m8_waiting_accent.png" alt=""><div id="tmr-g-word1" class="m8tg">TOMORROW</div><div id="tmr-g-word2" class="m8tg">SCHEDULE</div><div id="tmr-g-stage" class="m8tg"></div><div id="tmr-g-day" class="m8tg"></div><img id="tmr-title-img" class="sc-title-img" src="/assets/overlay/MCT/Today's Schedule/Today's Sched Title.png" alt=""><div id="tmr-title-txt" class="sc-title-txt"></div><div id="tmr-stage-txt" class="m8t-only"></div><div id="tmr-day-txt" class="m8t-only"></div>
   </div>
+  <div id="m8tvc" class="off"><img id="tvg-shadow" src="/assets/overlay/M8/Waiting%20TVC/m8_tvc_shadow.png" alt=""><img id="tvg-mark" src="/assets/overlay/M8/Waiting%20TVC/m8_tvc_mark.png" alt=""><div id="tvg-title"></div><div id="tvg-timer"></div><div id="tvg-stage"></div><div id="tvg-day"></div></div>
   <div id="waiting" class="off">
     <img id="ws-shadow" class="m8ws-only" src="/assets/overlay/M8/Waiting%20Screen/m8_waiting_shadow.png" alt=""><img id="ws-acc" class="m8ws-only" src="/assets/overlay/M8/Waiting%20Screen/m8_waiting_accent.png" alt="">
     <div id="wt-timer"></div>
@@ -634,7 +655,7 @@
     return (g ? g + ' - ' + base : base).toUpperCase();   /* always ALL CAPS, whatever was typed in the Match Board */
   }
   /* MATCH + BO text (schedules, Waiting Screen, Waiting TVC): never shrinks — a line wider than its box is squeezed sideways (scaleX); the Edit tab has a font size and a "Two lines" checkbox per label (LabTwo[selector], saved as `twoLine` in the Fullscreen style bucket) that puts the BOn on its own line */
-  var LabTwo = {};
+  var LabTwo = {}, labGen = 0;   /* labGen: bumped when saved / edited label styles change, so unchanged match boxes are repainted */
   function labSet(el, text, sel) {
     var two = !!LabTwo[sel], cs = getComputedStyle(el), bw = parseFloat(cs.width) || 0;
     var key = [text, two, bw, cs.fontSize, cs.fontFamily, cs.fontWeight].join('|');
@@ -658,6 +679,26 @@
     img.style.display = '';
   }
   function $(id) { return document.getElementById(id); }
+  /* M8 Waiting Screen + Today's / Tomorrow's Schedule: the cropped team logos (bottom fade built in). The 2160 px files are baked once per team
+     into a small picture, so a page flip never decodes them. No crop file / no team = the plain logo. */
+  var cropCache = {};
+  function cropSrc(tag) {
+    return cropCache[tag] || (cropCache[tag] = new Promise(function (res) {
+      var im = new Image();
+      im.onload = function () { var c = document.createElement('canvas'); c.width = 260; c.height = 260; var g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, 260, 260); var u = c.toDataURL('image/png'); cropCache[tag].src = u; res(u); };
+      im.onerror = function () { res(''); };
+      im.src = '/assets/overlay/M8/Ingame/M8%20Ingame/Swiss%20Stage%20Cropped%20Team%20Logo/' + encodeURIComponent(tag) + '.webp';
+    }));
+  }
+  function cropLogo(img, tag) {
+    var t = String(tag || '').toUpperCase(), key = 'crop:' + t;
+    if (!t) { img.classList.remove('crop'); img.dataset.crop = ''; logo(img, tag); return; }
+    if (img.dataset.crop === key) return; img.dataset.crop = key;
+    var put = function (u) { img.dataset.tag = key; img.classList.add('crop'); img.src = u; img.style.display = ''; };
+    var p = cropSrc(t); if (p.src) { put(p.src); return; }
+    img.style.display = 'none';
+    p.then(function (u) { if (img.dataset.crop !== key) return; if (u) put(u); else { img.classList.remove('crop'); logo(img, tag); } });
+  }
   /* TVC flags: tricode -> /api/roster team name -> assets/flags/<NAME>_FLAG.webp (unknown team = hidden) */
   var flagNames = null;
   fetch('/api/roster', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (r) {
@@ -796,7 +837,8 @@
   /* Waiting TVC design (1 = original, 2 = match list); set from the Control card, polled */
   function pollTvcVersion() {
     fetch('/overlay/tvc-version', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
-      var v2 = !d || d.version !== 1 || document.documentElement.getAttribute('data-theme-name') === 'playoffs', w = $('waiting');   /* M8 only has the match-list design (v2) */
+      var m8 = document.documentElement.getAttribute('data-theme-name') === 'playoffs', v2 = !d || d.version !== 1 || m8, w = $('waiting');   /* M8: #waiting.tvc is always the match list (V2); its V1 is a scene of its own (M8Tvc) */
+      if (m8 && window.__tvcPick) window.__tvcPick(!d || d.version !== 1 ? 2 : 1);
       if (w.classList.contains('v2') !== v2) { w.classList.toggle('v2', v2); if (v2) TvcList.apply(); }
     }).catch(function () {});
   }
@@ -1035,7 +1077,49 @@
       var h = $('wf-hud'); if (h.dataset.m !== m) { h.dataset.m = m; h.src = HUD_SRC[m]; }
     }
     /* hide only counts for the mode that is on air (a stale hide from the sibling scene must not kill the new one) */
-    var api = { show: function (m) { setMode(m || 'waiting'); go(true); if (IS_M8 && mode === 'waiting') window.__wsstrip.show(); else if (window.__wsstrip) window.__wsstrip.hide(); }, hide: function (m) { if (m && visible && m !== mode) return; go(false); if (window.__wsstrip) window.__wsstrip.hide(); }, mode: function () { return mode; } };
+    /* ── M8 Waiting TVC V1: the corner countdown ── */
+    var tvcV = 1, tvcForced = false, M8_ON = document.documentElement.getAttribute('data-theme-name') === 'playoffs' /* IS_M8 is assigned further down */, M8Tvc = (function () {
+      var sc = $('m8tvc'), up = false, n = 0, anims = [], tm = $('tvg-timer'), last = '';
+      function width() {   /* the design's digits: fixed cells, average digit width */
+        var c = document.createElement('canvas').getContext('2d'); c.font = '600 100px "Kalnia SB"';
+        tm.style.setProperty('--tvg-d', (c.measureText('0123456789').width / 1000) + 'em'); tm.style.setProperty('--tvg-c', (c.measureText(':').width / 100) + 'em');
+      }
+      if (M8_ON && document.fonts && document.fonts.load) document.fonts.load('600 89px "Kalnia SB"').then(width, width);
+      function set(e, t) { if (e.textContent !== t) e.textContent = t; }
+      function paint() {
+        var t = fmt(remaining());
+        if (t !== last) { last = t; while (tm.children.length < t.length) tm.appendChild(document.createElement('span')); while (tm.children.length > t.length) tm.lastChild.remove();
+          for (var i = 0; i < t.length; i++) { set(tm.children[i], t.charAt(i)); var k = t.charAt(i) === ':' ? 'c' : 'd'; if (tm.children[i].className !== k) tm.children[i].className = k; } }
+        if (!state) return;
+        var cu = 'Start in', ti = $('tvg-title');   /* this screen's own title (design + user), not the Match Board's Coming Up text */
+        if (ti.dataset.t !== cu) { ti.dataset.t = cu; ti.textContent = cu + ' ..'; if (cu) { var d = document.createElement('i'); d.textContent = '.'; ti.appendChild(d); } }
+        set($('tvg-stage'), String(state.stage || '')); set($('tvg-day'), typeof state.dayText === 'string' ? state.dayText.trim() : (state.day ? 'DAY ' + state.day : ''));
+      }
+      if (M8_ON) setInterval(paint, 100);
+      function A(id, fr, o) { var a = $(id).animate(fr, Object.assign({ fill: 'both' }, o)); anims.push(a); return a.finished.catch(function () {}); }
+      function clear() { anims.forEach(function (a) { a.cancel(); }); anims = []; }
+      function go(on) {
+        if (on === up) return; up = on; var my = ++n; clear(); paint();
+        var P = [], fade = [{ opacity: 0 }, { opacity: 1 }], rise = function (x, y) { return [{ opacity: 0, transform: 'translate(' + x + 'px,' + y + 'px)' }, { opacity: 1, transform: 'none' }]; };
+        if (on) {
+          sc.classList.remove('off');
+          P = [A('tvg-shadow', fade, { duration: 600, easing: 'ease-in-out' }), A('tvg-mark', rise(-24, 24), { duration: 600, easing: OUT }), A('tvg-title', fade, { duration: 600, delay: 100, easing: 'ease-in-out' }),
+            A('tvg-timer', rise(0, 20), { duration: 700, delay: 300, easing: OUT }), A('tvg-stage', rise(-20, 0), { duration: 700, delay: 550, easing: OUT }), A('tvg-day', rise(20, 0), { duration: 700, delay: 550, easing: OUT })];
+        } else P = [A('m8tvc', [{ opacity: 1 }, { opacity: 0 }], { duration: 450, easing: 'ease-in-out' })];
+        Promise.all(P).then(function () { if (my !== n) return; if (!on) sc.classList.add('off'); clear(); });
+      }
+      return { show: function () { go(true); }, hide: function () { go(false); }, isUp: function () { return up; } };
+    })();
+    function pick(v) {   /* V1 / V2 flipped (Control card, polled): swap designs if the TVC is on air */
+      if (tvcForced || v === tvcV) return;
+      var on = M8Tvc.isUp() || (visible && mode === 'tvc'); tvcV = v;
+      if (on) { if (v === 1) { go(false); M8Tvc.show(); } else { M8Tvc.hide(); setMode('tvc'); go(true); } }
+      if (window.__fsBgSync) window.__fsBgSync();
+    }
+    if (M8_ON) { window.__tvcPick = pick; window.__tvcCorner = function () { return tvcV === 1; }; window.__tvcForce = function (v) { tvcForced = false; pick(v); tvcForced = true; }; }   /* Force = Edit tab */
+    var api = { show: function (m) {
+      if (IS_M8) { if (m === 'tvc' && tvcV === 1) { if (visible) go(false); if (window.__wsstrip) window.__wsstrip.hide(); M8Tvc.show(); return; } M8Tvc.hide(); }
+      setMode(m || 'waiting'); go(true); if (IS_M8 && mode === 'waiting') window.__wsstrip.show(); else if (window.__wsstrip) window.__wsstrip.hide(); }, hide: function (m) { if (IS_M8 && m !== 'waiting') M8Tvc.hide(); if (m && visible && m !== mode) return; go(false); if (window.__wsstrip) window.__wsstrip.hide(); }, mode: function () { return mode; } };
     window.__waiting = api;   // handy for testing from the console
     return api;
   })();
@@ -1479,7 +1563,7 @@
     /* Tomorrow's: titles sit on a black / dark logo's white (_3) copy so it can be seen on the dark box */
     function darkSafe(im) {
       im.addEventListener('load', function () {
-        var tag = im.dataset.tag; if (!tag || tag === '__tbd' || /_3\.png/.test(im.src)) return;
+        var tag = im.dataset.tag; if (!tag || tag === '__tbd' || /^crop:/.test(tag) || /_3\.png/.test(im.src)) return;
         var c = document.createElement('canvas'); c.width = c.height = 32; var x = c.getContext('2d'); x.drawImage(im, 0, 0, 32, 32);
         var d = x.getImageData(0, 0, 32, 32).data, max = 0;
         for (var i = 0; i < d.length; i += 4) if (d[i + 3] > 128) max = Math.max(max, d[i], d[i + 1], d[i + 2]);
@@ -1585,11 +1669,13 @@
       fillTitle();
       var total = allItems().length, pages = isPaged(total) ? Math.max(1, Math.ceil(total / pp())) : 1;
       if (page >= pages) page = 0;
+      if (M8X) allItems().forEach(function (x) { [x.m.team1Short, x.m.team2Short].forEach(function (t) { if (t) cropSrc(String(t).toUpperCase()); }); });
       var it = items(), lay = layoutName(total), fresh = (it.length !== builtN || builtLay !== lay);
       if (fresh) { builtLay = lay; build(it.length); }
       it.forEach(function (x, k) {
         var o = M[k], m = x.m; o.mi = x.i;
-        logo(o.il, m.team1Short); logo(o.ir, m.team2Short);
+        if (M8X && !edSampleN) { var fk = JSON.stringify([m, x.i, state.series, cfg.tz ? cfg.tz(state) : state.timezone, labGen, document.fonts ? document.fonts.status : '']); if (o._fk === fk) return; o._fk = fk; }
+        (M8X ? cropLogo : logo)(o.il, m.team1Short); (M8X ? cropLogo : logo)(o.ir, m.team2Short);
         if (M8X) {
           o.nl.textContent = m.team1Short || 'TBD'; o.nr.textContent = m.team2Short || 'TBD';
           var tt = timeText(m, cfg.tz ? cfg.tz(state) : undefined), mm = tt.match(/^(\S+(?:\s?[AP]M)?)\s+(.*)$/i);
@@ -1741,6 +1827,13 @@
           if (M8W) { /* header animated by the Waiting module */ } else if (!matchesOnly && M8G) { ['stage', 'day', 'word1', 'word2', 'comingup', 'timer', 'acc', 'shadow'].forEach(function (n) { P.push(A($(cfg.pfx + '-g-' + n), [{ opacity: 1 }, { opacity: 0 }], { duration: 320, delay: 140, easing: EXIT })); }); }
           else if (!matchesOnly) { [titleTxt, titleImg, gl].forEach(function (e) { P.push(A(e, [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(12px)' }], { duration: 320, delay: 140, easing: EXIT })); }); }
         }
+        if (dirIn) {   /* hold on the first frame until the logos are decoded and the boxes painted, so the motion itself never waits for them */
+          var hold = live.slice(); hold.forEach(function (a) { a.pause(); });
+          var ready = Promise.all(M.map(function (o) { return Promise.all([o.il, o.ir].map(function (im) { return im.src && im.decode ? im.decode().catch(function () {}) : null; })); }));
+          Promise.race([ready, new Promise(function (r) { setTimeout(r, 350); })]).then(function () {
+            requestAnimationFrame(function () { requestAnimationFrame(function () { hold.forEach(function (a) { if (a.playState === 'paused') a.play(); }); }); });
+          });
+        }
         return Promise.all(P);
       }
       if (dirIn) {
@@ -1767,10 +1860,12 @@
       }
       return Promise.all(P);
     }
+    var warming = false;
+    function endWarm() { if (!warming) return; warming = false; scene.style.opacity = ''; scene.style.visibility = ''; }
     function go(show) {
       if (show === visible && !live.length) return;
       visible = show; var my = ++seq;
-      clearTimeout(autoT);
+      clearTimeout(autoT); endWarm();
       cancelAll();
       if (show) { hl = 0; page = 0; flipping = false; pendingHl = null; if (cfg.setSlide) cfg.setSlide(0); titleShown = null; if (state) { builtN = -1; fill(); } paintHl(); scene.classList.remove('off'); }
       anim(show).then(function () {
@@ -1789,6 +1884,15 @@
     }
     var api = { show: function () { go(true); }, hide: function () { go(false); }, refresh: refresh, highlight: setHighlight, goto: goto, setV2: applyVer };
     window[cfg.global] = api;   // handy for testing from the console
+    if (M8X) (function () {
+      var tries = 0, t = setInterval(function () {
+        if (visible || edSampleN || ++tries > 40) { clearInterval(t); return; }
+        if (!state || (document.fonts && document.fonts.status !== 'loaded')) return;
+        clearInterval(t); fill(); if (!M.length) return;
+        warming = true; scene.style.opacity = '.004'; scene.style.visibility = 'visible';
+        setTimeout(endWarm, 1500);
+      }, 500);
+    })();
     return api;
   }
   /* Match Board count + list helpers: today = todayMatches / todayMatchCount (default 2), tomorrow = tomorrowMatches / tomorrowMatchCount (default 3) */
@@ -1829,7 +1933,7 @@
   var WsStrip = makeSchedule({ id: 'wsstrip', global: '__wsstrip', pfx: 'wsc', titleKey: '', highlight: false, auto: true, ms: function () { return 5; },   /* more than 4 matches left: next 4 every 5 s */
     list: function (s) { var c0 = edWsCount || parseInt(s.todayMatchCount, 10); return padTo(s.todayMatches, (c0 >= 1 && c0 <= 10) ? c0 : 2); } });
 
-  window.__labRepaint = function () { ['__schedule', '__tomorrow', '__wsstrip'].forEach(function (k) { if (window[k]) window[k].refresh(); }); TvcList.repaint(); };
+  window.__labRepaint = function () { labGen++; ['__schedule', '__tomorrow', '__wsstrip'].forEach(function (k) { if (window[k]) window[k].refresh(); }); TvcList.repaint(); };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { Array.prototype.forEach.call(document.querySelectorAll('.sc-mlab, .wm-label'), function (e) { e._lk = ''; }); window.__labRepaint(); });
 
   /* ═════════ END CREDITS (Dashboard → Control → Fullscreen → End Credits; SSE 'fullscreen' {name:'credits'}) ═════════
@@ -1939,16 +2043,18 @@
   var FsBg = (function () {
     var bgOn = true, on = { waiting: false, waitingtvc: false, lobby: false, credits: false, schedule: false, tomorrow: false }, pauseT = null, img = $('fs-bg'), vid = $('fs-bg-video'), shadow = $('fs-shadow');
     function sync() {
-      var show = bgOn && (on.waiting || on.waitingtvc || on.lobby || on.credits || on.schedule || on.tomorrow);
-      document.body.classList.toggle('tvc-bg', on.waitingtvc);   /* TVC: punch the video window out of the background so the feed shows through */
+      var tvc = on.waitingtvc && !(window.__tvcCorner && window.__tvcCorner());   /* M8 TVC V1 lies over the TVC itself: no background */
+      var show = bgOn && (on.waiting || tvc || on.lobby || on.credits || on.schedule || on.tomorrow);
+      document.body.classList.toggle('tvc-bg', tvc);   /* TVC: punch the video window out of the background so the feed shows through */
       img.classList.toggle('on', show); vid.classList.toggle('on', show);
       if (M8Bg) { var want = on.lobby ? M8_LOOPS.lobby : M8_LOOPS.main; if (vid.dataset.loop !== want) { vid.dataset.loop = want; vid.src = want; if (show) { var pp = vid.play(); if (pp && pp.catch) pp.catch(function () {}); } } }   /* M8: the Waiting Lobby has its own loop (M8_BG3), everything else M8_BG1 */
-      shadow.classList.toggle('on', show && on.waitingtvc);   /* BG SHADOW art (M8 TVC); the image is harmless/invisible elsewhere because it only shows on the TVC */
+      shadow.classList.toggle('on', show && tvc);   /* BG SHADOW art (M8 TVC); the image is harmless/invisible elsewhere because it only shows on the TVC */
       clearTimeout(pauseT);
       if (show) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
       else pauseT = setTimeout(function () { vid.pause(); }, 600);
     }
     fetch('/api/fs-bg', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { bgOn = !(d && d.on === false); sync(); }).catch(function () {});
+    window.__fsBgSync = sync;
     return { scene: function (name, shown) { on[name] = shown; sync(); }, setBg: function (v) { bgOn = v; sync(); } };
   })();
   /* ── Control-tab ◈ Preview buttons (dashboard buildPreviewToggleBtn → window.previewTrigger('fs_<scene>', 'show'|'hide')) ──
@@ -1957,8 +2063,9 @@
         hiding it puts the iframe back on the real on-air state. The iframe otherwise stays a monitor of the real state. */
   window.__edCredits = function () { FsBg.scene('credits', true); Credits.prebuild(); Credits.show(); };   /* Edit tab showFn/preFn for the End Credits scene */
   [['__edWaiting', 'waiting'], ['__edWaitingTvc', 'tvc']].forEach(function (d) {   /* Edit tab showFn/preFn for the Waiting Screen / Waiting TVC (sets the .tvc class synchronously) */
-    window[d[0]] = function () { Waiting.show(d[1]); FsBg.scene(d[1] === 'tvc' ? 'waitingtvc' : 'waiting', true); };
+    window[d[0]] = function () { if (d[1] === 'tvc' && window.__tvcForce) window.__tvcForce(2); Waiting.show(d[1]); FsBg.scene(d[1] === 'tvc' ? 'waitingtvc' : 'waiting', true); };
   });
+  window.__edWaitingTvcM8 = function () { window.__tvcForce(1); Waiting.show('tvc'); FsBg.scene('waitingtvc', true); };   /* M8 TVC V1 (corner countdown) */
   function edWaitingM8(name, count) {   /* Edit tab showFn/preFn for the M8 Waiting Screen: matches + the scene up */
     if (window.__edDone === name) return; window.__edDone = name;   /* 2nd call (showFn) must not rebuild the strip */
     edWsCount = count; edLive = true; edSampleN = count; schedSlide = 0; tmrSlide = 0; Schedule.hide(); Tomorrow.hide();
@@ -1999,7 +2106,7 @@
     if (!styles || document.getElementById('sb-live-edit')) return;
     Object.keys(styles).forEach(function (k) { if (styles[k] && styles[k].twoLine !== undefined) LabTwo[k] = !!styles[k].twoLine; });   /* "Two lines" checkbox of the MATCH + BO labels */
     if (window.__labRepaint) window.__labRepaint();
-    var css = Object.keys(styles).filter(function (sel) { return /^#(sch|tmr|cr|lb|m8l|ws|wsc)-/.test(sel) || /^#(schedule(\.v2)?|tomorrow|wsstrip|tvc-list) /.test(sel) || /^#waiting[: .]/.test(sel); }).map(function (sel) {
+    var css = Object.keys(styles).filter(function (sel) { return /^#(sch|tmr|cr|lb|m8l|ws|wsc|tvg)-/.test(sel) || /^#(schedule(\.v2)?|tomorrow|wsstrip|tvc-list) /.test(sel) || /^#waiting[: .]/.test(sel); }).map(function (sel) {
       var okp = ['left', 'top', 'width', 'height'].concat(/\.sc-mlab$|\.wm-label$/.test(sel) ? ['fontFamily', 'fontWeight'] : []).concat(/#sp-cat$|\.wm-label$|\.sc-mlab$|\.sc-dt$|\.sc-dd$|\.sc-mnart$|\.cr-spl$|\.cr-gl$|^#m8l-(label|sc\d|tri\d|name\d|fshadow-op)$/.test(sel) ? ['fontSize'] : []);   /* the sponsor title also takes a font size */
       var d = Object.keys(styles[sel]).filter(function (p) { return okp.indexOf(p) !== -1; }).map(function (p) { if (p === 'fontFamily') return "font-family:'" + styles[sel][p] + "', sans-serif !important"; if (p === 'fontWeight') return 'font-weight:' + styles[sel][p] + ' !important'; return (p === 'fontSize' ? 'font-size' : p) + ':' + styles[sel][p] + (p === 'fontSize' && !/px$/.test(String(styles[sel][p])) ? 'px' : '') + ' !important'; });
       return sel + '{' + d.join(';') + '}';

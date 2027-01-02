@@ -2625,7 +2625,7 @@
     function paint(v) {
       cur = v;
       b.style.background = v === 2 ? '#1f5a30' : '#5a2020'; b.style.borderColor = v === 2 ? '#3fcf6a' : '#e05252'; b.style.color = v === 2 ? '#7dffa6' : '#ff9a9a';
-      b.title = v === 2 ? 'V2 (match list) is on — click for V1 (original design)' : 'V1 (original design) is on — click for V2 (match list)';
+      b.title = v === 2 ? 'V2 (match list) is on — click for V1 (M8: corner countdown over the TVC)' : 'V1 (M8: corner countdown over the TVC) is on — click for V2 (match list)';
     }
     b.addEventListener('click', function () { fetch('/overlay/tvc-version/' + (cur === 2 ? 1 : 2), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { paint(d.version); }).catch(function () {}); });
     wrap.appendChild(b); paint(2);
@@ -4512,7 +4512,7 @@
             var r = el('div', 'pdebug-row'); r.appendChild(buildNudgeControl(n)); fr.appendChild(r);
           });
         }
-        if (ct.tvcVersionControls && currentTheme !== 'playoffs') fr.appendChild(buildTvcVersionControls());
+        if (ct.tvcVersionControls) fr.appendChild(buildTvcVersionControls());
         body.appendChild(fr);
       });
 
@@ -7870,10 +7870,16 @@
     EDIT_CONFIGS[n === 4 ? 'fs_waiting_m8_4' : 'fs_waiting_m8'] = { label: n === 4 ? 'Waiting Screen (4 matches) — M8 · Fullscreen' : 'Waiting Screen — M8 · Fullscreen', themeOnly: 'playoffs', file: 'Fullscreen.html', styleFile: 'Fullscreen',
       defaultsKey: 'sb_edit_defaults_fs_waiting_m8' + (n === 4 ? '_4' : ''), elements: els, defaults: defs, preFn: n === 4 ? '__edWaitingM8Four' : '__edWaitingM8', showFn: n === 4 ? '__edWaitingM8Four' : '__edWaitingM8' };
   });
+  (function () {   /* M8 Waiting TVC V1: the corner countdown over the TVC */
+    var els = [], defs = {};
+    [['shadow', 'Corner Shadow', { left: 1086, top: 0, width: 835, height: 463 }], ['mark', 'Red M Mark', { left: 1386, top: 33, width: 113, height: 120 }], ['title', 'START IN Text', { left: 1524, top: 24 }], ['timer', 'Timer (gold)', { left: 1524, top: 30 }], ['stage', 'Stage Text (red)', { left: 1524, top: 125 }], ['day', 'Day Text (red)', { left: 1748, top: 125 }]]
+      .forEach(function (r) { els.push({ group: r[1], id: '#tvg-' + r[0], name: r[1] }); defs['#tvg-' + r[0]] = r[2]; });
+    EDIT_CONFIGS.fs_waitingtvc_m8c = { label: 'Waiting TVC V1 (countdown) — M8 · Fullscreen', themeOnly: 'playoffs', file: 'Fullscreen.html', styleFile: 'Fullscreen', defaultsKey: 'sb_edit_defaults_fs_waitingtvc_m8c', elements: els, defaults: defs, preFn: '__edWaitingTvcM8', showFn: '__edWaitingTvcM8' };
+  })();
   (function () {   /* M8 Waiting TVC: the 3 rows' MATCH + BO text (squeezes instead of shrinking; font size + Two lines) */
     var els = [], defs = {};
     els.push({ group: 'Match Title (all boxes)', id: '#tvc-list .wm-label', name: 'MATCH + BO Text (all match boxes of this scene)' }); defs['#tvc-list .wm-label'] = { left: 261, top: 22, width: 200, height: 20, fontSize: 10.5 };   /* one row = all 3 match rows of the TVC */
-    EDIT_CONFIGS.fs_waitingtvc_m8 = { label: 'Waiting TVC Match Text — M8 · Fullscreen', themeOnly: 'playoffs', file: 'Fullscreen.html', styleFile: 'Fullscreen', defaultsKey: 'sb_edit_defaults_fs_waitingtvc_m8', elements: els, defaults: defs, preFn: '__edWaitingTvc', showFn: '__edWaitingTvc' };
+    EDIT_CONFIGS.fs_waitingtvc_m8 = { label: 'Waiting TVC V2 (match list) Match Text — M8 · Fullscreen', themeOnly: 'playoffs', file: 'Fullscreen.html', styleFile: 'Fullscreen', defaultsKey: 'sb_edit_defaults_fs_waitingtvc_m8', elements: els, defaults: defs, preFn: '__edWaitingTvc', showFn: '__edWaitingTvc' };
   })();
   window.__addLabTwoLine();
   EDIT_CONFIGS.fs_lobby = {

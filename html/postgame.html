@@ -7849,8 +7849,8 @@
     let mctBgPauseTimer = null;
     /* M8 scenes whose design has no WORLD CHAMPIONSHIP front marks (#m8-front) */
     const M8_NOMARKS = ['mvp', 'post_h2h', 'heatmap', 'consolidated_post', 'emblems', 'stats'];
-    /* Postgame default background loop: M8 theme = M8_BG1.webm, MCT = MCT-FHD-BG LOOP.webm */
-    function mctBgSrc() { const v = document.getElementById('mct-bg-video'); if (!v) return; const want = document.documentElement.getAttribute('data-pg-m8') === '1' ? '/assets/webm/M8_BG1.webm' : '/assets/webm/MCT-FHD-BG%20LOOP.webm'; if (v.getAttribute('src') !== want) v.setAttribute('src', want); }
+    /* Postgame default background loop: M8 theme = M8_BG3.webm, MCT = MCT-FHD-BG LOOP.webm */
+    function mctBgSrc() { const v = document.getElementById('mct-bg-video'); if (!v) return; const want = document.documentElement.getAttribute('data-pg-m8') === '1' ? '/assets/webm/M8_BG3.webm' : '/assets/webm/MCT-FHD-BG%20LOOP.webm'; if (v.getAttribute('src') !== want) v.setAttribute('src', want); }
     mctBgSrc();
     function mctBgPlay() { const v = document.getElementById('mct-bg-video'); clearTimeout(mctBgPauseTimer); mctBgSrc(); document.documentElement.classList.add('m8-front-on'); if (v) v.play().catch(() => {}); }
     function mctBgPauseSoon() { const v = document.getElementById('mct-bg-video'); clearTimeout(mctBgPauseTimer); mctBgPauseTimer = setTimeout(() => { if (v && !sceneVideoVisible) { v.pause(); document.documentElement.classList.remove('m8-front-on'); } }, 500); }

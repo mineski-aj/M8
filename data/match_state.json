@@ -1,75 +1,75 @@
 {
   "home": {
-    "teamId": "DMX",
-    "name": "DREAMMAX ESPORTS",
-    "short": "DMX",
+    "teamId": "TS",
+    "name": "TEAM SPIRIT",
+    "short": "TS",
+    "score": 3,
+    "lineup": [
+      {
+        "role": "EXP LANER",
+        "ign": "Kidbomba",
+        "id": "local1798688860338133"
+      },
+      {
+        "role": "JUNGLER",
+        "ign": "zauregoist",
+        "id": "local1798688863238278"
+      },
+      {
+        "role": "MID LANER",
+        "ign": "SunsetLover",
+        "id": "local1798688864653420"
+      },
+      {
+        "role": "ROAMER",
+        "ign": "SAWO",
+        "id": "local1798688865326906"
+      },
+      {
+        "role": "GOLD LANER",
+        "ign": "Hiko",
+        "id": "local1798688866750798"
+      }
+    ],
+    "coach": "Coldstar"
+  },
+  "away": {
+    "teamId": "10845",
+    "name": "Aurora Gaming PH",
+    "short": "RORA",
     "score": 0,
     "lineup": [
       {
         "role": "EXP LANER",
-        "ign": "Akashi",
-        "id": "local1798689099564972"
+        "ign": "Nathzz",
+        "id": "2093991492"
       },
       {
         "role": "JUNGLER",
-        "ign": "Kiing",
-        "id": "local1798689103864116"
+        "ign": "Koyl",
+        "id": "1478121246"
       },
       {
         "role": "MID LANER",
-        "ign": "Chaykite",
-        "id": "local1798689104464134"
+        "ign": "Yue",
+        "id": "1373200860"
       },
       {
         "role": "ROAMER",
-        "ign": "Alborocrazy",
-        "id": "local1798689105000983"
+        "ign": "Light",
+        "id": "1478121262"
       },
       {
         "role": "GOLD LANER",
-        "ign": "Gustalagusta",
-        "id": "local1798689105558691"
+        "ign": "Domeng",
+        "id": "1373200918"
       }
     ],
-    "coach": "Philipe Mazetti Gonçalves"
+    "coach": "Master The Basics"
   },
-  "away": {
-    "teamId": "FCON",
-    "name": "FALCON ESPORTS",
-    "short": "FCON",
-    "score": 1,
-    "lineup": [
-      {
-        "role": "EXP LANER",
-        "ign": "NewCold",
-        "id": "local1796613518126355"
-      },
-      {
-        "role": "JUNGLER",
-        "ign": "Lucky",
-        "id": "local1796613518693467"
-      },
-      {
-        "role": "MID LANER",
-        "ign": "PS",
-        "id": "local1796613519164602"
-      },
-      {
-        "role": "ROAMER",
-        "ign": "KidX",
-        "id": "local1796613519624696"
-      },
-      {
-        "role": "GOLD LANER",
-        "ign": "OP",
-        "id": "local1796613520123947"
-      }
-    ],
-    "coach": "Jina"
-  },
-  "series": "BO1",
-  "game": 2,
-  "match": 3,
+  "series": "BO5",
+  "game": 4,
+  "match": 1,
   "swapped": false,
   "official": true,
   "week": 8,
@@ -95,14 +95,14 @@
   "goodbyeLabel": "SEE YOU TOMORROW",
   "timer": {
     "running": true,
-    "endAt": 1798705131530,
-    "remaining": 9600
+    "endAt": 1798900264108,
+    "remaining": 7200
   },
   "todayMatches": [
     {
-      "team1Id": "ARV",
-      "team1Name": "AUREVIA TEAM",
-      "team1Short": "ARV",
+      "team1Id": "TS",
+      "team1Name": "TEAM SPIRIT",
+      "team1Short": "TS",
       "team2Id": "10845",
       "team2Name": "Aurora Gaming PH",
       "team2Short": "RORA",
@@ -397,7 +397,7 @@
   "tomorrowSeries": "BO1",
   "todayTitle": "GROUP B",
   "tomorrowTitle": "DAY 2",
-  "comingUpText": "COMING UP",
+  "comingUpText": "START IN",
   "todaySlides": [
     {
       "count": 3,
