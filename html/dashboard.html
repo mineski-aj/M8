@@ -2508,6 +2508,10 @@
       } catch (err) {}
     });
   });
+  /* LED line-up screens (HomeLineup.html / AwayLineup.html) */
+  dashboardSSE.addEventListener('ledlineup', function (e) {
+    try { var d = JSON.parse(e.data), key = d.side + 'lineup'; checkOverlayStates[key] = d.action === 'show'; applyCheckToggleBtn(key, checkOverlayStates[key]); } catch (err) {}
+  });
   /* Heatmap pages: heatmap.html (unnamed) and heatmap2.html (name:'heatmap2') share the one 'heatmappage' SSE event */
   dashboardSSE.addEventListener('heatmappage', function (e) {
     try {
@@ -3016,6 +3020,28 @@
       ],
     },
     {
+      id: 'homelineup',
+      name: 'Home Lineup (LED)',
+      file: 'HomeLineup.html',
+      rebroadcastOnly: true,
+      previewSize: [664, 1844],   /* LED screen: Match Board home line-up, one player at a time */
+      checkLabel: 'Home Lineup (LED)',
+      checkToggles: [
+        { name: 'Home Lineup (LED)', key: 'homelineup', show: '/overlay/homelineup/show', hide: '/overlay/homelineup/hide', previewButton: true },
+      ],
+    },
+    {
+      id: 'awaylineup',
+      name: 'Away Lineup (LED)',
+      file: 'AwayLineup.html',
+      rebroadcastOnly: true,
+      previewSize: [664, 1844],   /* LED screen: Match Board away line-up, one player at a time */
+      checkLabel: 'Away Lineup (LED)',
+      checkToggles: [
+        { name: 'Away Lineup (LED)', key: 'awaylineup', show: '/overlay/awaylineup/show', hide: '/overlay/awaylineup/hide', previewButton: true },
+      ],
+    },
+    {
       id: 'lowerthirds',
       name: 'Lower Thirds',
       file: 'LowerThirds.html',
@@ -3110,7 +3136,7 @@
 
   /* M8 V2: the Control sidebar only lists these overlays. Every other OVERLAYS entry is kept (its
      wiring/state lookups still work) but is not shown — add an id here to bring it back. */
-  var CONTROL_VISIBLE = { draft: true, mploverlay7: true, mplfs: true, fullscreen: true, lowerthirds: true, heatmap: true, heatmap2: true, livecomments: true };
+  var CONTROL_VISIBLE = { draft: true, mploverlay7: true, mplfs: true, fullscreen: true, lowerthirds: true, heatmap: true, heatmap2: true, homelineup: true, awaylineup: true, livecomments: true };
 
   /* ── DOM helpers ──────────────────────────────────────────── */
   var _copyTipTimer = null;
@@ -4904,7 +4930,7 @@
 
   /* sidebar order: Draft, Ingame, Postgame (OVERLAYS array order is unrelated) */
   var rebroadcastItems = [], mainItems = [];
-  var CONTROL_ORDER = ['draft', 'mploverlay7', 'mplfs', 'fullscreen', 'lowerthirds', 'heatmap', 'heatmap2', 'livecomments'];
+  var CONTROL_ORDER = ['draft', 'mploverlay7', 'mplfs', 'fullscreen', 'lowerthirds', 'heatmap', 'heatmap2', 'homelineup', 'awaylineup', 'livecomments'];
   OVERLAYS.slice().sort(function (x, y) {
     var ix = CONTROL_ORDER.indexOf(x.id), iy = CONTROL_ORDER.indexOf(y.id);
     return (ix < 0 ? 99 : ix) - (iy < 0 ? 99 : iy);

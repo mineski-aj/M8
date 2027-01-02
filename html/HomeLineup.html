@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" data-side="home">
+<head>
+  <meta charset="UTF-8">
+  <base href="/">
+  <title>Home Lineup (LED)</title>
+  <!-- LED screen, 664 x 1844. Logic + notes: html/js/led-lineup.js (shared by HomeLineup.html and AwayLineup.html) -->
+  <script src="html/js/cache-bust.js"></script>
+  <script src="html/js/event-log-client.js"></script>
+  <script src="html/js/overlay-sse-shim.js"></script>
+  <style>
+    html, body { margin: 0; background: transparent; overflow: hidden; }
+    /* centred in a bigger window (opened in a normal browser); at the LED size 664 x 1844 it sits at 0,0 */
+    #led { position: absolute; left: max(0px, round(down, 50vw - 332px, 1px)); top: max(0px, round(down, 50vh - 922px, 1px)); width: 664px; height: 1844px; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity 500ms ease, visibility 0s 500ms; }
+    #led.on { opacity: 1; visibility: visible; transition: opacity 500ms ease, visibility 0s; }
+    #led-bg { position: absolute; left: 0; top: 0; width: 664px; height: 1844px; object-fit: cover; }
+    #led-photo { position: absolute; left: 0; top: 122px; width: 664px; height: 1722px; isolation: isolate; }   /* the user's red rectangle */
+    #led-photo .pl { position: absolute; top: 0; opacity: 0; will-change: transform, opacity; mix-blend-mode: plus-lighter; }   /* plus-lighter = a true crossfade: the background never shines through both photos */
+    /* static team logo + gold tricode (the user's red box: x 76-590, y 1310-1815), on a soft dark fade so a white logo reads on a pale jersey */
+    @font-face { font-family: 'Kalnia SB'; font-weight: 600; font-display: block; src: url('/assets/fonts/Kalnia/Kalnia-SemiBold.ttf') format('truetype'); }
+    #led-team { position: absolute; left: 0; top: 0; width: 664px; height: 1844px; opacity: 0; transition: opacity 300ms ease; will-change: opacity; }
+    #led-team.on { opacity: 1; }
+    #led-shade { position: absolute; left: 0; top: 1120px; width: 664px; height: 724px; background: linear-gradient(180deg, rgba(8,5,4,0) 0%, rgba(8,5,4,.5) 30%, rgba(8,5,4,.82) 62%, rgba(8,5,4,.94) 100%); }
+    #led-logo { position: absolute; left: 112px; top: 1318px; width: 440px; height: 330px; }
+    #led-tri, #led-gleam { position: absolute; left: 32px; top: 1664px; width: 600px; height: 150px; }
+    #led-gleam { overflow: hidden; -webkit-mask-size: 600px 150px; mask-size: 600px 150px; }
+    #led-gleam i { position: absolute; left: 0; top: -20px; width: 110px; height: 190px; transform: translateX(-160px) skewX(-20deg); will-change: transform;
+      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,252,240,.95) 50%, rgba(255,255,255,0) 100%); }
+    #led.on #led-gleam i { animation: ledgleam 5s linear infinite; }
+    @keyframes ledgleam { 0% { transform: translateX(-160px) skewX(-20deg); animation-timing-function: cubic-bezier(.4,0,.6,1); } 22%, 100% { transform: translateX(660px) skewX(-20deg); } }
+  </style>
+</head>
+<body>
+  <div id="led"><video id="led-bg" src="/assets/webm/M8_BG3.webm" loop muted playsinline preload="auto"></video><div id="led-photo"></div><div id="led-team"><div id="led-shade"></div><canvas id="led-logo" width="440" height="330"></canvas><canvas id="led-tri" width="600" height="150"></canvas><div id="led-gleam"><i></i></div></div></div>
+  <script src="html/js/m8-heat-photo.js"></script>
+  <script src="html/js/led-lineup.js"></script>
+</body>
+</html>
