@@ -3089,6 +3089,7 @@
         { name: 'Kill Events', feature: 'killevents' },
         { name: 'Item Pickup', feature: 'items'      },
         { name: 'Sky Piercer Stacks', feature: 'skypiercer' },
+        { name: 'Skill Hit Rate', feature: 'skillhitrate' },
         { name: 'Lord Advantage', feature: 'lordadv' },
         { name: 'Trinity',     feature: 'trinity'    },
         { name: 'Quick Swap',  feature: 'swap'       },
@@ -4224,7 +4225,8 @@
   function postMct() { return currentTheme === 'mct' || currentTheme === 'playoffs'; }
   function ingameTrimmed() { return currentTheme === 'mct' || currentTheme === 'playoffs'; }
   function mctFilter(ov, list, keyName, hidden) {
-    return (ingameTrimmed() && ov.id === 'mploverlay7') ? list.filter(function (x) { return hidden.indexOf(x[keyName]) === -1 || (x[keyName] === 'skypiercer' && currentTheme === 'playoffs'); }) : list;   /* Sky Piercer has an M8 card */
+    if (currentTheme !== 'playoffs') list = list.filter(function (x) { return x[keyName] !== 'skillhitrate'; });   /* M8 card only */
+    return (ingameTrimmed() && ov.id === 'mploverlay7') ? list.filter(function (x) { return hidden.indexOf(x[keyName]) === -1 || ((x[keyName] === 'skypiercer' || x[keyName] === 'lordadv') && currentTheme === 'playoffs'); }) : list;   /* Sky Piercer and Lord Advantage have M8 cards */
   }
   function buildControlBody(ov) {
     if (_hrmSwapTimer)  { clearInterval(_hrmSwapTimer);  _hrmSwapTimer  = null; }
@@ -4558,13 +4560,14 @@
         ['lvl4',    'Level 4'],
         ['item',    'Item Pickup'],
         ['skypiercer:10', 'Sky Piercer · 10'], ['skypiercer:40', 'Sky Piercer · 40'], ['skypiercer:80', 'Sky Piercer · 80 MAX'],
+        ['skillhitrate:8/4', 'Skill Hit Rate · 50%'], ['skillhitrate:10/10', 'Skill Hit Rate · 100%'], ['lordadv', 'Lord Advantage'],
         ['trinity:swift', 'Trinity · Swift'], ['trinity:magic', 'Trinity · Magic'], ['trinity:physical', 'Trinity · Physical'],
         ['trinity:lifesteal', 'Trinity · Lifesteal'], ['trinity:critical', 'Trinity · Critical'], ['trinity:hybrid', 'Trinity · Hybrid'],
         ['swap',    'Quick Swap'],
         ['conceal', 'Conceal'],
       ].filter(function(opt) {
         /* MCT theme: only the effects that have an MCT look (Level 4, Trinity) */
-        return !ingameTrimmed() || opt[0] === 'lvl4' || opt[0] === 'lvl15' || opt[0] === 'item' || opt[0] === 'swap' || /^trinity/.test(opt[0]) || (/^skypiercer/.test(opt[0]) && currentTheme === 'playoffs');
+        return !ingameTrimmed() || opt[0] === 'lvl4' || opt[0] === 'lvl15' || opt[0] === 'item' || opt[0] === 'swap' || /^trinity/.test(opt[0]) || (/^(skypiercer|skillhitrate|lordadv)/.test(opt[0]) && currentTheme === 'playoffs');
       }).forEach(function(opt) {
         var o = document.createElement('option');
         o.value = opt[0]; o.textContent = opt[1];
@@ -4593,6 +4596,42 @@
       pdRow2.appendChild(pdBtn);
       body.appendChild(pdRow1);
       body.appendChild(pdRow2);
+    }
+
+    /* Skill Hit Rate, ON AIR: one player's card now (the automatic one comes every 5 casts). Lists only the players the feed counts a skill for. */
+    if (ov.killEventTrigger && currentTheme === 'playoffs') {
+      if (body.children.length) body.appendChild(el('div', 'divider'));
+      body.appendChild(el('div', 'features-label', 'Skill Hit Rate  (on air)'));
+      var hrRow = el('div', 'killevent-row'), hrSel = el('select', 'killevent-select'), hrBtn = el('button', 'pdebug-trigger', '▶ Show'), hrSig = null; hrSel.style.cssText = 'flex:1;min-width:0;'; hrBtn.style.flex = 'none';
+      hrRow.appendChild(el('label', '', 'Player')); hrRow.appendChild(hrSel); hrRow.appendChild(hrBtn); body.appendChild(hrRow);
+      body.appendChild(el('div', 'features-label', 'Lord Advantage  (on air)'));
+      var laRow = el('div', 'killevent-row'), laSel = el('select', 'killevent-select'), laBtn = el('button', 'pdebug-trigger', '▶ Show'), laSig = null; laSel.style.cssText = 'flex:1;min-width:0;'; laBtn.style.flex = 'none';
+      laRow.appendChild(el('label', '', 'Team')); laRow.appendChild(laSel); laRow.appendChild(laBtn); body.appendChild(laRow);
+      laBtn.addEventListener('click', function () {
+        if (!laSel.value) return;
+        fetch('/overlay/killevent?video=lordadvantage&camp=' + laSel.value).then(function (r) { laBtn.textContent = r.ok ? '✓ Sent' : '⚠ Restart server'; setTimeout(function () { laBtn.textContent = '▶ Show'; }, 1500); }).catch(function () {});
+      });
+      var hrFill = function () {
+        fetch('/api/gamedata-proxy?fresh=1', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+          var out = []; (((j && j.data) || {}).camp_list || []).forEach(function (c) { if (c.campid > 2) return; for (var s = 1; s <= 5; s++) { var p = c['seat_' + s]; if (!p || !p.name) continue;
+            var top = (p.hit_rate || []).filter(function (h) { return h && h.cast_times > 0 && String(h.skillid) !== '0'; }).sort(function (a, b) { return b.cast_times - a.cast_times; })[0];
+            if (top) out.push([p.name, c.team_simple_name + ' ' + p.name + ' · ' + Math.min(100, Math.round(top.hit_times / top.cast_times * 100)) + '% (' + top.hit_times + ' of ' + top.cast_times + ')']); } });
+          var gt = ((j && j.data) || {}).game_time || 0, la = []; (((j && j.data) || {}).camp_list || []).forEach(function (c) {   /* Lord Advantage: each team's latest finished window */
+            var a = c.kill_lord_advantage; if (c.campid > 2 || !a || !(a.end_time > 0) || gt < a.end_time) return;
+            la.push([c.campid === 1 ? 'blue' : 'red', c.team_simple_name + ' · Lord at ' + Math.floor(a.begin_time / 60) + ':' + ('0' + a.begin_time % 60).slice(-2) + ' · gold ' + (a.gold || 0).toLocaleString('en-US') + ' · push ' + (a.tower_hp || 0).toLocaleString('en-US')]); });
+          var laNow = JSON.stringify(la); if (laNow !== laSig && document.activeElement !== laSel) { laSig = laNow; var lk = laSel.value; laSel.innerHTML = '';
+            (la.length ? la : [['', 'No Lord result yet']]).forEach(function (o) { var x = document.createElement('option'); x.value = o[0]; x.textContent = o[1]; laSel.appendChild(x); });
+            if (la.some(function (o) { return o[0] === lk; })) laSel.value = lk; laBtn.disabled = !la.length; }
+          var sig = JSON.stringify(out); if (sig === hrSig || document.activeElement === hrSel) return; hrSig = sig;
+          var keep = hrSel.value; hrSel.innerHTML = ''; (out.length ? out : [['', 'No skill counted yet']]).forEach(function (o) { var x = document.createElement('option'); x.value = o[0]; x.textContent = o[1]; hrSel.appendChild(x); });
+          if (out.some(function (o) { return o[0] === keep; })) hrSel.value = keep; hrBtn.disabled = !out.length;
+        }).catch(function () {});
+      };
+      hrBtn.addEventListener('click', function () {
+        if (!hrSel.value) return;
+        fetch('/overlay/killevent?video=skillhitrate&playerName=' + encodeURIComponent(hrSel.value)).then(function (r) { hrBtn.textContent = r.ok ? '✓ Sent' : '⚠ Restart server'; setTimeout(function () { hrBtn.textContent = '▶ Show'; }, 1500); }).catch(function () {});
+      });
+      hrFill(); var hrTimer = setInterval(function () { if (!hrRow.isConnected) { clearInterval(hrTimer); return; } hrFill(); }, 4000);
     }
 
     /* Kill event trigger */
@@ -7989,6 +8028,17 @@
       EDIT_CONFIGS['obb_' + k[0]] = { label: k[1] + ' Timer Bug (M8) · Ingame', themeOnly: 'playoffs', file: 'ingame.html', styleFile: 'mploverlay_v7',
         defaultsKey: 'sb_edit_defaults_' + k[2], elements: els, defaults: defs, showFn: 'previewObb_' + k[0] };
     });
+  })();
+
+  /* Ingame Lord Advantage (M8, overlay-lordadv.js; geometry = mploverlay_v7.css "M8 LORD ADVANTAGE") */
+  (function () {
+    var els = [], defs = {};
+    [['sponsorbar', 'Sponsor Strip', 1662, 150, 258, 40], ['partner', 'PRESENTED BY Text', 1694, 155, 140, 30, 12.4], ['sponsor', 'Sponsor Logo', 1847, 155, 62, 30], ['titlebar', 'Gold Title Bar', 1621, 188, 299, 63],
+      ['lord', 'Lord', 1539, 144, 116, 207], ['title', 'Title (LORD ADVANTAGE)', 1664, 196, 190, 47], ['claw', 'Red Corner', 1856, 189, 64, 62],
+      ['goldbox', 'Gold · Box', 1559, 250, 182, 88], ['goldicon', 'Gold · Icon', 1573, 257, 27, 32], ['goldlabel', 'Gold · Label', 1606, 257, 95, 30, 12.38], ['goldnum', 'Gold · Number', 1571, 301, 160, 26, 26.07],
+      ['pushbox', 'Push · Box', 1740, 250, 180, 88], ['pushicon', 'Push · Icon', 1755, 257, 15, 31], ['pushlabel', 'Push · Label', 1785, 257, 95, 30, 12.38], ['pushnum', 'Push · Number', 1754, 301, 160, 26, 26.07]
+    ].forEach(function (t) { var id = '#lda-' + t[0]; els.push({ group: t[1], id: id, name: t[1] }); defs[id] = { left: t[2], top: t[3], width: t[4], height: t[5] }; if (t[6]) defs[id].fontSize = t[6]; });
+    EDIT_CONFIGS.lordadv_m8 = { label: 'Lord Advantage (M8) · Ingame', themeOnly: 'playoffs', file: 'ingame.html', styleFile: 'mploverlay_v7', defaultsKey: 'sb_edit_defaults_lordadv_m8', elements: els, defaults: defs, showFn: 'previewLordAdv' };
   })();
 
   /* Ingame LORD / TURTLE SPAWNED card (M8, overlay-objbug.js obs*): the art is one finished image per objective (the gleam follows it) */

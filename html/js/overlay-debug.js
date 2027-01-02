@@ -175,6 +175,7 @@ for (let pi = 1; pi <= 10; pi++) {
 /* ── iframe test entry point (called by dashboard preview tester) ── */
 window.iframeTest = async function(playerIdx, feature) {
   try {
+    if (feature === 'lordadv') { ldaPlay(4357, 46024); return; }   /* the card is about a team: sample numbers, no player needed */
     const data = lastData || await fetchData();
     if (!data) return;
     const r = getPlayerArranged(data, playerIdx);
@@ -193,6 +194,9 @@ window.iframeTest = async function(playerIdx, feature) {
       triggerItem(playerIdx, itemId, formatTime(data.game_time || 0));
     } else if (feature === 'skypiercer' || /^skypiercer:/.test(feature)) {     /* 'skypiercer:<stacks>' from the dashboard's Preview Tester */
       triggerSkyPiercer(playerIdx, parseInt(feature.split(':')[1]) || getSkyPiercerStack(player) || (skyPiercerCalc[playerIdx] && skyPiercerCalc[playerIdx].stacks) || 40);
+    } else if (/^skillhitrate/.test(feature)) {     /* 'skillhitrate:<casts>/<hits>' from the dashboard's Preview Tester */
+      const n = (feature.split(':')[1] || '8/4').split('/').map(Number);
+      triggerHitRate(playerIdx, { id: player.heroid + 'test' + n[0], cast: n[0], hit: n[1], heroId: player.heroid });
     } else if (feature === 'trinity' || /^trinity:/.test(feature)) {     /* 'trinity:<kind>' from the dashboard's Preview Tester */
       const kind = TRINITY_KINDS[feature.split(':')[1]] ? feature.split(':')[1] : 'swift';
       triggerTrinity(playerIdx, TRINITY_KINDS[kind].items, kind);
@@ -272,6 +276,7 @@ registerPollHandler(function(data) {
       }
     }
     checkSkyPiercer(pidx, player, equipIds);
+    checkHitRate(pidx, player);
     prevEquipState[pidx] = [...equipIds];
   }
 
@@ -388,6 +393,8 @@ if (window.GameRefresh) GameRefresh.loop(masterPoll); else { setInterval(masterP
       var d = JSON.parse(e.data);
       /* test triggers from the dashboard's Kill Event Trigger: spawn videos go to the objective-spawn player (works even if the arm toggle is off) */
       if (d.video === 'lordspawn.webm' || d.video === 'turtlespawn.webm') { objSpawnEnqueue(d.video === 'lordspawn.webm' ? 'lord' : 'turtle', true); return; }
+      if (d.video === 'lordadvantage') { lordAdvManual(lastData, d.camp); return; }   /* dashboard "Show" button */
+      if (d.video === 'skillhitrate') { hitRateManual(lastData, d.playerName); return; }   /* dashboard "Show" button */
       if (d.video === 'turtletimer' || d.video === 'lordtimer') { obbCountdownTest(d.video === 'lordtimer' ? 'lord' : 'turtle', 10); return; }
       if (d.video) enqueueKillEvent(d.video, d.priority, d.playerIdx, d.playerName, d.role, d.camp, d.teamTricode);
     } catch {}

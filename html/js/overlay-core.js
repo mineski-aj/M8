@@ -239,7 +239,7 @@ function setAllSlotTriggers(disabled) {
 
 function isAnyPlaying(i) {
   const side = i === 4 ? 'left' : i === 9 ? 'right' : null;
-  return !!(isPlayingTrinity[i] || isPlayingSwap[i] || isPlayingItem[i] || (typeof isPlayingSkyPiercer !== 'undefined' && isPlayingSkyPiercer[i]) || isPlayingLvl[i] || (typeof isPlayingLvl4 !== 'undefined' && isPlayingLvl4[i]) || (side && isPlayingConceal[side]));
+  return !!(isPlayingTrinity[i] || isPlayingSwap[i] || isPlayingItem[i] || (typeof isPlayingSkyPiercer !== 'undefined' && isPlayingSkyPiercer[i]) || (typeof isPlayingHitRate !== 'undefined' && isPlayingHitRate[i]) || isPlayingLvl[i] || (typeof isPlayingLvl4 !== 'undefined' && isPlayingLvl4[i]) || (side && isPlayingConceal[side]));
 }
 
 function playNextQueued(i) {
@@ -262,6 +262,9 @@ function playNextQueued(i) {
   } else if (typeof lvl4Queue !== 'undefined' && lvl4Queue[i] && !isPlayingLvl4[i]) {
     const q = lvl4Queue[i]; lvl4Queue[i] = null;
     setTimeout(() => triggerLvl4(i, q.name), 300);
+  } else if (typeof hitRateQueue !== 'undefined' && hitRateQueue[i] && !isPlayingHitRate[i]) {   /* last: the one-off events go first */
+    const q = hitRateQueue[i]; hitRateQueue[i] = null;
+    setTimeout(() => { if (isAnyPlaying(i)) hitRateQueue[i] = q; else triggerHitRate(i, q); }, 300);
   } else if (side && concealQueue[side] && !isPlayingConceal[side]) {
     const q = concealQueue[side]; concealQueue[side] = null;
     setTimeout(() => triggerConceal(q.cat, side, q.timeStr), 300);
@@ -282,6 +285,7 @@ const featureEnabled = {
   killevents: true,
   items:      true,
   skypiercer: true,
+  skillhitrate: true,
   lordadv:    true,
   trinity:    true,
   swap:       true,
@@ -296,9 +300,9 @@ const featureEnabled = {
 /* MCT theme: only the overlays/effects that have an MCT look run; the rest are switched off here (their panels are hidden in
    mploverlay_v7.css too). Kill events are kept (still on the old look). Decided at page load, like every other theme lookup. */
 const MCT_OFF_FEATURES = ['skypiercer', 'lordadv', 'conceal', 'fights', 'stolengold'];
-/* M8 (data-theme playoffs) follows the same trimmed list as MCT, except Sky Piercer, which has its M8 card */
+/* M8 (data-theme playoffs) follows the same trimmed list as MCT, except Sky Piercer and Lord Advantage, which have M8 cards */
 if (document.documentElement.getAttribute('data-theme') === 'playoffs') {
-  MCT_OFF_FEATURES.filter(k => k !== 'skypiercer' || document.documentElement.getAttribute('data-theme-name') === 'mct').forEach(k => Object.defineProperty(featureEnabled, k, { get: () => false, set: () => {}, enumerable: true, configurable: true }));
+  MCT_OFF_FEATURES.filter(k => (k !== 'skypiercer' && k !== 'lordadv') || document.documentElement.getAttribute('data-theme-name') === 'mct').forEach(k => Object.defineProperty(featureEnabled, k, { get: () => false, set: () => {}, enumerable: true, configurable: true }));
 }
 fetch('/overlay/features').then(r => r.json()).then(d => {
   if (d && typeof d === 'object') Object.assign(featureEnabled, d);
@@ -321,6 +325,7 @@ function resetGameState() {
     delete prevEquipState[i];
     delete itemQueue[i];
     if (typeof skyPiercerQueue !== 'undefined') { delete skyPiercerQueue[i]; delete prevSkyPiercerMilestone[i]; }
+    if (typeof hitRateQueue !== 'undefined') { delete hitRateQueue[i]; delete prevHitRate[i]; }
     delete trinityQueue[i];
     delete lvl15Queue[i];
     if (typeof lvl4Queue !== 'undefined') delete lvl4Queue[i];

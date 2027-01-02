@@ -201,6 +201,25 @@
     <div id="obl-timer"></div>
   </div>
 
+  <!-- [FEATURE: lordadv] M8: LORD ADVANTAGE recap (2 minutes after a Lord), see overlay-lordadv.js -->
+  <div id="lda-root">
+    <img id="lda-titlebar" alt=""><div id="lda-gleam"></div>
+    <img id="lda-lord" alt="">
+    <img id="lda-title" alt="">
+    <img id="lda-claw" alt="">
+    <img id="lda-goldbox" alt="">
+    <img id="lda-goldicon" alt="">
+    <div id="lda-goldlabel">GOLD<br>BENEFITS</div>
+    <div id="lda-goldnum"><span></span></div>
+    <img id="lda-pushbox" alt="">
+    <img id="lda-pushicon" alt="">
+    <div id="lda-pushlabel">PUSH<br>BENEFITS</div>
+    <div id="lda-pushnum"><span></span></div>
+    <img id="lda-sponsorbar" alt="">
+    <div id="lda-partner"><span>PRESENTED BY</span></div>
+    <img id="lda-sponsor" alt="">
+  </div>
+
   <!-- [FEATURE: objective-spawn-card] M8: LORD / TURTLE SPAWNED card (replaces the spawn video under M8), see overlay-objbug.js -->
   <div id="obs-root">
     <img id="obs-lord" alt=""><div id="obs-lord-gl"></div>
@@ -270,7 +289,6 @@
       <button class="tab-btn"        data-tab="killevents">KILL EVENTS</button>
       <button class="tab-btn"        data-tab="objectivespawn">OBJECTIVE SPAWN</button>
       <button class="tab-btn"        data-tab="stolengold">STOLEN GOLD</button>
-      <button class="tab-btn"        data-tab="lordadv">LORD ADVANTAGE</button>
       <button class="tab-btn"        data-tab="sidesim">SIDE CHECK</button>
     </div>
 
@@ -329,17 +347,6 @@
       <div class="debug-team" id="swap-team-right"></div>
     </div>
 
-    <!-- Lord advantage tab [FEATURE: lordadv] -->
-    <div id="tab-lordadv" class="tab-content">
-      <span class="section-note">AUTO: FIRES WHEN camp_list[].kill_lord_advantage.end_time IS SET — MANUAL TEST BELOW (shows under the camp's tricode, auto-hides)</span>
-      <div style="margin:6px 0;display:flex;gap:10px;align-items:center;">
-        <label class="section-note">GOLD <input id="lordadv-dbg-gold" type="number" value="433" style="width:70px;"></label>
-        <label class="section-note">KILLS <input id="lordadv-dbg-kills" type="number" value="2" style="width:50px;"></label>
-        <label class="section-note">TURRET <input id="lordadv-dbg-turret" type="number" value="1" style="width:50px;"></label>
-      </div>
-      <div class="debug-team" id="lordadv-debug-btns"></div>
-    </div>
-
     <!-- Side check simulator: nudge damage/gold so players overtake each other (debug only) -->
     <div id="tab-sidesim" class="tab-content">
       <span class="section-note">SIMULATE OVERTAKES IN PLAYERS DAMAGE / GOLD — SHOW THE SIDE CHECK FROM THE DASHBOARD, THEN NUDGE VALUES HERE (LOCAL ONLY, RESET CLEARS)</span>
@@ -387,6 +394,7 @@
 <script src="html/js/overlay-lvl4.js"></script>
 <script src="html/js/overlay-items.js"></script>
 <script src="html/js/overlay-skypiercer.js"></script>
+<script src="html/js/overlay-skillhitrate.js"></script>
 <script src="html/js/overlay-trinity.js"></script>
 <script src="html/js/overlay-swap.js"></script>
 <script src="html/js/overlay-conceal.js"></script>

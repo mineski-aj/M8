@@ -1262,7 +1262,7 @@ try {
 function saveFeatureToggles() {
   try { require('fs').writeFileSync(FEATURE_TOGGLES_FILE, JSON.stringify(state.featureToggles, null, 2)); } catch (e) { console.warn('[feature toggles] save failed:', e.message); }
 }
-const VALID_FEATURES = ['killevents','items','skypiercer','lordadv','trinity','swap','lvl15','lvl4','conceal','fights','objectivespawn','stolengold','debugphotos','credits_v2','mvp_v2','hl_v2','ggc_v2'];
+const VALID_FEATURES = ['killevents','items','skypiercer','skillhitrate','lordadv','trinity','swap','lvl15','lvl4','conceal','fights','objectivespawn','stolengold','debugphotos','credits_v2','mvp_v2','hl_v2','ggc_v2'];
 router.get('/overlay/feature/:feature/:action', (req, res) => {
   const { feature, action } = req.params;
   if (!VALID_FEATURES.includes(feature) || !['enable','disable'].includes(action)) {
@@ -1297,6 +1297,8 @@ const KILL_EVENT_PRIORITIES = {
   'lordslain.webm': 1, 'turtleslain.webm': 1, 'wipedout.webm': 3,
   'lordspawn.webm': 1, 'turtlespawn.webm': 1, 'lordevolve.webm': 1,
   'lordsteal.webm': 1, 'turtlesteal.webm': 1, 'perfectturtle.webm': 1, 'perfectlord.webm': 1,
+  'skillhitrate': 1,                  // M8 Skill Hit Rate card of ?playerName= (overlay-skillhitrate.js), fired by the dashboard's "Show" button
+  'lordadvantage': 1,                 // M8 Lord Advantage card of ?camp=blue|red (overlay-lordadv.js), fired by the dashboard's "Show" button
   'turtletimer': 1, 'lordtimer': 1,   // test only: 10 s countdown on the M8 Turtle / Lord timer bug (overlay-objbug.js)
 };
 router.get('/overlay/killevent', (req, res) => {
