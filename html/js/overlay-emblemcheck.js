@@ -213,7 +213,7 @@ const EB8_FACE_X = [
   55,56,46,50,55,55,53,55,46,50,46,55,55,41,50,51,47,51,51,52,47,51,43,49,56,49,51,47,46,58,49,47,56,
   52,44,50,45,48,45,51,45,58,54,46,52,55,57,50,54,52,55,46,49,39,54,52,48,52,45,48,48,48,44,47,47,52,
   46,52,46,51,50,54,45,52,44,51,51,55,57,52,42,52,54,48,42,47,49,49,54,46,49,57,47,52,44,40,46,52,44,
-  61];
+  61,50];
 
 /* paint a hero / icon canvas; for a hero the last argument is its face position (%); same rules as ib8Paint: newest request wins, a change while on air eases in */
 function eb8Paint(cv, kind, url, zoom) {

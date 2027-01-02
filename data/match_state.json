@@ -1,75 +1,75 @@
 {
   "home": {
-    "teamId": "ARV",
-    "name": "AUREVIA TEAM",
-    "short": "ARV",
-    "score": 3,
-    "lineup": [
-      {
-        "role": "EXP LANER",
-        "ign": "BadKot",
-        "id": "local1797322114466850"
-      },
-      {
-        "role": "JUNGLER",
-        "ign": "Magistor",
-        "id": "local1797322115304664"
-      },
-      {
-        "role": "MID LANER",
-        "ign": "Bober",
-        "id": "local1797322115784682"
-      },
-      {
-        "role": "ROAMER",
-        "ign": "Fangor",
-        "id": "local1797322116340796"
-      },
-      {
-        "role": "GOLD LANER",
-        "ign": "superegorka",
-        "id": "local1797322116756554"
-      }
-    ],
-    "coach": "Pluto"
-  },
-  "away": {
-    "teamId": "FUT",
-    "name": "FUT ESPORTS",
-    "short": "FUT",
+    "teamId": "MGLZ",
+    "name": "THE MONGOLZ",
+    "short": "MGLZ",
     "score": 0,
     "lineup": [
       {
         "role": "EXP LANER",
-        "ign": "Eksi",
-        "id": "local1797322916234175"
+        "ign": "Bankai",
+        "id": "local1798688991503728"
       },
       {
         "role": "JUNGLER",
-        "ign": "Kazue",
-        "id": "local1797322917579171"
+        "ign": "Zxaura",
+        "id": "local1798688994772825"
       },
       {
         "role": "MID LANER",
-        "ign": "Saiki",
-        "id": "local1797322918224896"
+        "ign": "Mayki",
+        "id": "local179868899584467"
       },
       {
         "role": "ROAMER",
-        "ign": "Blotzfet",
-        "id": "local1797322918669435"
+        "ign": "Aizn",
+        "id": "local17986889969190"
       },
       {
         "role": "GOLD LANER",
-        "ign": "Rx",
-        "id": "local1797322919115716"
+        "ign": "Kei",
+        "id": "local1798688997804570"
       }
     ],
-    "coach": "TEZET"
+    "coach": "Riva"
   },
-  "series": "BO7",
-  "game": 4,
-  "match": 1,
+  "away": {
+    "teamId": "VGR",
+    "name": "VIGOR APEX",
+    "short": "VGR",
+    "score": 1,
+    "lineup": [
+      {
+        "role": "EXP LANER",
+        "ign": "Shadoww",
+        "id": "local1796615116028398"
+      },
+      {
+        "role": "JUNGLER",
+        "ign": "Detective",
+        "id": "local1796615116702962"
+      },
+      {
+        "role": "MID LANER",
+        "ign": "RAA",
+        "id": "local1796615117758659"
+      },
+      {
+        "role": "ROAMER",
+        "ign": "Boxi",
+        "id": "local1796615154032733"
+      },
+      {
+        "role": "GOLD LANER",
+        "ign": "Vincen",
+        "id": "local1796615119322711"
+      }
+    ],
+    "coach": "Naga"
+  },
+  "series": "BO1",
+  "game": 2,
+  "match": 8,
   "swapped": false,
   "official": true,
   "week": 8,
@@ -82,8 +82,8 @@
     "Thea"
   ],
   "casters": [
-    "Qwerty",
-    "Athena",
+    "Odin",
+    "Thea",
     "Santie"
   ],
   "enCasters": [
@@ -103,9 +103,9 @@
       "team1Id": "ARV",
       "team1Name": "AUREVIA TEAM",
       "team1Short": "ARV",
-      "team2Id": "FUT",
-      "team2Name": "FUT ESPORTS",
-      "team2Short": "FUT",
+      "team2Id": "10845",
+      "team2Name": "Aurora Gaming PH",
+      "team2Short": "RORA",
       "score1": 3,
       "score2": 0,
       "vsDisplay": "3 - 0",
@@ -121,12 +121,12 @@
       "narrativeText": "Test narative"
     },
     {
-      "team1Id": "10973",
-      "team1Name": "Team Falcons",
-      "team1Short": "FLCN",
-      "team2Id": "TS",
-      "team2Name": "TEAM SPIRIT",
-      "team2Short": "TS",
+      "team1Id": "AUR",
+      "team1Name": "AURORA GAMING TR",
+      "team1Short": "AUR",
+      "team2Id": "BTR",
+      "team2Name": "BIGETRON BY VITALITY",
+      "team2Short": "BTR",
       "score1": 1,
       "score2": 0,
       "vsDisplay": "1 - 0",
@@ -141,12 +141,12 @@
       "narrativeText": "test"
     },
     {
-      "team1Id": "VGR",
-      "team1Name": "VIGOR APEX",
-      "team1Short": "VGR",
-      "team2Id": "MGLZ",
-      "team2Name": "THE MONGOLZ",
-      "team2Short": "MGLZ",
+      "team1Id": "DMX",
+      "team1Name": "DREAMMAX ESPORTS",
+      "team1Short": "DMX",
+      "team2Id": "FCON",
+      "team2Name": "FALCON ESPORTS",
+      "team2Short": "FCON",
       "score1": 0,
       "score2": 1,
       "vsDisplay": "0 - 1",
@@ -157,12 +157,12 @@
       "labelManual": true
     },
     {
-      "team1Id": "10845",
-      "team1Name": "Aurora Gaming PH",
-      "team1Short": "RORA",
-      "team2Id": "FLCM",
-      "team2Name": "TEAM FALCONS MENA",
-      "team2Short": "FLCM",
+      "team1Id": "FUT",
+      "team1Name": "FUT ESPORTS",
+      "team1Short": "FUT",
+      "team2Id": "NAVI",
+      "team2Name": "NAVI",
+      "team2Short": "NAVI",
       "score1": 1,
       "score2": 0,
       "vsDisplay": "1 - 0",
@@ -176,12 +176,12 @@
       "labelManual": true
     },
     {
-      "team1Id": "ARV",
-      "team1Name": "AUREVIA TEAM",
-      "team1Short": "ARV",
-      "team2Id": "DFYG",
-      "team2Name": "DIANFENGYAOGUAI",
-      "team2Short": "DFYG",
+      "team1Id": "SRG",
+      "team1Name": "SELANGOR RED GIANTS",
+      "team1Short": "SRG",
+      "team2Id": "10973",
+      "team2Name": "Team Falcons",
+      "team2Short": "FLCN",
       "score1": 0,
       "score2": 1,
       "vsDisplay": "0 - 1",
@@ -191,12 +191,12 @@
       "labelManual": true
     },
     {
-      "team1Id": "TEN",
-      "team1Name": "TENACITY",
-      "team1Short": "TEN",
-      "team2Id": "LEON",
-      "team2Name": "LEON ESPORTS TH",
-      "team2Short": "LEON",
+      "team1Id": "FLCM",
+      "team1Name": "TEAM FALCONS MENA",
+      "team1Short": "FLCM",
+      "team2Id": "TR",
+      "team2Name": "TEAM REY",
+      "team2Short": "TR",
       "score1": 0,
       "score2": 1,
       "vsDisplay": "0 - 1",
@@ -206,12 +206,12 @@
       "labelManual": true
     },
     {
-      "team1Id": "FUT",
-      "team1Name": "FUT ESPORTS",
-      "team1Short": "FUT",
-      "team2Id": "DFYG",
-      "team2Name": "DIANFENGYAOGUAI",
-      "team2Short": "DFYG",
+      "team1Id": "TS",
+      "team1Name": "TEAM SPIRIT",
+      "team1Short": "TS",
+      "team2Id": "TY",
+      "team2Name": "TEAM YANDEX",
+      "team2Short": "TY",
       "score1": 1,
       "score2": 0,
       "vsDisplay": "1 - 0",
@@ -221,12 +221,12 @@
       "labelManual": true
     },
     {
-      "team1Id": "TEN",
-      "team1Name": "TENACITY",
-      "team1Short": "TEN",
-      "team2Id": "ARV",
-      "team2Name": "AUREVIA TEAM",
-      "team2Short": "ARV",
+      "team1Id": "MGLZ",
+      "team1Name": "THE MONGOLZ",
+      "team1Short": "MGLZ",
+      "team2Id": "VGR",
+      "team2Name": "VIGOR APEX",
+      "team2Short": "VGR",
       "score1": 0,
       "score2": 1,
       "vsDisplay": "0 - 1",
@@ -575,8 +575,8 @@
     ]
   },
   "casterHandles": [
-    "casterqwerty",
-    "athenarikaph",
+    "claudinetayco",
+    "thea_franco",
     "santiemagcalas"
   ],
   "dayText": "DAY 3"

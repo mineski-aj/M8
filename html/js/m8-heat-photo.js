@@ -1,12 +1,12 @@
 /* M8 heatmap player photo, shared by postgame.html (Post Heatmap) and heatmap.html (Rebroadcast). */
 /* head of a FUN-pose photo from its outline: top of the hair, head width and centre (shares of the picture width). A raised hand that touches the
    head is ignored by letting each row grow only as fast as a head does. */
-function m8FunHead(img) {
+function m8FunHead(img, from) {
   const c = document.createElement('canvas'), W = c.width = 250, H = c.height = Math.round(250 * img.naturalHeight / img.naturalWidth), g = c.getContext('2d', { willReadFrequently: true });
   g.drawImage(img, 0, 0, W, H);
   const d = g.getImageData(0, 0, W, H).data, on = (x, y) => d[(y * W + x) * 4 + 3] > 60;
   let top = -1, l = 0, r = 0;
-  for (let y = 0; y < H && top < 0; y++) for (let x = 0; x < W; x++) if (on(x, y)) { let e = x; while (e < W - 1 && on(e + 1, y)) e++; if (e - x >= 5) { top = y; l = x; r = e; break; } x = e; }
+  for (let y = from || 0; y < H && top < 0; y++) for (let x = 0; x < W; x++) if (on(x, y)) { let e = x; while (e < W - 1 && on(e + 1, y)) e++; if (e - x >= 5) { top = y; l = x; r = e; break; } x = e; }
   if (top < 0) return null;
   let max = r - l + 1, L = l, R = r, cx = (l + r) / 2;
   for (let y = top + 1; y < H && y - top < .72 * max; y++) {
@@ -16,6 +16,7 @@ function m8FunHead(img) {
     if (b - a + 1 > max + 9) { b = Math.min(b, r + 3); a = Math.max(a, l - 3); }      /* a hand touching the head: grow only as fast as a head does */
     l = a; r = b; if (r - l + 1 > max) { max = r - l + 1; L = l; R = r; cx = (l + r) / 2; }
   }
+  if (max < .12 * W && top < H * .3) return m8FunHead(img, top + 1);      /* only a loose wisp of hair above the head: look further down */
   return { top: top / W, w: max / W, cx: cx / W };
 }
 /* Draws the first picture of `urls` that loads into a transparent 860x1020 picture, so that every player's head has the PSD's size and place (hair top y 25,

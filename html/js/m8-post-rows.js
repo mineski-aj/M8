@@ -241,7 +241,7 @@ window.M8PostRows = (function () {
       page.querySelectorAll('.pgr-mv').forEach(function (e) { fit(e, e, 1); });
     }
     function setMode(m) { page.style.setProperty('--b', mode && mode !== m && page.classList.contains('pgr-visible') ? '260ms' : '560ms'); mode = m; ['items', 'emblems', 'stats'].forEach(function (x) { page.classList.toggle('pgr-' + x, x === m); }); }
-    return { page: build, apply: apply, fit: fitAll, setMode: setMode };
+    return { page: build, apply: apply, fit: fitAll, setMode: setMode, logo: teamLogo };
   }
   return { defaults: defaults, elements: elements, css: css, create: create };
 })();

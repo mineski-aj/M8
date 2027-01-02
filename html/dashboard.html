@@ -9,6 +9,8 @@
   <script src="/html/js/overlay-sse-shim.js"></script>
   <script src="/html/js/m8-post-layout.js"></script>
   <script src="/html/js/m8-post-rows.js"></script>
+  <script src="/html/js/m8-mvp.js"></script>
+  <script src="/html/js/m8-h2h.js"></script>
   <title>Overlay Dashboard</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -2935,6 +2937,11 @@
           mctNudges: [
             { label: 'Photo', selector: '#mvm-photo', fallback: 903, topFallback: 39 },
           ],
+          m8Nudges: [
+            { label: 'Hero',  selector: '#mvk-hero',   fallback: 0, topFallback: 0 },
+            { label: 'Photo', selector: '#mvk-photo',  fallback: 620, topFallback: -120 },
+            { label: 'Team Logo', selector: '#mvk-tlogo', fallback: -131, topFallback: -463 },
+          ],
           versionToggle: 'mvp_v2' },
         { name: 'Credit Reel', show: '/overlay/credits/show', hide: '/overlay/credits/hide', versionToggle: 'credits_v2' },
       ],
@@ -4754,7 +4761,7 @@
           fb.appendChild(vt);
         }
         if (feat.nudges) {
-          (feat.mctNudges && postMct() ? feat.mctNudges : feat.nudges).forEach(function (n) { fb.appendChild(buildNudgeControl(n)); });
+          (feat.m8Nudges && currentTheme === 'playoffs' ? feat.m8Nudges : feat.mctNudges && postMct() ? feat.mctNudges : feat.nudges).forEach(function (n) { fb.appendChild(buildNudgeControl(n)); });
         }
         if (feat.extraButtons) {
           feat.extraButtons.forEach(function (a) {
@@ -7420,7 +7427,7 @@
       defaultsKey: 'sb_edit_defaults_mplfs_potm_m8',
       elements:    MVM_ELEMENTS,
       defaults:    MVM_DEFAULTS,
-      showFn:      'showPotmScene',   /* shows the POTM header so '#mvm-potm-sign' / '#mvm-potm-sub' / '#mvm-potm-logo' can be moved and resized */
+      showFn:      'showPotmScene',
     },
     mplfs_mvp: {
       label:       'MVP Scene · Postgame',
@@ -7935,7 +7942,7 @@
 
   /* Ingame Kill Events (M8): per event the player photo box, role icon, IGN box and team logo are each their own Edit row (#ket-root[data-ke="<event>"] <id>); boxes measured from assets/webm/motion/M8/Preview. Geometry = mploverlay_v7.css "M8 KILL EVENTS". */
   (function () {
-    var G = {"firstblood":{"role":[556,1001,24,24],"name":[585,1000,196,24],"logo":[502,793,239,205],"photo":[567,740,268,259]},"doublekill":{"role":[556,1001,24,24],"name":[585,1000,196,24],"logo":[502,793,239,205],"photo":[567,740,268,259]},"triplekill":{"role":[1162,1001,24,24],"name":[1191,1000,196,24],"logo":[1108,793,239,205],"photo":[1173,740,268,259]},"maniac":{"role":[580,1001,24,24],"name":[609,1000,196,24],"logo":[526,793,239,205],"photo":[591,740,268,259]},"savage":{"role":[577,1001,24,24],"name":[606,1000,196,24],"logo":[523,793,239,205],"photo":[588,740,268,259]},"lordslain":{"role":[641,1001,24,24],"name":[670,1000,196,24],"logo":[587,793,239,205],"photo":[652,740,268,259]},"lordsteal":{"role":[648,1001,24,24],"name":[677,1000,196,24],"logo":[594,793,239,205],"photo":[659,740,268,259]},"turtleslain":{"role":[564,1000,24,24],"name":[593,999,196,24],"logo":[510,792,239,205],"photo":[575,739,268,259]},"turtlesteal":{"role":[572,1000,24,24],"name":[601,999,196,24],"logo":[518,792,239,205],"photo":[583,739,268,259]},"wipedout":{"name":[800,1000,319,24],"logo":[892,817,194,166]},"perfectturtle":{"name":[794,1000,318,24],"logo":[859,817,194,166]}};
+    var G = {"firstblood":{"role":[556,1001,24,24],"name":[585,1000,196,24],"logo":[502,793,239,205],"photo":[567,740,268,259]},"doublekill":{"role":[556,1001,24,24],"name":[585,1000,196,24],"logo":[502,793,239,205],"photo":[567,740,268,259]},"triplekill":{"role":[1162,1001,24,24],"name":[1191,1000,196,24],"logo":[1108,793,239,205],"photo":[1173,740,268,259]},"maniac":{"role":[580,1001,24,24],"name":[609,1000,196,24],"logo":[526,793,239,205],"photo":[591,740,268,259]},"savage":{"role":[577,1001,24,24],"name":[606,1000,196,24],"logo":[523,793,239,205],"photo":[588,740,268,259]},"lordslain":{"role":[641,1001,24,24],"name":[670,1000,196,24],"logo":[587,793,239,205],"photo":[652,740,268,259]},"lordsteal":{"role":[648,1001,24,24],"name":[677,1000,196,24],"logo":[594,793,239,205],"photo":[659,740,268,259]},"turtleslain":{"role":[564,1000,24,24],"name":[593,999,196,24],"logo":[510,792,239,205],"photo":[575,739,268,259]},"turtlesteal":{"role":[572,1000,24,24],"name":[601,999,196,24],"logo":[518,792,239,205],"photo":[583,739,268,259]},"wipedout":{"name":[800,1000,319,24],"logo":[911,825,184,158]},"perfectturtle":{"name":[794,1000,318,24],"logo":[859,817,194,166]}};
     var NAMES = {"firstblood":"First Blood","doublekill":"Double Kill","triplekill":"Triple Kill","maniac":"Maniac","savage":"Savage","lordslain":"Lord Slain","lordsteal":"Lord Steal","turtleslain":"Turtle Slain","wipedout":"Wiped Out","perfectturtle":"Perfect Turtle","turtlesteal":"Turtle Steal"};
     var NM = {"photo":["Player Photo","#ket-photo-clip"],"role":["Player Role Icon","#ket-plate-role"],"name":["Player IGN","#ket-plate-name"],"logo":["Team Logo","#ket-plate-logo"]};
     Object.keys(G).forEach(function (ev) {
@@ -8999,11 +9006,9 @@
         { group: 'GG M8 Graph Container', id: '#pgg-gcont', name: 'Graph Container' },
         { group: 'GG M8 Top Stats', id: '#pgg-goldl-1', name: 'Top Gold Label' }, { group: 'GG M8 Bottom Stats', id: '#pgg-goldl-2', name: 'Bottom Gold Label' }]);
     }
-    if (window.__dashTheme === 'playoffs' && SB_DEFAULTS && SB_DEFAULTS['#p2m-card1'] && config.styleFile === 'mplfs' && window.M8H2HLayout) {   /* Post H2H: M8 geometry (js/m8-post-layout.js) */
-      var dp = M8H2HLayout.defaults(), dq = Object.assign({}, SB_DEFAULTS);
-      Object.keys(dp).forEach(function (k) { dq[k] = Object.assign({}, dq[k] || {}, dp[k]); });
-      SB_DEFAULTS = dq;
-      SB_ELEMENTS = SB_ELEMENTS.filter(function (e) { return !/^#p2m-plate/.test(e.id) && e.id !== '#p2m-title2'; }).concat([{ group: 'H2H M8 Left Container', id: '#p2m-cont1', name: 'Left Player Container' }, { group: 'H2H M8 Right Container', id: '#p2m-cont2', name: 'Right Player Container' }]).map(function (e) { return e.id === '#p2m-title1' ? { group: e.group, id: e.id, name: 'Gold Distribution Header' } : e; });
+    if (window.__dashTheme === 'playoffs' && SB_DEFAULTS && SB_DEFAULTS['#p2m-card1'] && config.styleFile === 'mplfs' && window.M8H2H) {   /* Post H2H: the M8 page (js/m8-h2h.js) */
+      SB_DEFAULTS = M8H2H.defaults();
+      SB_ELEMENTS = M8H2H.elements();
     }
     if (window.__dashTheme === 'playoffs' && SB_DEFAULTS && SB_DEFAULTS['#hmm-map'] && config.styleFile === 'mplfs') {   /* Post Heatmap: M8 geometry (PSD D010 HEAT MAP) = the M8 POST HEATMAP CSS in postgame.html */
       var dh = Object.assign({}, SB_DEFAULTS), m8h = {
@@ -9027,11 +9032,9 @@
       SB_ELEMENTS = SB_ELEMENTS.filter(function (e) { return ['#hmm-hud', '#hmm-logo', '#hmm-container', '#hmm-water', '#hmm-line', '#hmm-teamlogo'].indexOf(e.id) < 0; })
         .concat([['#hmm-hero', 'Hero'], ['#m8hm-shadow', 'Player Shadow'], ['#m8hm-footer', 'Footer Shade'], ['#m8hm-mark', 'Red Mark (bottom left)']].map(function (p) { return { group: 'M8 Heatmap ' + p[1], id: p[0], name: p[1] }; }));
     }
-    if (window.__dashTheme === 'playoffs' && SB_DEFAULTS && SB_DEFAULTS['#mvm-container'] && config.styleFile === 'mplfs' && window.M8MvpLayout) {   /* MVP / POTM scene: M8 geometry (js/m8-post-layout.js) */
-      var dv = M8MvpLayout.defaults(), dm9 = Object.assign({}, SB_DEFAULTS);
-      Object.keys(dv).forEach(function (k) { dm9[k] = Object.assign({}, dm9[k] || {}, dv[k]); });
-      SB_DEFAULTS = dm9;
-      SB_ELEMENTS = SB_ELEMENTS.filter(function (e) { return e.id !== '#mvm-hud' && e.id !== '#mvm-logo' && e.id !== '#mvm-potm-title'; }).concat([{ group: 'M8 POTM Sign', id: '#mvm-potm-sign', name: 'POTM Sign' }, { group: 'M8 POTM Logo', id: '#mvm-potm-logo', name: 'POTM Logo' }, { group: 'M8 MVP Emblem Divider', id: '#mvm-emb-div', name: 'Emblem Divider' }, { group: 'M8 MVP Role Icon', id: '#mvm-role-glyph', name: 'Role Icon (inside frame)' }]);
+    if (window.__dashTheme === 'playoffs' && SB_DEFAULTS && SB_DEFAULTS['#mvm-container'] && config.styleFile === 'mplfs' && window.M8Mvp) {   /* MVP / POTM: the M8 page (js/m8-mvp.js) */
+      SB_DEFAULTS = M8Mvp.defaults();
+      SB_ELEMENTS = M8Mvp.elements(key === 'mplfs_potm_m8');
     }
     if (window.__dashTheme === 'playoffs' && SB_DEFAULTS && SB_DEFAULTS['#m4k-card1'] && config.styleFile === 'mplfs') {   /* Post 4 Key: M8 layout (guide M8_POSTGAME_POST4_GUIDE.png); no spell icon */
       var d4 = {};

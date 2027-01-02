@@ -80,6 +80,33 @@
       "id": "1722728882"
     }
   ],
+  "10845": [
+    {
+      "role": "EXP LANER",
+      "ign": "Nathzz",
+      "id": "2093991492"
+    },
+    {
+      "role": "JUNGLER",
+      "ign": "Koyl",
+      "id": "1478121246"
+    },
+    {
+      "role": "MID LANER",
+      "ign": "Yue",
+      "id": "1373200860"
+    },
+    {
+      "role": "ROAMER",
+      "ign": "Light",
+      "id": "1478121262"
+    },
+    {
+      "role": "GOLD LANER",
+      "ign": "Domeng",
+      "id": "1373200918"
+    }
+  ],
   "10973": [
     {
       "role": "EXP LANER",
@@ -407,28 +434,28 @@
   "FCON": [
     {
       "role": "EXP LANER",
-      "ign": "",
-      "id": ""
+      "ign": "NewCold",
+      "id": "local1796613518126355"
     },
     {
       "role": "JUNGLER",
-      "ign": "",
-      "id": ""
+      "ign": "Lucky",
+      "id": "local1796613518693467"
     },
     {
       "role": "MID LANER",
-      "ign": "",
-      "id": ""
+      "ign": "PS",
+      "id": "local1796613519164602"
     },
     {
       "role": "ROAMER",
-      "ign": "",
-      "id": ""
+      "ign": "KidX",
+      "id": "local1796613519624696"
     },
     {
       "role": "GOLD LANER",
-      "ign": "",
-      "id": ""
+      "ign": "OP",
+      "id": "local1796613520123947"
     }
   ],
   "DFYG": [
@@ -726,6 +753,168 @@
       "role": "GOLD LANER",
       "ign": "Kei",
       "id": "local1798688997804570"
+    }
+  ],
+  "AUR": [
+    {
+      "role": "EXP LANER",
+      "ign": "Lunar",
+      "id": "local1798689202284197"
+    },
+    {
+      "role": "JUNGLER",
+      "ign": "Tienzy",
+      "id": "local1798689208176448"
+    },
+    {
+      "role": "MID LANER",
+      "ign": "Rosa",
+      "id": "local1798689208837219"
+    },
+    {
+      "role": "ROAMER",
+      "ign": "Pagu",
+      "id": "local1798689209428954"
+    },
+    {
+      "role": "GOLD LANER",
+      "ign": "Sigibum",
+      "id": "local1798689210658837"
+    }
+  ],
+  "DMX": [
+    {
+      "role": "EXP LANER",
+      "ign": "Akashi",
+      "id": "local1798689099564972"
+    },
+    {
+      "role": "JUNGLER",
+      "ign": "Kiing",
+      "id": "local1798689103864116"
+    },
+    {
+      "role": "MID LANER",
+      "ign": "Chaykite",
+      "id": "local1798689104464134"
+    },
+    {
+      "role": "ROAMER",
+      "ign": "Alborocrazy",
+      "id": "local1798689105000983"
+    },
+    {
+      "role": "GOLD LANER",
+      "ign": "Gustalagusta",
+      "id": "local1798689105558691"
+    }
+  ],
+  "NAVI": [
+    {
+      "role": "EXP LANER",
+      "ign": "Karss",
+      "id": "local1798684422121774"
+    },
+    {
+      "role": "JUNGLER",
+      "ign": "Joshuaa",
+      "id": "local1798684422699435"
+    },
+    {
+      "role": "MID LANER",
+      "ign": "Jiizee",
+      "id": "local1798684423186872"
+    },
+    {
+      "role": "ROAMER",
+      "ign": "Aprho",
+      "id": "local179868442367372"
+    },
+    {
+      "role": "GOLD LANER",
+      "ign": "Zeonn",
+      "id": "local1798684424273889"
+    }
+  ],
+  "SRG": [
+    {
+      "role": "EXP LANER",
+      "ign": "KRAMM",
+      "id": "local1798688507140735"
+    },
+    {
+      "role": "JUNGLER",
+      "ign": "Sekysss",
+      "id": "local1798688508241953"
+    },
+    {
+      "role": "MID LANER",
+      "ign": "Stormie",
+      "id": "local1798688508700949"
+    },
+    {
+      "role": "ROAMER",
+      "ign": "YumS",
+      "id": "local1798688509356889"
+    },
+    {
+      "role": "GOLD LANER",
+      "ign": "Innocent",
+      "id": "local179868851029223"
+    }
+  ],
+  "FLCM": [
+    {
+      "role": "EXP LANER",
+      "ign": "MuMu",
+      "id": "local1798688770246842"
+    },
+    {
+      "role": "JUNGLER",
+      "ign": "Xeno",
+      "id": "local1798688773350311"
+    },
+    {
+      "role": "MID LANER",
+      "ign": "Cuffin",
+      "id": "local1798688773866374"
+    },
+    {
+      "role": "ROAMER",
+      "ign": "Trolll",
+      "id": "local1798688774371543"
+    },
+    {
+      "role": "GOLD LANER",
+      "ign": "Saano",
+      "id": "local179868877493036"
+    }
+  ],
+  "TR": [
+    {
+      "role": "EXP LANER",
+      "ign": "SEPAT",
+      "id": "local1798688634205725"
+    },
+    {
+      "role": "JUNGLER",
+      "ign": "Dolynn",
+      "id": "local1798688639510644"
+    },
+    {
+      "role": "MID LANER",
+      "ign": "Kyym",
+      "id": "local1798688641476336"
+    },
+    {
+      "role": "ROAMER",
+      "ign": "NovaXcobar",
+      "id": "local1798688642994972"
+    },
+    {
+      "role": "GOLD LANER",
+      "ign": "Cliveee",
+      "id": "local1798688644557808"
     }
   ]
 }
