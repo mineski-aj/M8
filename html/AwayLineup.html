@@ -10,8 +10,7 @@
   <script src="html/js/overlay-sse-shim.js"></script>
   <style>
     html, body { margin: 0; background: transparent; overflow: hidden; }
-    /* centred in a bigger window (opened in a normal browser); at the LED size 664 x 1844 it sits at 0,0 */
-    #led { position: absolute; left: max(0px, round(down, 50vw - 332px, 1px)); top: max(0px, round(down, 50vh - 922px, 1px)); width: 664px; height: 1844px; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity 500ms ease, visibility 0s 500ms; }
+    #led { position: absolute; left: 0; top: 0; width: 664px; height: 1844px; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity 500ms ease, visibility 0s 500ms; }
     #led.on { opacity: 1; visibility: visible; transition: opacity 500ms ease, visibility 0s; }
     #led-bg { position: absolute; left: 0; top: 0; width: 664px; height: 1844px; object-fit: cover; }
     #led-photo { position: absolute; left: 0; top: 122px; width: 664px; height: 1722px; isolation: isolate; }   /* the user's red rectangle */
@@ -32,6 +31,8 @@
 </head>
 <body>
   <div id="led"><video id="led-bg" src="/assets/webm/M8_BG3.webm" loop muted playsinline preload="auto"></video><div id="led-photo"></div><div id="led-team"><div id="led-shade"></div><canvas id="led-logo" width="440" height="330"></canvas><canvas id="led-tri" width="600" height="150"></canvas><div id="led-gleam"><i></i></div></div></div>
+  <script src="html/js/led-fit.js"></script>
+  <script>ledFit(document.getElementById('led'), 664, 1844);</script>
   <script src="html/js/m8-heat-photo.js"></script>
   <script src="html/js/led-lineup.js"></script>
 </body>

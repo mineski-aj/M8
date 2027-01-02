@@ -3,12 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <title>LED Lineup</title>
-  <!-- LED container, 1920 x 1844: HomeLineup.html on the left edge, AwayLineup.html on the right edge, each at its full 664 x 1844 (never scaled);
+  <!-- LED container, 1920 x 1844: HomeLineup.html on the left edge, AwayLineup.html on the right edge, each at its full 664 x 1844 (scaled only to fit a smaller browser window);
        the 592 px between them is transparent. The two pages do everything themselves (show / hide, players, logo, gleam): change them there, not here. -->
   <style>
     html, body { margin: 0; background: transparent; overflow: hidden; }
-    /* centred in a bigger window; at 1920 x 1844 it sits at 0,0 */
-    #wall { position: absolute; left: max(0px, round(down, 50vw - 960px, 1px)); top: max(0px, round(down, 50vh - 922px, 1px)); width: 1920px; height: 1844px; overflow: hidden; }
+    #wall { position: absolute; left: 0; top: 0; width: 1920px; height: 1844px; overflow: hidden; }
     #wall iframe { position: absolute; top: 0; width: 664px; height: 1844px; border: 0; background: transparent; }
     #home { left: 0; }
     #away { right: 0; }
@@ -16,7 +15,9 @@
 </head>
 <body>
   <div id="wall"><iframe id="home" title="Home Lineup"></iframe><iframe id="away" title="Away Lineup"></iframe></div>
+  <script src="/html/js/led-fit.js"></script>
   <script>
+    ledFit(document.getElementById('wall'), 1920, 1844);
     /* ?preview=1 / ?fps=1 are handed on to both sides */
     var sides = [['home', '/html/HomeLineup.html'], ['away', '/html/AwayLineup.html']].map(function (s) { var f = document.getElementById(s[0]); f.src = s[1] + location.search; return f; });
     if (/[?&]preview=1(?:&|$)/.test(location.search)) window.previewTrigger = function (ev, action) {
