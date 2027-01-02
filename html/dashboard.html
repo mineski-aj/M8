@@ -7785,12 +7785,12 @@
     EDIT_CONFIGS.lt_countdownbug.themeOnly = 'mct';
   /* M8 Talent Predict (ids m8t-*): shade, versus box, team logos + tags, title, match line, and per card: base, photo, fade, name, winner logo, score */
   (function () {
-    var list = [['m8t-shade', 'Shade', 'Shade', 0, 808, 1920, 272], ['m8t-vs', 'Prediction Box', 'Versus Box', 0, 942, 325, 138], ['m8t-logoA', 'Home Logo', 'Home Logo', 26, 895, 102, 102], ['m8t-logoB', 'Away Logo', 'Away Logo', 208, 895, 102, 102],
+    var list = [['m8t-shade', 'Shade', 'Shade', 0, 808, 1920, 272], ['m8t-vs', 'Prediction Box', 'Versus Box', 0, 942, 325, 138], ['m8t-logoA', 'Home Logo', 'Home Logo', 26, 885, 102, 102], ['m8t-logoB', 'Away Logo', 'Away Logo', 208, 885, 102, 102],
       ['m8t-triA', 'Home Tag', 'Home Tag', 33, 986], ['m8t-triB', 'Away Tag', 'Away Tag', 218, 986], ['m8t-title', 'PREDICTION', 'Title', 21, 1012], ['m8t-match', 'Stage - Match', 'Match', -20, 844]];
     [0, 1, 2].forEach(function (k) {
       var x = 330 + 265 * k, n = ' ' + (k + 1), g = 'Card ' + (k + 1);
-      list.push(['m8t-card' + k, 'Card' + n, g + ' Base', x, 802, 266, 278], ['m8t-photo' + k, 'Photo' + n, g + ' Photo', x - 26, 805, 320, 320], ['m8t-fade' + k, 'Bottom Fade' + n, g + ' Fade', x, 944, 266, 138],
-        ['m8t-name' + k, 'Name' + n, g + ' Name', x + 7, 855], ['m8t-win' + k, 'Winner Logo' + n, g + ' Logo', x + 9, 983, 102, 102], ['m8t-score' + k, 'Score' + n, g + ' Score', x + 103, 1000]);
+      list.push(['m8t-card' + k, 'Card' + n, g + ' Base', x, 802, 266, 278], ['m8t-clip' + k, 'Photo Window' + n, g + ' Photo Window', x, 805, 266, 320], ['m8t-photo' + k, 'Photo (inside window)' + n, g + ' Photo', -26, 0, 320, 320], ['m8t-fade' + k, 'Bottom Fade' + n, g + ' Fade', x, 944, 266, 138],
+        ['m8t-name' + k, 'Name' + n, g + ' Name', x + 7, 855], ['m8t-win' + k, 'Winner Logo' + n, g + ' Logo', x + 9, 973, 102, 102], ['m8t-score' + k, 'Score' + n, g + ' Score', x + 103, 1000]);
     });
     EDIT_CONFIGS.lt_talentpredict_m8 = ltConfig('lt_talentpredict_m8', 'Talent Predict (M8)', '__edLT_talentpredict', list);
     EDIT_CONFIGS.lt_talentpredict_m8.themeOnly = 'playoffs';

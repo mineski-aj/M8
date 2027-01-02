@@ -1,75 +1,75 @@
 {
   "home": {
-    "teamId": "MGLZ",
-    "name": "THE MONGOLZ",
-    "short": "MGLZ",
+    "teamId": "DMX",
+    "name": "DREAMMAX ESPORTS",
+    "short": "DMX",
     "score": 0,
     "lineup": [
       {
         "role": "EXP LANER",
-        "ign": "Bankai",
-        "id": "local1798688991503728"
+        "ign": "Akashi",
+        "id": "local1798689099564972"
       },
       {
         "role": "JUNGLER",
-        "ign": "Zxaura",
-        "id": "local1798688994772825"
+        "ign": "Kiing",
+        "id": "local1798689103864116"
       },
       {
         "role": "MID LANER",
-        "ign": "Mayki",
-        "id": "local179868899584467"
+        "ign": "Chaykite",
+        "id": "local1798689104464134"
       },
       {
         "role": "ROAMER",
-        "ign": "Aizn",
-        "id": "local17986889969190"
+        "ign": "Alborocrazy",
+        "id": "local1798689105000983"
       },
       {
         "role": "GOLD LANER",
-        "ign": "Kei",
-        "id": "local1798688997804570"
+        "ign": "Gustalagusta",
+        "id": "local1798689105558691"
       }
     ],
-    "coach": "Riva"
+    "coach": "Philipe Mazetti Gonçalves"
   },
   "away": {
-    "teamId": "VGR",
-    "name": "VIGOR APEX",
-    "short": "VGR",
+    "teamId": "FCON",
+    "name": "FALCON ESPORTS",
+    "short": "FCON",
     "score": 1,
     "lineup": [
       {
         "role": "EXP LANER",
-        "ign": "Shadoww",
-        "id": "local1796615116028398"
+        "ign": "NewCold",
+        "id": "local1796613518126355"
       },
       {
         "role": "JUNGLER",
-        "ign": "Detective",
-        "id": "local1796615116702962"
+        "ign": "Lucky",
+        "id": "local1796613518693467"
       },
       {
         "role": "MID LANER",
-        "ign": "RAA",
-        "id": "local1796615117758659"
+        "ign": "PS",
+        "id": "local1796613519164602"
       },
       {
         "role": "ROAMER",
-        "ign": "Boxi",
-        "id": "local1796615154032733"
+        "ign": "KidX",
+        "id": "local1796613519624696"
       },
       {
         "role": "GOLD LANER",
-        "ign": "Vincen",
-        "id": "local1796615119322711"
+        "ign": "OP",
+        "id": "local1796613520123947"
       }
     ],
-    "coach": "Naga"
+    "coach": "Jina"
   },
   "series": "BO1",
   "game": 2,
-  "match": 8,
+  "match": 3,
   "swapped": false,
   "official": true,
   "week": 8,
@@ -84,7 +84,7 @@
   "casters": [
     "Odin",
     "Thea",
-    "Santie"
+    "Denisse"
   ],
   "enCasters": [
     "Leo",
@@ -577,7 +577,7 @@
   "casterHandles": [
     "claudinetayco",
     "thea_franco",
-    "santiemagcalas"
+    "denissevaldesancho"
   ],
   "dayText": "DAY 3"
 }

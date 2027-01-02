@@ -177,6 +177,7 @@
     /* M8 Talent Predict = vMix title "TALENT PREDICT.gtzip": shade, "PREDICTION" versus box (left), one card per talent with a pick (3 talents) */
     .m8t { position: absolute; opacity: 0; pointer-events: none; will-change: transform, opacity; }
     .m8t:not([src]):is(img) { visibility: hidden; }
+    .m8t-clip { position: absolute; top: 805px; width: 266px; height: 320px; overflow: hidden; pointer-events: none; }
     .m8t-tri { width: 82px; height: 24px; text-align: center; white-space: pre; font: 600 13.2px/24px 'Panchang', sans-serif; color: #fff; }
     .m8t-title { scale: .94 1; left: 21px; top: 1012px; width: 281px; height: 61px; text-align: center; white-space: pre; font: 600 38px/61px 'Kalnia', serif; letter-spacing: -1px; color: #fff; }
     .m8t-gold { background: linear-gradient(180deg, #ffe8b4 10%, #cfa15c 40%, #aa7438 63%, #ffe8b4 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -688,7 +689,7 @@
       var idx = n === 1 ? [0] : n === 2 ? [1, 2] : [0, 1, 2], SAMPLE = ['Ranger Emas', 'Pak Pulung', 'Ranger Emas'];
       return idx.map(function (ci) {
         var nm = casters[ci] || (isPreview && edLT ? SAMPLE[ci] : ''), h = (handles[ci] || '').trim().replace(/^@+/, '');
-        return { name: nm, sub: nm ? (ci === 0 ? 'HOST' : 'CASTER') + (h ? ' - @' + h : '') : '' };
+        return { name: nm, sub: nm && h ? '@' + h : '' };   /* only the @socials, no HOST / CASTER (user); no handle = empty line */
       });
     }
     function setText(sl, d) { sl.text = d.name; fit(sl.name, d.name, 60); fit(sl.sub, d.sub, 18); }
@@ -1399,17 +1400,19 @@
     if (document.documentElement.getAttribute('data-theme-name') === 'playoffs') {
       head.shade = mk('img', 'm8t-shade', '', 0, 808, 1920, 272, ART + 'shade.png');
       head.vs = mk('img', 'm8t-vs', '', 0, 942, 325, 138, ART + 'versus.png');
-      head.logoA = mk('img', 'm8t-logoA', '', 26, 895, 102, 102); head.logoB = mk('img', 'm8t-logoB', '', 208, 895, 102, 102);
+      head.logoA = mk('img', 'm8t-logoA', '', 26, 885, 102, 102); head.logoB = mk('img', 'm8t-logoB', '', 208, 885, 102, 102);
       head.triA = mk('div', 'm8t-triA', 'm8t-tri', 33, 986); head.triB = mk('div', 'm8t-triB', 'm8t-tri', 218, 986);
       head.title = mk('div', 'm8t-title', 'm8t-title', 21, 1012); head.title.textContent = 'PREDICTION';
       head.match = mk('div', 'm8t-match', 'm8t-match', -20, 844); head.matchT = document.createElement('span'); head.matchT.className = 'm8t-gold'; head.match.appendChild(head.matchT);
       [0, 1, 2].forEach(function (k) {
         var x = 330 + 265 * k, c = {};
         c.card = mk('img', 'm8t-card' + k, '', x, 802, 266, 278, ART + 'card.png');
-        c.photo = mk('img', 'm8t-photo' + k, '', x - 26, 805, 320, 320);
+        /* the photo sits in a window the width of its card, so it never crosses the card's left / right edges */
+        var clip = document.createElement('div'); clip.id = 'm8t-clip' + k; clip.className = 'm8t-clip'; clip.style.left = x + 'px'; stage.appendChild(clip);
+        c.photo = mk('img', 'm8t-photo' + k, '', -26, 0, 320, 320); clip.appendChild(c.photo);
         c.fade = mk('img', 'm8t-fade' + k, '', x, 944, 266, 138, ART + 'fade.png');
         c.name = mk('div', 'm8t-name' + k, 'm8t-name', x + 7, 855);
-        c.win = mk('img', 'm8t-win' + k, '', x + 9, 983, 102, 102);
+        c.win = mk('img', 'm8t-win' + k, '', x + 9, 973, 102, 102);
         c.score = mk('div', 'm8t-score' + k, 'm8t-score', x + 103, 1000); c.scoreT = document.createElement('span'); c.scoreT.className = 'm8t-gold'; c.score.appendChild(c.scoreT);
         cards.push(c);
       });
